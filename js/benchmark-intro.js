@@ -4,10 +4,10 @@
   s.setAttribute('class','bm-gold3d');s.setAttribute('viewBox','0 0 440 96');s.setAttribute('aria-hidden','true');s.setAttribute('shape-rendering','geometricPrecision');s.setAttribute('text-rendering','geometricPrecision');
   var A='x="220" y="66" text-anchor="middle" font-family="StarlightTitle,\'Noto Serif KR\',Batang,serif" font-weight="900" font-size="62" letter-spacing="9"';
   var T='<text '+A+'>별빛 타로</text>';
-  s.innerHTML='<defs><linearGradient id="bmgf" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="72"><stop offset="0" stop-color="#f8e3b0"/><stop offset="1" stop-color="#e2bf7a"/></linearGradient>'
+  s.innerHTML='<defs><linearGradient id="bmgf" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="72"><stop offset="0" stop-color="#fff0a6"/><stop offset=".42" stop-color="#f7c332"/><stop offset=".5" stop-color="#d9981a"/><stop offset=".78" stop-color="#f0b524"/><stop offset="1" stop-color="#b8780a"/></linearGradient>'
    +'<filter id="bmsh" filterUnits="userSpaceOnUse" x="-20" y="-20" width="500" height="140"><feGaussianBlur stdDeviation="2.6"/></filter></defs>'
    +'<g filter="url(#bmsh)" transform="translate(3,5)" fill="#000" opacity=".7">'+T+'</g>'
-   +'<g transform="translate(1.2,2)" fill="#3a2410">'+T+'</g>'
+   +'<g transform="translate(1.2,2)" fill="#5a3303">'+T+'</g>'
    +'<g fill="url(#bmgf)">'+T+'</g>';
   h.appendChild(s);
 })();
