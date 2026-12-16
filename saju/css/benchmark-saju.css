@@ -348,3 +348,12 @@ html:root body #pick .pickgrid.u-gold .pickcard:not(#z#z#z){width:100%!important
 html:root body #pick .sec-hd.u-gold:not(#z#z#z){margin-bottom:0!important}
 html:root body #pick .pickgrid.u-gold::after{display:block!important}
 html:root body #pick .pick-note:not(#z#z#z){margin-top:30px!important;text-align:center!important;text-indent:0!important}
+/* 3가지 약속: 가로 한 줄, 선 없이 */
+html:root body ul.bs-trust-row:not(#z#z#z){display:flex!important;flex-direction:row!important;gap:6px;list-style:none;margin:0 0 4px!important;padding:0!important;justify-content:space-between}
+html:root body ul.bs-trust-row>li:not(#z#z#z){flex:1 1 0;display:flex!important;flex-direction:column!important;align-items:center;text-align:center;gap:8px;border:0!important;padding:0 2px!important;margin:0!important}
+html:root body ul.bs-trust-row .ic:not(#z#z#z){width:46px;height:46px;font-size:22px}
+html:root body ul.bs-trust-row b:not(#z#z#z){display:block;font-size:15px!important;line-height:1.4;text-align:center!important;word-break:keep-all}
+html:root body ul.bs-trust-row span:not(.ic):not(#z#z#z){display:block;font-size:13px!important;line-height:1.6!important;text-align:center!important;word-break:keep-all;text-indent:0!important}
+html:root body ul.bs-trust-row>li>div:not(#z#z#z){text-align:center}
+html:root body ul.bs-trust-row :is(b,span,div,li):not(#z#z#z){text-indent:0!important;padding-left:0!important;margin-left:0!important}
+html:root body ul.bs-trust-row b:not(#z#z#z){font-size:14px!important;letter-spacing:-.02em}
