@@ -176,7 +176,7 @@
  window.addEventListener('load',go);document.addEventListener('click',go,true);go();})();
 /* bs-align: 소개 그림·소개 상자·인사 상자를 화면 좌우 14px 같은 너비로 맞춤 */
 (function(){
- function fit(){var W=document.documentElement.clientWidth,w=Math.min(W-60,460),L=(W-w)/2;
+ function fit(){var W=document.documentElement.clientWidth,w=Math.min(W-32,460),L=(W-w)/2;
   document.querySelectorAll('.hero .pic,.hero .wrap>div:not([class]),.bs-hello.bs-wide').forEach(function(e){
    e.style.setProperty('margin-left','0','important');e.style.setProperty('margin-right','0','important');e.style.setProperty('width',w+'px','important');
    var r=e.getBoundingClientRect();e.style.setProperty('margin-left',(L-r.left)+'px','important');});}
