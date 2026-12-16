@@ -134,8 +134,8 @@
       tel.remove();
       var ic = help.querySelector('.ic'); if (ic && /☎/.test(ic.textContent)) ic.remove();
       // 이름은 짧게 'A/S' (우석님 지시) — 다른 버튼처럼 한 줄에 다 들어가게
-      [].slice.call(help.childNodes).forEach(function (n) { if (n.nodeType === 3 && /고객센터/.test(n.textContent)) n.textContent = n.textContent.replace('고객센터', 'A/S'); });
-      if (!help.querySelector('.u-tel')) { var s = document.createElement('span'); s.className = 'u-tel'; s.textContent = num; help.appendChild(s); }
+      [].slice.call(help.childNodes).forEach(function (n) { if (n.nodeType === 3 && /고객센터/.test(n.textContent)) n.textContent = n.textContent; });
+      
     });
   }
   // '사주 결과 바로 보기'를 눌렀는데 빠진 칸이 있으면, 그 알림으로 화면을 옮긴다
