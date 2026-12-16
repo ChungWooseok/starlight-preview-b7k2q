@@ -137,3 +137,7 @@ main.tarot-page .bm-price li,main.tarot-page .bm-kinds button,main.tarot-page .b
 #reading-topics{background:radial-gradient(ellipse at 50% 28%,#63336146,transparent 65%),#290e2e var(--tarot-velvet) center/cover!important}
 #reading-topics>button:first-child,#reading-topics button.back,#reading-topics #topic-back{color:#ffd400!important}
 #reading-topics .topic-kicker,#reading-topics p,#reading-topics #topic-grid button span{color:#ffffff!important}#reading-topics button:not(#topic-grid *){color:#ffd400!important;-webkit-text-fill-color:#ffd400!important}
+
+/* 이름은 흰색, 가격은 진노랑 — 둘이 같은 색이면 눈에 안 들어옴 */
+[data-open-tier] b,main.tarot-page .bm-price b{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+[data-open-tier] span,main.tarot-page .bm-price em{color:#ffd400!important;-webkit-text-fill-color:#ffd400!important;font-style:normal;font-weight:800}
