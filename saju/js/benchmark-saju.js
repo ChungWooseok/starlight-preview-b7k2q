@@ -145,3 +145,27 @@
     }
   }
 })();
+/* bs-lilac-off: 연보라·보라 바탕은 전부 한지 크림색으로 (CSS 층 규칙보다 우선하도록 인라인) */
+(function(){var pend=false;
+ function lil(c){var m=c&&c.match(/[\d.]+/g);if(!m)return 0;var r=+m[0],g=+m[1],b=+m[2],a=m.length>3?+m[3]:1;if(a<.5)return 0;
+  if(b>g+8&&r>195&&r<245&&b>225)return 1;/* 연보라 */
+  if(b>=g&&r+g+b<330&&r<70)return 2;/* 짙은 보라 */return 0;}
+ function run(){pend=false;document.querySelectorAll('body *').forEach(function(e){var s=getComputedStyle(e),k=lil(s.backgroundColor);if(!k||e.matches('a.btn,button.btn,.btn,.bs-voice,.bs-name,.bs-step.on'))return;
+  e.style.setProperty('background-color',k===1?'#f6eedb':'#fffdf6','important');if(k===2){e.style.setProperty('color','#2b1b10','important');}});}
+ function go(){if(pend)return;pend=true;setTimeout(run,150)}
+ new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});
+ window.addEventListener('load',go);document.addEventListener('click',go,true);go();})();
+/* bs-ink-fix: 한지(밝은 바탕) 위의 흰색·크림 글씨는 먹색으로, 노랑 제목은 짙은 붉은 갈색으로 */
+(function(){var pend=false;
+ function rgb(c){var m=c&&c.match(/[\d.]+/g);return m?{r:+m[0],g:+m[1],b:+m[2],a:m.length>3?+m[3]:1}:null}
+ function bgOf(e){while(e&&e!==document.documentElement){var c=rgb(getComputedStyle(e).backgroundColor);if(c&&c.a>.6)return c;e=e.parentElement}return {r:250,g:246,b:236,a:1}}
+ function run(){pend=false;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,seen=new Set();
+  while((n=w.nextNode())){var e=n.parentElement;if(!e||seen.has(e)||!n.textContent.trim())continue;seen.add(e);
+   if(e.closest('script,style,svg,a.star-home,.btn,button,#buyBtn,.bs-voice,.bs-name,.bs-step.on,.pill-on'))continue;
+   var cs=getComputedStyle(e);if(cs.display==='none')continue;var c=rgb(cs.color);if(!c)continue;
+   var bg=bgOf(e);if(bg.r+bg.g+bg.b<600)continue;
+   if(c.r>205&&c.g>190&&c.b>170){e.style.setProperty('color','#2b1b10','important');e.style.setProperty('-webkit-text-fill-color','#2b1b10','important');}
+   else if(c.r>230&&c.g>190&&c.b<90&&/^H[1-4]$/.test(e.tagName)){e.style.setProperty('color','#9b1b1b','important');e.style.setProperty('-webkit-text-fill-color','#9b1b1b','important');}}}
+ function go(){if(pend)return;pend=true;setTimeout(run,220)}
+ new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});
+ window.addEventListener('load',go);document.addEventListener('click',go,true);go();})();
