@@ -46,3 +46,23 @@
 .bs-q-sex input:checked+span{background:#ffd400;border-color:#b8963a}
 .bs-q-err{margin:6px 0;color:#a8231a;font-size:17px;font-weight:700}
 .bs-q-go{width:100%;min-height:56px;border:2px solid #b8963a;border-radius:12px;background:#ffd400;color:#2a1738;font-size:21px;font-weight:800}
+
+/* 사주보살: 보라색 전부 걷어내고 흰 전통 한지 바탕 */
+:root{--reading-outer:transparent;--reading-ink:#2b1b10;--hanji:#fbf8ef}
+html{background:var(--hanji)!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .62  0 0 0 0 .52  0 0 0 0 .36  0 0 0 .55 -.18'/></filter><rect width='300' height='300' filter='url(%23f)'/></svg>"),
+ radial-gradient(ellipse at 50% 0,#fffdf6,#f7f1e1 80%);opacity:.9}
+/* 위쪽 홈 표시: 사주보살 + 마크 */
+a.star-home.saju-home{width:fit-content;min-width:150px;padding:0 20px 0 12px;height:50px;background:#fffdf6;color:#2b1b10;border:1.5px solid #b48b4b;font:900 18px/1 "Noto Serif KR","Nanum Myeongjo",serif;letter-spacing:.06em}
+a.star-home.saju-home img{width:34px;height:34px;clip-path:none;filter:none}
+a.star-home.saju-home:is(:hover,:focus-visible){background:#FFD400;color:#2b1b10}
+/* 어두운 보라 상자 → 흰 한지 상자(금테). 글씨는 먹색, 큰 제목은 짙은 붉은 갈색 */
+:root{--reading-panel:#fffdf6}
+.hero .wrap>div:not([class]),div.page-hd,section.pickbox,div.card,section.product-intro,.faq details,article#body.body,.bs-hello,.sec .card{
+ background:#fffdf6!important;background-image:none!important;color:#2b1b10!important}
+.hero .wrap>div:not([class]),.faq details,section.product-intro,.bs-hello{border:1.5px solid #b48b4b!important;box-shadow:0 2px 8px #6b4a1a24!important}
+.hero .wrap>div:not([class]) :is(p,li,small,span,div,dd,dt,label,summary,a:not(.btn),b,strong,em),
+:is(div.page-hd,section.pickbox,div.card,section.product-intro,.faq details,article#body.body) :is(p,li,small,span,div,dd,dt,label,summary,b,strong,em){color:#2b1b10!important;-webkit-text-fill-color:#2b1b10!important}
+.hero .wrap>div:not([class]) :is(h1,h2,h3,.eyebrow),:is(div.page-hd,section.pickbox,div.card,section.product-intro,.faq details,article#body.body) :is(h1,h2,h3,h4){color:#9b1b1b!important;-webkit-text-fill-color:#9b1b1b!important}button.bs-voice,.bs-hello .bs-name,.bs-hello .tag,.bs-tag{background:#7a5a3d!important;color:#fffdf6!important;border-color:#b48b4b!important}span.box,.opt .box,div.buybar,div.buybar .in,.ts-pillars td,.ts-chip,#body>section.card,#body>section.card:has(.fbox),#body>section.card:has(.fbox) .fbox{background:#f6eedb!important;background-color:#f6eedb!important;color:#2b1b10!important}
+div.buybar{border-top:1.5px solid #b48b4b!important}
