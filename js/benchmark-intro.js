@@ -1,4 +1,6 @@
-(() => {
+(function(){if(document.getElementById('bm-puffy'))return;var d=document.createElement('div');d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+d.innerHTML='<svg width="0" height="0"><filter id="bm-puffy" x="-10%" y="-20%" width="120%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.7" result="b"/><feDiffuseLighting in="b" surfaceScale="3.5" diffuseConstant="1.15" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.0" k2="0" k3="0" k4="0" result="shade"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".55" specularExponent="26" lighting-color="#fffbe0" result="s"><feDistantLight azimuth="235" elevation="62"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="shade" in2="s2" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="out"/><feComposite in="out" in2="SourceAlpha" operator="in"/></filter></svg>';
+(document.body||document.documentElement).appendChild(d)})();(() => {
   'use strict';
   /* 경쟁업체 벤치마킹(FateTown·운세캐스트·이즈타로) 흐름 적용: 첫 화면 안내 → 카드 섞기 장면 → 결과 한눈에 보기.
      기존 동작은 건드리지 않고 화면 요소만 덧붙인다. */
