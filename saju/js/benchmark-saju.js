@@ -223,3 +223,6 @@ window.addEventListener('load',function(){run();setTimeout(run,400)});})();
 /* bs-footer: 푸터 모든 글씨 같은 갈색·같은 굵기 (인라인) */
 (function(){function run(){document.querySelectorAll('footer.ft, footer.ft *').forEach(function(e){if(e.tagName==='IMG')return;var s=e.style;s.setProperty('color','#5c3a14','important');s.setProperty('opacity','1','important');if(e.tagName!=='FOOTER'&&e.tagName!=='DIV'&&e.tagName!=='ADDRESS'){s.setProperty('font-weight','700','important')}s.setProperty('font-style','normal','important');if(e.matches('.ft-links a,.biz,.biz *,.copy')){s.setProperty('font-size','14px','important')}})}
 window.addEventListener('load',function(){run();setTimeout(run,400)});})();
+/* bs-trust-merge: 만세력·즉시 풀이·기기 안 보관 3줄을 '이렇게 이용해요' 액자 맨 위로 옮기고 문양으로 가른다 */
+(function(){function run(){var t=document.querySelector('section.trust'),g=document.querySelector('section.steps-sec .wrap');if(!t||!g||t.dataset.m)return;var ul=t.querySelector('ul');if(!ul)return;t.dataset.m='1';ul.classList.add('bs-trust-row');var o=document.createElement('div');o.className='bs-orn';o.setAttribute('aria-hidden','true');g.insertAdjacentElement('afterbegin',o);g.insertAdjacentElement('afterbegin',ul);t.hidden=true;t.style.display='none';}
+window.addEventListener('load',function(){run();setTimeout(run,300)});document.addEventListener('DOMContentLoaded',run);})();
