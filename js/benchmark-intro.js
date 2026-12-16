@@ -7,12 +7,12 @@
   var FAT=5; /* 획을 통통하게 부풀림 */
   var depth='';for(var i=9;i>=1;i--){var c=i>6?'#4a2602':(i>3?'#6f3f08':'#93560a');depth+='<g transform="translate(0,'+(i*.7)+')" fill="'+c+'" stroke="'+c+'" stroke-width="'+FAT+'">'+T+'</g>';}
   s.innerHTML='<defs>'
-   +'<linearGradient id="bmgf" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="100"><stop offset="0" stop-color="#ffd84a"/><stop offset=".55" stop-color="#f2a914"/><stop offset="1" stop-color="#c97c0a"/></linearGradient>'
+   +'<linearGradient id="bmgf" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="100"><stop offset="0" stop-color="#e9a519"/><stop offset=".5" stop-color="#c98308"/><stop offset="1" stop-color="#8f5204"/></linearGradient>'
    +'<filter id="bmpuf" filterUnits="userSpaceOnUse" x="0" y="0" width="440" height="130" color-interpolation-filters="sRGB">'
    +'<feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="h"/>'
    +'<feDiffuseLighting in="h" surfaceScale="5" diffuseConstant="1.0" lighting-color="#ffffff" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>'
-   +'<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1=".85" k2=".42" k3="0" k4="0" result="lit"/>'
-   +'<feSpecularLighting in="h" surfaceScale="5" specularConstant=".55" specularExponent="22" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting>'
+   +'<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.0" k2=".3" k3="0" k4="0" result="lit"/>'
+   +'<feSpecularLighting in="h" surfaceScale="5" specularConstant=".6" specularExponent="48" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting>'
    +'<feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>'
    +'<feComposite in="lit" in2="sp2" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="sum"/>'
    +'<feComposite in="sum" in2="SourceAlpha" operator="in"/></filter></defs>'
