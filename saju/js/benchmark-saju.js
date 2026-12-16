@@ -242,3 +242,14 @@ window.addEventListener('load',function(){run();setTimeout(run,300)});window.add
 /* bs-red-pay: '결제'가 들어간 단계 이름은 빨간 글씨 */
 (function(){function run(){document.querySelectorAll('section.steps-sec li h3,section.steps-sec li b,section.steps-sec .step h3,section.steps-sec .step b,.stepper li').forEach(function(e){if(/결제/.test(e.textContent)&&e.children.length<3){e.style.setProperty('color','#c00000','important');e.style.setProperty('font-weight','900','important')}})}
 window.addEventListener('load',function(){run();setTimeout(run,500)});document.addEventListener('DOMContentLoaded',run);})();
+/* bs-end-groups: 마지막 버튼을 둘로 — 위(타로·안내·시작·처음) / 문양 / 아래(약관·개인정보·환불·고객센터·이메일) */
+(function(){function run(){document.querySelectorAll('section.kf-end .kf-grid').forEach(function(g){if(g.dataset.grp)return;g.dataset.grp='1';
+ var a=[].slice.call(g.querySelectorAll('a.kf-btn')),t=document.createElement('div'),b=document.createElement('div'),o=document.createElement('div');
+ t.className='bs-grp-top';b.className='bs-grp-bot';o.className='bs-orn';o.setAttribute('aria-hidden','true');
+ var order=['오늘의 타로','사주 풀이 안내','이용 안내','사주 풀이 시작','처음 화면'],bo=['이용약관','개인정보','환불','고객센터','이메일'];
+ function rank(x,l){for(var i=0;i<l.length;i++)if(x.textContent.indexOf(l[i])>-1)return i;return 99}
+ var top=a.filter(function(x){return rank(x,bo)===99}).sort(function(x,y){return rank(x,order)-rank(x,order)||rank(x,order)-rank(y,order)});
+ var bot=a.filter(function(x){return rank(x,bo)!==99}).sort(function(x,y){return rank(x,bo)-rank(y,bo)});
+ top.forEach(function(x){t.appendChild(x)});bot.forEach(function(x){b.appendChild(x)});
+ g.appendChild(t);g.appendChild(o);g.appendChild(b);})}
+ window.addEventListener('load',function(){setTimeout(run,300);setTimeout(run,900)});document.addEventListener('DOMContentLoaded',function(){setTimeout(run,200)});})();
