@@ -245,4 +245,6 @@ html:root body .bs-hello .bs-orn:not(#z#z#z){height:96px;margin:6px auto;backgro
 .bs-orn.k1,.bs-orn.k2{background-size:108px auto!important}
 .bs-orn.k3{background-size:92px auto!important}
 html:root body .bs-quick:not(#z#z#z){width:100%!important;max-width:none!important}
-html:root body .bs-quick .bs-orn:not(#z#z#z){height:84px;margin:10px auto}
+html:root body .bs-quick .bs-orn:not(#z#z#z){height:84px;margin:10px auto}.bs-orn.k4{background-image:url(../img/orn-r1.png)!important}.bs-orn.k5{background-image:url(../img/orn-r2.png)!important}.bs-orn.k6{background-image:url(../img/orn-r3.png)!important}
+.bs-orn.k7{background-image:url(../img/orn-r5.png)!important}.bs-orn.k8{background-image:url(../img/orn-r6.png)!important}.bs-orn.k9{background-image:url(../img/orn-r9.png)!important}
+.bs-orn.k4,.bs-orn.k5,.bs-orn.k6,.bs-orn.k7,.bs-orn.k8,.bs-orn.k9{background-size:96px auto!important}
