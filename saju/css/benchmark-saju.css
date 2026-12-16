@@ -417,3 +417,18 @@ html:root body #pick .pickcard .go::before{content:"풀어 보기";font-size:16p
 html:root body #pick .pickcard .go::after{content:""!important;display:block;flex:none;width:15px!important;height:15px!important;border-top:5px solid #9b1b1b;border-right:5px solid #9b1b1b;transform:rotate(45deg);margin:0 6px 0 0;font-size:0!important;line-height:0}
 html:root body .bs-mute:not(#z#z#z){display:block;margin:20px auto 0;padding:9px 18px;border:2px solid #7a5a3d;border-radius:999px;background:#fffdf6;color:#3a280e;font-size:15px;font-weight:800;cursor:pointer}
 html:root body .bs-mute:hover:not(#z#z#z){border-color:#FFD400;background:#fffbe3}
+/* 문양은 앞뒤 글 사이 정중앙: 위아래 같은 여백, 좌우 가운데 */
+html:root body .bs-orn:not(#z#z#z){display:block;height:96px!important;margin:30px auto!important;width:100%}
+.bs-orn[class*=" k"]{-webkit-mask-position:center center!important;mask-position:center center!important}
+html:root body section.steps-sec .kf-div:not(#z#z#z){display:none!important}
+html:root body section.steps-sec .sec-hd:not(#z#z#z){margin-top:0!important;padding-top:0!important}
+html:root body section.steps-sec .bs-orn:not(#z#z#z){margin:34px auto 34px!important}
+/* 단계 표시: 1·2 위, 3·4 아래 두 줄로 널널하게 */
+html:root body ol.stepper:not(#z#z#z){display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important;border-radius:18px!important;padding:14px!important;background:transparent!important;border:0!important}
+html:root body ol.stepper li:not(#z#z#z){height:52px!important;font-size:16px!important;gap:10px!important;border:2px solid #cdbb94;border-radius:999px;background:#fffdf6;white-space:nowrap}
+html:root body ol.stepper li.cur:not(#z#z#z){background:#7a5a3d!important;color:#fff!important}
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z):not(#y#y#y){outline:2px solid #5c3a14!important;outline-offset:-11px!important}
+html:root body #pick.bs-pick-open:not(#z#z#z){outline:0!important}
+
+html:root body section.tarot .eyebrow:not(#z#z#z){font-size:27px!important;font-weight:900!important;letter-spacing:.02em!important;color:#3a280e!important;margin-bottom:10px!important}
+html:root body section.tarot h2:not(#z#z#z){font-size:clamp(14px,4.2vw,17px)!important;font-weight:700!important}
