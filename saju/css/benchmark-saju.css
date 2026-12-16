@@ -357,3 +357,26 @@ html:root body ul.bs-trust-row span:not(.ic):not(#z#z#z){display:block;font-size
 html:root body ul.bs-trust-row>li>div:not(#z#z#z){text-align:center}
 html:root body ul.bs-trust-row :is(b,span,div,li):not(#z#z#z){text-indent:0!important;padding-left:0!important;margin-left:0!important}
 html:root body ul.bs-trust-row b:not(#z#z#z){font-size:14px!important;letter-spacing:-.02em}
+
+/* 오늘의 타로 박스: 제목 한 줄 → 카드 3장 → 글 → 버튼(가운데) */
+html:root body section.tarot .wrap.in:not(#z#z#z){display:block!important}
+html:root body section.tarot h2:not(#z#z#z){white-space:nowrap;font-size:clamp(15px,4.6vw,21px)!important;text-align:center!important;text-indent:0!important;margin:0 0 26px!important}
+html:root body section.tarot .eyebrow:not(#z#z#z){text-align:center!important;display:block}
+html:root body .bs-pics-row:not(#z#z#z){display:flex!important;justify-content:center;gap:14px;margin:6px 0 34px!important;padding:0!important}
+html:root body .bs-pics-row img:not(#z#z#z){width:30%!important;max-width:96px;height:auto;flex:none}
+html:root body section.tarot p:not(#z#z#z){margin-bottom:20px!important}
+html:root body section.tarot a[data-tarot].btn:not(#z#z#z){display:flex!important;width:fit-content;min-width:200px;margin:30px auto 8px!important}
+/* 자주 묻는 것: 질문 줄은 위아래 한가운데, 화살표도 같은 줄 */
+html:root body .faq details:not(#z#z#z){padding:0 18px!important;margin-bottom:16px!important}
+html:root body .faq summary:not(#z#z#z){display:flex!important;align-items:center!important;min-height:68px;padding:0!important;margin:0!important;line-height:1.5!important;gap:8px;font-size:17px!important;text-indent:0!important}
+html:root body .faq summary::before{flex:none;line-height:1}
+html:root body .faq details[open] summary:not(#z#z#z){border-bottom:1px solid #e5d9bd}
+html:root body .faq details p:not(#z#z#z){margin:18px 0 22px!important;text-indent:0!important}
+/* 오늘의 타로 버튼 한 줄 */
+html:root body section.tarot a[data-tarot].btn:not(#z#z#z){min-width:250px;white-space:nowrap;padding-left:20px!important;padding-right:20px!important}
+/* 마지막 선택 액자: 글자는 좁은 폭으로 아래로, 설명은 한 덩어리 */
+html:root body section.kf-end:not(#z#z#z){padding-left:34px!important;padding-right:34px!important;box-sizing:border-box}
+html:root body section.kf-end h2:not(#z#z#z){max-width:230px;margin:0 auto 22px!important;line-height:1.5!important;word-break:keep-all;text-align:center!important}
+html:root body section.kf-end>p:not(#z#z#z){max-width:270px;margin:0 auto!important;line-height:1.65!important;text-align:left!important;text-indent:0!important;word-break:keep-all}
+html:root body section.kf-end>p+p:not(#z#z#z){margin-top:0!important}
+html:root body section.kf-end>p:last-of-type:not(#z#z#z),html:root body section.kf-end .quick-nav-hint:not(#z#z#z){margin-bottom:30px!important}
