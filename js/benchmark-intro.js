@@ -1,24 +1,19 @@
 (function(){
   var h=document.getElementById('starlight-title'); if(!h||h.querySelector('.bm-gold3d'))return;
   var NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');
-  s.setAttribute('class','bm-gold3d');s.setAttribute('viewBox','0 0 440 130');s.setAttribute('aria-hidden','true');
-  var A='x="220" y="88" text-anchor="middle" font-family="StarlightTitle,\'Noto Serif KR\',Batang,serif" font-weight="900" font-size="82" letter-spacing="8" stroke-linejoin="round" stroke-linecap="round"';
+  s.setAttribute('class','bm-gold3d');s.setAttribute('viewBox','0 0 440 112');s.setAttribute('aria-hidden','true');s.setAttribute('shape-rendering','geometricPrecision');s.setAttribute('text-rendering','geometricPrecision');
+  var A='x="214" y="74" text-anchor="middle" font-family="StarlightTitle,\'Noto Serif KR\',Batang,serif" font-weight="900" font-size="60" letter-spacing="7" stroke-linejoin="round"';
   var T='<text '+A+'>별빛 타로</text>';
-  var FAT=4.2; /* 풍선처럼 통통하게 */
-  var depth='';for(var i=10;i>=1;i--){var c=i>7?'#3f2002':(i>3?'#5c3304':'#7a4506');depth+='<g transform="translate(1.2,'+(i*.85)+')" fill="'+c+'" stroke="'+c+'" stroke-width="'+(FAT+3)+'">'+T+'</g>';}
+  var R=1.4; /* 모서리만 살짝 둥글게 */
+  var ext='';for(var i=9;i>=1;i--){var k=(9-i)/8,c='rgb('+Math.round(112+60*k)+','+Math.round(66+40*k)+','+Math.round(6+4*k)+')';ext+='<g transform="translate('+(i*.8)+','+(i*.8)+')" fill="'+c+'" stroke="'+c+'" stroke-width="'+R+'">'+T+'</g>';}
   s.innerHTML='<defs>'
-   +'<linearGradient id="bmgf" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="104"><stop offset="0" stop-color="#ffcc33"/><stop offset=".5" stop-color="#eba416"/><stop offset="1" stop-color="#bd7508"/></linearGradient>'
-   +'<filter id="bmpuf" filterUnits="userSpaceOnUse" x="0" y="0" width="440" height="130" color-interpolation-filters="sRGB">'
-   +'<feGaussianBlur in="SourceAlpha" stdDeviation="3.6" result="h"/>'
-   +'<feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.0" lighting-color="#ffffff" result="d"><feDistantLight azimuth="235" elevation="48"/></feDiffuseLighting>'
-   +'<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.0" k2=".3" k3="0" k4="0" result="lit"/>'
-   +'<feSpecularLighting in="h" surfaceScale="7" specularConstant=".9" specularExponent="38" lighting-color="#fff6cf" result="sp"><feDistantLight azimuth="235" elevation="56"/></feSpecularLighting>'
-   +'<feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>'
-   +'<feComposite in="lit" in2="sp2" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="sum"/>'
-   +'<feComposite in="sum" in2="SourceAlpha" operator="in"/></filter></defs>'
-   +depth
-   +'<g fill="#3f2002" stroke="#3f2002" stroke-width="'+(FAT+3)+'">'+T+'</g>'
-   +'<g filter="url(#bmpuf)" fill="url(#bmgf)" stroke="url(#bmgf)" stroke-width="'+FAT+'">'+T+'</g>';
+   +'<linearGradient id="bmgf" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="80"><stop offset="0" stop-color="#ffe27a"/><stop offset=".45" stop-color="#f6bd2a"/><stop offset="1" stop-color="#d98d10"/></linearGradient>'
+   +'<clipPath id="bmc"><text '+A+'>별빛 타로</text></clipPath>'
+   +'<filter id="bmsh" filterUnits="userSpaceOnUse" x="-20" y="-20" width="500" height="160"><feGaussianBlur stdDeviation="4"/></filter></defs>'
+   +'<g filter="url(#bmsh)" transform="translate(15,17)" fill="#000" stroke="#000" stroke-width="'+R+'" opacity=".5">'+T+'</g>'
+   +ext
+   +'<g fill="url(#bmgf)" stroke="url(#bmgf)" stroke-width="'+R+'">'+T+'</g>'
+   +'<g clip-path="url(#bmc)"><g transform="translate(1.1,1.1)" fill="none" stroke="#fff3b8" stroke-width="1.5" opacity=".95">'+T+'</g><g transform="translate(-1.1,-1.1)" fill="none" stroke="#a8650a" stroke-width="1.5" opacity=".9">'+T+'</g></g>';
   h.appendChild(s);
 })();
 (() => {
