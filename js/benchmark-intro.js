@@ -2,14 +2,14 @@
   var h=document.getElementById('starlight-title'); if(!h||h.querySelector('.bm-gold3d'))return;
   var NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');
   s.setAttribute('class','bm-gold3d');s.setAttribute('viewBox','0 0 440 130');s.setAttribute('aria-hidden','true');
-  var A='x="220" y="88" text-anchor="middle" font-family="\'Noto Sans KR\',sans-serif" font-weight="500" font-size="82" letter-spacing="9" stroke-linejoin="round" stroke-linecap="round"';
+  var A='x="220" y="88" text-anchor="middle" font-family="StarlightTitle,\'Noto Serif KR\',Batang,serif" font-weight="900" font-size="80" letter-spacing="8" stroke-linejoin="round" stroke-linecap="round"';
   var T='<text '+A+'>별빛 타로</text>';
-  var FAT=3; /* 획을 통통하게 부풀림 */
+  var FAT=5; /* 획을 통통하게 부풀림 */
   var depth='';for(var i=9;i>=1;i--){var c=i>6?'#4a2602':(i>3?'#6f3f08':'#93560a');depth+='<g transform="translate(0,'+(i*.7)+')" fill="'+c+'" stroke="'+c+'" stroke-width="'+FAT+'">'+T+'</g>';}
   s.innerHTML='<defs>'
    +'<linearGradient id="bmgf" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="100"><stop offset="0" stop-color="#ffd84a"/><stop offset=".55" stop-color="#f2a914"/><stop offset="1" stop-color="#c97c0a"/></linearGradient>'
    +'<filter id="bmpuf" filterUnits="userSpaceOnUse" x="0" y="0" width="440" height="130" color-interpolation-filters="sRGB">'
-   +'<feGaussianBlur in="SourceAlpha" stdDeviation="3.3" result="h"/>'
+   +'<feGaussianBlur in="SourceAlpha" stdDeviation="3.8" result="h"/>'
    +'<feDiffuseLighting in="h" surfaceScale="5" diffuseConstant="1.0" lighting-color="#ffffff" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>'
    +'<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1=".72" k2=".5" k3="0" k4="0" result="lit"/>'
    +'<feSpecularLighting in="h" surfaceScale="5" specularConstant=".85" specularExponent="18" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting>'
