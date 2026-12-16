@@ -339,8 +339,8 @@ window.alert=function(m){var t=document.getElementById('sbToast');if(!t){t=docum
         <h2>입력한 내용으로 감정서를 열고 있어요</h2><p>다시 입력하지 않으셔도 됩니다.</p>
       </section>
       <section class="card" id="benchFree" hidden aria-labelledby="benchFreeTitle">
-        <p style="color:#713b48;font-weight:800">무료 사주 한마디</p>
-        <h2 id="benchFreeTitle" tabindex="-1"></h2>
+        <h2 id="benchFreeHead" tabindex="-1">무료 사주 한마디</h2>
+        <p id="benchFreeTitle" class="bs-freeline"></p>
         <p id="benchFreeBody"></p>
         <p><b>오늘 할 한 가지</b><br><span id="benchFreeTip"></span></p>
         <p id="benchTime"></p>
@@ -756,7 +756,7 @@ window.alert=function(m){var t=document.getElementById('sbToast');if(!t){t=docum
     $('benchTime').textContent=d.input.time?'': '출생 시간을 몰라 시의 기둥은 추정하지 않았어요.';
     if(!saved)$('benchTime').textContent+=' 이 브라우저에서 입력을 잠시 저장할 수 없어 감정서 주문은 진행하지 않습니다.';
     $('step1').hidden=true;$('benchFree').hidden=false;
-    $('benchFreeTitle').focus({preventScroll:true});
+    $('benchFreeHead').focus({preventScroll:true});
     requestAnimationFrame(function(){window.scrollTo({top:0,behavior:'instant'});});
   }
   $('benchEdit').addEventListener('click',function(){$('benchFree').hidden=true;step(1);$('y').focus();});
@@ -792,6 +792,6 @@ window.alert=function(m){var t=document.getElementById('sbToast');if(!t){t=docum
 <script src="js/quick-nav.js?v=2" defer></script>
 <script src="../js/customer-feedback.js?v=2" defer></script>
 <script src="js/ui-unified.js?v=24"></script>
-<script src="../js/chunk-text.js?v=3"></script><link rel="stylesheet" href="css/benchmark-saju.css?v=31"><script src="js/benchmark-saju.js?v=12"></script>
+<script src="../js/chunk-text.js?v=3"></script><link rel="stylesheet" href="css/benchmark-saju.css?v=37"><script src="js/benchmark-saju.js?v=14"></script>
 </body>
 </html>
