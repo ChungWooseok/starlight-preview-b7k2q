@@ -212,3 +212,6 @@ window.addEventListener('load',function(){run();setTimeout(run,500)});new Mutati
  document.querySelectorAll('.crumb,.breadcrumb,nav.crumbs,.bc').forEach(function(e){e.style.setProperty('text-align','center','important');e.style.setProperty('justify-content','center','important')});
 }
 window.addEventListener('load',function(){run();setTimeout(run,500)});})();
+/* bs-pick-frame: '내 고민부터 고르세요' 액자는 제목 부분만 다른 액자와 같은 크기로, 카드는 액자 밖 */
+(function(){function run(){var s=document.getElementById('pick');if(!s||s.dataset.fr)return;var h=s.querySelector('.sec-hd');if(!h)return;s.dataset.fr='1';s.classList.remove('u-gold');s.classList.add('bs-pick-open');h.classList.add('u-gold');}
+window.addEventListener('load',function(){run();setTimeout(run,300)});document.addEventListener('DOMContentLoaded',run);})();
