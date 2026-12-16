@@ -12,7 +12,7 @@
     hello.setAttribute('aria-label', '이용 안내');
     hello.innerHTML =
       '<span class="bs-name">월향 할매</span>' +
-      '<p class="bs-bubble">어서 오게. 태어난 날만 알려 주면 이 할미가 사주를 세워서 차근차근 풀어 주마. 태어난 시간을 몰라도 괜찮아.</p>' +
+      '<p class="bs-bubble"><span class="bs-all">“어서 오게. 태어난 날만 알려 주면 이 할미가 사주를 세워서 차근차근 풀어 주마. 태어난 시간을 몰라도 괜찮아.”</span></p>' +
       '<ol class="bs-steps"><li><b>1</b><span>태어난 날 넣기</span></li><li><b>2</b><span>사주 세우기</span></li><li><b>3</b><span>풀이와 할 일 보기</span></li></ol>' +
       '<p class="bs-trust">생년월일은 이 기기 안에서만 계산하고 밖으로 보내지 않아요. 시험판이라 실제 결제나 청구는 없어요.</p>';
     const vb=document.createElement('button');vb.type='button';vb.className='bs-voice';vb.textContent='🔊 목소리 듣기';let au=null;vb.addEventListener('click',()=>{try{if(!au){au=new Audio('../voice/saju-hello.wav');au.addEventListener('error',()=>{vb.hidden=true;});}au.currentTime=0;au.play().catch(()=>{vb.hidden=true;});}catch(x){vb.hidden=true;}});
@@ -116,7 +116,7 @@
       '<div class="bs-q-row"><label><input id="qy" inputmode="numeric" maxlength="4" placeholder="1965" aria-label="태어난 해"><span>년</span></label>' +
       '<label><input id="qm" inputmode="numeric" maxlength="2" placeholder="10" aria-label="태어난 달"><span>월</span></label>' +
       '<label><input id="qd" inputmode="numeric" maxlength="2" placeholder="13" aria-label="태어난 날"><span>일</span></label></div>' +
-      '<div class="bs-q-sex" role="radiogroup" aria-label="성별"><label><input type="radio" name="qs" value="남성"><span>남</span></label><label><input type="radio" name="qs" value="여성"><span>여</span></label><label><input type="radio" name="qs" value="선택 안 함" checked><span>선택 안 함</span></label></div>' +
+      '<div class="bs-q-sex" role="radiogroup" aria-label="성별"><label><input type="radio" name="qs" value="남성"><span>남</span></label><label><input type="radio" name="qs" value="여성" checked><span>여</span></label><label><input type="radio" name="qs" value="선택 안 함"><span>선택 안 함</span></label></div>' +
       '<p class="bs-q-err" id="qerr" role="alert" hidden></p>' +
       '<button type="submit" class="bs-q-go">내 사주 보기</button>' +
       '<p class="bs-bubble bs-trust"><span class="bs-all">“양력 기준이라네. 음력과 태어난 시간은 다음 화면에서 고르게. 생년월일은 이 기기 밖으로 보내지 않는다네.”</span></p>';
@@ -193,3 +193,9 @@
    if(getComputedStyle(e).display.indexOf('flex')>=0)e.style.setProperty('justify-content','center','important');});}
  function go(){if(pend)return;pend=true;setTimeout(run,200)}
  new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('load',go);go();})();
+/* bs-voice-orn: 목소리 듣기와 입력칸 사이에 문양 하나 */
+(function(){function run(){var v=document.querySelector('.bs-hello .bs-voice'),q=document.querySelector('.bs-hello .bs-quick');if(v&&q&&!q.previousElementSibling.classList.contains('bs-orn')){var d=document.createElement('div');d.className='bs-orn';d.setAttribute('aria-hidden','true');q.insertAdjacentElement('beforebegin',d);}}
+window.addEventListener('load',function(){run();setTimeout(run,400)});})();
+/* bs-btn-mid: 버튼 글자를 상자 위아래 한가운데로 (인라인) */
+(function(){function run(){document.querySelectorAll('a.btn,button.btn').forEach(function(b){var s=b.style;s.setProperty('display','flex','important');s.setProperty('align-items','center','important');s.setProperty('justify-content','center','important');s.setProperty('line-height','1.2','important');s.setProperty('padding-top','0','important');s.setProperty('padding-bottom','0','important');s.setProperty('min-height','60px','important');s.setProperty('gap','8px','important')})}
+window.addEventListener('load',function(){run();setTimeout(run,500)});document.addEventListener('DOMContentLoaded',run);})();
