@@ -1,19 +1,14 @@
 (function(){
   var h=document.getElementById('starlight-title'); if(!h||h.querySelector('.bm-gold3d'))return;
   var NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');
-  s.setAttribute('class','bm-gold3d');s.setAttribute('viewBox','0 0 440 112');s.setAttribute('aria-hidden','true');s.setAttribute('shape-rendering','geometricPrecision');s.setAttribute('text-rendering','geometricPrecision');
-  var A='x="214" y="74" text-anchor="middle" font-family="StarlightTitle,\'Noto Serif KR\',Batang,serif" font-weight="900" font-size="60" letter-spacing="7" stroke-linejoin="round"';
+  s.setAttribute('class','bm-gold3d');s.setAttribute('viewBox','0 0 440 96');s.setAttribute('aria-hidden','true');s.setAttribute('shape-rendering','geometricPrecision');s.setAttribute('text-rendering','geometricPrecision');
+  var A='x="220" y="66" text-anchor="middle" font-family="StarlightTitle,\'Noto Serif KR\',Batang,serif" font-weight="900" font-size="62" letter-spacing="9"';
   var T='<text '+A+'>별빛 타로</text>';
-  var R=1.4; /* 모서리만 살짝 둥글게 */
-  var ext='';for(var i=9;i>=1;i--){var k=(9-i)/8,c='rgb('+Math.round(112+60*k)+','+Math.round(66+40*k)+','+Math.round(6+4*k)+')';ext+='<g transform="translate('+(i*.8)+','+(i*.8)+')" fill="'+c+'" stroke="'+c+'" stroke-width="'+R+'">'+T+'</g>';}
-  s.innerHTML='<defs>'
-   +'<linearGradient id="bmgf" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="80"><stop offset="0" stop-color="#ffe27a"/><stop offset=".45" stop-color="#f6bd2a"/><stop offset="1" stop-color="#d98d10"/></linearGradient>'
-   +'<clipPath id="bmc"><text '+A+'>별빛 타로</text></clipPath>'
-   +'<filter id="bmsh" filterUnits="userSpaceOnUse" x="-20" y="-20" width="500" height="160"><feGaussianBlur stdDeviation="4"/></filter></defs>'
-   +'<g filter="url(#bmsh)" transform="translate(15,17)" fill="#000" stroke="#000" stroke-width="'+R+'" opacity=".5">'+T+'</g>'
-   +ext
-   +'<g fill="url(#bmgf)" stroke="url(#bmgf)" stroke-width="'+R+'">'+T+'</g>'
-   +'<g clip-path="url(#bmc)"><g transform="translate(1.1,1.1)" fill="none" stroke="#fff3b8" stroke-width="1.5" opacity=".95">'+T+'</g><g transform="translate(-1.1,-1.1)" fill="none" stroke="#a8650a" stroke-width="1.5" opacity=".9">'+T+'</g></g>';
+  s.innerHTML='<defs><linearGradient id="bmgf" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="72"><stop offset="0" stop-color="#f8e3b0"/><stop offset="1" stop-color="#e2bf7a"/></linearGradient>'
+   +'<filter id="bmsh" filterUnits="userSpaceOnUse" x="-20" y="-20" width="500" height="140"><feGaussianBlur stdDeviation="2.6"/></filter></defs>'
+   +'<g filter="url(#bmsh)" transform="translate(3,5)" fill="#000" opacity=".7">'+T+'</g>'
+   +'<g transform="translate(1.2,2)" fill="#3a2410">'+T+'</g>'
+   +'<g fill="url(#bmgf)">'+T+'</g>';
   h.appendChild(s);
 })();
 (() => {
