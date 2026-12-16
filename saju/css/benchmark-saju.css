@@ -469,3 +469,9 @@ html:root body section.kf-end .kf-grid .bs-grp-top,html:root body section.kf-end
 html:root body section.kf-end .kf-grid .bs-orn:not(#z#z#z){height:100px;margin:44px auto 44px!important}
 html:root body section.kf-end .bs-grp-top .kf-btn:not(#z#z#z):not(#y#y#y){min-height:78px!important;font-size:19px!important;border-width:3px!important}
 html:root body section.kf-end .bs-grp-bot .kf-btn:not(#z#z#z):not(#y#y#y){min-height:52px!important;font-size:15px!important;padding:6px 10px!important;width:86%!important;margin:0 auto}
+/* 약관: 위 상자와 탭 사이 간격, 탭은 한 줄씩 널널하게, 그 밑 액자 안에 제목·문양·목차·본문 */
+html:root body nav.tabs:not(#z#z#z){margin:64px auto 70px!important}
+html:root body .doc .bs-doc-title:not(#z#z#z){text-align:center!important;font-size:30px!important;font-weight:900!important;color:#9b1b1b!important;margin:0!important}
+html:root body .doc>.bs-orn:not(#z#z#z){height:96px;margin:26px auto 30px!important}
+html:root body .doc .toc h2:not(#z#z#z){font-size:15px!important;color:#7a5a3d!important}
+html:root body nav.tabs:not(#z#z#z):not(#y#y#y){margin:130px auto 110px!important}
