@@ -96,7 +96,7 @@ main.tarot-page header h1 span{
   -webkit-background-clip:text!important;background-clip:text!important;
   -webkit-text-fill-color:transparent!important;color:transparent!important;
   text-shadow:none!important;
-  filter:drop-shadow(0 1px 0 #6a3d05) drop-shadow(0 0 7px rgba(255,200,60,.75)) drop-shadow(0 0 18px rgba(255,170,30,.45));
+  filter:drop-shadow(0 1px 0 #6a3d05);
   font-weight:800;letter-spacing:.04em;
 }
 @media(prefers-reduced-motion:no-preference){
