@@ -489,3 +489,9 @@ html:root body nav.tabs:not(#z#z#z):not(#y#y#y){margin:130px auto 110px!importan
 .bs-sample-c span{border:1.5px solid #cdbb94;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:800;background:#fffdf6;color:#3a280e}
 .bs-sample-c .w{border-color:#2e7d4f}.bs-sample-c .f{border-color:#b52b3a}.bs-sample-c .e{border-color:#b07a14}.bs-sample-c .m{border-color:#6b6b7a}.bs-sample-c .a{border-color:#2a4fa0}
 .bs-pay-note{margin-top:18px!important}
+/* 액자 사이 간격 전부 동일(150px) — 구름은 그 한가운데 */
+html:root body :is(section.u-gold,div.u-gold,details.u-gold,ul.u-gold,section.product-intro,section.bs-hello,section.bs-glance,details.bs-why,.hero .wrap>div:not([class])):not(#z#z#z):not(#y#y#y):not(#x#x#x):not(#w#w#w):not(#v#v#v):not(#u#u#u){margin-top:0!important;margin-bottom:150px!important}
+html:root body :is(.card.u-gold,.page-hd.u-gold,.doc.u-gold):not(#z#z#z):not(#y#y#y):not(#x#x#x):not(#w#w#w):not(#v#v#v):not(#u#u#u){margin-top:0!important;margin-bottom:150px!important}
+html:root body nav.tabs:not(#z#z#z):not(#y#y#y):not(#x#x#x){margin:0 auto 150px!important}
+html:root body :is(.hd-gap,.kf-div):not(#z#z#z){display:none!important}
+html:root body :is(section.hero,.hero .wrap,main.page,main.page>.wrap):not(#z#z#z):not(#y#y#y){padding-bottom:0!important;row-gap:0!important}
