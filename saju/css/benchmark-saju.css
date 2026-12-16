@@ -173,7 +173,7 @@ html:root body .hero .pic:not(#z#z#z){position:relative}
 /* 용 문양(흐린 회색): 결과 맨 끝 가장 중요한 문장 상자 가운데 */
 html:root body :is(.bs-glance,#outro):not(#z#z#z){position:relative}
 html:root body :is(.bs-glance,#outro):not(#z#z#z)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background-image:url(../img/corner-tl.png),url(../img/corner-tr.png),url(../img/corner-bl.png),url(../img/corner-br.png),url(../img/dragon-gray.png)!important;
+ background-image:url(../img/corner-tl.png),url(../img/corner-tr.png),url(../img/corner-bl.png),url(../img/corner-br.png),url(../img/orn-gold-haetae.png)!important;
  background-repeat:no-repeat;background-position:left 5px top 5px,right 5px top 5px,left 5px bottom 5px,right 5px bottom 5px,center;
  background-size:50px auto,50px auto,50px auto,50px auto,min(55%,190px) auto}
 /* 문단 사이 동그란 문양 + 넉넉한 줄·문단 간격 */
@@ -332,3 +332,5 @@ html:root body :is(.u-gold,.bs-glance,.bs-why,.bs-hello,.hero .pic,.hero .wrap>d
 html:root body .bs-hello .bs-orn:not(#z#z#z){height:92px!important;margin:14px auto 16px!important}
 html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z){outline:2px solid #5c3a14!important;outline-offset:-7px!important}
 html:root body #pick.bs-pick-open:not(#z#z#z){outline:0!important}
+
+.bs-orn.k13{-webkit-mask-image:url(../img/orn-r10.png);mask-image:url(../img/orn-r10.png)}
