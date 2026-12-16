@@ -1,6 +1,17 @@
-(function(){if(document.getElementById('bm-puffy'))return;var d=document.createElement('div');d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
-d.innerHTML='<svg width="0" height="0"><filter id="bm-puffy" x="-10%" y="-20%" width="120%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.7" result="b"/><feDiffuseLighting in="b" surfaceScale="3.5" diffuseConstant="1.15" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.0" k2="0" k3="0" k4="0" result="shade"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".55" specularExponent="26" lighting-color="#fffbe0" result="s"><feDistantLight azimuth="235" elevation="62"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="shade" in2="s2" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="out"/><feComposite in="out" in2="SourceAlpha" operator="in"/></filter></svg>';
-(document.body||document.documentElement).appendChild(d)})();(() => {
+(function(){
+  var h=document.getElementById('starlight-title'); if(!h||h.querySelector('.bm-gold3d'))return;
+  var NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');
+  s.setAttribute('class','bm-gold3d');s.setAttribute('viewBox','0 0 440 120');s.setAttribute('aria-hidden','true');
+  var T='<text x="220" y="88" text-anchor="middle" font-family="\'Noto Sans KR\',sans-serif" font-weight="900" font-size="88" letter-spacing="5" stroke-linejoin="round" stroke-linecap="round">별빛 타로</text>';
+  var depth='';for(var i=12;i>=1;i--){var c=i>8?'#5e3304':(i>4?'#8c5207':'#b57009');depth+='<g transform="translate('+(i*.55)+','+(i*.95)+')" fill="'+c+'" stroke="'+c+'" stroke-width="10">'+T+'</g>';}
+  s.innerHTML='<defs><linearGradient id="bmg1" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="100"><stop offset="0" stop-color="#ffe777"/><stop offset=".5" stop-color="#f5b81c"/><stop offset="1" stop-color="#c9810a"/></linearGradient><linearGradient id="bmg2" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="100"><stop offset="0" stop-color="#fffbd0"/><stop offset=".42" stop-color="#ffd84a"/><stop offset=".55" stop-color="#f0ac14"/><stop offset="1" stop-color="#e29a10"/></linearGradient></defs>'
+   +depth
+   +'<g fill="url(#bmg1)" stroke="url(#bmg1)" stroke-width="10">'+T+'</g>'
+   +'<g fill="url(#bmg2)" stroke="url(#bmg2)" stroke-width="4.5">'+T+'</g>'
+   +'<g transform="translate(-1.6,-2.2)" fill="none" stroke="#fffdf0" stroke-opacity=".5" stroke-width="1">'+T+'</g>';
+  h.appendChild(s);
+})();
+(() => {
   'use strict';
   /* 경쟁업체 벤치마킹(FateTown·운세캐스트·이즈타로) 흐름 적용: 첫 화면 안내 → 카드 섞기 장면 → 결과 한눈에 보기.
      기존 동작은 건드리지 않고 화면 요소만 덧붙인다. */
