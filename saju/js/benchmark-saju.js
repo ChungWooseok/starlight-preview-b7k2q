@@ -177,3 +177,12 @@
    var r=e.getBoundingClientRect();e.style.setProperty('margin-left',(L-r.left)+'px','important');});}
  var t;function go(){clearTimeout(t);t=setTimeout(fit,120)}
  window.addEventListener('load',go);window.addEventListener('resize',go);new MutationObserver(go).observe(document.body,{childList:true,subtree:true});go();})();
+/* bs-ornament: 글이 긴 문단 사이사이에 동그란 문양을 넣어 숨 쉴 여백을 만든다 */
+(function(){
+ function build(){
+  document.querySelectorAll('section.product-intro,article#body.body,.page-hd,.bs-why').forEach(function(box){
+   if(box.dataset.bsOrn)return;var ps=[].filter.call(box.querySelectorAll(':scope > p, :scope > div > p, :scope > section > p'),function(p){return p.textContent.trim().length>8});
+   if(ps.length<2)return;box.dataset.bsOrn='1';if(ps.length===2){var d0=document.createElement('div');d0.className='bs-orn';d0.setAttribute('aria-hidden','true');ps[0].insertAdjacentElement('afterend',d0);return;}
+   ps.forEach(function(p,i){if((i+1)%2===0&&i<ps.length-1){var d=document.createElement('div');d.className='bs-orn';d.setAttribute('aria-hidden','true');p.insertAdjacentElement('afterend',d);}});
+  });}
+ window.addEventListener('load',function(){build();setTimeout(build,600)});document.addEventListener('DOMContentLoaded',build);})();
