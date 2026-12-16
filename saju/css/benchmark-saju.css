@@ -380,3 +380,8 @@ html:root body section.kf-end h2:not(#z#z#z){max-width:230px;margin:0 auto 22px!
 html:root body section.kf-end>p:not(#z#z#z){max-width:270px;margin:0 auto!important;line-height:1.65!important;text-align:left!important;text-indent:0!important;word-break:keep-all}
 html:root body section.kf-end>p+p:not(#z#z#z){margin-top:0!important}
 html:root body section.kf-end>p:last-of-type:not(#z#z#z),html:root body section.kf-end .quick-nav-hint:not(#z#z#z){margin-bottom:30px!important}
+html:root body section.kf-end .kf-grid:not(#z#z#z){width:82%!important;max-width:280px!important;margin-left:auto!important;margin-right:auto!important}
+html:root body section.kf-end .kf-btn:not(#z#z#z){width:100%!important}
+
+html:root body section.kf-end .kf-grid:not(#z#z#z){width:88%!important;max-width:300px!important}
+html:root body section.kf-end .kf-btn:not(#z#z#z){white-space:nowrap;font-size:16px!important}
