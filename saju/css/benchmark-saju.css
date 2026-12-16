@@ -184,3 +184,55 @@ html:root body #body .u-gold:not(#z#z#z)::before{position:absolute!important;ins
  background-position:left 5px top 5px,right 5px top 5px,left 5px bottom 5px,right 5px bottom 5px,center!important;
  background-size:50px auto,50px auto,50px auto,50px auto,min(42%,160px) auto!important}
 html:root body :is(.u-gold,.bs-glance,.bs-why,.bs-hello,.hero .pic,.hero .wrap>div:not([class]),section.product-intro,article#body.body):not(#z#z#z)::after{position:absolute!important;left:0!important;right:0!important;top:100%!important;height:68px!important;width:auto!important;display:block!important;background-repeat:no-repeat!important;background-size:54px auto,92px auto,78px auto!important;background-position:5% 62%,50% 38%,96% 66%!important}html:root body #body .u-gold:not(#z#z#z)::before{background-color:#fffdf6!important;border-radius:4px}
+
+/* 한눈 요약: 제목·표·오행 칩 전부 가운데 */
+html:root body #topSummary,html:root body #topSummary :is(h2,p,.ts-input,.ts-note,small):not(#z#z#z){text-align:center!important;text-indent:0!important}
+html:root body #topSummary .ts-pillars :is(th,td,small,b,span):not(#z#z#z){text-align:center!important;vertical-align:middle}
+html:root body #topSummary :has(>.ts-chip):not(#z#z#z){display:flex!important;flex-wrap:wrap;justify-content:center!important;align-items:center;gap:12px!important;margin:16px auto!important;text-align:center}
+html:root body #topSummary .ts-chip:not(#z#z#z){display:inline-flex;align-items:center;justify-content:center;margin:0!important}
+html:root body #topSummary .ts-pillars:not(#z#z#z){margin-left:auto!important;margin-right:auto!important}
+
+/* 맨 위 금색 사주보살이 메인 제목(크게), 아래 로고는 작게 메뉴 맨 앞 한 줄 */
+a.star-home.saju-home{height:72px!important;min-width:220px!important;padding:0 30px 0 20px!important;font-size:30px!important;gap:12px!important;letter-spacing:.08em!important}
+a.star-home.saju-home img{width:48px!important;height:48px!important}
+html:root body header.hd:not(#z#z#z){background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html:root body header.hd .wrap:not(#z#z#z){display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:12px!important;padding-top:6px;padding-bottom:6px}
+html:root body header.hd .logo:not(#z#z#z){font-size:16px!important;white-space:nowrap;margin:0!important}
+a.logo::before{width:20px!important;height:20px!important;margin-right:5px!important;vertical-align:-4px!important}
+html:root body header.hd .nav:not(#z#z#z){width:auto!important;gap:11px!important;flex-wrap:nowrap}
+html:root body header.hd .nav a:not(#z#z#z){font-size:14px!important;white-space:nowrap;border:0!important;box-shadow:none!important;text-decoration:none!important;padding:0!important}
+html:root body :is(header.hd,.hd .wrap,.nav,.nav a)::after{display:none!important}
+/* 버튼 글자는 상자 위아래 한가운데 */
+html:root body .btn:not(#z#z#z){display:flex!important;align-items:center!important;justify-content:center!important;min-height:60px;line-height:1!important;padding-top:0!important;padding-bottom:0!important}
+html:root body .btn.btn-outline:not(#z#z#z){padding-left:20px!important;padding-right:20px!important;gap:10px}
+/* 글자 간격 촘촘히 */
+a.star-home.saju-home{letter-spacing:.01em!important}
+html:root body :is(.cat,.hero h1,section.product-intro h1,.page-hd h1,.page-hd h2,header.hd .logo,header.hd .nav a):not(#z#z#z){letter-spacing:-.01em!important;word-spacing:-.05em!important}
+/* 액자: 네 귀퉁이 매듭 크게 + 위·아래·옆을 잇는 선 */
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z)::before{
+ background-size:78px auto,78px auto,78px auto,78px auto,min(42%,160px) auto!important;
+ background-position:left 4px top 4px,right 4px top 4px,left 4px bottom 4px,right 4px bottom 4px,center!important}
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z){
+ box-shadow:inset 0 0 0 2px #fff3c4,inset 0 0 0 3px #b98a17,inset 0 0 0 9px #fffdf6,inset 0 0 0 10px #5c3a14,0 16px 22px -6px #3a280e8c,0 4px 8px #3a280e59!important}
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z){padding-top:56px!important;padding-bottom:60px!important}
+/* 생년월일 칸: 가로를 좁히고 사이를 넉넉하게 (줄 없음) */
+html:root body .bs-quick:not(#z#z#z){width:88%!important;max-width:300px;margin:26px auto 8px!important;padding-top:0!important;border-top:0!important}
+html:root body .bs-q-t:not(#z#z#z){text-align:center!important;text-indent:0!important;margin-bottom:16px!important}
+html:root body .bs-q-row:not(#z#z#z){gap:12px!important}
+html:root body .bs-q-row input:not(#z#z#z){height:54px;font-size:20px;padding:0 4px}
+html:root body .bs-q-sex:not(#z#z#z){gap:12px!important;margin:18px 0!important}
+html:root body .bs-q-sex span:not(#z#z#z){padding:15px 4px!important;font-size:16px!important;white-space:nowrap}
+html:root body .bs-q-go:not(#z#z#z){width:100%;min-height:60px;margin-top:6px}
+html:root body .bs-quick .bs-trust:not(#z#z#z){text-align:center!important;margin-top:18px!important;line-height:1.8}
+html:root body .bs-quick .bs-trust.bs-bubble:not(#z#z#z){text-align:left!important;margin-top:26px!important}
+html:root body .bs-quick .bs-trust .bs-all:not(#z#z#z){font-family:'Nanum Myeongjo','Noto Serif KR',serif!important;font-weight:900!important;font-size:clamp(14px,4.1vw,19px)!important;line-height:1.8!important;color:#2b1b10!important}
+
+/* 풀어 보기 화살표 크게, 카드 안 간격 좁게 */
+html:root body .pickcard .go:not(#z#z#z){display:flex!important;align-items:center;gap:6px;font-size:17px!important;font-weight:900;color:#7a2a12!important;margin:0!important}
+html:root body .pickcard .go::after{content:"›";font-size:40px;line-height:.7;font-weight:900;color:#9b1b1b}
+html:root body .pickcard:not(#z#z#z){gap:10px!important;align-items:center!important}
+html:root body .pickcard .tx:not(#z#z#z){flex:1 1 auto}
+html:root body .bs-freeline:not(#z#z#z){font-weight:700;font-size:20px;line-height:1.8}html:root body #pick .wrap:not(#z#z#z){width:min(calc(100vw - 60px),460px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}
+html:root body .pickcard .go:not(#z#z#z){font-size:0!important;gap:0}
+html:root body .pickcard .go::before{content:"풀어 보기";font-size:16px;font-weight:900;color:#7a2a12;margin-right:4px}
+html:root body .pickcard .go::after{font-size:44px!important}
