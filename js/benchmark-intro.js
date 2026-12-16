@@ -1,17 +1,23 @@
 (function(){
   var h=document.getElementById('starlight-title'); if(!h||h.querySelector('.bm-gold3d'))return;
   var NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');
-  s.setAttribute('class','bm-gold3d');s.setAttribute('viewBox','0 0 440 124');s.setAttribute('aria-hidden','true');
-  var A='x="220" y="88" text-anchor="middle" font-family="StarlightTitle,\'Noto Serif KR\',Batang,serif" font-weight="900" font-size="82" letter-spacing="7" stroke-linejoin="round" stroke-linecap="round"';
+  s.setAttribute('class','bm-gold3d');s.setAttribute('viewBox','0 0 440 130');s.setAttribute('aria-hidden','true');
+  var A='x="220" y="88" text-anchor="middle" font-family="\'Noto Sans KR\',sans-serif" font-weight="500" font-size="82" letter-spacing="9" stroke-linejoin="round" stroke-linecap="round"';
   var T='<text '+A+'>별빛 타로</text>';
-  var FAT=5; /* 글자를 바깥으로 도톰하게 */
-  var depth='';for(var i=12;i>=1;i--){var c=i>8?'#4a2602':(i>4?'#74430a':'#a15f0a');depth+='<g transform="translate('+(i*.5)+','+(i*.9)+')" fill="'+c+'" stroke="'+c+'" stroke-width="'+FAT+'">'+T+'</g>';}
-  /* 가장자리(어두움) → 가운데(밝음): 촘촘한 단계로 부드럽게 */
-  var steps=[[13,'#8f5207'],[11.5,'#a96509'],[10,'#c27b0b'],[8.6,'#d9920f'],[7.3,'#eaa615'],[6.1,'#f6bb21'],[5,'#ffcd37'],[4,'#ffdc58'],[3,'#ffe97e'],[2,'#fff3a8']];
-  var shade='';steps.forEach(function(p){shade+='<g fill="none" stroke="'+p[1]+'" stroke-width="'+p[0]+'">'+T+'</g>';});
-  s.innerHTML='<defs><mask id="bmm" maskUnits="userSpaceOnUse" x="0" y="0" width="440" height="124"><g fill="#fff" stroke="#fff" stroke-width="'+FAT+'">'+T+'</g></mask></defs>'
+  var FAT=3; /* 획을 통통하게 부풀림 */
+  var depth='';for(var i=9;i>=1;i--){var c=i>6?'#4a2602':(i>3?'#6f3f08':'#93560a');depth+='<g transform="translate(0,'+(i*.7)+')" fill="'+c+'" stroke="'+c+'" stroke-width="'+FAT+'">'+T+'</g>';}
+  s.innerHTML='<defs>'
+   +'<linearGradient id="bmgf" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="100"><stop offset="0" stop-color="#ffd84a"/><stop offset=".55" stop-color="#f2a914"/><stop offset="1" stop-color="#c97c0a"/></linearGradient>'
+   +'<filter id="bmpuf" filterUnits="userSpaceOnUse" x="0" y="0" width="440" height="130" color-interpolation-filters="sRGB">'
+   +'<feGaussianBlur in="SourceAlpha" stdDeviation="3.3" result="h"/>'
+   +'<feDiffuseLighting in="h" surfaceScale="5" diffuseConstant="1.0" lighting-color="#ffffff" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>'
+   +'<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1=".72" k2=".5" k3="0" k4="0" result="lit"/>'
+   +'<feSpecularLighting in="h" surfaceScale="5" specularConstant=".85" specularExponent="18" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting>'
+   +'<feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>'
+   +'<feComposite in="lit" in2="sp2" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="sum"/>'
+   +'<feComposite in="sum" in2="SourceAlpha" operator="in"/></filter></defs>'
    +depth
-   +'<g mask="url(#bmm)"><g fill="#fff3a8" stroke="#fff3a8" stroke-width="'+FAT+'">'+T+'</g>'+shade+'</g>';
+   +'<g filter="url(#bmpuf)" fill="url(#bmgf)" stroke="url(#bmgf)" stroke-width="'+FAT+'">'+T+'</g>';
   h.appendChild(s);
 })();
 (() => {
