@@ -1,22 +1,17 @@
 (function(){
   var h=document.getElementById('starlight-title'); if(!h||h.querySelector('.bm-gold3d'))return;
   var NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');
-  s.setAttribute('class','bm-gold3d');s.setAttribute('viewBox','0 0 440 120');s.setAttribute('aria-hidden','true');
-  var A='x="220" y="88" text-anchor="middle" font-family="StarlightTitle,\'Noto Serif KR\',Batang,serif" font-weight="900" font-size="84" letter-spacing="6" stroke-linejoin="round" stroke-linecap="round"';
+  s.setAttribute('class','bm-gold3d');s.setAttribute('viewBox','0 0 440 124');s.setAttribute('aria-hidden','true');
+  var A='x="220" y="88" text-anchor="middle" font-family="StarlightTitle,\'Noto Serif KR\',Batang,serif" font-weight="900" font-size="82" letter-spacing="7" stroke-linejoin="round" stroke-linecap="round"';
   var T='<text '+A+'>별빛 타로</text>';
-  var depth='';for(var i=11;i>=1;i--){var c=i>7?'#4e2903':(i>3?'#774606':'#a56309');depth+='<g transform="translate('+(i*.5)+','+(i*.9)+')" fill="'+c+'" stroke="'+c+'" stroke-width="3">'+T+'</g>';}
-  s.innerHTML='<defs><clipPath id="bmc"><text '+A+'>별빛 타로</text></clipPath></defs>'
+  var FAT=5; /* 글자를 바깥으로 도톰하게 */
+  var depth='';for(var i=12;i>=1;i--){var c=i>8?'#4a2602':(i>4?'#74430a':'#a15f0a');depth+='<g transform="translate('+(i*.5)+','+(i*.9)+')" fill="'+c+'" stroke="'+c+'" stroke-width="'+FAT+'">'+T+'</g>';}
+  /* 가장자리(어두움) → 가운데(밝음): 촘촘한 단계로 부드럽게 */
+  var steps=[[13,'#8f5207'],[11.5,'#a96509'],[10,'#c27b0b'],[8.6,'#d9920f'],[7.3,'#eaa615'],[6.1,'#f6bb21'],[5,'#ffcd37'],[4,'#ffdc58'],[3,'#ffe97e'],[2,'#fff3a8']];
+  var shade='';steps.forEach(function(p){shade+='<g fill="none" stroke="'+p[1]+'" stroke-width="'+p[0]+'">'+T+'</g>';});
+  s.innerHTML='<defs><mask id="bmm" maskUnits="userSpaceOnUse" x="0" y="0" width="440" height="124"><g fill="#fff" stroke="#fff" stroke-width="'+FAT+'">'+T+'</g></mask></defs>'
    +depth
-   +'<g fill="#b87a0c" stroke="#b87a0c" stroke-width="3">'+T+'</g>'
-   +'<g clip-path="url(#bmc)">'
-   +'<g fill="#ffe97e">'+T+'</g>'
-   +'<g fill="none" stroke="#a96b0a" stroke-width="12">'+T+'</g>'
-   +'<g fill="none" stroke="#d9960f" stroke-width="9">'+T+'</g>'
-   +'<g fill="none" stroke="#f0b31d" stroke-width="6.5">'+T+'</g>'
-   +'<g fill="none" stroke="#ffd445" stroke-width="4">'+T+'</g>'
-   +'<g fill="none" stroke="#ffeb86" stroke-width="2">'+T+'</g>'
-   +'<g transform="translate(2,2)" fill="none" stroke="#fffbe0" stroke-opacity=".85" stroke-width="1.6">'+T+'</g>'
-   +'</g>';
+   +'<g mask="url(#bmm)"><g fill="#fff3a8" stroke="#fff3a8" stroke-width="'+FAT+'">'+T+'</g>'+shade+'</g>';
   h.appendChild(s);
 })();
 (() => {
