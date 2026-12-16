@@ -475,3 +475,17 @@ html:root body .doc .bs-doc-title:not(#z#z#z){text-align:center!important;font-s
 html:root body .doc>.bs-orn:not(#z#z#z){height:96px;margin:26px auto 30px!important}
 html:root body .doc .toc h2:not(#z#z#z){font-size:15px!important;color:#7a5a3d!important}
 html:root body nav.tabs:not(#z#z#z):not(#y#y#y){margin:130px auto 110px!important}
+
+/* 명식표 예시(경쟁업체 반영: 한눈 요약·오행 칩) */
+.bs-sample{margin:26px 0 8px}
+.bs-sample-t{text-align:center;font-weight:900;font-size:17px;color:#3a280e;margin:0 0 14px}
+.bs-sample-t small{display:block;font-weight:700;font-size:13px;color:#7a5a3d;margin-top:4px}
+.bs-sample-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bs-sc{border:2px solid #cdbb94;border-radius:12px;background:#fffdf6;padding:10px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center}
+.bs-sc i{font-style:normal;font-size:12px;font-weight:800;color:#7a5a3d}
+.bs-sc b{font-size:24px;font-weight:900;color:#2b1b10}
+.bs-sc em{font-style:normal;font-size:12px;font-weight:700;color:#5c3a14}
+.bs-sample-c{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.bs-sample-c span{border:1.5px solid #cdbb94;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:800;background:#fffdf6;color:#3a280e}
+.bs-sample-c .w{border-color:#2e7d4f}.bs-sample-c .f{border-color:#b52b3a}.bs-sample-c .e{border-color:#b07a14}.bs-sample-c .m{border-color:#6b6b7a}.bs-sample-c .a{border-color:#2a4fa0}
+.bs-pay-note{margin-top:18px!important}
