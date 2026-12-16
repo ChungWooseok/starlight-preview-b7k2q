@@ -275,3 +275,20 @@ html:root body .hero .pic:not(#z#z#z){padding:0!important}html:root body :is(div
 .bs-orn.k11{-webkit-mask-image:url(../img/orn-r7.png);mask-image:url(../img/orn-r7.png)}
 .bs-orn.k12{-webkit-mask-image:url(../img/orn-r8.png);mask-image:url(../img/orn-r8.png)}
 html:root body .bs-hello .bs-orn:not(#z#z#z){height:120px!important;margin:22px auto 26px!important}
+/* 생년월일 칸 좁게, 안내 가운데 */
+html:root body .bs-quick:not(#z#z#z){width:74%!important;max-width:250px!important;margin-left:auto!important;margin-right:auto!important}
+html:root body .bs-quick .bs-trust.bs-bubble:not(#z#z#z){text-align:center!important;width:100%}
+html:root body .bs-quick .bs-trust .bs-all:not(#z#z#z){display:block;text-align:center!important}
+/* 고민 고르기: 제목 액자 + 카드 */
+html:root body #pick.bs-pick-open:not(#z#z#z){background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;width:auto!important}
+html:root body #pick.bs-pick-open:not(#z#z#z)::before,html:root body #pick.bs-pick-open:not(#z#z#z)::after{display:none!important}
+html:root body #pick.bs-pick-open .wrap:not(#z#z#z){width:min(calc(100vw - 60px),460px)!important;padding:0!important;margin:0 auto!important}
+html:root body #pick .sec-hd.u-gold:not(#z#z#z){width:100%!important;margin:0 0 30px!important;padding:56px 30px 60px!important;text-align:center}
+html:root body #pick .sec-hd.u-gold :is(h2,p,.eyebrow):not(#z#z#z){text-align:center!important;text-indent:0!important}
+/* 이용 안내 신뢰 문구: 작은 글씨, 위아래 같은 여백, 좌우 여유 */
+html:root body section.trust.u-gold:not(#z#z#z){padding-top:56px!important;padding-bottom:56px!important}
+html:root body section.trust.u-gold>.wrap:not(#z#z#z){padding-left:44px!important;padding-right:44px!important}
+html:root body section.trust.u-gold :is(p,li):not(#z#z#z){font-size:15px!important;line-height:1.85!important}
+html:root body section.trust.u-gold>.wrap>*:first-child:not(#z#z#z){margin-top:0!important}
+html:root body section.trust.u-gold>.wrap>*:last-child:not(#z#z#z){margin-bottom:0!important}
+html:root body :is(section.bs-glance,details.bs-why,section.bs-hello):not(#z#z#z){width:min(calc(100vw - 60px),460px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
