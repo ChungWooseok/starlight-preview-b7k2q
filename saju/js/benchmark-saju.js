@@ -68,7 +68,7 @@
     hi.className = 'bs-hello bs-wide';
     hi.setAttribute('aria-label', '월향 할매 인사');
     hi.innerHTML = '<span class="bs-name">월향 할매</span>' +
-      '<p class="bs-bubble"><span class="bs-line">“어서 오게. 마음에 걸리는 고민 하나만 고르게.”</span><span class="bs-rest">태어난 날로 사주를 세워서, 그 고민부터 짚어 주마.</span></p>';
+      '<p class="bs-bubble"><span class="bs-all">“어서 오게. 마음에 걸리는 고민 하나만 고르게. 태어난 날로 사주를 세워서, 그 고민부터 짚어 주마.”</span></p>';
     const vb = document.createElement('button');
     vb.type = 'button'; vb.className = 'bs-voice'; vb.textContent = '🔊 목소리 듣기';
     let au = null;
