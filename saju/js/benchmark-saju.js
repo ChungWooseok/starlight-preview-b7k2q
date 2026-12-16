@@ -200,6 +200,15 @@ window.addEventListener('load',function(){run();setTimeout(run,400)});})();
 (function(){function run(){document.querySelectorAll('a.btn,button.btn').forEach(function(b){var s=b.style;s.setProperty('display','flex','important');s.setProperty('align-items','center','important');s.setProperty('justify-content','center','important');s.setProperty('line-height','1.2','important');s.setProperty('padding-top','0','important');s.setProperty('padding-bottom','0','important');s.setProperty('min-height','60px','important');s.setProperty('gap','8px','important')})}
 window.addEventListener('load',function(){run();setTimeout(run,500)});document.addEventListener('DOMContentLoaded',run);})();
 /* bs-orn-var: 문양을 학·해태·꽃으로 돌려 쓰고, 입력칸 날짜줄과 성별 사이에도 하나 */
-(function(){function run(){var q=document.querySelector('.bs-quick');if(q&&!q.dataset.orn){q.dataset.orn='1';var sx=q.querySelector('.bs-q-sex');if(sx){var d=document.createElement('div');d.className='bs-orn';d.setAttribute('aria-hidden','true');sx.insertAdjacentElement('beforebegin',d);}}
- var i=0;document.querySelectorAll('.bs-orn').forEach(function(o){if(!o.dataset.k){o.dataset.k='1';o.classList.add('k'+(1+(i%9)));}i++;});}
+(function(){function run(){var q=document.querySelector('.bs-quick');if(q&&!q.dataset.orn){q.dataset.orn='1';}
+ var i=0;document.querySelectorAll('.bs-orn').forEach(function(o){if(!o.dataset.k){o.dataset.k='1';o.classList.add('k'+[4,5,6,7,8,9,10,11,12][i%9]);}i++;});}
 window.addEventListener('load',function(){run();setTimeout(run,500)});new MutationObserver(function(){setTimeout(run,100)}).observe(document.documentElement,{childList:true,subtree:true});})();
+/* bs-head-tune: 메뉴줄 색·간격, 숨 쉴 자리 (인라인) */
+(function(){function run(){
+ document.querySelectorAll('header.hd .nav a').forEach(function(a){a.style.setProperty('color','#5c3a14','important');a.style.setProperty('font-weight','800','important')});
+ document.querySelectorAll('header.hd .logo').forEach(function(a){a.style.setProperty('color','#111','important');a.style.setProperty('opacity','1','important')});
+ var hd=document.querySelector('header.hd');if(hd){hd.style.setProperty('margin-top','0','important');hd.style.setProperty('padding-top','0','important');hd.style.setProperty('padding-bottom','0','important')}
+ var h=document.querySelector('a.star-home.saju-home');if(h){h.style.setProperty('margin-bottom','4px','important')}
+ document.querySelectorAll('.crumb,.breadcrumb,nav.crumbs,.bc').forEach(function(e){e.style.setProperty('text-align','center','important');e.style.setProperty('justify-content','center','important')});
+}
+window.addEventListener('load',function(){run();setTimeout(run,500)});})();
