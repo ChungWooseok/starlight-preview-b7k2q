@@ -88,7 +88,8 @@ a.bm-saju{display:block;margin-top:10px;padding:14px;border:2px solid #d4ae3a;bo
 .bm-next .bm-n2 span{color:#4a3520}
 
 /* 첫 화면: 읽기 화면용 연보라가 안쪽 하늘 층을 덮지 않게 → 원래 벨벳 보라가 보임 */
-main.tarot-page.entry-view .starlight-sky.starlight-local{--reading-outer:transparent}
+/* 타로 전 화면 공통: 액자 안쪽은 벨벳 진보라 */
+main.tarot-page .starlight-sky.starlight-local,#lumina .starlight-sky.starlight-local,#reading-topics .starlight-sky.starlight-local{--reading-outer:transparent}
 /* 별빛 타로 글씨: 둥근 3D 황금 글자 (벡터, 흐림 효과 없음). 원래 글씨는 화면 읽기용으로만 남김 */
 main.tarot-page #starlight-title>span:not(.brand-starlight){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 main.tarot-page #starlight-title .bm-gold3d{display:block;width:min(82vw,340px);height:auto;margin:0 auto;overflow:visible}main.tarot-page #starlight-title,main.tarot-page #starlight-title .bm-gold3d,main.tarot-page #starlight-title .bm-gold3d *{text-shadow:none!important}main.tarot-page #starlight-title,main.tarot-page #starlight-title .bm-gold3d{filter:none!important}
@@ -117,3 +118,17 @@ main.tarot-page .bm-price li,main.tarot-page .bm-kinds button,main.tarot-page .b
 #starlight-main.entry-view #tarot-entry button:is(#open-daily,#entry-topics,.entry-guide):not(:hover):not(:focus-visible):not(:active),
 #starlight-main.entry-view #tarot-entry button:is(#open-daily,#entry-topics,.entry-guide):not(:hover):not(:focus-visible):not(:active) :is(b,strong){color:#ffd400!important;-webkit-text-fill-color:#ffd400!important}
 #starlight-main.entry-view #tarot-entry button:is(#open-daily,#entry-topics) .entry-note,#starlight-main.entry-view #tarot-entry button#entry-topics span:not(b){color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+/* 타로 결과·유료 결과·카드 도감 상세도 벨벳 진보라로 통일 (연보라 읽기 바탕 되돌림) */
+#starlight-main.daily-design.result-view{background:radial-gradient(ellipse at 50% 28%,#63336146,transparent 65%),#290e2e var(--tarot-velvet) center/cover!important}
+#starlight-main.daily-design.result-view #reading{background:transparent!important}
+#starlight-main.daily-design.result-view #reading #name{color:#ffd400!important}
+#starlight-main.daily-design.result-view #reading #key{color:#ffffff!important}
+#lumina.paid-entry-view #lum-outcome,#card-guide:has(#guide-detail:not([hidden])){background:radial-gradient(ellipse at 50% 28%,#63336146,transparent 65%),#290e2e var(--tarot-velvet) center/cover!important;color:#ffffff!important}
+#lumina.paid-entry-view #lum-outcome #lum-out-title{color:#ffd400!important}
+#lumina.paid-entry-view #lum-outcome :is(.lum-result-tag,#lum-card-page),#lumina.paid-entry-view #lum-outcome>p:not(.lum-result-ledger){color:#ffffff!important}
+#card-guide:has(#guide-detail:not([hidden])) :is(.guide-head p,.guide-head .guide-kicker,#guide-art-status,.guide-foot){color:#ffffff!important}
+/* 카드 도감: 같은 벨벳 진보라, 노랑은 진노랑·안내는 흰색 */
+#card-guide{background:radial-gradient(ellipse at 50% 28%,#63336146,transparent 65%),#290e2e var(--tarot-velvet) center/cover!important}
+#card-guide .guide-head .guide-kicker,#card-guide .guide-head h2{color:#ffd400!important}
+#card-guide .guide-head .sent{color:#ffffff!important}
+.bm-shuffle{background:radial-gradient(ellipse at 50% 35%,#63336166,transparent 70%),#290e2e var(--tarot-velvet) center/cover!important}
