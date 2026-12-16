@@ -72,3 +72,15 @@ a.btn.ghost,a.btn.line,a.btn.sub{color:#2b1b10!important}
 body::before{background:
  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.55 .012' numOctaves='2' seed='9'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .34  0 0 0 0 .2  0 0 0 1.5 -.62'/></filter><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.018' numOctaves='4' seed='3'/><feColorMatrix values='0 0 0 0 .7  0 0 0 0 .58  0 0 0 0 .38  0 0 0 .9 -.3'/></filter><rect width='400' height='400' filter='url(%23b)'/><rect width='400' height='400' filter='url(%23a)'/></svg>"),
  linear-gradient(#f8f2e2,#f3ead4)!important;opacity:1!important}a.btn.btn-outline,a.btn.btn-outline *,button.btn.btn-outline{color:#2b1b10!important;-webkit-text-fill-color:#2b1b10!important}
+
+/* 사이드 액자: 금띠 → 전통 격자 모서리 4곳 + 가운데 흐린 격자 문양 (가상 요소로 그림: 배경 규칙과 충돌 방지) */
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body):not(#z#z#z){
+ border:0!important;border-image:none!important;outline:0!important;box-shadow:0 1px 6px #6b4a1a22!important;
+ background-color:#fffdf6!important;position:relative;isolation:isolate;padding-top:max(34px,1em)!important;padding-bottom:max(34px,1em)!important}
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body):not(#z#z#z)::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+ background-image:url(../img/corner-tl.png),url(../img/corner-tr.png),url(../img/corner-bl.png),url(../img/corner-br.png),url(../img/lattice-watermark.png);
+ background-repeat:no-repeat;
+ background-position:left 5px top 5px,right 5px top 5px,left 5px bottom 5px,right 5px bottom 5px,center;
+ background-size:50px auto,50px auto,50px auto,50px auto,min(62%,230px) auto}
+html:root body .u-gold .u-gold .u-gold:not(#z#z#z)::before{display:none}
