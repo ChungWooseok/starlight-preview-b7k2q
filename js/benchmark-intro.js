@@ -9,14 +9,14 @@
   s.innerHTML='<defs>'
    +'<linearGradient id="bmgf" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="100"><stop offset="0" stop-color="#ffd84a"/><stop offset=".55" stop-color="#f2a914"/><stop offset="1" stop-color="#c97c0a"/></linearGradient>'
    +'<filter id="bmpuf" filterUnits="userSpaceOnUse" x="0" y="0" width="440" height="130" color-interpolation-filters="sRGB">'
-   +'<feGaussianBlur in="SourceAlpha" stdDeviation="3.8" result="h"/>'
+   +'<feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="h"/>'
    +'<feDiffuseLighting in="h" surfaceScale="5" diffuseConstant="1.0" lighting-color="#ffffff" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>'
-   +'<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1=".72" k2=".5" k3="0" k4="0" result="lit"/>'
-   +'<feSpecularLighting in="h" surfaceScale="5" specularConstant=".85" specularExponent="18" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting>'
+   +'<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1=".85" k2=".42" k3="0" k4="0" result="lit"/>'
+   +'<feSpecularLighting in="h" surfaceScale="5" specularConstant=".55" specularExponent="22" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting>'
    +'<feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>'
    +'<feComposite in="lit" in2="sp2" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="sum"/>'
    +'<feComposite in="sum" in2="SourceAlpha" operator="in"/></filter></defs>'
-   +depth
+   +depth+'<g fill="#5b3204" stroke="#5b3204" stroke-width="'+(FAT+3.4)+'">'+T+'</g>'
    +'<g filter="url(#bmpuf)" fill="url(#bmgf)" stroke="url(#bmgf)" stroke-width="'+FAT+'">'+T+'</g>';
   h.appendChild(s);
 })();
