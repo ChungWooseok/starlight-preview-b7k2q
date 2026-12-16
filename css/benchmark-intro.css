@@ -101,3 +101,5 @@ main.tarot-page .bm-hello .bm-bubble p,main.tarot-page .bm-hello .bm-say p,main.
 main.tarot-page .bm-hello .bm-bubble,main.tarot-page .bm-hello .bm-bubble .sent{word-break:normal!important;line-break:strict;text-justify:inter-character}
 main.tarot-page .bm-hello .bm-bubble,main.tarot-page .bm-hello .bm-bubble .sent{word-break:keep-all!important}
 main.tarot-page .bm-hello{padding:12px!important}main.tarot-page .bm-hello .bm-bubble{padding:12px 10px!important}
+main.tarot-page .bm-hello .bm-bubble{font-size:clamp(11px,3.55vw,18px)!important;line-height:1.5}
+main.tarot-page .bm-hello .bm-bubble .sent{white-space:nowrap!important;text-align:left!important;text-align-last:left!important}
