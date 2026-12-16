@@ -226,3 +226,6 @@ window.addEventListener('load',function(){run();setTimeout(run,400)});})();
 /* bs-trust-merge: 만세력·즉시 풀이·기기 안 보관 3줄을 '이렇게 이용해요' 액자 맨 위로 옮기고 문양으로 가른다 */
 (function(){function run(){var t=document.querySelector('section.trust'),g=document.querySelector('section.steps-sec .wrap');if(!t||!g||t.dataset.m)return;var ul=t.querySelector('ul');if(!ul)return;t.dataset.m='1';ul.classList.add('bs-trust-row');var o=document.createElement('div');o.className='bs-orn';o.setAttribute('aria-hidden','true');g.insertAdjacentElement('afterbegin',o);g.insertAdjacentElement('afterbegin',ul);t.hidden=true;t.style.display='none';}
 window.addEventListener('load',function(){run();setTimeout(run,300)});document.addEventListener('DOMContentLoaded',run);})();
+/* bs-tarot-order: 제목(한 줄) → 카드 3장 → 글 → 버튼 */
+(function(){function run(){var s=document.querySelector('section.tarot .wrap.in');if(!s||s.dataset.o)return;var tx=s.querySelector(':scope>div:not(.pics)'),pics=s.querySelector(':scope>.pics'),h=tx&&tx.querySelector('h2');if(!tx||!pics||!h)return;s.dataset.o='1';h.insertAdjacentElement('afterend',pics);pics.classList.add('bs-pics-row');}
+window.addEventListener('load',function(){run();setTimeout(run,300)});document.addEventListener('DOMContentLoaded',run);})();
