@@ -161,4 +161,4 @@ html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,ar
 html:root body .hero .pic:not(#z#z#z){margin-top:34px!important;margin-bottom:56px!important}
 html:root body .hero .pic img:not(#z#z#z){box-shadow:0 16px 22px -6px #3a280e8c,0 4px 8px #3a280e59!important}
 html:root body main:not(#z#z#z){padding-top:30px!important;padding-bottom:120px!important}
-html:root body :is(.hero,.picksec,.sec,.trust,.steps-sec,.kf-end):not(#z#z#z){padding-top:20px!important;padding-bottom:20px!important}
+html:root body :is(.hero,.picksec,.sec,.trust,.steps-sec,.kf-end):not(#z#z#z){padding-top:20px!important;padding-bottom:20px!important}.bs-hello .bs-all{display:block;font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:900;font-size:clamp(14px,4.1vw,19px);line-height:1.75;color:#2b1b10;word-break:keep-all;text-align:left;text-indent:0}
