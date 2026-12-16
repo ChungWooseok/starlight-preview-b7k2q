@@ -239,3 +239,22 @@
     }
   }
 })();
+
+/* bm-pale-white: 노랑은 진노랑(#FFD400) 아니면 흰색. 연한 노랑·크림 글자는 전부 흰색으로 */
+(function(){
+  var YEL=[255,212,0],pending=false;
+  function pale(c){var m=c&&c.match(/[\d.]+/g);if(!m)return false;var r=+m[0],g=+m[1],b=+m[2],a=m.length>3?+m[3]:1;if(a===0)return false;
+    if(r===YEL[0]&&g===YEL[1]&&b===YEL[2])return false;
+    if(r===255&&g===255&&b===255)return false;
+    return r>=215&&g>=185&&b>=110;}
+  function run(){pending=false;
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,seen=new Set();
+    while((n=w.nextNode())){var e=n.parentElement;if(!e||seen.has(e)||!n.textContent.trim())continue;seen.add(e);
+      if(e.closest('svg,script,style'))continue;
+      var cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;
+      if(pale(cs.color)||pale(cs.webkitTextFillColor)||/^\s*시험판/.test(n.textContent)){e.style.setProperty('color','#fff','important');e.style.setProperty('-webkit-text-fill-color','#fff','important');}}
+  }
+  function sched(){if(pending)return;pending=true;setTimeout(run,120);}
+  new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});
+  document.addEventListener('click',sched,true);window.addEventListener('load',sched);sched();
+})();
