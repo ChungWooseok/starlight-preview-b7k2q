@@ -89,17 +89,12 @@ a.bm-saju{display:block;margin-top:10px;padding:14px;border:2px solid #d4ae3a;bo
 
 /* 첫 화면: 읽기 화면용 연보라가 안쪽 하늘 층을 덮지 않게 → 원래 벨벳 보라가 보임 */
 main.tarot-page.entry-view .starlight-sky.starlight-local{--reading-outer:transparent}
-/* 별빛 타로 글씨: 빛나는 황금 */
+/* 별빛 타로 글씨: 황금 인플레이터블(풍선) 3D 글자 — 번짐 없음 */
 main.tarot-page header h1 span{
-  background:linear-gradient(180deg,#fff6b8 0%,#ffe066 18%,#f7c01f 38%,#fff3a6 50%,#e9a514 62%,#b8730a 82%,#8a4f05 100%)!important;
-  background-size:100% 100%;
+  background:linear-gradient(180deg,#ffe98a 0%,#f7c426 45%,#d98f0c 100%)!important;
   -webkit-background-clip:text!important;background-clip:text!important;
   -webkit-text-fill-color:transparent!important;color:transparent!important;
-  text-shadow:none!important;
-  filter:drop-shadow(-1px -1px 0 #fff4b0) drop-shadow(1px 1px 0 #7a4308) drop-shadow(0 2px 0 #4f2903);
-  font-weight:800;letter-spacing:.04em;
-}
-@media(prefers-reduced-motion:no-preference){
-  main.tarot-page header h1 span{background-size:100% 220%!important;animation:bm-gold 4.5s ease-in-out infinite alternate}
-  @keyframes bm-gold{from{background-position:0 0}to{background-position:0 100%}}
+  -webkit-text-stroke:2px #eab220;paint-order:stroke fill;
+  text-shadow:none!important;font-weight:900;letter-spacing:.1em;
+  filter:url(#bm-puffy) drop-shadow(0 3px 0 #6d3f06);
 }
