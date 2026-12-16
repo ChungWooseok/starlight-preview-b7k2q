@@ -79,7 +79,7 @@ html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,ar
  background-color:#fffdf6!important;position:relative;isolation:isolate;padding-top:max(34px,1em)!important;padding-bottom:max(34px,1em)!important}
 html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z)::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
- background-image:url(../img/corner-tl.png),url(../img/corner-tr.png),url(../img/corner-bl.png),url(../img/corner-br.png),url(../img/lattice-watermark.png);
+ background-image:url(../img/corner-tl.png),url(../img/corner-tr.png),url(../img/corner-bl.png),url(../img/corner-br.png),url(../img/wave-watermark.png);
  background-repeat:no-repeat;
  background-position:left 5px top 5px,right 5px top 5px,left 5px bottom 5px,right 5px bottom 5px,center;
  background-size:50px auto,50px auto,50px auto,50px auto,min(62%,230px) auto}
@@ -110,14 +110,14 @@ body::before{background:url(../img/hanji-bg.jpg) center top/cover no-repeat!impo
 html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z)::before{
  background-image:url(../img/corner-tl.png),url(../img/corner-tr.png),url(../img/corner-bl.png),url(../img/corner-br.png)!important}
 html:root body :is(div.page-hd,section.product-intro,article#body.body,.bs-glance,.bs-why):not(#z#z#z)::before{
- background-image:url(../img/corner-tl.png),url(../img/corner-tr.png),url(../img/corner-bl.png),url(../img/corner-br.png),url(../img/lattice-watermark.png)!important}
+ background-image:url(../img/corner-tl.png),url(../img/corner-tr.png),url(../img/corner-bl.png),url(../img/corner-br.png),url(../img/wave-watermark.png)!important}
 html:root body .hero .wrap>div:not([class]):not(#z#z#z)::before{background-image:url(../img/corner-tl.png),url(../img/corner-tr.png),url(../img/corner-bl.png),url(../img/corner-br.png)!important}a.btn.btn-line,a.btn.btn-line *,a.btn.btn-ghost,a.btn.btn-ghost *{color:#2b1b10!important;-webkit-text-fill-color:#2b1b10!important}
 
 /* 한지 한 장을 거울로 이어 붙인 무늬(이음매 없음)를 원래 크기에 가깝게 반복 */
 html{background:#f6f3ec url(../img/hanji-tile.jpg) 0 0/900px auto repeat!important}
 body::before{background:url(../img/hanji-tile.jpg) 0 0/900px auto repeat!important}
 /* 가운데 워터마크 문양은 절반 크기 */
-html:root body :is(div.page-hd,section.product-intro,article#body.body,.bs-glance,.bs-why):not(#z#z#z)::before{background-size:50px auto,50px auto,50px auto,50px auto,min(31%,115px) auto!important}html{background:#f6f3ec url(../img/hanji-tile.jpg) 0 0/380px auto repeat!important}
+html:root body :is(div.page-hd,section.product-intro,article#body.body,.bs-glance,.bs-why):not(#z#z#z)::before{background-size:50px auto,50px auto,50px auto,50px auto,min(42%,160px) auto!important}html{background:#f6f3ec url(../img/hanji-tile.jpg) 0 0/380px auto repeat!important}
 body::before{background:url(../img/hanji-tile.jpg) 0 0/380px auto repeat!important}
 
 /* 한지 더 작게(원본 샘플 크기에 가깝게 반복) */
