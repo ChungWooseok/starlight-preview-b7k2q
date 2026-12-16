@@ -90,6 +90,11 @@
     pre.innerHTML = '<h2>결과지에는 이런 게 들어 있어요</h2><ul>' +
       items.map(i => '<li><b>' + esc(i[0]) + '</b><span>' + esc(i[1]) + '</span></li>').join('') + '</ul>' +
       '<p class="bs-trust">풀이마다 내 사주의 근거 한 줄과 오늘부터 해 볼 일 한 줄이 함께 나와요. 건강은 참고 글이고, 돈과 큰 결정은 전문가와 상의하세요.</p>';
+    const sm = [['시주','모름','',''],['일주 (나)','을','묘','일간 · 비견'],['월주','경','인','정관 · 겁재'],['년주','신','미','편관 · 편재']];
+    const smp = '<div class="bs-sample" aria-label="명식표 예시"><p class="bs-sample-t">이렇게 한눈에 보여요 <small>(예시 · 1991년 2월 14일)</small></p><div class="bs-sample-g">' +
+      sm.map(c => c[1] === '모름' ? '<div class="bs-sc"><i>' + c[0] + '</i><b>모름</b></div>' : '<div class="bs-sc"><i>' + c[0] + '</i><b>' + c[1] + '</b><b>' + c[2] + '</b><em>' + c[3] + '</em></div>').join('') +
+      '</div><div class="bs-sample-c"><span class="w">나무 3</span><span class="f">불 0</span><span class="e">흙 1</span><span class="m">쇠 2</span><span class="a">물 0</span></div></div>';
+    pre.insertAdjacentHTML('beforeend', smp + '<p class="bs-trust bs-pay-note">결제 전에 금액과 풀이 범위를 먼저 보여 드려요. 지금은 시험 결제라 실제로 돈이 나가지 않아요.</p>');
     pick.insertAdjacentElement('afterend', pre);
   }
   /* 사주 결과 다음 단계 */
