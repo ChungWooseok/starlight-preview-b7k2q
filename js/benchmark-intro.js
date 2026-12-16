@@ -258,3 +258,23 @@
   new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});
   document.addEventListener('click',sched,true);window.addEventListener('load',sched);sched();
 })();
+/* bm-stars: 액자 바깥은 밤하늘. 별 모양이 아닌 작고 동그란 점들이 빽빽이 박혀 깜빡깜빡 */
+(function(){
+ if(document.getElementById('bm-stars'))return;
+ function dots(n,seed){var s=seed,out=[];function r(){s=(s*9301+49297)%233280;return s/233280}
+  for(var i=0;i<n;i++){var x=(r()*100).toFixed(2)+'vw',y=(r()*100).toFixed(2)+'vh',a=(.55+r()*.45).toFixed(2),q=r(),b=q<.12?'1.4px':q<.45?'.8px':'.3px';out.push(x+' '+y+' 0 '+b+' rgba(255,246,214,'+a+')')}return out.join(',')}
+ var box=document.createElement('div');box.id='bm-stars';box.setAttribute('aria-hidden','true');
+ [[90,11,'bm-s1'],[80,23,'bm-s2'],[70,37,'bm-s3'],[60,53,'bm-s4']].forEach(function(c){var d=document.createElement('i');d.className=c[2];d.style.boxShadow=dots(c[0],c[1]);box.appendChild(d)});
+ document.body.insertBefore(box,document.body.firstChild);
+ function clear(){['body','body>.tarot-shell'].forEach(function(q){var e=document.querySelector(q);if(e)e.style.setProperty('background-color','transparent','important')})}
+ clear();window.addEventListener('load',clear);
+})();
+/* bm-emb: 글 덩어리 사이는 가로선 대신 방패·문장 마크로 가른다 */
+(function(){
+ function mk(n){var d=document.createElement('div');d.className='bm-emb bm-emb'+n;d.setAttribute('aria-hidden','true');return d}
+ function run(){var menu=document.querySelector('.bm-menu');if(menu&&!menu.dataset.emb){menu.dataset.emb='1';
+   menu.insertAdjacentElement('beforebegin',mk(1));
+   var k=menu.querySelector('.bm-kinds'),pr=menu.querySelector('.bm-price'),sj=menu.querySelector('.bm-saju');
+   if(k&&pr)pr.insertAdjacentElement('beforebegin',mk(2));if(sj)sj.insertAdjacentElement('beforebegin',mk(3));}
+  var nx=document.querySelector('.bm-next');if(nx&&!nx.dataset.emb){nx.dataset.emb='1';nx.insertAdjacentElement('beforebegin',mk(1));}}
+ window.addEventListener('load',function(){run();setTimeout(run,500)});document.addEventListener('DOMContentLoaded',run);new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});})();
