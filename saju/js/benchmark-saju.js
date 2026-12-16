@@ -119,7 +119,7 @@
       '<div class="bs-q-sex" role="radiogroup" aria-label="성별"><label><input type="radio" name="qs" value="남성"><span>남</span></label><label><input type="radio" name="qs" value="여성"><span>여</span></label><label><input type="radio" name="qs" value="선택 안 함" checked><span>선택 안 함</span></label></div>' +
       '<p class="bs-q-err" id="qerr" role="alert" hidden></p>' +
       '<button type="submit" class="bs-q-go">내 사주 보기</button>' +
-      '<p class="bs-trust">양력 기준이에요. 음력과 태어난 시간은 다음 화면에서 고르게. 생년월일은 이 기기 밖으로 보내지 않아요.</p>';
+      '<p class="bs-bubble bs-trust"><span class="bs-all">“양력 기준이라네. 음력과 태어난 시간은 다음 화면에서 고르게. 생년월일은 이 기기 밖으로 보내지 않는다네.”</span></p>';
     hello2.appendChild(q);
     q.addEventListener('submit', e => {
       e.preventDefault();
@@ -186,3 +186,10 @@
    ps.forEach(function(p,i){if((i+1)%2===0&&i<ps.length-1){var d=document.createElement('div');d.className='bs-orn';d.setAttribute('aria-hidden','true');p.insertAdjacentElement('afterend',d);}});
   });}
  window.addEventListener('load',function(){build();setTimeout(build,600)});document.addEventListener('DOMContentLoaded',build);})();
+/* bs-center: 한눈 요약은 글·표·칩 모두 가운데 (CSS 층 규칙을 이기려고 인라인) */
+(function(){var pend=false;
+ function run(){pend=false;var s=document.getElementById('topSummary');if(!s)return;
+  s.querySelectorAll('h2,p,.ts-input,.ts-note,.ts-elements,table,th,td,small,span,div').forEach(function(e){e.style.setProperty('text-align','center','important');if(e.tagName==='P'){e.style.setProperty('text-indent','0','important');e.style.setProperty('padding-left','0','important');}
+   if(getComputedStyle(e).display.indexOf('flex')>=0)e.style.setProperty('justify-content','center','important');});}
+ function go(){if(pend)return;pend=true;setTimeout(run,200)}
+ new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('load',go);go();})();
