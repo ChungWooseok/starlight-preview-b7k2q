@@ -117,4 +117,5 @@ html:root body .hero .wrap>div:not([class]):not(#z#z#z)::before{background-image
 html{background:#f6f3ec url(../img/hanji-tile.jpg) 0 0/900px auto repeat!important}
 body::before{background:url(../img/hanji-tile.jpg) 0 0/900px auto repeat!important}
 /* 가운데 워터마크 문양은 절반 크기 */
-html:root body :is(div.page-hd,section.product-intro,article#body.body,.bs-glance,.bs-why):not(#z#z#z)::before{background-size:50px auto,50px auto,50px auto,50px auto,min(31%,115px) auto!important}
+html:root body :is(div.page-hd,section.product-intro,article#body.body,.bs-glance,.bs-why):not(#z#z#z)::before{background-size:50px auto,50px auto,50px auto,50px auto,min(31%,115px) auto!important}html{background:#f6f3ec url(../img/hanji-tile.jpg) 0 0/380px auto repeat!important}
+body::before{background:url(../img/hanji-tile.jpg) 0 0/380px auto repeat!important}
