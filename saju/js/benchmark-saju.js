@@ -201,7 +201,7 @@ window.addEventListener('load',function(){run();setTimeout(run,400)});})();
 window.addEventListener('load',function(){run();setTimeout(run,500)});document.addEventListener('DOMContentLoaded',run);})();
 /* bs-orn-var: 문양을 학·해태·꽃으로 돌려 쓰고, 입력칸 날짜줄과 성별 사이에도 하나 */
 (function(){function run(){var q=document.querySelector('.bs-quick');if(q&&!q.dataset.orn){q.dataset.orn='1';}
- var i=0;document.querySelectorAll('.bs-orn').forEach(function(o){if(!o.dataset.k){o.dataset.k='1';o.classList.add('k'+[4,5,6,7,8,9,10,11,12][i%9]);}i++;});}
+ var i=0;document.querySelectorAll('.bs-orn').forEach(function(o){if(!o.dataset.k){o.dataset.k='1';o.classList.add('k'+[4,5,6,7,8,9,10,11,12,13][i%10]);}i++;});}
 window.addEventListener('load',function(){run();setTimeout(run,500)});new MutationObserver(function(){setTimeout(run,100)}).observe(document.documentElement,{childList:true,subtree:true});})();
 /* bs-head-tune: 메뉴줄 색·간격, 숨 쉴 자리 (인라인) */
 (function(){function run(){
