@@ -68,7 +68,7 @@
     hi.className = 'bs-hello bs-wide';
     hi.setAttribute('aria-label', '월향 할매 인사');
     hi.innerHTML = '<span class="bs-name">월향 할매</span>' +
-      '<p class="bs-bubble">어서 오게. 마음에 걸리는 고민 하나만 고르게. 태어난 날로 사주를 세워서, 그 고민부터 짚어 주마.</p>';
+      '<p class="bs-bubble"><span class="bs-line">“어서 오게. 마음에 걸리는 고민 하나만 고르게.”</span><span class="bs-rest">태어난 날로 사주를 세워서, 그 고민부터 짚어 주마.</span></p>';
     const vb = document.createElement('button');
     vb.type = 'button'; vb.className = 'bs-voice'; vb.textContent = '🔊 목소리 듣기';
     let au = null;
@@ -169,3 +169,11 @@
  function go(){if(pend)return;pend=true;setTimeout(run,220)}
  new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});
  window.addEventListener('load',go);document.addEventListener('click',go,true);go();})();
+/* bs-align: 소개 그림·소개 상자·인사 상자를 화면 좌우 14px 같은 너비로 맞춤 */
+(function(){
+ function fit(){var W=document.documentElement.clientWidth,w=Math.min(W-28,520),L=(W-w)/2;
+  document.querySelectorAll('.hero .pic,.hero .wrap>div:not([class]),.bs-hello.bs-wide').forEach(function(e){
+   e.style.setProperty('margin-left','0','important');e.style.setProperty('margin-right','0','important');e.style.setProperty('width',w+'px','important');
+   var r=e.getBoundingClientRect();e.style.setProperty('margin-left',(L-r.left)+'px','important');});}
+ var t;function go(){clearTimeout(t);t=setTimeout(fit,120)}
+ window.addEventListener('load',go);window.addEventListener('resize',go);new MutationObserver(go).observe(document.body,{childList:true,subtree:true});go();})();
