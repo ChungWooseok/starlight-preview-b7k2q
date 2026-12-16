@@ -152,7 +152,7 @@ html{background:#f6f3ec url(../img/hanji-big.jpg) 0 0/2306px auto repeat!importa
 body::before{background:url(../img/hanji-big.jpg) 0 0/2306px auto repeat!important}
 /* 상자 안 여백: 좌우 18px, 폭 조금 넓힘, 버튼 겹침 방지 */
 html:root body :is(.hero .wrap>div:not([class]),.bs-hello,div.page-hd,section.pickbox,div.card,section.product-intro,article#body.body,.bs-glance,.bs-why):not(#z#z#z){padding-left:18px!important;padding-right:18px!important}
-html:root body :is(.hero .pic,.hero .wrap>div:not([class]),.bs-hello.bs-wide):not(#z#z#z){width:min(calc(100vw - 60px),460px)!important}
+html:root body :is(.hero .pic,.hero .wrap>div:not([class]),.bs-hello.bs-wide):not(#z#z#z){width:min(calc(100vw - 32px),460px)!important}
 html:root body .btn.btn-outline:not(#z#z#z){padding-left:48px!important;padding-right:20px!important;text-align:center}
 /* 액자 위아래 바깥 여백을 크게, 그림자는 아래로 깊게 */
 html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z){
@@ -232,7 +232,7 @@ html:root body .pickcard .go:not(#z#z#z){display:flex!important;align-items:cent
 html:root body .pickcard .go::after{content:"›";font-size:40px;line-height:.7;font-weight:900;color:#9b1b1b}
 html:root body .pickcard:not(#z#z#z){gap:10px!important;align-items:center!important}
 html:root body .pickcard .tx:not(#z#z#z){flex:1 1 auto}
-html:root body .bs-freeline:not(#z#z#z){font-weight:700;font-size:20px;line-height:1.8}html:root body #pick .wrap:not(#z#z#z){width:min(calc(100vw - 60px),460px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}
+html:root body .bs-freeline:not(#z#z#z){font-weight:700;font-size:20px;line-height:1.8}html:root body #pick .wrap:not(#z#z#z){width:min(calc(100vw - 32px),460px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}
 html:root body .pickcard .go:not(#z#z#z){font-size:0!important;gap:0}
 html:root body .pickcard .go::before{content:"풀어 보기";font-size:16px;font-weight:900;color:#7a2a12;margin-right:4px}
 html:root body .pickcard .go::after{font-size:44px!important}html:root body .bs-hello .bs-voice:not(#z#z#z){display:flex!important;align-items:center;justify-content:center;width:88%!important;max-width:300px;margin:18px auto 0!important}
@@ -258,11 +258,11 @@ html:root body .hero .wrap>div:not([class]) .btn:last-child:not(#z#z#z){margin-b
 html:root body .hero .wrap>div:not([class]):not(#z#z#z){padding-bottom:78px!important}
 html:root body .hero .wrap>div:not([class]) :is(.cat,.eyebrow,.tag):not(#z#z#z){text-align:center!important;width:100%;display:block}
 /* 모든 액자 가로 폭 통일: 휴대폰 폭 - 60px (최대 460px) */
-html:root body section.u-gold:not(#z#z#z){width:min(calc(100vw - 60px),460px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;padding-left:0!important;padding-right:0!important}
+html:root body section.u-gold:not(#z#z#z){width:min(calc(100vw - 32px),460px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;padding-left:0!important;padding-right:0!important}
 html:root body section.u-gold>.wrap:not(#z#z#z){width:100%!important;max-width:none!important;padding-left:26px!important;padding-right:26px!important;box-sizing:border-box}
 html:root body #pick .wrap:not(#z#z#z){width:100%!important;padding-left:26px!important;padding-right:26px!important}
 html:root body .bs-hello:not(#z#z#z){padding-left:26px!important;padding-right:26px!important}
-html:root body .hero .pic:not(#z#z#z){padding:0!important}html:root body :is(div.u-gold,section.product-intro,details.u-gold,ul.u-gold):not(.u-gold .u-gold):not(#z#z#z){width:min(calc(100vw - 60px),460px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+html:root body .hero .pic:not(#z#z#z){padding:0!important}html:root body :is(div.u-gold,section.product-intro,details.u-gold,ul.u-gold):not(.u-gold .u-gold):not(#z#z#z){width:min(calc(100vw - 32px),460px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
 /* 문양은 목소리 듣기 버튼과 같은 갈색(rgb 122,90,61) — 마스크로 색을 입힌다 */
 .bs-orn[class*=" k"]{background:#7a5a3d!important;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:96px auto;mask-size:96px auto;opacity:.9}
 .bs-orn.k4{-webkit-mask-image:url(../img/orn-r1.png);mask-image:url(../img/orn-r1.png)}
@@ -282,7 +282,7 @@ html:root body .bs-quick .bs-trust .bs-all:not(#z#z#z){display:block;text-align:
 /* 고민 고르기: 제목 액자 + 카드 */
 html:root body #pick.bs-pick-open:not(#z#z#z){background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;width:auto!important}
 html:root body #pick.bs-pick-open:not(#z#z#z)::before,html:root body #pick.bs-pick-open:not(#z#z#z)::after{display:none!important}
-html:root body #pick.bs-pick-open .wrap:not(#z#z#z){width:min(calc(100vw - 60px),460px)!important;padding:0!important;margin:0 auto!important}
+html:root body #pick.bs-pick-open .wrap:not(#z#z#z){width:min(calc(100vw - 32px),460px)!important;padding:0!important;margin:0 auto!important}
 html:root body #pick .sec-hd.u-gold:not(#z#z#z){width:100%!important;margin:0 0 30px!important;padding:56px 30px 60px!important;text-align:center}
 html:root body #pick .sec-hd.u-gold :is(h2,p,.eyebrow):not(#z#z#z){text-align:center!important;text-indent:0!important}
 /* 이용 안내 신뢰 문구: 작은 글씨, 위아래 같은 여백, 좌우 여유 */
@@ -291,7 +291,7 @@ html:root body section.trust.u-gold>.wrap:not(#z#z#z){padding-left:44px!importan
 html:root body section.trust.u-gold :is(p,li):not(#z#z#z){font-size:15px!important;line-height:1.85!important}
 html:root body section.trust.u-gold>.wrap>*:first-child:not(#z#z#z){margin-top:0!important}
 html:root body section.trust.u-gold>.wrap>*:last-child:not(#z#z#z){margin-bottom:0!important}
-html:root body :is(section.bs-glance,details.bs-why,section.bs-hello):not(#z#z#z){width:min(calc(100vw - 60px),460px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+html:root body :is(section.bs-glance,details.bs-why,section.bs-hello):not(#z#z#z){width:min(calc(100vw - 32px),460px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
 
 /* 마크가 글자보다 크게 */
 a.star-home.saju-home{font-size:25px!important;height:76px!important}
@@ -495,3 +495,8 @@ html:root body :is(.card.u-gold,.page-hd.u-gold,.doc.u-gold):not(#z#z#z):not(#y#
 html:root body nav.tabs:not(#z#z#z):not(#y#y#y):not(#x#x#x){margin:0 auto 150px!important}
 html:root body :is(.hd-gap,.kf-div):not(#z#z#z){display:none!important}
 html:root body :is(section.hero,.hero .wrap,main.page,main.page>.wrap):not(#z#z#z):not(#y#y#y){padding-bottom:0!important;row-gap:0!important}
+
+/* 액자 폭 358px(좌우 16px) — 어느 틀 안에 있어도 화면 정중앙 */
+html:root body :is(section.u-gold,div.u-gold,details.u-gold,ul.u-gold,section.product-intro,section.bs-hello,section.bs-glance,details.bs-why,.hero .wrap>div:not([class]),.card.u-gold,.page-hd.u-gold,.doc.u-gold,section.picksec):not(#z#z#z):not(#y#y#y):not(#x#x#x):not(#w#w#w):not(#v#v#v):not(#u#u#u):not(#t#t#t){
+ width:min(calc(100vw - 32px),460px)!important;max-width:none!important;box-sizing:border-box!important;
+ margin-left:calc(50% - min(calc(100vw - 32px),460px)/2)!important;margin-right:0!important}
