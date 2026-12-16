@@ -444,3 +444,24 @@ html:root body #pick.bs-pick-open:not(#z#z#z),html:root body #pick.bs-pick-open:
 html:root body section.kf-end:not(#z#z#z){padding-left:22px!important;padding-right:22px!important}
 html:root body section.kf-end .kf-grid:not(#z#z#z){width:100%!important;max-width:none!important}
 html:root body section.kf-end .kf-btn:not(#z#z#z){width:100%!important;font-size:15px!important;padding-left:12px!important;padding-right:12px!important;gap:8px;white-space:nowrap;letter-spacing:-.03em}
+/* 구름: 더 작게, 전부 같은 크기, 액자와 다음 액자 사이 한가운데 */
+html:root body :is(.u-gold,.bs-glance,.bs-why,.bs-hello,.hero .wrap>div:not([class]),section.product-intro,article#body.body):not(#z#z#z):not(#y#y#y):not(#x#x#x):not(#w#w#w):not(#v#v#v)::after{
+ top:calc(100% + 44px)!important;height:62px!important;background-size:46px auto,46px auto!important;background-position:18% 50%,82% 50%!important}
+/* 약관 화면: 목차는 위에 가로로 널널하게, 본문은 좌우 여백 넉넉히 (안쪽 액자 중복 제거) */
+html:root body .doc.u-gold:not(#z#z#z){display:block!important;padding:56px 26px 60px!important}
+html:root body .doc .toc:not(#z#z#z){position:static!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 34px!important;text-align:center}
+html:root body .doc .toc h2:not(#z#z#z){text-align:center!important;font-size:22px!important;margin:0 0 18px!important;color:#9b1b1b!important}
+html:root body .doc .toc ol:not(#z#z#z){display:flex!important;flex-wrap:wrap;gap:10px 8px;justify-content:center;padding:0;margin:0}
+html:root body .doc .toc li:not(#z#z#z){margin:0!important}
+html:root body .doc .toc a:not(#z#z#z){display:inline-block!important;border:1.5px solid #7a5a3d!important;border-radius:999px;padding:8px 14px!important;font-size:14px!important;background:#fffdf6;white-space:nowrap}
+html:root body .doc .toc a:hover:not(#z#z#z){border-color:#FFD400!important;background:#fffbe3}
+html:root body .doc article#body.body:not(#z#z#z){outline:0!important;box-shadow:none!important;background:transparent!important;border:0!important;width:100%!important;margin:0!important;padding:0 8px!important}
+html:root body .doc article#body.body:not(#z#z#z)::before,html:root body .doc article#body.body:not(#z#z#z)::after{display:none!important}
+html:root body .doc article#body.body :is(h2,h3):not(#z#z#z){text-align:center!important;margin:46px 0 18px!important}
+html:root body .doc article#body.body p:not(#z#z#z),html:root body .doc article#body.body li:not(#z#z#z){line-height:1.9!important;margin-bottom:16px!important;text-align:left!important}
+html:root body .doc article#body.body:not(#z#z#z):not(#y#y#y):not(#x#x#x):not(#w#w#w):not(#v#v#v):not(#u#u#u){outline:0!important;width:100%!important;max-width:none!important;padding:0 6px!important;margin:0!important}
+html:root body .doc article#body.body:not(#z#z#z):not(#y#y#y):not(#x#x#x):not(#w#w#w):not(#v#v#v):not(#u#u#u)::before{outline:0!important;display:none!important}
+/* 다른 안내 버튼: 한 줄에 하나, 체크는 글자 위, 글자는 한 줄 전체 */
+html:root body section.kf-end .kf-grid:not(#z#z#z):not(#y#y#y){display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important;max-width:none!important}
+html:root body section.kf-end .kf-btn:not(#z#z#z):not(#y#y#y){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%!important;min-height:64px;text-align:center!important;white-space:nowrap!important;font-size:16px!important;padding:8px 10px!important}
+html:root body .doc article#body.body p:not(#z#z#z):not(#y#y#y),html:root body .doc article#body.body li:not(#z#z#z):not(#y#y#y){text-indent:0!important;text-align:left!important;word-break:keep-all!important;max-width:none!important;width:100%!important;padding:0!important}
