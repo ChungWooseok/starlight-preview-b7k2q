@@ -134,3 +134,31 @@ html:root body .hero .pic img:not(#z#z#z){box-shadow:0 10px 18px -4px #3a280e66,
 main{padding-bottom:70px!important}
 /* 붉은 제목은 가운데 */
 html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why) :is(h1,h2,h3):not(#z#z#z){text-align:center!important;text-indent:0!important}html:root body .hero h1:not(#z#z#z){font-size:clamp(20px,5.6vw,30px)!important;white-space:nowrap}
+
+/* 위쪽 메뉴줄: 가운데 정렬 (로고 위, 메뉴 아래) / 로고 마크는 진한 회색 */
+html:root body header.hd .wrap:not(#z#z#z){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px;text-align:center}
+html:root body header.hd .nav:not(#z#z#z){display:flex!important;justify-content:center!important;gap:16px;width:100%;margin:0!important;padding:0!important}
+html:root body header.hd .logo:not(#z#z#z){margin:0 auto!important}
+a.logo::before{filter:grayscale(1) brightness(.5) contrast(1.2)!important;opacity:1!important}
+/* 여백 넉넉하게: 상자 안 위아래 44px, 좌우 26px, 버튼 사이 18px, 상자 폭은 더 좁게 */
+html:root body :is(.hero .wrap>div:not([class]),.bs-hello,div.page-hd,section.pickbox,div.card,section.product-intro,article#body.body,.bs-glance,.bs-why):not(#z#z#z){
+ padding-top:44px!important;padding-bottom:50px!important;padding-left:26px!important;padding-right:26px!important}
+html:root body :is(.hero .pic,.hero .wrap>div:not([class]),.bs-hello.bs-wide):not(#z#z#z){width:min(calc(100vw - 76px),450px)!important}
+html:root body .hero .wrap>div:not([class]) :is(.btn,a.btn):not(#z#z#z){display:block!important;margin:20px auto 0!important;width:100%;box-sizing:border-box}
+html:root body .hero .wrap>div:not([class]) .btn+br,html:root body .hero .wrap>div:not([class]) .free+br{display:none}
+html:root body .hero .wrap>div:not([class]) .free:not(#z#z#z){display:inline-block;margin-top:10px}
+/* 한지: 샘플을 작게 줄여 여러 장 이어 붙인 무늬(1:1 표시, 확대 없음) */
+html{background:#f6f3ec url(../img/hanji-small.jpg) 0 0/1020px auto repeat!important}
+body::before{background:url(../img/hanji-small.jpg) 0 0/1020px auto repeat!important}
+/* 상자 안 여백: 좌우 18px, 폭 조금 넓힘, 버튼 겹침 방지 */
+html:root body :is(.hero .wrap>div:not([class]),.bs-hello,div.page-hd,section.pickbox,div.card,section.product-intro,article#body.body,.bs-glance,.bs-why):not(#z#z#z){padding-left:18px!important;padding-right:18px!important}
+html:root body :is(.hero .pic,.hero .wrap>div:not([class]),.bs-hello.bs-wide):not(#z#z#z){width:min(calc(100vw - 60px),460px)!important}
+html:root body .btn.btn-outline:not(#z#z#z){padding-left:48px!important;padding-right:20px!important;text-align:center}
+/* 액자 위아래 바깥 여백을 크게, 그림자는 아래로 깊게 */
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z){
+ margin-top:0!important;margin-bottom:68px!important;
+ box-shadow:inset 0 0 0 2px #fff3c4,inset 0 0 0 3px #b98a17,0 16px 22px -6px #3a280e8c,0 4px 8px #3a280e59!important}
+html:root body .hero .pic:not(#z#z#z){margin-top:34px!important;margin-bottom:56px!important}
+html:root body .hero .pic img:not(#z#z#z){box-shadow:0 16px 22px -6px #3a280e8c,0 4px 8px #3a280e59!important}
+html:root body main:not(#z#z#z){padding-top:30px!important;padding-bottom:120px!important}
+html:root body :is(.hero,.picksec,.sec,.trust,.steps-sec,.kf-end):not(#z#z#z){padding-top:20px!important;padding-bottom:20px!important}
