@@ -1,8 +1,8 @@
 /* 경쟁업체 벤치마킹 적용: 첫 화면 안내 · 카드 섞기 장면 · 결과 한눈에 보기 (큰 글씨, 폰 우선) */
-.bm-hello{width:min(100%,520px);margin:14px auto 8px;padding:0 14px;box-sizing:border-box;color:#fff2cd}
+.bm-hello{width:min(100%,520px);margin:14px auto 8px;padding:0 14px;box-sizing:border-box;color:#ffffff}
 .bm-guide{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.bm-guide-name{display:inline-block;padding:3px 12px;border:1px solid #d4ae3a;border-radius:999px;background:#2a1738;color:#ffe8b1;font-size:15px;font-weight:700;letter-spacing:.02em}
-.bm-bubble,.bm-say{margin:0;padding:14px 16px;border:1px solid #d4ae3a;border-radius:14px;background:rgba(30,14,44,.82);font-size:19px;line-height:1.55;color:#fff2cd;word-break:keep-all;text-align:left}
+.bm-guide-name{display:inline-block;padding:3px 12px;border:1px solid #d4ae3a;border-radius:999px;background:#2a1738;color:#ffd400;font-size:15px;font-weight:700;letter-spacing:.02em}
+.bm-bubble,.bm-say{margin:0;padding:14px 16px;border:1px solid #d4ae3a;border-radius:14px;background:rgba(30,14,44,.82);font-size:19px;line-height:1.55;color:#ffffff;word-break:keep-all;text-align:left}
 .bm-steps{list-style:none;display:grid;gap:8px;margin:14px 0 8px;padding:0}
 .bm-steps li{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid rgba(212,174,58,.55);border-radius:12px;background:rgba(30,14,44,.6);font-size:18px;font-weight:700;line-height:1.4}
 .bm-steps b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffd400;color:#2a1738;font-size:17px}
@@ -21,23 +21,23 @@
 
 .bm-glance{margin:14px 0;padding:14px 16px;border:1px solid #d4ae3a;border-radius:14px;background:rgba(30,14,44,.55);text-align:left}
 .bm-glance h3{margin:0 0 6px;font-size:19px;color:#ffd400}
-.bm-glance p{margin:4px 0;font-size:18px;line-height:1.55;color:#fff2cd;word-break:keep-all}
-.bm-glance b{color:#ffe8b1;margin-right:6px}
+.bm-glance p{margin:4px 0;font-size:18px;line-height:1.55;color:#ffffff;word-break:keep-all}
+.bm-glance b{color:#ffd400;margin-right:6px}
 .bm-why{margin:12px 0;padding:10px 16px;border:1px solid rgba(212,174,58,.55);border-radius:12px;background:rgba(30,14,44,.4);text-align:left}
-.bm-why summary{cursor:pointer;font-size:18px;font-weight:700;color:#ffe8b1;min-height:36px}
-.bm-why p{margin:8px 0;font-size:17px;line-height:1.6;color:#fff2cd;word-break:keep-all}
+.bm-why summary{cursor:pointer;font-size:18px;font-weight:700;color:#ffd400;min-height:36px}
+.bm-why p{margin:8px 0;font-size:17px;line-height:1.6;color:#ffffff;word-break:keep-all}
 
-.tarot-page .bm-glance p,.tarot-page .bm-why p,.tarot-page .bm-why summary{font-size:19px!important;line-height:1.6!important;text-indent:0!important;margin-left:0!important;text-align:left!important;color:#fff2cd!important}
+.tarot-page .bm-glance p,.tarot-page .bm-why p,.tarot-page .bm-why summary{font-size:19px!important;line-height:1.6!important;text-indent:0!important;margin-left:0!important;text-align:left!important;color:#ffffff!important}
 .tarot-page .bm-glance h3{font-size:21px!important;color:#ffd400!important;text-align:left!important}
 .tarot-page .bm-glance b{color:#ffd400!important}
 .tarot-page .bm-bubble{text-indent:0!important}
 
-.bm-stepbar{display:none;width:min(100%,520px);margin:10px auto;padding:10px 14px;box-sizing:border-box;border:1px solid #d4ae3a;border-radius:12px;background:rgba(30,14,44,.82);font-size:19px;line-height:1.5;color:#fff2cd;text-align:left;word-break:keep-all}
+.bm-stepbar{display:none;width:min(100%,520px);margin:10px auto;padding:10px 14px;box-sizing:border-box;border:1px solid #d4ae3a;border-radius:12px;background:rgba(30,14,44,.82);font-size:19px;line-height:1.5;color:#ffffff;text-align:left;word-break:keep-all}
 .bm-stepbar b{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;background:#ffd400;color:#2a1738;font-size:16px}
 .daily-design:not(.result-view) .bm-stepbar{display:block}
 
 .bm-track{list-style:none;display:flex;gap:6px;margin:10px 0;padding:0;width:100%}
-.bm-track li{flex:1;min-width:0;padding:8px 6px;border:1px solid rgba(212,174,58,.55);border-radius:10px;background:rgba(30,14,44,.55);text-align:center;color:#cdbb8a}
+.bm-track li{flex:1;min-width:0;padding:8px 6px;border:1px solid rgba(212,174,58,.55);border-radius:10px;background:rgba(30,14,44,.55);text-align:center;color:#ffffff}
 .bm-track span{display:block;font-size:16px;font-weight:700;line-height:1.3;word-break:keep-all}
 .bm-track em{display:block;margin-top:2px;font-style:normal;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bm-track li.on{background:#ffd400;border-color:#ffd400;color:#2a1738}
@@ -45,43 +45,43 @@
 
 .bm-bill{width:100%;margin:10px 0;border-collapse:collapse;border:1px solid #d4ae3a;border-radius:10px;background:rgba(30,14,44,.6)}
 .bm-bill th,.bm-bill td{padding:9px 12px;border-bottom:1px solid rgba(212,174,58,.35);font-size:18px;line-height:1.4;text-align:left!important;text-indent:0!important}
-.bm-bill th{width:44%;color:#ffe8b1;font-weight:700}
-.bm-bill td{color:#fff2cd}
+.bm-bill th{width:44%;color:#ffd400;font-weight:700}
+.bm-bill td{color:#ffffff}
 .bm-bill tr:last-child th,.bm-bill tr:last-child td{border-bottom:0}
 .bm-bill[hidden]{display:none}
 #lumina .bm-note{color:#3a2450!important;font-size:16px!important;line-height:1.55!important;text-align:left!important}
 
-.bm-voice{min-height:48px;padding:0 22px;border:2px solid #d4ae3a;border-radius:999px;background:#2a1738;color:#ffe8b1;font-size:18px;font-weight:700}
+.bm-voice{min-height:48px;padding:0 22px;border:2px solid #d4ae3a;border-radius:999px;background:#2a1738;color:#ffd400;font-size:18px;font-weight:700}
 
-.bm-menu{display:none;width:min(100%,520px);margin:18px auto;padding:0 14px;box-sizing:border-box;color:#fff2cd}
+.bm-menu{display:none;width:min(100%,520px);margin:18px auto;padding:0 14px;box-sizing:border-box;color:#ffffff}
 .entry-view .bm-menu{display:block}
 .bm-menu h2{margin:0 0 4px;font-size:22px;color:#ffd400;text-align:left}
 .bm-menu-sub{margin:0 0 10px;font-size:17px;color:#e9d7a6;text-align:left;text-indent:0!important}
 .bm-kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.bm-kinds button{min-height:68px;padding:8px 10px;border:1px solid #d4ae3a;border-radius:12px;background:rgba(30,14,44,.82);color:#fff2cd;text-align:left;display:flex;flex-direction:column;gap:2px}
+.bm-kinds button{min-height:68px;padding:8px 10px;border:1px solid #d4ae3a;border-radius:12px;background:rgba(30,14,44,.82);color:#ffffff;text-align:left;display:flex;flex-direction:column;gap:2px}
 .bm-kinds b{font-size:19px}
 .bm-kinds span{font-size:15px;color:#e9d7a6}
 .bm-price{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px}
 .bm-price li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border:1px dashed rgba(212,174,58,.6);border-radius:10px;font-size:17px;line-height:1.4}
-.bm-price b{color:#ffe8b1;white-space:nowrap}
+.bm-price b{color:#ffd400;white-space:nowrap}
 .bm-price span{text-align:right}
 a.bm-saju{display:block;margin-top:10px;padding:14px;border:2px solid #d4ae3a;border-radius:12px;background:#ffd400;color:#2a1738;font-size:19px;font-weight:800;text-align:center;text-decoration:none}
 
 .tarot-page .bm-hello,.tarot-page .bm-menu{background:#241230;border:1px solid #d4ae3a;border-radius:16px;padding:14px;width:min(calc(100% - 28px),520px)}
 .tarot-page .bm-trust,.tarot-page .bm-menu-sub{color:#f3e3b5!important;font-size:17px!important}
 .tarot-page .bm-menu h2{color:#ffd400!important}
-.tarot-page .bm-price li{color:#fff2cd!important;background:rgba(255,255,255,.04)}
-.tarot-page .bm-price span,.tarot-page .bm-price b{color:#fff2cd!important}
-.tarot-page .bm-price b{color:#ffe8b1!important}
+.tarot-page .bm-price li{color:#ffffff!important;background:rgba(255,255,255,.04)}
+.tarot-page .bm-price span,.tarot-page .bm-price b{color:#ffffff!important}
+.tarot-page .bm-price b{color:#ffd400!important}
 
 .bm-asks{display:grid;gap:10px;width:min(100%,340px)}
-.bm-asks button{min-height:56px;border:2px solid #d4ae3a;border-radius:14px;background:#2a1738;color:#fff2cd;font-size:20px;font-weight:700}
+.bm-asks button{min-height:56px;border:2px solid #d4ae3a;border-radius:14px;background:#2a1738;color:#ffffff;font-size:20px;font-weight:700}
 .bm-asks button:active,.bm-asks button:focus-visible{background:#ffd400;color:#2a1738}
 .bm-ask-skip{background:transparent!important;color:#e9d7a6!important;border-color:rgba(212,174,58,.6)!important;font-weight:600!important}
 .bm-next{display:grid;gap:10px;width:min(calc(100% - 28px),520px);margin:16px auto;padding:14px;border:1px solid #d4ae3a;border-radius:16px;background:#241230;box-sizing:border-box}
 .bm-next[hidden]{display:none}
 .bm-next h3{margin:0;font-size:21px;color:#ffd400;text-align:left}
-.bm-next a,.bm-next button{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #d4ae3a;border-radius:12px;background:rgba(255,255,255,.05);color:#fff2cd;text-align:left;text-decoration:none;min-height:60px}
+.bm-next a,.bm-next button{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #d4ae3a;border-radius:12px;background:rgba(255,255,255,.05);color:#ffffff;text-align:left;text-decoration:none;min-height:60px}
 .bm-next b{font-size:19px}
 .bm-next span{font-size:16px;color:#e9d7a6}
 .bm-next .bm-n2{background:#ffd400;color:#2a1738}
@@ -104,3 +104,16 @@ main.tarot-page .bm-hello{padding:12px!important}main.tarot-page .bm-hello .bm-b
 main.tarot-page .bm-hello .bm-bubble{font-size:clamp(11px,3.55vw,18px)!important;line-height:1.5}
 main.tarot-page .bm-hello .bm-bubble .sent{white-space:nowrap!important;text-align:left!important;text-align-last:left!important}
 main.tarot-page .bm-hello .bm-bubble{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
+
+/* 원칙: 노란색은 처음부터 끝까지 진노랑 #FFD400 하나. 안내·설명 글은 흰색 */
+
+main.tarot-page #tarot-entry .entry-note,main.tarot-page #tarot-entry #entry-topics span:not(b){color:#ffffff!important}
+main.tarot-page .test-mode-note,main.tarot-page .bm-trust,main.tarot-page .bm-menu-sub,main.tarot-page .bm-menu .bm-note,main.tarot-page .bm-hello .bm-note{color:#ffffff!important}
+main.tarot-page #starlight-route,main.tarot-page .bm-guide-name,main.tarot-page .bm-price b,main.tarot-page .bm-menu h2{color:#ffd400!important}
+main.tarot-page .bm-price li,main.tarot-page .bm-kinds button,main.tarot-page .bm-kinds button span,main.tarot-page .bm-kinds button b,main.tarot-page .bm-steps li,main.tarot-page .bm-bubble,main.tarot-page .bm-bubble .sent{color:#ffffff!important}
+
+
+/* 입구 버튼 3개: 평소 글자 진노랑(#FFD400), 누르거나 올리면 원래 규칙(노랑 바탕·검은 글씨) 유지 */
+#starlight-main.entry-view #tarot-entry button:is(#open-daily,#entry-topics,.entry-guide):not(:hover):not(:focus-visible):not(:active),
+#starlight-main.entry-view #tarot-entry button:is(#open-daily,#entry-topics,.entry-guide):not(:hover):not(:focus-visible):not(:active) :is(b,strong){color:#ffd400!important;-webkit-text-fill-color:#ffd400!important}
+#starlight-main.entry-view #tarot-entry button:is(#open-daily,#entry-topics) .entry-note,#starlight-main.entry-view #tarot-entry button#entry-topics span:not(b){color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
