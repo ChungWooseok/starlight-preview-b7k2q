@@ -215,3 +215,11 @@ window.addEventListener('load',function(){run();setTimeout(run,500)});})();
 /* bs-pick-frame: '내 고민부터 고르세요' 액자는 제목 부분만 다른 액자와 같은 크기로, 카드는 액자 밖 */
 (function(){function run(){var s=document.getElementById('pick');if(!s||s.dataset.fr)return;var h=s.querySelector('.sec-hd');if(!h)return;s.dataset.fr='1';s.classList.remove('u-gold');s.classList.add('bs-pick-open');h.classList.add('u-gold');}
 window.addEventListener('load',function(){run();setTimeout(run,300)});document.addEventListener('DOMContentLoaded',run);})();
+/* bs-tarot-btn: 오늘의 타로 버튼 = 갈색 바탕+검은 글씨, 마우스 올리면 노랑 (인라인) */
+(function(){function paint(b,on){var s=b.style;s.setProperty('background',on?'#FFD400':'#d8b98c','important');s.setProperty('color','#000','important');s.setProperty('border','2px solid '+(on?'#b8920a':'#7a5a3d'),'important');s.setProperty('box-shadow','0 8px 14px -4px #3a280e8c,0 3px 6px #3a280e59','important');s.setProperty('font-weight','900','important')}
+function run(){var b=document.querySelector('a[data-tarot].btn');if(!b||b.dataset.p)return;b.dataset.p='1';paint(b,false);b.addEventListener('mouseenter',function(){paint(b,true)});b.addEventListener('mouseleave',function(){paint(b,false)});b.addEventListener('focus',function(){paint(b,true)});b.addEventListener('blur',function(){paint(b,false)});
+ document.querySelectorAll('.tarot .pics img').forEach(function(i){i.style.setProperty('box-shadow','0 12px 18px -6px #3a280e99,0 3px 8px #3a280e66','important');i.style.setProperty('border-radius','10px','important')})}
+window.addEventListener('load',function(){run();setTimeout(run,400)});})();
+/* bs-footer: 푸터 모든 글씨 같은 갈색·같은 굵기 (인라인) */
+(function(){function run(){document.querySelectorAll('footer.ft, footer.ft *').forEach(function(e){if(e.tagName==='IMG')return;var s=e.style;s.setProperty('color','#5c3a14','important');s.setProperty('opacity','1','important');if(e.tagName!=='FOOTER'&&e.tagName!=='DIV'&&e.tagName!=='ADDRESS'){s.setProperty('font-weight','700','important')}s.setProperty('font-style','normal','important');if(e.matches('.ft-links a,.biz,.biz *,.copy')){s.setProperty('font-size','14px','important')}})}
+window.addEventListener('load',function(){run();setTimeout(run,400)});})();
