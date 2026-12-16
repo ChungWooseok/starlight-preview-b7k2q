@@ -145,3 +145,15 @@ main.tarot-page .bm-price li,main.tarot-page .bm-kinds button,main.tarot-page .b
 main.tarot-page a.bm-saju{display:flex!important;flex-direction:column;align-items:center;gap:8px;padding:22px 16px!important;line-height:1.5}
 main.tarot-page a.bm-saju .bm-saju-ask{display:block;font-size:19px;font-weight:700;color:#2a1738!important}
 main.tarot-page a.bm-saju .bm-saju-name{display:block;font-size:34px;font-weight:900;line-height:1.2;letter-spacing:.04em;color:#d90000!important;-webkit-text-fill-color:#d90000!important}
+/* 풀이 메뉴: 제목(사랑·직업…)은 진노랑 굵은 명조, 설명은 흰색 고딕 — 서로 구분 */
+main.tarot-page .bm-menu h2{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;font-family:StarlightTitle,"Noto Serif KR",Batang,serif!important;font-weight:900!important}
+main.tarot-page .bm-kinds button b{color:#ffd400!important;-webkit-text-fill-color:#ffd400!important;font-family:StarlightTitle,"Noto Serif KR",Batang,serif!important;font-weight:900!important;font-size:18px;letter-spacing:0;white-space:nowrap}
+main.tarot-page .bm-kinds button span{color:#ffffff!important;font-family:"Noto Sans KR",sans-serif!important;font-weight:500}main.tarot-page .bm-kinds button span{word-break:keep-all!important}
+
+/* "아래에서 선택 하세요": 흰색, 위 안내 액자와 아래 입구 버튼 사이 정중앙 */
+main.tarot-page #starlight-route{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;margin:0!important;padding:0!important;text-align:center;line-height:1.3}
+main.tarot-page #starlight-route>*{margin:0!important;padding:0!important}
+/* 시험판 문구는 전부 흰색 */
+main.tarot-page .test-mode-note,main.tarot-page .test-mode-note *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}main.tarot-page .bm-hello{margin-bottom:0!important}
+main.tarot-page #tarot-entry{margin-top:0!important}
+main.tarot-page #starlight-route{padding:28px 0 27px!important}dialog#daily-join-dialog .daily-demo-note,dialog#daily-join-dialog .daily-demo-note *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
