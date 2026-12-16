@@ -102,3 +102,13 @@ html:root body .hero .pic:not(#z#z#z){margin-bottom:14px!important}
 html:root body .hero .pic img:not(#z#z#z){width:100%!important;box-sizing:border-box}html:root body .hero .pic:not(#z#z#z){padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
 html:root body .hero .pic:not(#z#z#z)::before{display:none}
 html:root body .hero .pic img:not(#z#z#z){margin:0!important;max-width:none!important}
+
+/* 진짜 전통 한지(닥종이) 사진을 전체 바탕으로 */
+html{background:#f6f3ec url(../img/hanji-bg.jpg) center top/cover fixed!important}
+body::before{background:url(../img/hanji-bg.jpg) center top/cover no-repeat!important;opacity:1!important}
+/* 큰 가운데 문양은 글자만 있는 문단에만, 나머지는 모서리만 */
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z)::before{
+ background-image:url(../img/corner-tl.png),url(../img/corner-tr.png),url(../img/corner-bl.png),url(../img/corner-br.png)!important}
+html:root body :is(div.page-hd,section.product-intro,article#body.body,.bs-glance,.bs-why):not(#z#z#z)::before{
+ background-image:url(../img/corner-tl.png),url(../img/corner-tr.png),url(../img/corner-bl.png),url(../img/corner-br.png),url(../img/lattice-watermark.png)!important}
+html:root body .hero .wrap>div:not([class]):not(#z#z#z)::before{background-image:url(../img/corner-tl.png),url(../img/corner-tr.png),url(../img/corner-bl.png),url(../img/corner-br.png)!important}a.btn.btn-line,a.btn.btn-line *,a.btn.btn-ghost,a.btn.btn-ghost *{color:#2b1b10!important;-webkit-text-fill-color:#2b1b10!important}
