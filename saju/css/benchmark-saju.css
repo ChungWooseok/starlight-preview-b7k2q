@@ -65,4 +65,10 @@ a.star-home.saju-home:is(:hover,:focus-visible){background:#FFD400;color:#2b1b10
 .hero .wrap>div:not([class]) :is(p,li,small,span,div,dd,dt,label,summary,a:not(.btn),b,strong,em),
 :is(div.page-hd,section.pickbox,div.card,section.product-intro,.faq details,article#body.body) :is(p,li,small,span,div,dd,dt,label,summary,b,strong,em){color:#2b1b10!important;-webkit-text-fill-color:#2b1b10!important}
 .hero .wrap>div:not([class]) :is(h1,h2,h3,.eyebrow),:is(div.page-hd,section.pickbox,div.card,section.product-intro,.faq details,article#body.body) :is(h1,h2,h3,h4){color:#9b1b1b!important;-webkit-text-fill-color:#9b1b1b!important}button.bs-voice,.bs-hello .bs-name,.bs-hello .tag,.bs-tag{background:#7a5a3d!important;color:#fffdf6!important;border-color:#b48b4b!important}span.box,.opt .box,div.buybar,div.buybar .in,.ts-pillars td,.ts-chip,#body>section.card,#body>section.card:has(.fbox),#body>section.card:has(.fbox) .fbox{background:#f6eedb!important;background-color:#f6eedb!important;color:#2b1b10!important}
-div.buybar{border-top:1.5px solid #b48b4b!important}
+div.buybar{border-top:1.5px solid #b48b4b!important}a.btn,button.btn,.btn *{color:#fffdf6!important;-webkit-text-fill-color:#fffdf6!important}
+a.btn.ghost,a.btn.line,a.btn.sub{color:#2b1b10!important}
+
+/* 아주 거친 한지: 굵은 섬유 + 불규칙한 얼룩 */
+body::before{background:
+ url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.55 .012' numOctaves='2' seed='9'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .34  0 0 0 0 .2  0 0 0 1.5 -.62'/></filter><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.018' numOctaves='4' seed='3'/><feColorMatrix values='0 0 0 0 .7  0 0 0 0 .58  0 0 0 0 .38  0 0 0 .9 -.3'/></filter><rect width='400' height='400' filter='url(%23b)'/><rect width='400' height='400' filter='url(%23a)'/></svg>"),
+ linear-gradient(#f8f2e2,#f3ead4)!important;opacity:1!important}a.btn.btn-outline,a.btn.btn-outline *,button.btn.btn-outline{color:#2b1b10!important;-webkit-text-fill-color:#2b1b10!important}
