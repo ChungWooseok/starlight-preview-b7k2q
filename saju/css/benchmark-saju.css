@@ -432,3 +432,15 @@ html:root body #pick.bs-pick-open:not(#z#z#z){outline:0!important}
 
 html:root body section.tarot .eyebrow:not(#z#z#z){font-size:27px!important;font-weight:900!important;letter-spacing:.02em!important;color:#3a280e!important;margin-bottom:10px!important}
 html:root body section.tarot h2:not(#z#z#z){font-size:clamp(14px,4.2vw,17px)!important;font-weight:700!important}
+
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z):not(#y#y#y)::before{outline:2px solid #5c3a14!important;outline-offset:-6px!important}
+html:root body #pick.bs-pick-open:not(#z#z#z)::before{outline:0!important}
+
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z):not(#y#y#y):not(#x#x#x){outline:2px solid #5c3a14!important;outline-offset:-7px!important}
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z):not(#y#y#y):not(#x#x#x)::before{outline:2px solid #5c3a14!important;outline-offset:-11px!important}
+html:root body #pick.bs-pick-open:not(#z#z#z),html:root body #pick.bs-pick-open:not(#z#z#z)::before{outline:0!important}
+
+/* 마지막 액자 버튼: 가장 긴 글자('개인정보처리방침')에 맞춰 모두 같은 넓은 폭 */
+html:root body section.kf-end:not(#z#z#z){padding-left:22px!important;padding-right:22px!important}
+html:root body section.kf-end .kf-grid:not(#z#z#z){width:100%!important;max-width:none!important}
+html:root body section.kf-end .kf-btn:not(#z#z#z){width:100%!important;font-size:15px!important;padding-left:12px!important;padding-right:12px!important;gap:8px;white-space:nowrap;letter-spacing:-.03em}
