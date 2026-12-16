@@ -300,3 +300,35 @@ a.logo::before{width:30px!important;height:30px!important;margin-right:6px!impor
 html:root body header.hd .logo:not(#z#z#z){font-size:15px!important}
 html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why,details.bs-why):not(#z#z#z)::before{background-color:#fffdf6!important;border-radius:4px}
 html:root body #pick.bs-pick-open:not(#z#z#z)::before{display:none!important}
+
+html:root body .hero:not(#z#z#z){padding-top:0!important;margin-top:0!important}
+html:root body .hero .wrap:not(#z#z#z){padding-top:0!important}
+html:root body .hero .pic:not(#z#z#z){margin-top:14px!important;margin-bottom:44px!important}
+html:root body header.hd:not(#z#z#z){margin-bottom:0!important}
+html:root body main:not(#z#z#z),html:root body .page:not(#z#z#z){padding-top:0!important}
+
+/* 사진·글 간격, 사진 폭 줄이기 */
+html:root body .hero .pic:not(#z#z#z){width:min(calc(100vw - 110px),400px)!important;margin-left:auto!important;margin-right:auto!important;margin-top:16px!important;margin-bottom:84px!important}
+html:root body .hero .pic img:not(#z#z#z){aspect-ratio:1/1.05;object-fit:cover;object-position:center 30%;width:100%!important}
+/* 매듭 사이를 잇는 일직선: 네 변 모두 */
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z){
+ box-shadow:inset 0 0 0 2px #fff3c4,inset 0 0 0 3px #b98a17,inset 0 0 0 5px #fffdf6,inset 0 0 0 7px #5c3a14,inset 0 0 0 9px #fffdf6,0 16px 22px -6px #3a280e8c,0 4px 8px #3a280e59!important}
+/* 생년월일 칸: 연도 네 자리가 다 보이게 */
+html:root body .bs-quick:not(#z#z#z){width:88%!important;max-width:310px!important}
+html:root body .bs-q-row:not(#z#z#z){gap:8px!important}
+html:root body .bs-q-row label:not(#z#z#z){flex:1 1 0;gap:3px}
+html:root body .bs-q-row label:first-child:not(#z#z#z){flex:1.9 1 0}
+html:root body .bs-q-row input:not(#z#z#z){font-size:19px!important;padding:0 2px!important;height:50px!important}
+html:root body .bs-q-row span:not(#z#z#z){font-size:16px;flex:none}
+html:root body .bs-hello .bs-orn:not(#z#z#z){height:84px!important;margin:12px auto 14px!important}
+html:root body .bs-hello .bs-voice:not(#z#z#z){margin-top:12px!important}
+html:root body .bs-q-t:not(#z#z#z){margin-bottom:12px!important}
+html:root body .bs-q-sex:not(#z#z#z){margin:14px 0!important}
+/* 구름 한 쌍: 같은 크기, 좌우 대칭 */
+html:root body :is(.u-gold,.bs-glance,.bs-why,.bs-hello,.hero .pic,.hero .wrap>div:not([class]),section.product-intro,article#body.body):not(#z#z#z):not(#y#y#y)::after{
+ background-image:url(../img/cloud-a.png),url(../img/cloud-a-flip.png)!important;background-size:80px auto,80px auto!important;background-position:14% 50%,86% 50%!important}
+/* 인사 박스 문양: 잘리지 않게 */
+.bs-orn[class*=" k"]{-webkit-mask-size:70px auto!important;mask-size:70px auto!important}
+html:root body .bs-hello .bs-orn:not(#z#z#z){height:92px!important;margin:14px auto 16px!important}
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z){outline:2px solid #5c3a14!important;outline-offset:-7px!important}
+html:root body #pick.bs-pick-open:not(#z#z#z){outline:0!important}
