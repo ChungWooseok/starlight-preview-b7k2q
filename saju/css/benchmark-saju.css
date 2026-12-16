@@ -408,3 +408,12 @@ html:root body #pick .pickgrid:not(#z#z#z){display:flex;flex-direction:column;ga
 html:root body #pick .bs-orn:not(#z#z#z){height:110px;margin:20px auto 14px!important}
 html:root body #pick .pickcard b:not(#z#z#z){white-space:nowrap;font-size:16px!important;letter-spacing:-.02em}
 html:root body #pick .pickcard .ic:not(#z#z#z){width:26px!important;font-size:21px!important}
+
+/* 고민 카드: 선명한 테두리, 올리면 노랑, 풀어 보기와 화살표 한가운데 */
+html:root body #pick .pickcard:not(#z#z#z){border:2px solid #7a5a3d!important;background:#fff!important;box-shadow:0 6px 10px -4px #3a280e66;transition:border-color .12s,box-shadow .12s}
+html:root body #pick .pickcard:is(:hover,:focus-visible,:active):not(#z#z#z){border-color:#FFD400!important;background:#fffbe3!important;box-shadow:0 0 0 3px #FFD400,0 10px 16px -4px #3a280e88;outline:0}
+html:root body #pick .pickcard .go:not(#z#z#z){display:flex!important;align-items:center!important;gap:10px;font-size:0!important;line-height:1}
+html:root body #pick .pickcard .go::before{content:"풀어 보기";font-size:16px;font-weight:900;color:#7a2a12;line-height:1;margin:0}
+html:root body #pick .pickcard .go::after{content:""!important;display:block;flex:none;width:15px!important;height:15px!important;border-top:5px solid #9b1b1b;border-right:5px solid #9b1b1b;transform:rotate(45deg);margin:0 6px 0 0;font-size:0!important;line-height:0}
+html:root body .bs-mute:not(#z#z#z){display:block;margin:20px auto 0;padding:9px 18px;border:2px solid #7a5a3d;border-radius:999px;background:#fffdf6;color:#3a280e;font-size:15px;font-weight:800;cursor:pointer}
+html:root body .bs-mute:hover:not(#z#z#z){border-color:#FFD400;background:#fffbe3}
