@@ -235,4 +235,7 @@ html:root body .pickcard .tx:not(#z#z#z){flex:1 1 auto}
 html:root body .bs-freeline:not(#z#z#z){font-weight:700;font-size:20px;line-height:1.8}html:root body #pick .wrap:not(#z#z#z){width:min(calc(100vw - 60px),460px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}
 html:root body .pickcard .go:not(#z#z#z){font-size:0!important;gap:0}
 html:root body .pickcard .go::before{content:"풀어 보기";font-size:16px;font-weight:900;color:#7a2a12;margin-right:4px}
-html:root body .pickcard .go::after{font-size:44px!important}
+html:root body .pickcard .go::after{font-size:44px!important}html:root body .bs-hello .bs-voice:not(#z#z#z){display:flex!important;align-items:center;justify-content:center;width:88%!important;max-width:300px;margin:18px auto 0!important}
+html:root body .bs-hello .bs-bubble:not(#z#z#z){line-height:1.7!important;margin-bottom:0!important}
+html:root body .bs-hello .bs-bubble .bs-all:not(#z#z#z){line-height:1.7!important}
+html:root body .bs-hello .bs-orn:not(#z#z#z){height:96px;margin:6px auto;background-size:84px auto}
