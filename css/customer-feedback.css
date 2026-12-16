@@ -1,0 +1,13 @@
+/* 일관된 선택 표시 — 사주·타로 고객 화면 */
+:root{--cf-yellow:#FFD400;--cf-ring:#92640a;--cf-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 10 4 4 8-9' fill='none' stroke='%23ac182d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+[data-feedback-pressed]:not(.fp-btn):not(#resultSubmit){color:#281d0b!important;background-color:var(--cf-yellow)!important;background-image:none!important;border-color:var(--cf-ring)!important;opacity:1!important}
+[data-feedback-pressed]:not(.fp-btn):not(#resultSubmit):not(.is-picked)::after,[data-feedback-group] [aria-pressed=true]::after{content:"";position:absolute;left:4px;top:4px;width:18px;height:18px;box-sizing:border-box;border:1px solid var(--cf-ring);border-radius:4px;background:#fffdf7 var(--cf-tick) no-repeat center/15px 15px;z-index:4;pointer-events:none}
+[data-feedback-pressed].back{box-shadow:0 0 0 3px var(--cf-yellow)!important}
+[data-feedback-pressed] .tri{filter:contrast(1.15)}
+a.is-picked .kf-nav-check{background:#fffdf7 var(--cf-tick) no-repeat center/16px 16px;color:transparent!important}
+.opt .box .omark .dot{border-radius:4px;border-color:#826f59;background:#fffdf7}
+.opt input:checked+.box .omark .dot{background:#fffdf7 var(--cf-tick) no-repeat center/14px 14px;border-color:var(--cf-ring)}
+[data-feedback-pressed]:focus-visible{outline:2px solid #664784;outline-offset:3px}
+@media print{[data-feedback-pressed]::after{display:none!important}}
+
+[data-feedback-pressed],.opt .box{transition:none!important}

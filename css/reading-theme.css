@@ -1,0 +1,101 @@
+:root{
+ --reading-outer:#dac5eb;
+ --reading-panel:linear-gradient(140deg,#38134e80,#190526ad),#30103e url('../img/reading-velvet.webp') center/cover;
+}
+
+#starlight-main.daily-design.result-view {
+ background:radial-gradient(ellipse at top,#f4eafa,#cbb4da 78%)!important;
+}
+#starlight-main.daily-design.result-view #reading {
+ background:var(--reading-outer)!important;
+}
+#starlight-main.daily-design.result-view #reading #name {color:#351641!important;text-shadow:none!important}
+#starlight-main.daily-design.result-view #reading #key {color:#632651!important;text-shadow:none!important}
+
+#lumina.paid-entry-view #lum-outcome,
+#card-guide:has(#guide-detail:not([hidden])),
+#body > section.card .fbox:has(>:is(div[id^="rp"],#yearBox,#whenBox,#dwBox):not(:empty)){
+ background:var(--reading-outer)!important;color:#351641!important;
+}
+#lumina.paid-entry-view #lum-outcome :is(#lum-out-title,.lum-result-tag,#lum-card-page),
+#lumina.paid-entry-view #lum-outcome>p:not(.lum-result-ledger),
+#card-guide:has(#guide-detail:not([hidden])) :is(.guide-head p,.guide-head .guide-kicker,#guide-art-status,.guide-foot),
+#body > section.card .fbox:has(>:is(div[id^="rp"],#yearBox,#whenBox,#dwBox):not(:empty))>.fbox-h{
+ color:#421b50!important;text-shadow:none!important;
+}
+#starlight-main.daily-design.result-view #reading .daily-story section,
+#lumina.paid-entry-view #lum-summary,
+#lumina #lum-deep .lum-deep-card,
+#lumina.paid-entry-view #lum-spread article,
+#card-guide .guide-reading,
+#body > section.card .fbox>:is(div[id^="rp"],#yearBox,#whenBox,#dwBox):not(:empty){
+ background:var(--reading-panel)!important;color:#fff4ea!important;
+ border:1px solid #b48b4b;border-radius:10px;
+ box-shadow:inset 0 0 23px #13051e70,0 4px 9px #32133935;
+}
+#card-guide .guide-reading,#body > section.card .fbox>:is(div[id^="rp"],#yearBox,#whenBox,#dwBox):not(:empty){padding:clamp(12px,3vw,22px)}
+#body > section.card .fbox>:is(div[id^="rp"],#yearBox,#whenBox,#dwBox) :is(p,li){color:#fff4ea!important;background:transparent!important}
+#body > section.card .fbox>:is(div[id^="rp"],#yearBox,#whenBox,#dwBox) :is(h3,h4,strong){color:#ffd400!important}
+
+#topSummary .ts-god{display:block;color:#4d2857;font:700 14px/1.6 sans-serif}
+#body > section.card .fbox :is(div[id^="rp"],#yearBox,#whenBox,#dwBox) :is(.rp-p,.why,.sub){color:#fff4ea!important;text-align:left!important;text-shadow:none!important}
+#body > section.card .fbox :is(div[id^="rp"],#yearBox,#whenBox,#dwBox) .sub{color:#ffd400!important}
+#body > section.card .fbox :is(div[id^="rp"],#yearBox,#whenBox,#dwBox) .rp-p{line-height:1.52!important;margin-block:.95em!important}
+
+#body > section.card:has(.fbox > div[id^="rp"]:not(:empty)) {background-color:#efe2f6!important}
+#body > section.card .fbox:has(>div[id^="rp"]:not(:empty)){padding:12px!important;border-radius:14px}
+#body > section.card .fbox div[id^="rp"] .rp-p{line-height:1.42!important}
+
+/* 본문 뒤에는 연보라색을 유지하고 금장과 조작 요소는 보존한다. */
+@layer readingSurface {
+ @media screen {
+ :root{--reading-outer:#dac5eb;--reading-ink:#351641}
+ html,body,body>.tarot-shell,html[data-saju] :is(main,.page,.hd,.ft,.page>.wrap,.hero,.picksec,.trust,.sec,.kf-end),
+ #body>section.card,#requestDetails,#outro,#body .unified-corner,#body .letter-corner{
+   background-color:var(--reading-outer)!important;
+ }
+ html,body,body>.tarot-shell,html[data-saju] :is(main,.page,.page>.wrap,.hero,.picksec,.trust,.sec),
+ #body>section.card,#requestDetails,#outro{
+   background-image:none!important;color:var(--reading-ink)!important;
+ }
+ #body>section.card:has(.fbox) .fbox,.ts-pillars td,.ts-chip{
+   background-color:#e9d9f6!important;
+ }
+ #body .card :is(.ts-note,.ts-input,.ts-pillars th,.ts-god,.fbox-h,.ch-no,h2){color:#351641!important;text-shadow:none!important}
+ #body #topSummary :is(.ts-input,.ts-note,.chunk,.sentence,span:not([class^="e-"])){text-align:left!important;text-align-last:left!important;letter-spacing:normal!important}
+ .product-intro,.page-hd,.hero>.wrap>div:first-child,.faq details,article.body,#benchFree,#benchReceipt,
+ html[data-saju] .wrap>.card:not(#body *),#body :is(#letterHead,#myCard,#letterSummary),#body .fbox>:is(#rpFive,#rpCycle),#body .top-summary .ts-note{
+   background:var(--reading-panel)!important;color:#fff4ea!important;border-radius:14px;box-shadow:0 5px 12px #2a103e38;
+ }
+ .product-intro,.page-hd,.hero>.wrap>div:first-child,.faq details,#body .top-summary .ts-note{padding:clamp(14px,4vw,28px)!important;margin-block:14px}
+ :is(.product-intro,.page-hd,.hero>.wrap>div:first-child,.faq details,article.body,#benchFree,#benchReceipt,html[data-saju] .wrap>.card:not(#body *),#body #letterHead,#body #myCard,#body #letterSummary) :is(p,li,b,strong,.lead,.crumb,.crumbline,.crumb a,.crumbline a,.explain,.l-open,.l-meta,.chunk):not(.btn *,button *,label *){
+   color:#fff4ea!important;text-shadow:none!important
+ }
+ :is(.product-intro,.page-hd,.hero>.wrap>div:first-child,.faq details,article.body,#benchFree,#benchReceipt,html[data-saju] .wrap>.card:not(#body *),#body #letterHead,#body #myCard,#body #letterSummary) :is(h1,h2,h3,h4,summary,.l-title){color:#ffd400!important;text-shadow:none!important}
+ #body .top-summary .ts-note{color:#fff4ea!important}
+ #body .top-summary .ts-note *{color:inherit!important;text-align:left!important}
+ #body .top-summary .ts-chip{color:#351641!important;border-color:#ab8242}
+ #body .top-summary .ts-chip::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:5px;background:var(--chip)}
+ .ts-chip.e-목{--chip:#21744c}.ts-chip.e-화{--chip:#b52b42}.ts-chip.e-토{--chip:#a96812}.ts-chip.e-금{--chip:#646174}.ts-chip.e-수{--chip:#204aa0}
+ }
+}
+@layer readingSurface {
+ @media screen {
+ html[data-saju] main :is(.page-hd,.pickbox){background:var(--reading-panel)!important;color:#fff4ea!important}
+ .pickbox>h2{color:#ffd400!important}
+ .pickbox>.picksub{color:#fff4ea!important}
+ html[data-saju] :is(.doc,.toc,.tabs,.picksec>.wrap,.sec>.wrap,.trust>.wrap,.kf-end,.more,.paybar,#step1,#step2){background-color:var(--reading-outer)!important}
+ #body #topSummary .ts-note,#body #topSummary .ts-note *{color:#fff4ea!important;text-align:left!important}
+ #body #topSummary .ts-input,#body #topSummary .ts-input *{text-align:left!important}
+ html[data-saju] main :is(.page-hd,.product-intro,.faq details,article.body){padding:clamp(18px,5vw,32px)!important}
+ html[data-saju] :is(.product-intro,.card,.page-hd,article.body) :is(p,li):not(button *,label *){text-align:left!important;text-align-last:left!important}
+ }
+}
+@layer readingSurface {
+ @media screen {
+ .starlight-sky{background:var(--reading-outer)!important}
+ .starlight-sky i{background:#fff6c5;box-shadow:0 0 4px 1px #7a4398}
+ html[data-saju] .buybar,html[data-saju] .buybar .in,.opt:not(:has(input:checked)):not(:hover) .box{background:#e9d9f6!important}
+ #body .top-summary .ts-note{text-align:left!important}
+ }
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <!-- v33 (2026-12-12 우석님 지시): 어두운 밤색 카드 뒷면 → 밝은 아이보리 종이 + 금테 -->
+  <defs>
+    <radialGradient id="g" cx="50%" cy="45%" r="72%"><stop offset="0" stop-color="#FFFEFA"/><stop offset=".62" stop-color="#FBF2DF"/><stop offset="1" stop-color="#F1E2C4"/></radialGradient>
+    <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0CE84"/><stop offset=".45" stop-color="#C59B27"/><stop offset="1" stop-color="#8A5A14"/></linearGradient>
+    <linearGradient id="soft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E6"/><stop offset="1" stop-color="#F3E2BE"/></linearGradient>
+  </defs>
+  <rect width="200" height="300" fill="url(#g)"/>
+  <rect x="9" y="9" width="182" height="282" rx="10" fill="none" stroke="url(#au)" stroke-width="3"/>
+  <rect x="17" y="17" width="166" height="266" rx="6" fill="none" stroke="url(#au)" stroke-width="1"/>
+  <g fill="url(#au)">
+    <circle cx="17" cy="17" r="4"/><circle cx="183" cy="17" r="4"/><circle cx="17" cy="283" r="4"/><circle cx="183" cy="283" r="4"/>
+  </g>
+  <g transform="translate(100 150)" fill="none" stroke="url(#au)">
+    <circle r="56" stroke-width="2"/>
+    <circle r="46" stroke-width="1"/>
+    <g stroke-width="1.2">
+      <path d="M0-56 L0 56 M-56 0 L56 0 M-40-40 L40 40 M40-40 L-40 40"/>
+    </g>
+    <circle r="24" fill="url(#soft)" stroke-width="2"/>
+    <path d="M-12-4 a14 14 0 1 0 12-14 a10 10 0 1 1 -12 14z" fill="url(#au)" stroke="none"/>
+  </g>
+  <g fill="url(#au)">
+    <path d="M100 38 l5 13 13 5 -13 5 -5 13 -5-13 -13-5 13-5z"/>
+    <path d="M100 226 l5 13 13 5 -13 5 -5 13 -5-13 -13-5 13-5z"/>
+    <circle cx="40" cy="70" r="1.6"/><circle cx="160" cy="80" r="1.4"/><circle cx="48" cy="230" r="1.4"/><circle cx="155" cy="222" r="1.8"/><circle cx="62" cy="110" r="1"/><circle cx="140" cy="196" r="1"/>
+  </g>
+</svg>

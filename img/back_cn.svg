@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#a3242b"/><stop offset=".65" stop-color="#5c1016"/><stop offset="1" stop-color="#33080c"/></radialGradient>
+    <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e0ac4a"/><stop offset="1" stop-color="#9a6a1a"/></linearGradient>
+    <pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 h5 v-5 h10 v10 h-5 v-5" fill="none" stroke="#e0ac4a" stroke-opacity=".18" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="200" height="300" fill="url(#g)"/>
+  <rect width="200" height="300" fill="url(#p)"/>
+  <rect x="9" y="9" width="182" height="282" rx="6" fill="none" stroke="url(#au)" stroke-width="3"/>
+  <rect x="17" y="17" width="166" height="266" rx="3" fill="none" stroke="url(#au)" stroke-width="1"/>
+  <g fill="none" stroke="url(#au)" stroke-width="1.5">
+    <path d="M17 37 h20 v-20 M183 37 h-20 v-20 M17 263 h20 v20 M183 263 h-20 v20"/>
+  </g>
+  <g transform="translate(100 150)">
+    <circle r="56" fill="#5c1016" stroke="url(#au)" stroke-width="2.5"/>
+    <circle r="47" fill="none" stroke="url(#au)" stroke-width="1"/>
+    <path d="M0-40 a40 40 0 0 1 0 80 a20 20 0 0 1 0-40 a20 20 0 0 0 0-40z" fill="url(#au)"/>
+    <path d="M0-40 a40 40 0 0 0 0 80 a20 20 0 0 1 0-40 a20 20 0 0 0 0-40z" fill="#33080c" stroke="url(#au)" stroke-width="1"/>
+    <circle cy="-20" r="6" fill="#33080c"/>
+    <circle cy="20" r="6" fill="url(#au)"/>
+  </g>
+  <g fill="url(#au)">
+    <path d="M100 36 l6 10 -6 10 -6-10z"/>
+    <path d="M100 244 l6 10 -6 10 -6-10z"/>
+  </g>
+</svg>

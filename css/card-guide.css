@@ -1,0 +1,42 @@
+.entry-guide{display:block;margin:4px 0 0}
+.tarot-entry .entry-guide{background:#fff9e9;padding:9px 7px;min-height:43px;font-size:16px;font-weight:800}
+.tarot-page.result-view .result .guide-result,.guide-inline{border:1px solid #9b6d32;background:#fff8e7;color:#4a254e;border-radius:7px;padding:8px 12px;font:800 15px/1.35 "Noto Sans KR","Malgun Gothic",sans-serif;width:fit-content;max-width:100%;cursor:pointer}
+.guide-inline{margin-top:8px}
+.card-guide{color:#2e1935;background:#fffaf0;border:1px solid #ad8548;border-radius:14px;max-width:780px;margin:26px auto;padding:clamp(15px,4vw,28px);text-align:left;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55;scroll-margin-top:10px}
+.card-guide button{cursor:pointer;font-family:inherit}
+.card-guide button:focus-visible,.card-guide input:focus-visible{outline:3px solid #916bac;outline-offset:2px}
+.guide-head{text-align:center;border-bottom:1px solid #cdb291;padding-bottom:15px;margin-bottom:15px}
+.guide-head h2{font-weight:900;font-size:clamp(24px,7vw,35px);margin:0}
+.guide-head p{margin:5px 0 10px;color:#51394e}
+.guide-kicker{font-weight:800;font-size:13px;color:#785123;margin:0}
+#guide-list label{display:block;font-weight:800;margin-bottom:6px}
+#guide-search{width:100%;min-height:44px;border:1px solid #9a704a;border-radius:7px;background:#fff;padding:8px 10px;font:inherit;color:#2e1935}
+#guide-filters,#guide-neighbors{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+#guide-filters button,#guide-close,#guide-back,#guide-neighbors button{min-height:39px;border:1px solid #aa855c;background:#fbefd8;color:#4c2a4b;border-radius:7px;font-weight:800;padding:5px 10px}
+#guide-filters [aria-pressed=true]{color:white;background:#563362}
+#guide-neighbors button:disabled{opacity:.47;cursor:default}
+#guide-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(127px,45%),1fr));gap:9px}
+#guide-grid li{min-width:0}
+#guide-grid button{display:grid;align-content:start;justify-items:center;width:100%;height:100%;min-width:0;gap:2px;padding:8px 5px;border:1px solid #d4b78c;border-radius:10px;background:#f9ecd5;color:#3a1e41}
+#guide-grid img{width:100%;max-width:118px;aspect-ratio:2/3;object-fit:contain;background:#eee3cf;border-radius:6px}
+#guide-grid span{color:#77502a;font-weight:800;font-size:12px}
+#guide-grid strong{font-size:16px}
+#guide-grid small{font-size:12px;color:#62465b;line-height:1.35}
+#guide-count,.guide-foot{color:#5b435a;font-size:13px}
+.guide-reading{display:grid;grid-template-columns:minmax(105px,1fr) minmax(0,2fr);gap:14px;padding-top:13px}
+.guide-reading img{width:100%;max-width:208px;aspect-ratio:2/3;object-fit:contain}
+.guide-reading h3{font-size:clamp(22px,5vw,30px);margin:2px 0;scroll-margin-top:12px}
+.guide-reading h4{font-size:15px;color:#784c19;margin:14px 0 2px}
+.guide-reading p{margin:2px 0}
+#guide-other:empty{display:none}
+#guide-keys{color:#633674;font-weight:800;font-size:14px}
+@media(max-width:455px){.guide-reading{grid-template-columns:1fr}.guide-reading img{justify-self:center;width:clamp(128px,44%,170px)}}
+#guide-art-status,.guide-art-label{font-size:14px!important;font-weight:800!important;color:#754229!important}
+
+/* 첫 화면과 같은 보라색 바탕 위에 밝은 카드 면을 유지한다. */
+#card-guide{background:#2d1736;color:#fff7e6;border-color:#dfb96e}
+#card-guide :is(.guide-head p,#guide-count,.guide-foot){color:#f5e7f5}
+#card-guide :is(.guide-kicker,#guide-keys,.guide-reading h4,#guide-art-status,.guide-art-label){color:#ffe29d!important}
+#card-guide :focus-visible{outline-color:#ffd400}
+#guide-grid{gap:14px}
+#guide-grid button{border-color:#ecc77e;box-shadow:0 5px 9px #100519a6}

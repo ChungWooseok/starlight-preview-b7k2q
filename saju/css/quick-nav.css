@@ -1,0 +1,16 @@
+/* 사주 화면 바로가기: 색은 누른 순간에만, 체크는 장식 */
+.kf-grid[data-quick-nav] .kf-btn{position:relative;display:flex;align-items:center;gap:.55rem;justify-content:flex-start;text-align:left;background:#fffdf8!important;color:#251c16!important;border:1px solid #bcaf9d!important;text-decoration:none!important}
+.kf-grid[data-quick-nav] .kf-btn:hover,.kf-grid[data-quick-nav] .kf-btn:focus-visible{border-color:#79684e!important}
+.kf-grid[data-quick-nav] .kf-btn:focus-visible{outline:2px solid #5d396b;outline-offset:3px}
+.kf-nav-check{box-sizing:border-box;display:inline-grid;place-items:center;flex:0 0 1.2rem;width:1.2rem;height:1.2rem;color:transparent;border:1.5px solid #786b59;border-radius:3px;font-size:.9rem;line-height:1}
+.kf-grid[data-quick-nav] .kf-btn.is-picked,.nav-pick.is-picked,.tabs a[aria-current=page]{color:#27200f!important;background:#FFD400!important;border-color:#946419!important;text-decoration:none!important}
+.kf-btn.is-picked .kf-nav-check,.nav-pick.is-picked .kf-nav-check{color:#27200f;border-color:#634717}
+.kf-end .quick-nav-hint{margin:.55rem 0 .7rem;font-size:1rem;color:#4d4033}
+.nav-pick{display:inline-flex;align-items:center;gap:.55rem}
+#guide{scroll-margin-top:85px}
+#guide .steps{max-width:900px;margin-inline:auto}
+.tarot .in{grid-template-columns:minmax(0,430px) minmax(0,290px);max-width:850px;justify-content:center;column-gap:24px}
+.tarot .in>div:first-child{text-align:center}
+.tarot .pics{justify-content:center}
+.tarot .pics img{min-width:0;max-width:31%}
+@media(max-width:700px){.tarot .in{grid-template-columns:minmax(0,440px);row-gap:18px}}

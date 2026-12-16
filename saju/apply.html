@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html data-saju lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사주 풀이 신청 | 사주보살</title>
+<link rel="stylesheet" href="css/common.css">
+<style>
+.nw{white-space:nowrap} /* 182: 사업자 정보 항목이 중간에서 끊기지 않게 */
+.page{padding:44px 0 90px}
+.page .wrap{max-width:1080px;display:grid;grid-template-columns:1fr 340px;gap:36px;align-items:start}
+.page-hd{grid-column:1/-1}
+.page-hd .crumb{font-size:14px;color:var(--ink-soft);margin-bottom:10px}
+.page-hd h1{font-family:var(--serif);font-size:34px;line-height:1.3}
+.page-hd p{color:var(--ink-soft);margin-top:8px}
+
+/* 단계 표시 */
+.stepper{grid-column:1/-1;list-style:none;display:flex;gap:0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px;margin:6px 0 4px}
+.stepper li{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;font-weight:700;font-size:15px;color:#9a917f}
+.stepper li i{font-style:normal;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:13px}
+.stepper li.done{color:var(--brown)}
+.stepper li.done i{background:var(--brown);border-color:var(--brown);color:#fff}
+.stepper li.cur{background:var(--brown);color:#fff}
+.stepper li.cur i{border-color:#fff}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.card h2{font-family:var(--serif);font-size:22px;margin-bottom:22px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card h2 small{font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--ink-soft)}
+
+.fg{margin-bottom:24px}
+.fl{display:block;font-weight:700;font-size:15.5px;margin-bottom:10px}
+.fl .req{color:#b4532f;font-size:13px;margin-left:6px;font-weight:500}
+.fl .opt{color:var(--ink-soft);font-size:13px;margin-left:6px;font-weight:500}
+.ctl{width:100%;height:52px;border:1.5px solid var(--line);border-radius:12px;padding:0 16px;font:inherit;font-size:16px;color:var(--ink);background:#fff;transition:.15s}
+.ctl:focus{outline:none;border-color:var(--brown);box-shadow:0 0 0 3px rgba(122,90,67,.15)}
+.ctl:disabled{background:#f1ece2;color:#a59c8b}
+.ctl.bad{border-color:#c0583a}
+.row3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+.hint{font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;justify-content:center;min-width:92px;height:46px;padding:0 18px;border:1.5px solid var(--line);border-radius:999px;font-weight:500;background:#fff;transition:.15s}
+.chip input:checked+span{background:var(--brown);border-color:var(--brown);color:#fff;font-weight:700}
+.chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.chip input:disabled+span{opacity:.45}
+.chips.fields .chip span{min-width:auto;height:42px;font-size:15px}
+/* v25: 궁금한 분야 — 대분류를 누르면 세부 고민이 팝다운으로 펼쳐지는 선택 */
+.fp-list{display:flex;flex-direction:column;gap:10px}
+.fp-list.need{outline:2.5px solid #c0583a;outline-offset:6px;border-radius:16px}
+.fp{border:1.5px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;transition:.15s}
+.fp.open{border-color:var(--brown);box-shadow:0 8px 20px rgba(122,90,67,.12)}
+.fp.has{border-color:#cbb99d;background:#fffdf7}
+.fp-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;text-align:left;background:none}
+.fp-ic{font-size:23px;line-height:1;flex:none;width:30px;text-align:center}
+.fp-tx{flex:1;min-width:0}
+.fp-name{display:block;font-weight:700;font-size:17.5px;line-height:1.35;color:var(--ink)}
+.fp-sub{display:block;font-size:14px;color:var(--ink-soft);line-height:1.45;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fp.has .fp-sub{color:var(--brown);font-weight:700;white-space:normal}
+.fp-arrow{flex:none;width:11px;height:11px;border-right:2.5px solid var(--brown);border-bottom:2.5px solid var(--brown);transform:rotate(45deg) translate(-2px,-2px);transition:.2s;margin-right:5px}
+.fp.open .fp-arrow{transform:rotate(-135deg) translate(-2px,-2px)}
+.fp-panel{padding:0 12px 14px;border-top:1px dashed var(--line)}
+.fp-items{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fp-item{position:relative;display:flex}
+.fp-item input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.fp-item span{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:8px 10px;border:1.5px solid var(--line);border-radius:11px;background:#fbfaf5;font-size:15px;font-weight:500;line-height:1.35;text-align:center;word-break:keep-all;transition:.15s}
+.fp-item input:checked+span{background:var(--brown);border-color:var(--brown);color:#fff;font-weight:700}
+.fp-item input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.picked{margin:0 0 12px;font-size:16px;font-weight:700;color:var(--brown);background:#fbf4e6;border:1px solid #ead8b6;border-radius:11px;padding:12px 14px;line-height:1.5;scroll-margin-top:72px}
+.picked .lbl{font-weight:500;color:#6b5640;margin-right:6px}
+.picked[hidden]{display:none}
+.picked.bad{color:#8a3b1f;background:#fbe9e3;border-color:#e0b3a5}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;cursor:pointer;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--brown);margin-top:2px;flex:none}
+.check.off{opacity:.5;cursor:default}
+.policy{background:#fbf5ea;border:1px solid #ead8b6;border-radius:10px;padding:14px 16px;font-size:14px;color:#6b5640;margin-top:10px}
+.agree-box{border-top:1px dashed var(--line);padding-top:22px;margin-top:8px}
+.agree-all{font-weight:700;font-size:16px}
+.agree-sub{margin-left:30px}
+.agree-sub .check{font-size:14.5px;margin-top:8px}
+.agree-sub a{color:var(--brown);text-decoration:underline;margin-left:4px;font-size:13.5px}
+.err{color:#b4432a;font-weight:700;font-size:15px;min-height:22px;margin:4px 0 10px}
+.actions{display:flex;gap:10px}
+.actions .btn{flex:1;height:56px;font-size:17px}
+
+/* 확인 화면 */
+.confirm dl{display:grid;grid-template-columns:120px 1fr;border-top:1px solid var(--line)}
+.confirm dt,.confirm dd{padding:14px 4px;border-bottom:1px solid var(--line);font-size:15.5px}
+.confirm dt{color:var(--ink-soft)}
+.confirm dd{font-weight:500}
+.confirm .note{font-size:14px;color:var(--ink-soft);margin:16px 0 22px}
+
+/* 옆 요약 */
+.side{position:sticky;top:96px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.sum img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sum .bd{padding:22px}
+.sum .k{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:2px}
+.sum h3{font-family:var(--serif);font-size:22px;margin:4px 0 2px}
+.sum .o{color:var(--ink-soft);font-size:14.5px}
+.sum .chg{font-size:13.5px;color:var(--brown);text-decoration:underline}
+.sum .pr{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+.sum .pr b{font-size:20px}
+.sum .pr small{display:block;font-size:12px;color:#a46a2a;text-align:right}
+.safe{margin-top:14px;font-size:13.5px;color:var(--ink-soft);list-style:none}
+.safe li{padding-left:22px;position:relative;margin-bottom:6px}
+.safe li::before{content:"✓";position:absolute;left:0;color:var(--brown);font-weight:700}
+
+/* 176: 숫자 직접 입력 · 큰 버튼 */
+.dateRow{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
+.timeRow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+[hidden]{display:none!important} /* v30: '모름'일 때 시 입력칸이 남아 보이던 것 */
+.dIn{display:flex;align-items:center;gap:8px}
+.dIn .ctl{text-align:center;font-size:22px;font-weight:700;height:58px;letter-spacing:1px;padding:0 6px}
+.dIn span{font-size:18px;font-weight:700;flex:none}
+.chips.big .chip{flex:1}
+.chips.big .chip span,.chips.sexcal .chip span{width:100%;min-width:0;height:54px;font-size:18px}
+.chips.sexcal .chip{flex:1}
+.chips.sexcal .chip.wide{flex:1 1 100%}
+.chips.sexcal .chip.wide span{height:auto;min-height:46px;padding:9px 14px;font-size:16px;line-height:1.4;word-break:keep-all}
+.readback{font-size:20px;font-weight:700;color:var(--brown);min-height:0;margin-top:10px}
+.readback:empty{display:none}
+.confirm dd{font-size:18px;font-weight:700}
+.test-flag{display:inline-block;font-size:12.5px;font-weight:700;color:#8a5a1f;background:#fbeacb;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+
+@media (max-width:860px){
+  .page{padding:22px 0 100px}
+  .page .wrap{grid-template-columns:1fr;gap:18px}
+  .page-hd h1{font-size:26px}
+  .stepper li{font-size:0;gap:0;height:38px}
+  .stepper li i{font-size:13px}
+  .stepper li.cur{font-size:14px;gap:6px;flex:2}
+  .card{padding:22px 16px}
+  .page-hd{order:-3}.stepper{order:-2}
+  /* 휴대폰: 주문 요약 칸은 확인 화면에 한 번 더 나오므로 신청 화면에서는 감춰 흐름을 짧게 */
+  .side{display:none}
+  .actions .btn{flex:none;width:100%}
+  .sum{display:flex;align-items:center}
+  .sum img{width:96px;height:96px;aspect-ratio:auto;flex:none}
+  .sum .bd{padding:12px 14px;flex:1}
+  .sum h3{font-size:18px}
+  .sum .pr{margin-top:6px;padding-top:6px}
+  .sum .pr b{font-size:16px}
+  .safe{display:none}
+  .row3{grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+  .ctl{padding:0 10px}
+  .confirm dl{grid-template-columns:96px 1fr}
+  .actions{flex-direction:column-reverse}
+  .mbar{display:none}
+}
+
+/* 172 휴대폰 가독성 보정 (크기·여백만. 되돌리려면 이 블록을 지우거나 _backup_172 사용) */
+@media (max-width:860px){
+  .page-hd .crumb{font-size:15px}
+  .stepper li i{width:28px;height:28px;font-size:15px}
+  .stepper li.cur{font-size:15px}
+  .card h2 small{font-size:15px}
+  .fl{font-size:16px}
+  .fl .req,.fl .opt{font-size:15px}
+  .hint{font-size:15px}
+  .chips.fields .chip span{height:44px;font-size:16px}
+  .fp-name{font-size:18px}
+  .fp-sub{font-size:15px}
+  .fp-btn{min-height:66px;padding:12px 12px}
+  .fp-item span{min-height:50px;font-size:16px}
+  .picked{font-size:16.5px}
+  .check{font-size:16px}
+  .policy{font-size:15px}
+  .agree-sub .check{font-size:15px}
+  .agree-sub a{font-size:15px}
+  .err{font-size:16px}
+  .confirm dt,.confirm dd{font-size:16px}
+  .confirm .note{font-size:15px}
+  .sum .k{font-size:15px}
+  .sum .o{font-size:15px}
+  .sum .chg{font-size:15px}
+  .sum .pr small{font-size:15px}
+  .test-flag{font-size:15px}
+}
+
+/* ── v31 (2026-12-12 우석님 지시): 빈칸은 노란 점선 · 채우면 노란 테두리 ── */
+.dIn{transition:background .15s}
+.dIn .ctl{border-width:2px;background:#fff}
+.dIn.need .ctl{border:2px dashed #E0B33C;background:#FFFDF2;box-shadow:0 0 0 3px rgba(224,179,60,.16)}
+.dIn.need .ctl::placeholder{color:#B9A88A;opacity:1}
+.dIn.fill .ctl{border:2.5px solid #E0A200;background:#FFFBEB;box-shadow:0 0 0 3px rgba(224,162,0,.20)}
+.dIn.fill>span{color:#8A5A14}
+.dIn .ctl:focus{border-color:#C98A00;box-shadow:0 0 0 4px rgba(224,162,0,.26)}
+.dIn .ctl.bad{border:2.5px solid #c0583a;background:#fff;box-shadow:none}
+.dIn .ctl.bad::placeholder{color:#c9a99e}
+.dateHint{margin:9px 0 0;font-size:13.5px;color:#7A5410;background:#FFF8DD;border:1px dashed #E7CF86;border-radius:10px;padding:8px 11px;line-height:1.5}
+.dateHint b{color:#6B4608}
+.timeHint{margin:9px 0 0;font-size:13.5px;color:#6B5640;line-height:1.5}
+.timeHint b{color:#8A5A14}
+@media (max-width:860px){.dateHint,.timeHint{font-size:15px}}
+</style>
+<script>/* 알림창 대신 화면 안 안내 (아티팩트에서는 alert가 막힘) */
+window.alert=function(m){var t=document.getElementById('sbToast');if(!t){t=document.createElement('div');t.id='sbToast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:999;max-width:90vw;background:#2b231c;color:#fff;padding:14px 20px;border-radius:12px;font:500 15px/1.5 sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:pre-line;text-align:center';document.body.appendChild(t);}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},3200);};
+</script>
+<style>/* 179: 판매 모드 스위치 (site-config.js) */html:not(.paid-mode) .paid-only{display:none!important}html.paid-mode .free-only{display:none!important}html:not(.show-price) .price-only{display:none!important}html.show-price .noprice-only{display:none!important}</style>
+<script src="site-config.js?v=35"></script>
+<link rel="stylesheet" href="css/v33.css?v=35">
+<link rel="stylesheet" href="css/v34.css?v=35">
+<link rel="stylesheet" href="css/v35.css?v=35">
+<style id="saju-selection-feedback">
+#step1{--pick-yellow:#FFD400;--pick-edge:#966107;--pick-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 10 4 4 8-9' fill='none' stroke='%23ac182d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#step1 .chip>span,#step1 .fp-item>span,#step1 .fp-btn,#step1 #resultSubmit{gap:8px;transition:none}
+#step1 .chip>span::before,#step1 .fp-item>span::before,#step1 .fp-box,#step1 #resultSubmit::before,#step1 .check>input[type=checkbox]{content:"";display:inline-block;box-sizing:border-box;width:19px;height:19px;flex:0 0 19px;border:1.5px solid #826f59;border-radius:4px;background:#fffdf7 no-repeat center/16px 16px}
+#step1 .chip input:checked+span,#step1 .fp-item input:checked+span,#step1 .fp.open>.fp-btn,#step1 .fp-list:not(:has(.fp.open)) .fp.has>.fp-btn{background:var(--pick-yellow);color:#231909;border-color:var(--pick-edge);font-weight:800;box-shadow:none}
+#step1 .fp.has{background:var(--card,#fffdf8);box-shadow:none}
+#step1 .fp.open>.fp-btn,#step1 .fp.has>.fp-btn{border-radius:14px}
+#step1 .chip input:checked+span::before,#step1 .fp-item input:checked+span::before,#step1 .fp.open .fp-box,#step1 .fp-list:not(:has(.fp.open)) .fp.has .fp-box,#step1 .check>input[type=checkbox]:checked,#step1 #resultSubmit.is-opening::before{background-image:var(--pick-tick)}
+#step1 .fp-item>span{text-align:left;justify-content:flex-start}
+#step1 .fp-panel,#step1 .agree-box{border-top-style:solid}
+#step1 .dateHint{border-style:solid}
+#step1 .dIn .ctl,#step1 .dIn.need .ctl,#step1 .dIn.fill .ctl{border-style:solid;box-shadow:none}
+#step1 .dIn .ctl:focus-visible{outline:2px solid #7e4709;outline-offset:2px}
+#step1 .check>input[type=checkbox]{appearance:none;-webkit-appearance:none}
+#step1 .check>input[type=checkbox]:checked{background-color:var(--pick-yellow);border-color:var(--pick-edge)}
+#step1 .check>input[type=checkbox]:focus-visible{outline:2px solid #634888;outline-offset:2px}
+#step1 #resultSubmit{display:flex;align-items:center;justify-content:center}
+#step1 #resultSubmit:active,#step1 #resultSubmit.is-opening{background:var(--pick-yellow)!important;color:#231909!important;opacity:1!important;border-color:var(--pick-edge)!important}
+#step1 .picked:not(.bad){border-style:solid}
+@media(max-width:400px){
+ #step1 .chips .chip>span{padding-inline:7px;gap:5px}
+ #step1 .fp-item>span{padding-inline:7px;gap:5px}
+ #step1 .fp-btn{gap:8px}
+}
+@media(max-width:860px){.page .wrap{grid-template-columns:minmax(0,1fr)} .page .wrap>*{min-width:0} #step1 .dateRow{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr);gap:8px} #step1 .timeRow,#step1 .fp-items{grid-template-columns:repeat(2,minmax(0,1fr))} #step1 .dIn,#step1 .dIn .ctl{min-width:0} #step1 .dIn{gap:4px}}
+</style>
+<link rel="stylesheet" href="css/quick-nav.css?v=1">
+<link rel="stylesheet" href="../css/customer-feedback.css?v=1">
+<link rel="stylesheet" href="css/ui-unified.css?v=25">
+<link rel="stylesheet" href="../css/star-home.css?v=above17">
+<script defer src="../js/star-home-bank.js"></script><script defer src="../js/star-home.js?v=hover18"></script><link rel="stylesheet" href="../css/reading-theme.css?v=25"></head>
+<body id="top">
+<a class="star-home" href="../index.html" aria-label="별빛타로 첫 화면으로 돌아가기" title="별빛타로"><img src="../img/starlight-mark-review.png" alt="">별빛타로</a>
+
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a href="index.html" class="logo">사주보살<small>SAJU BOSAL</small></a>
+    <!-- 180: 위 메뉴는 글자 링크 하나만. 없는 기능(로그인·내 신청 내역)과 상담 문구 남은 상품 화면 링크는 뺌 -->
+    <nav class="nav" aria-label="주메뉴">
+      <a href="index.html#guide">이용 안내</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <div class="page-hd">
+      <div class="crumb"><a href="index.html">처음</a> › <a href="product.html#saju">사주 풀이</a> › 신청</div>
+      <h1 id="benchTitle">사주 풀이 신청<span class="test-flag">시험판 · 시험 결제</span></h1>
+      <p id="benchIntro">노란 칸에 생년월일을 넣고 <b>사주 결과 바로 보기</b>를 누르면 바로 풀이가 나와요. 태어난 시간을 몰라도 괜찮아요.</p>
+    </div>
+
+    <ol class="stepper" id="stepper" aria-label="신청 단계">
+      <li data-s="0" class="done"><i>✓</i><span class="paid-only">결제</span><span class="free-only">무료</span></li>
+      <li data-s="1"><i>1</i>정보 확인</li>
+      <li data-s="3"><i>2</i>결과 보기</li>
+    </ol>
+
+    <div>
+      <!-- 1단계: 정보 넣기 -->
+      <form class="card" id="step1" novalidate>
+        <h2>태어난 정보<small>사주 계산에 꼭 필요해요</small></h2>
+
+        <div class="fg">
+          <span class="fl" id="lbField">궁금한 분야<span class="req">필수</span></span>
+          <p class="hint" style="margin:0 0 12px">대분류를 누르면 세부 고민이 펼쳐져요. 고르신 고민 하나로 풀이를 맞춰 드려요.</p>
+          <p class="picked" id="pickedField" role="status" aria-live="polite" hidden></p>
+          <div class="fp-list" id="fields" aria-labelledby="lbField"></div>
+        </div>
+
+        <div class="fg">
+          <span class="fl" id="lbSex">성별<span class="opt">원하시면 골라 주세요</span></span>
+          <div class="chips sexcal" role="radiogroup" aria-labelledby="lbSex">
+            <label class="chip"><input type="radio" name="sex" value="남성"><span>남</span></label>
+            <label class="chip"><input type="radio" name="sex" value="여성"><span>여</span></label>
+            <label class="chip wide"><input type="radio" name="sex" value="선택 안 함" checked><span>선택 안 함</span></label>
+          </div>
+          <p class="hint">여성이면 <b>여</b>를 눌러 주세요. 손대지 않으면 <b>남</b>으로 봅니다. 성별은 10년마다 바뀌는 큰 흐름(대운)의 방향에만 쓰고, 이 기기 밖으로 보내지 않아요.</p>
+        </div>
+
+        <div class="fg">
+          <span class="fl" id="lbCal">양력 · 음력<span class="req">필수</span></span>
+          <div class="chips sexcal" role="radiogroup" aria-labelledby="lbCal">
+            <label class="chip"><input type="radio" name="cal" value="solar" checked><span>양력</span></label>
+            <label class="chip"><input type="radio" name="cal" value="lunar"><span>음력</span></label>
+          </div>
+          <label class="check off" id="leapWrap"><input type="checkbox" id="leap" disabled><span><b>윤달</b>이에요 (음력일 때만 고를 수 있어요)</span></label>
+        </div>
+
+        <!-- 176: 연·월·일은 목록 대신 숫자로 직접 입력 (숫자 키패드, 다 치면 다음 칸으로) -->
+        <div class="fg">
+          <span class="fl" id="lbDate">생년월일<span class="req">필수</span></span>
+          <div class="dateRow" role="group" aria-labelledby="lbDate">
+            <label class="dIn need"><input class="ctl num" id="y" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="bday-year" placeholder="1965" value="" onfocus="this.select()" aria-label="태어난 해 4자리"><span>년</span></label>
+            <label class="dIn need"><input class="ctl num" id="m" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="bday-month" placeholder="10" value="" onfocus="this.select()" aria-label="태어난 달"><span>월</span></label>
+            <label class="dIn need"><input class="ctl num" id="d" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="bday-day" placeholder="13" value="" onfocus="this.select()" aria-label="태어난 날"><span>일</span></label>
+          </div>
+          <p class="dateHint" id="dateHint"><b>노란 칸에 직접 넣어 주세요.</b> 예: 1965년 10월 13일이면 년 <b>1965</b> · 월 <b>10</b> · 일 <b>13</b>. 년은 네 자리로 넣습니다. <b>노란 점선</b>은 아직 빈칸이라는 표시예요.</p>
+          <p class="readback" id="dateRead" aria-live="polite"></p>
+        </div>
+
+        <!-- v31: '오전'을 미리 골라 둔다. 손대지 않으면 오전으로 넘어가고, 오후인 사람만 오후를 누른다 -->
+        <div class="fg">
+          <span class="fl" id="lbTime">태어난 시간<span class="opt">알면 더 정확해요 · 모르면 비워 두셔도 돼요</span></span>
+          <div class="chips big" role="radiogroup" aria-labelledby="lbTime">
+            <label class="chip"><input type="radio" name="ampm" value="am" checked><span>오전</span></label>
+            <label class="chip"><input type="radio" name="ampm" value="pm"><span>오후</span></label>
+            <label class="chip"><input type="radio" name="ampm" value="none"><span>모름</span></label>
+          </div>
+          <div class="timeRow" id="timeRow">
+            <label class="dIn need"><input class="ctl num" id="hh" inputmode="numeric" maxlength="8" placeholder="09" aria-label="태어난 시 (0~23)"><span>시</span></label>
+            <label class="dIn need"><input class="ctl num" id="mm" inputmode="numeric" maxlength="2" placeholder="30" aria-label="태어난 분 (0~59)"><span>분</span></label>
+          </div>
+          <p class="timeHint" id="timeHint">빈칸은 <b>노란 점선</b>이에요. <b>시</b>는 0~23, <b>분</b>은 0~59로 넣어 주세요. <b>분</b>을 모르면 비워 두셔도 됩니다.</p>
+          <p class="readback" id="timeRead" aria-live="polite"></p>
+          <p class="policy" id="noTimeNote" hidden>시간을 모르면 태어난 시의 기둥은 짐작하지 않고, 해·달·날 세 기둥으로만 풀어요.</p>
+        </div>
+
+        <div class="agree-box">
+          <label class="check agree-all"><input type="checkbox" id="agreeAll"><span>아래 내용에 모두 동의해요</span></label>
+          <div class="agree-sub">
+            <label class="check"><input type="checkbox" class="ag" data-need="1"><span>[필수] 개인정보 수집·이용 동의 (생년월일·시간·성별(고를 때만), 풀이에만 사용)</span><a href="policy.html#privacy" target="_blank" rel="noopener">보기</a></label>
+            <label class="check pay-only-agree"><input type="checkbox" class="ag" data-need="1"><span>[필수] 온라인 상품 이용 안내 확인 (결과를 연 뒤에는 환불이 어려울 수 있어요)</span><a href="policy.html#refund" target="_blank" rel="noopener">보기</a></label>
+            <label class="check"><input type="checkbox" class="ag" data-need="1"><span>[필수] 만 14세 이상이에요</span></label>
+          </div>
+          <p id="benchPrivacy" class="policy">입력 내용은 풀이를 위해 브라우저에 보관합니다. 이름과 연락처는 받지 않아요.</p>
+        </div>
+
+        <p class="err" id="err" role="alert"></p>
+        <div class="actions"><button class="btn btn-main" type="submit" id="resultSubmit">사주 결과 바로 보기</button></div>
+      </form>
+      <section class="card" id="benchReceipt" aria-live="polite" hidden>
+        <h2>입력한 내용으로 감정서를 열고 있어요</h2><p>다시 입력하지 않으셔도 됩니다.</p>
+      </section>
+      <section class="card" id="benchFree" hidden aria-labelledby="benchFreeTitle">
+        <p style="color:#713b48;font-weight:800">무료 사주 한마디</p>
+        <h2 id="benchFreeTitle" tabindex="-1"></h2>
+        <p id="benchFreeBody"></p>
+        <p><b>오늘 할 한 가지</b><br><span id="benchFreeTip"></span></p>
+        <p id="benchTime"></p>
+        <p class="note">참고용 풀이입니다. 건강·법률·투자 판단을 대신하지 않습니다.</p>
+        <details><summary>감정서 두 가지 차이 보기</summary>
+        <p>기본 사주 9,900원: 성격과 올해의 핵심 흐름.<br>종합 감정서 25,900원: 연도별 흐름, 일·돈·관계·건강, 좋은 때와 조심할 때.</p>
+        <p>현재는 시험 결제이며 실제로 돈이 나가지 않습니다.</p></details>
+        <div class="actions"><a id="benchOffers" class="btn btn-main" href="pay.html?v=35&amp;bench=1">감정서 가격과 구성 보기</a>
+        <button id="benchEdit" type="button" class="btn btn-soft">입력 내용 고치기</button></div>
+      </section>
+
+      <!-- 2단계: 확인 -->
+      <section class="card confirm" id="step2" hidden>
+        <h2>입력한 내용이 맞나요?<small>신청 후에는 바꾸기 어려워요</small></h2>
+        <dl id="cfList"></dl>
+        <p class="note">날짜나 시간이 하루·한 시간만 달라도 풀이가 달라져요. 한 번 더 확인해 주세요.</p>
+        <div class="actions">
+          <button class="btn btn-soft" type="button" id="back1">고치기</button>
+          <button class="btn btn-main" type="button" id="toPay">사주 보러 가기</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <div class="sum">
+        <img src="img/extra2.jpg" alt="">
+        <div class="bd">
+          <div class="k">ORDER</div>
+          <h3>사주 풀이</h3>
+          <div class="o"><span id="sumOpt">기본 풀이</span> · <a class="chg" href="product.html#saju">바꾸기</a></div>
+          <div class="pr"><span>이용 요금</span><div><b id="sumPrice">-</b><br><small id="sumPaid" style="color:#5C4231;font-weight:600"></small></div></div>
+        </div>
+      </div>
+      <ul class="safe">
+        <li>신청 정보는 풀이에만 써요</li>
+        <li>신청하면 바로 결과를 볼 수 있어요</li>
+      </ul>
+    </aside>
+
+    <div class="kf-div tight" aria-hidden="true"></div>
+    <section class="kf-end">
+      <span class="kf-cn" aria-hidden="true"></span>
+      <span class="kf-end-k">도움되는 곳</span>
+      <h2>막히면 여기서 확인하세요</h2>
+      <p>태어난 시간을 모르셔도 괜찮아요. 고르시기 어려우면 이용 안내를 먼저 보세요.</p>
+      <p class="quick-nav-hint">가고 싶은 항목을 누르면 체크가 표시되고 해당 화면으로 이동해요.</p>
+      <div class="kf-grid" data-quick-nav>
+        <a class="kf-btn gold span2" href="index.html#guide"><span class="ic">📖</span>이용 안내 보기</a>
+        <a class="kf-btn dark" href="../index.html?v=34" data-tarot><span class="ic">🔮</span>오늘의 타로 보기</a>
+        <a class="kf-btn" href="product.html#saju"><span class="ic">🧾</span>사주 풀이 안내</a>
+        <a class="kf-btn" href="index.html"><span class="ic">🏠</span>처음 화면</a>
+        <a class="kf-btn" href="policy.html#help"><span class="ic">☎</span>고객센터</a>
+        <a class="kf-btn small" href="policy.html#terms">이용약관</a>
+        <a class="kf-btn small" href="policy.html#privacy">개인정보처리방침</a>
+        <a class="kf-btn small" href="policy.html#refund">환불 규정</a>
+        <a class="kf-btn small" href="tel:01027256121">고객센터 010-2725-6121</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="ft">
+  <div class="wrap">
+    <!-- 180: 바닥은 글자 링크 한 줄만. 빈칸 없음 · 182에서 사업자 정보·고객센터 채움 -->
+    <div class="ft-links">
+      <a href="#top">맨 위로</a>
+      <a href="policy.html#terms">이용 약관</a>
+      <a href="policy.html#refund">환불 규정</a>
+      <a href="policy.html#privacy">개인정보처리방침</a>
+      <a href="policy.html#help">고객센터</a>
+    </div>
+    <address class="biz">
+      <span class="nw">상호 알랑가</span> · <span class="nw">대표 정우석</span> · <span class="nw">사업자등록번호 712-45-01141</span><br>
+      <span class="nw">통신판매업 신고 제2024-용담2동-056호</span> · <span class="nw">제주특별자치도 제주시</span> <span class="nw">용연길 2-2, 303호 (용담2동)</span><br>
+      <span class="nw">고객센터 010-2725-6121</span> · <span class="nw">이메일 <a href="mailto:tonghapbiz@gmail.com">tonghapbiz@gmail.com</a></span>
+    </address>
+    <p class="copy">© 사주보살. 풀이 내용은 참고용이며, 중요한 결정은 스스로 판단해 주세요.</p>
+  </div>
+</footer>
+
+<script src="js/sound.js?v=35"></script>
+<script src="js/saju-data.js"></script><script src="js/saju-engine.js"></script><script src="js/benchmark-flow.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  // v25 우석님 지시: 궁금한 분야를 대분류 → 세부 고민 팝다운으로. 고객이 결제하고 보고 싶은 자기 고민을 고른다
+  var CATS=[
+    {key:'all',ic:'🌟',name:'종합 사주',sub:'올해 흐름 · 타고난 바탕 · 전환점',items:['올해 전체 흐름','타고난 성격·재능','내 인생 전환점','대운·10년 흐름']},
+    {key:'money',ic:'💰',name:'금전·재물운',sub:'사업 · 복권 · 투자 · 부업',items:['사업운·장사','복권·횡재운','투자·재테크','돈 모으기·지출','부업·새 수입']},
+    {key:'work',ic:'💼',name:'직장·진로운',sub:'이직 · 승진 · 취업 · 창업',items:['이직·이직 타이밍','승진·직장 평가','취업·합격운','적성·진로 고민','창업·독립']},
+    {key:'love',ic:'❤️',name:'연애·결혼운',sub:'인연 · 궁합 · 결혼 · 재회',items:['새로운 인연·만남','현재 연애·궁합','결혼 시기·배우자운','재회·관계 회복','이별·정리 고민']},
+    {key:'family',ic:'🏠',name:'가족·인간관계',sub:'부부 · 자녀 · 친구 · 귀인',items:['부부·가족 화목','자녀·부모 관계','직장·친구 인간관계','귀인·도와줄 사람']},
+    {key:'health',ic:'🌿',name:'건강·노후·한 해',sub:'건강 · 노후 · 이사 · 계약',items:['건강·컨디션','노후·안정','이사·이동운','시험·문서·계약운']}
+  ];
+  var chosen=null;
+  function buildPicker(){
+    var box=$('fields');
+    box.innerHTML=CATS.map(function(c){
+      return '<div class="fp" data-key="'+c.key+'" data-sub="'+c.sub+'" data-name="'+c.name+'">'
+        +'<button type="button" class="fp-btn" aria-expanded="false" aria-controls="fp-'+c.key+'">'
+        +'<span class="fp-box" aria-hidden="true"></span>'
+        +'<span class="fp-ic" aria-hidden="true">'+c.ic+'</span>'
+        +'<span class="fp-tx"><span class="fp-name">'+c.name+'</span><span class="fp-sub">'+c.sub+'</span></span>'
+        +'<span class="fp-arrow" aria-hidden="true"></span></button>'
+        +'<div class="fp-panel" id="fp-'+c.key+'" hidden><div class="fp-items">'
+        +c.items.map(function(t){
+          return '<label class="fp-item"><input type="radio" name="topic" value="'+c.name+' › '+t+'" data-key="'+c.key+'" data-topic="'+t+'"><span>'+t+'</span></label>';
+        }).join('')
+        +'</div></div></div>';
+    }).join('');
+  }
+  function openOnly(key){
+    [].forEach.call($('fields').querySelectorAll('.fp'),function(f){
+      var on=f.getAttribute('data-key')===key;
+      f.classList.toggle('open',on);
+      f.querySelector('.fp-btn').setAttribute('aria-expanded',on?'true':'false');
+      f.querySelector('.fp-panel').hidden=!on;
+    });
+  }
+  function paintChosen(){
+    [].forEach.call($('fields').querySelectorAll('.fp'),function(f){
+      var on=chosen&&f.getAttribute('data-key')===chosen.key;
+      f.classList.toggle('has',!!on);
+      f.querySelector('.fp-sub').textContent=on?('선택 · '+chosen.topic):f.getAttribute('data-sub');
+    });
+    var p=$('pickedField');
+    p.className='picked';
+    if(chosen){ p.hidden=false; p.innerHTML='<span class="lbl">선택한 고민</span>'+chosen.field; }
+    else { p.hidden=true; p.textContent=''; }
+  }
+  buildPicker();
+  $('fields').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.fp-btn'):null; if(!b) return;
+    // v35 우석님: 고민 칸을 누르면 종소리
+    var f=b.parentNode;
+    openOnly(f.classList.contains('open')?null:f.getAttribute('data-key'));
+  });
+  $('fields').addEventListener('change',function(e){
+    var i=e.target; if(!i||i.name!=='topic') return;
+    var f=i.closest('.fp');
+    chosen={key:i.getAttribute('data-key'),catName:f.getAttribute('data-name'),topic:i.getAttribute('data-topic'),field:i.value};
+    paintChosen();
+    // v35 우석님: 고민을 고르면 진노랑으로 바뀌며 '띠링'
+    $('fields').classList.remove('need');
+    $('err').textContent='';
+  });
+  (function(){
+    // 인트로에서 대분류를 눌러 들어오면 그 칸을 펼쳐 둔다
+    var q=new URLSearchParams(location.search), pre=q.get('cat'), preTopic=q.get('topic'), hit=null;
+    CATS.forEach(function(c){ if(c.key===pre) hit=c; });
+    if(hit){
+      openOnly(hit.key);
+      if(preTopic&&hit.items.indexOf(preTopic)>=0){
+        var inp=$('fields').querySelector('input[data-key="'+hit.key+'"][data-topic="'+preTopic+'"]');
+        if(inp){ inp.checked=true; chosen={key:hit.key,catName:hit.name,topic:preTopic,field:hit.name+' › '+preTopic}; paintChosen(); }
+      }
+    }
+  })();
+  var OPTS=(window.SB_OPT_LABEL||{basic:'기본 사주',full:'종합 감정서'});
+  var PRODS=window.SB_PRODUCTS||{};
+  var ORDER_KEY='sb_order';
+
+  // 메뉴, 아직 없는 화면
+  var hd=$('hd'), mb=$('menuBtn');
+  mb.addEventListener('click',function(){var o=hd.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+
+  // ── v30 연결 보강 ─────────────────────────────────────────────
+  // 결제 화면에서 고른 상품과 "결제했다"는 표시를 주소에 함께 실어 보낸다.
+  // (폰에서 브라우저 저장소가 지워지거나 막혀도 신청→결과가 끊기지 않게)
+  var QS=new URLSearchParams(location.search);
+  var bench=QS.get('bench')==='1';
+  var benchSaved=bench&&window.SBBench&&SBBench.draft();
+  var benchDone=bench&&QS.get('receipted')==='1'&&window.SBBench&&SBBench.complete();
+  if(benchDone){
+    $('stepper').hidden=true;$('step1').hidden=true;$('benchReceipt').hidden=false;
+    location.replace('result.html?v=35&bench=1');
+    return;
+  }
+  var qopt=QS.get('opt');
+  var qPay=QS.get('pay');                 // 결제 화면이 만든 주문번호
+  var qPr=parseInt(QS.get('pr'),10);
+  var qPaid=(QS.get('pk')==='1')&&!!qPay; // 결제 완료 표시
+  var paid=null; try{paid=JSON.parse(localStorage.getItem(ORDER_KEY))||null;}catch(_){}
+  var localPaid=!!(paid&&paid.status==='paid');
+  var pick={}; try{pick=JSON.parse(localStorage.getItem('sb_pick'))||{};}catch(_){}
+  // 상품 정하기 — ① 주소의 ?opt= ② 결제 기록 ③ 예전 상품화면 값 ④ 기본값
+  var option=(qopt&&PRODS[qopt])?qopt
+    :(localPaid&&PRODS[paid.option])?paid.option
+    :((pick.product==='saju'&&PRODS[pick.option])?pick.option:(window.SB_DEFAULT&&PRODS[window.SB_DEFAULT]?window.SB_DEFAULT:'basic'));
+  // 결제 기록이 없는데 주소가 결제 완료를 들고 왔으면, 그 자리에서 기록을 다시 만들어 둔다
+  if(qPaid&&!localPaid){
+    paid={id:qPay,product:'saju',option:option,optionName:(PRODS[option]||{}).name,
+      price:qPr||(PRODS[option]||{}).price,priceText:(PRODS[option]||{}).priceText,
+      status:'paid',paidAt:Date.now(),testPay:!!window.SB_TESTPAY,
+      payment:{method:'test',label:'시험 결제 (실제 청구 없음)',amount:qPr||(PRODS[option]||{}).price}};
+    try{localStorage.setItem(ORDER_KEY,JSON.stringify(paid));}catch(_){}
+  }
+  var isPaid=!!(qPaid||(paid&&paid.status==='paid'));
+  $('sumOpt').textContent=OPTS[option];
+  (function(){
+    var pr=PRODS[option]||{};
+    var sp=document.getElementById('sumPrice'); if(sp) sp.textContent=pr.priceText||'';
+    var sd=document.getElementById('sumPaid');
+    if(sd) sd.textContent=isPaid?((paid&&paid.testPay)||window.SB_TESTPAY?'시험 결제 완료 · 실제 청구 없음':'결제 완료'):'결제 화면에서 고르지 않았어요';
+    // 유료 관문: 결제 표시가 정말 없을 때만 가격 화면으로 보낸다 (들은 내용은 잃지 않게 주소를 그대로 넘김)
+    if(!bench&&window.PAID_MODE&&!isPaid&&!window.SB_FREE_BYPASS){
+      var to='pay.html?v=35&opt='+encodeURIComponent(option);
+      if(QS.get('cat')) to+='&cat='+encodeURIComponent(QS.get('cat'));
+      location.replace(to);
+    }
+  })();
+
+  // 분야 칩 → v25 팝다운 선택 (위에서 만듦)
+
+  // 176: 날짜는 숫자로 직접 입력. 숫자만 남기고, 칸이 차면 다음 칸으로
+  var thisYear=new Date().getFullYear();
+  function digits(el){var v=el.value.replace(/[^0-9]/g,''); if(v!==el.value) el.value=v; return v;}
+  [['y',4,'m'],['m',2,'d'],['d',2,null]].forEach(function(p){
+    $(p[0]).addEventListener('input',function(){var v=digits(this);
+      var full=v.length>=p[1]||(p[0]==='m'&&+v>1)||(p[0]==='d'&&+v>3);
+      if(full&&p[2]) $(p[2]).focus();
+      readDate();});
+  });
+  // v31 우석님 지시: 빈칸은 노란 점선, 제대로 채워지면 노란 테두리로 한눈에 보이게
+  function markBox(inp,ok){
+    var w=(inp&&inp.closest)?inp.closest('.dIn'):null; if(!w) return;
+    w.classList.toggle('fill',!!ok);
+    w.classList.toggle('need',!String(inp.value||'').trim());
+  }
+  function markDate(){
+    var yv=$('y').value,mv=$('m').value,dv=$('d').value;
+    var yOk=/^\d{4}$/.test(yv)&&+yv>=1900&&+yv<=thisYear;
+    var mOk=/^\d{1,2}$/.test(mv)&&+mv>=1&&+mv<=12;
+    markBox($('y'),yOk); markBox($('m'),mOk);
+    markBox($('d'),/^\d{1,2}$/.test(dv)&&mOk&&+dv>=1&&+dv<=daysIn(+yv||2000,+mv));
+  }
+  function hourLabel(h){return (h<12?'오전 ':'오후 ')+((h%12)||12)+'시';}
+  function calType(){return document.querySelector('input[name=cal]:checked').value;}
+  function daysIn(y,m){if(calType()!=='solar') return 30; return new Date(y,m,0).getDate();}
+  // 날짜 확인: 틀리면 무엇이 틀렸는지 글자로
+  function checkDate(){
+    var y=$('y').value,m=$('m').value,d=$('d').value;
+    if(!y&&!m&&!d) return {err:'노란 칸에 생년월일을 넣어 주세요. (예: 1965년 10월 13일)',bad:['y','m','d']};
+    if(y.length!==4||+y<1900||+y>thisYear) return {err:'태어난 해를 4자리로 넣어 주세요. (예: 1965)',bad:['y']};
+    if(!m||+m<1||+m>12) return {err:'태어난 달은 1부터 12 사이로 넣어 주세요.',bad:['m']};
+    if(!d||+d<1||+d>daysIn(+y,+m)) return {err:(+m)+'월은 '+daysIn(+y,+m)+'일까지 있어요. 날짜를 확인해 주세요.',bad:['d']};
+    if(calType()==='solar'&&new Date(+y,+m-1,+d)>new Date()) return {err:'오늘보다 뒤의 날짜는 넣을 수 없어요.',bad:['y','m','d']};
+    return {y:+y,m:+m,d:+d};
+  }
+  function readDate(){var r=checkDate(); markDate(); $('dateRead').textContent=r.err?'':({solar:'양력',lunar:'음력'}[calType()])+' '+r.y+'년 '+r.m+'월 '+r.d+'일';}
+
+  // 176: 시간은 말로 쳐도 알아듣기 — '오전 3시', '3시', '03:00', '새벽 3시', '15시' 모두 받음
+  function ampm(){return document.querySelector('input[name=ampm]:checked').value;}
+  function parseHour(txt,mode){
+    var s=String(txt||'').replace(/\s+/g,'');
+    if(!s) return null;
+    var pm=/오후|저녁|밤/.test(s), am=/오전|새벽|아침/.test(s);
+    if(/낮/.test(s)&&!am) pm=true;
+    var mt=/(\d{1,2})(?::|시)?(\d{1,2})?/.exec(s); if(!mt) return null;
+    var h=+mt[1]; if(h>23) return null;
+    if(h>=13) return h;                     // 15시 → 15
+    if(pm||(!am&&mode==='pm')) return h===12?12:h+12;
+    if(am||mode==='am') return h===12?0:h;
+    return h;
+  }
+  // v31: 분 칸 (0~59). 비어 있으면 '분 모름'으로 보고 막지 않는다
+  function minuteVal(){
+    var raw=$('mm').value.replace(/[^0-9]/g,'');
+    if(raw==='') return null;
+    var n=+raw; return (n>=0&&n<=59)?n:null;
+  }
+  function markTime(){
+    var on=ampm()!=='none';
+    var hv=$('hh').value.trim();
+    markBox($('hh'), on&&hv!==''&&parseHour(hv,ampm())!==null);
+    var mv=$('mm').value.replace(/[^0-9]/g,'');
+    markBox($('mm'), on&&mv!==''&&+mv>=0&&+mv<=59);
+  }
+  function syncTime(){
+    var on=ampm()!=='none';
+    $('timeRow').hidden=!on; $('noTimeNote').hidden=on; $('timeHint').hidden=!on;
+    markTime();
+    if(!on){$('timeRead').textContent=''; return;}
+    var h=parseHour($('hh').value,ampm());
+    if(h===null){$('timeRead').textContent=''; return;}
+    var m=minuteVal();
+    $('timeRead').textContent=hourLabel(h)+(m===null?' (분 모름)':' '+pad(m)+'분');
+  }
+  document.querySelectorAll('input[name=ampm]').forEach(function(r){r.addEventListener('change',function(){syncTime(); if(ampm()!=='none') $('hh').focus();});});
+  $('hh').addEventListener('input',function(){digits(this);syncTime();});
+  $('mm').addEventListener('input',function(){digits(this);syncTime();});
+
+  // 양력·음력·윤달
+  function syncLeap(){var lunar=calType()==='lunar'; $('leap').disabled=!lunar; if(!lunar)$('leap').checked=false; $('leapWrap').classList.toggle('off',!lunar); readDate();}
+  document.querySelectorAll('input[name=cal]').forEach(function(r){r.addEventListener('change',syncLeap);});
+
+  // 동의
+  var ags=[].slice.call(document.querySelectorAll('.ag'));
+  $('agreeAll').addEventListener('change',function(e){ags.forEach(function(a){a.checked=e.target.checked;});});
+  ags.forEach(function(a){a.addEventListener('change',function(){$('agreeAll').checked=ags.every(function(x){return x.checked;});});});
+
+  // 단계 표시
+  function step(n){
+    document.querySelectorAll('#stepper li').forEach(function(li){var s=+li.dataset.s; li.classList.toggle('done',s<n); li.classList.toggle('cur',s===n); if(s===n)li.setAttribute('aria-current','step'); else li.removeAttribute('aria-current');});
+    $('step1').hidden=n!==1; $('step2').hidden=n!==2;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  var draft=null;
+  function pad(v){return String(v).padStart(2,'0');}
+  $('step1').addEventListener('submit',function(e){
+    e.preventDefault();
+    ['y','m','d','hh','mm'].forEach(function(id){$(id).classList.remove('bad');});
+    if($('resultSubmit').disabled) return;
+    var err='', dt=checkDate(), noTime=ampm()==='none';
+    var hh=noTime?null:parseHour($('hh').value,ampm());
+    var hRaw=$('hh').value.trim();
+    var mmRaw=$('mm').value.replace(/[^0-9]/g,'');
+    var mm=(mmRaw!==''&&+mmRaw>=0&&+mmRaw<=59)?+mmRaw:null;
+    var sexEl=document.querySelector('input[name=sex]:checked');
+    if(!chosen) err='궁금한 분야를 위에서 하나 골라 주세요. 대분류를 누르면 세부 고민이 펼쳐져요.';
+    else if(dt.err){err=dt.err; dt.bad.forEach(function(id){$(id).classList.add('bad');});}
+    else if(!noTime&&hRaw!==''&&hh===null){err='시는 0~23 사이 숫자로 넣어 주세요. 모르면 비워 두셔도 돼요.'; $('hh').classList.add('bad');}
+    else if(!noTime&&mmRaw!==''&&mm===null){err='분은 0~59 사이 숫자로 넣어 주세요. 모르면 비워 두셔도 돼요.'; $('mm').classList.add('bad');}
+    else if(!ags.filter(function(a){return !(bench&&a.closest('label').classList.contains('pay-only-agree'));}).every(function(a){return a.checked;})) err='필수 동의에 체크해 주세요.';
+    // v31: 시를 비워 두었으면 '모름'으로 보고 넘어간다 (막지 않는다)
+    if(!err&&!noTime&&hh===null) noTime=true;
+    $('err').textContent=err;
+    if(err){ if(!chosen){
+        var pf=$('pickedField'); pf.hidden=false; pf.className='picked bad'; pf.textContent='대분류를 눌러 세부 고민을 하나 골라 주세요.';
+        $('fields').classList.add('need'); $('pickedField').scrollIntoView({block:'start',behavior:'smooth'});
+      } else if(dt.err && dt.bad.length){ $(dt.bad[0]).focus(); }
+        else{var needed=ags.find(function(a){return !a.checked&&!(bench&&a.closest('label').classList.contains('pay-only-agree'));});if(needed)needed.focus();}
+      return; }
+    var y=dt.y,m=dt.m,d=dt.d;
+    var cal=calType()==='lunar'&&$('leap').checked?'leap':calType();
+    draft={
+      product:'saju', option:option, field:chosen.field, fieldCat:chosen.catName, fieldTopic:chosen.topic,
+      sex:sexEl?sexEl.value:'선택 안 함',
+      // v31: 분까지 넣으면 그대로 계산하고, 분을 비우면 '분 모름'으로 밝힌다
+      input:{date:y+'-'+pad(m)+'-'+pad(d), cal:cal, time:noTime?null:pad(hh)+':'+pad(mm===null?0:mm), minuteUnknown:(!noTime&&mm===null)}
+    };
+    if(bench){ showBench(draft); return; }
+    var calName={solar:'양력',lunar:'음력',leap:'음력 (윤달)'}[cal];
+    var timeTxt=noTime?'모름 (세 기둥으로 풀이)':(hourLabel(hh)+(mm===null?' (분 모름)':' '+pad(mm)+'분'));
+    $('cfList').innerHTML=[['상품','사주 풀이 · '+OPTS[option]],['궁금한 분야',draft.field],['성별',draft.sex],['생년월일',calName+' '+y+'년 '+(+m)+'월 '+(+d)+'일'],['태어난 시간',timeTxt]]
+      .map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>';}).join('');
+    // v34 우석님: "정보 넣기 → 확인 → 결과" 중간 페이지를 없애고 한 번에 결과로
+    // v35 우석님: 결과지로 넘어갈 때 맑은 '띠링' 소리 — 소리를 들려준 뒤 넘어간다
+    var btn=$('step1').querySelector('button[type=submit]');
+    var rang=false;
+    try{ rang=window.SBSound?SBSound.play('chime'):false; }catch(_){ rang=false; }
+    if(!rang){ try{ sessionStorage.setItem('sb_sound_pending','1'); }catch(_){} }
+    if(btn){ btn.disabled=true; btn.classList.add('is-opening'); btn.textContent='결과지로 넘어가는 중…'; }
+    setTimeout(function(){
+      goResult();
+      if(btn){ btn.disabled=false; btn.classList.remove('is-opening'); btn.textContent='사주 결과 바로 보기'; }
+    }, rang?620:250);
+  });
+  $('back1').addEventListener('click',function(){step(1);});
+  // "사주 보러 가기" — 어떤 경우에도 결과지(result.html)로 간다
+  function goResult(){
+    var dt=new Date();
+    var prev=null; try{prev=JSON.parse(localStorage.getItem(ORDER_KEY))||null;}catch(_){}
+    var base=(prev&&prev.status==='paid')?prev:(qPaid?paid:null);
+    var order=Object.assign({id:(base&&base.id)||('SJ-'+dt.getFullYear()+pad(dt.getMonth()+1)+pad(dt.getDate())+'-'+String(Math.floor(Math.random()*1e6)).padStart(6,'0')), status:'applied', createdAt:(base&&base.createdAt)||Date.now(), payments:[]}, draft);
+    // 결제 화면에서 이미 결제한 기록은 그대로 살린다 (금액·상품·결제시각)
+    if(base){
+      order.status='paid'; order.paidAt=base.paidAt||Date.now(); order.testPay=(base.testPay!==undefined?!!base.testPay:!!window.SB_TESTPAY);
+      order.payment=base.payment||{method:'test',label:'시험 결제 (실제 청구 없음)',amount:(PRODS[option]||{}).price};
+      order.price=(PRODS[option]||{}).price||base.price; order.priceText=(PRODS[option]||{}).priceText||base.priceText;
+      order.optionName=(PRODS[option]||{}).name; order.fromTarot=base.fromTarot||null;
+    }
+    try{localStorage.setItem(ORDER_KEY,JSON.stringify(order));}catch(_){}
+    // 결제 표시가 없을 때만 결제 화면으로 — 그때도 넣은 내용을 잃지 않게 안내한다
+    if(window.PAID_MODE&&order.status!=='paid'&&!window.SB_FREE_BYPASS){
+      var errEl=$('err');
+      errEl.textContent='결제 기록을 찾지 못했어요. 아래 결제하기로 한 번 더 결제해 주세요. (지금은 시험 결제라 돈이 나가지 않아요) ';
+      var go=document.createElement('a'); go.href='pay.html?v=35&opt='+encodeURIComponent(option); go.textContent='결제 화면으로 가기';
+      go.style.cssText='color:#7A5A43;font-weight:800;text-decoration:underline';
+      errEl.appendChild(go);
+      return;
+    }
+    // 결과지로 — 주소에 결제 표시와 생년월일을 함께 실어 보내 저장소가 비어도 결과가 나오게
+    var res='result.html?v=35&opt='+encodeURIComponent(option)+'&d='+encodeURIComponent(draft.input.date)+'&cal='+(draft.input.cal==='leap'?'lunar':draft.input.cal);
+    if(draft.input.cal==='leap') res+='&leap=1';
+    if(draft.input.time) res+='&t='+encodeURIComponent(draft.input.time);
+    if(draft.input.minuteUnknown) res+='&m=1';
+    if(draft.sex&&draft.sex!=='선택 안 함') res+='&sex='+encodeURIComponent(draft.sex);
+    if(draft.field) res+='&field='+encodeURIComponent(draft.field);
+    if(order.status==='paid'){
+      res+='&pay='+encodeURIComponent(order.id)+'&pk=1';
+      if(order.price) res+='&pr='+encodeURIComponent(order.price);
+    }
+    location.href=res;
+  }
+  $('toPay').addEventListener('click',function(){
+    var rang=false; try{ rang=window.SBSound?SBSound.play('chime'):false; }catch(_){}
+    if(rang) setTimeout(goResult,620); else goResult();
+  });
+
+  function showBench(d){
+    var r;
+    try{r=SBBench.firstReading(SajuEngine,d);}catch(_){r={ok:false,message:'풀이가 열리지 않았어요. 날짜를 확인하고 다시 시도해 주세요.'};}
+    if(!r.ok){ $('err').textContent=r.message; return; }
+    var saved=SBBench.saveDraft({draft:d,chosen:chosen,from:QS.get('from')==='tarot'?'tarot':null});
+    $('benchOffers').hidden=!saved;
+    if(saved)$('benchOffers').href='pay.html?v=35&bench=1'+(QS.get('from')==='tarot'?'&from=tarot':'');
+    $('benchFreeTitle').textContent=r.title;
+    $('benchFreeBody').textContent=r.element?'태어난 날의 기운을 오행으로 보면 ‘'+r.element+'’으로 분류돼요.':(r.boundary?'단정하지 않고 확인 가능한 범위만 참고해 주세요.':'태어난 정보를 바탕으로 한 전통 풀이예요.');
+    $('benchFreeTip').textContent=r.tip;
+    $('benchTime').textContent=d.input.time?'': '출생 시간을 몰라 시의 기둥은 추정하지 않았어요.';
+    if(!saved)$('benchTime').textContent+=' 이 브라우저에서 입력을 잠시 저장할 수 없어 감정서 주문은 진행하지 않습니다.';
+    $('step1').hidden=true;$('benchFree').hidden=false;
+    $('benchFreeTitle').focus({preventScroll:true});
+    requestAnimationFrame(function(){window.scrollTo({top:0,behavior:'instant'});});
+  }
+  $('benchEdit').addEventListener('click',function(){$('benchFree').hidden=true;step(1);$('y').focus();});
+  function restoreBench(x){
+    var d=x.draft,i=d.input,dt=i.date.split('-'),time=i.time?i.time.split(':'):null;
+    ['y','m','d'].forEach(function(k,n){$(k).value=dt[n];});
+    function radio(n,v){document.querySelectorAll('input[name='+n+']').forEach(function(a){a.checked=a.value===v;});}
+    radio('cal',i.cal==='solar'?'solar':'lunar');syncLeap();$('leap').checked=i.cal==='leap';
+    radio('sex',d.sex);radio('ampm',time?(+time[0]<12?'am':'pm'):'none');
+    $('hh').value=time?String((+time[0]%12)||12):'';$('mm').value=time&&!i.minuteUnknown?time[1]:'';
+    if(x.chosen) document.querySelectorAll('input[name=topic]').forEach(function(a){
+      if(a.getAttribute('data-key')===x.chosen.key&&a.getAttribute('data-topic')===x.chosen.topic){a.checked=true;chosen=x.chosen;openOnly(chosen.key);paintChosen();}
+    });
+    syncTime();readDate();
+  }
+  step(1);
+  if(bench){
+    $('stepper').hidden=true;
+    document.querySelector('.pay-only-agree').hidden=true;
+    if(!chosen){var def=$('fields').querySelector('input[data-key=all]');if(def){def.checked=true;def.dispatchEvent(new Event('change',{bubbles:true}));}}
+    $('benchTitle').textContent='무료 사주 한마디';
+    $('benchIntro').textContent='태어난 정보는 한 번만 입력하세요. 결제 없이 풀이 한마디부터 볼 수 있어요.';
+    $('resultSubmit').textContent='무료 풀이 먼저 보기';
+    $('benchPrivacy').textContent='입력 내용은 이 탭에서 2시간까지 다시 불러올 수 있어요. 결과 주소에는 입력을 넣지 않습니다. 감정서를 보관하려면 PDF로 저장해 주세요.';
+    if(benchSaved)restoreBench(benchSaved);
+    if(QS.get('receipted')==='1'&&!benchDone)$('err').textContent='입력 또는 시험 결제 기록을 불러오지 못했어요. 생년월일을 다시 입력해 주세요. 시험 결제는 청구되지 않습니다.';
+  else if(QS.get('expired')==='1'&&!benchSaved)$('err').textContent='입력한 기록이 2시간이 지나 지워졌거나 이 브라우저에 저장되지 않았어요. 생년월일을 다시 입력해 주세요.';
+  }
+  // v31: 처음 화면부터 빈칸·채운 칸 표시가 보이게
+  try{readDate();syncTime();}catch(_){}
+})();
+</script>
+<script src="js/quick-nav.js?v=2" defer></script>
+<script src="../js/customer-feedback.js?v=2" defer></script>
+<script src="js/ui-unified.js?v=24"></script>
+<script src="../js/chunk-text.js?v=3"></script><link rel="stylesheet" href="css/benchmark-saju.css?v=1"><script src="js/benchmark-saju.js?v=1"></script>
+</body>
+</html>

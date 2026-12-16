@@ -1,0 +1,147 @@
+(() => {
+  'use strict';
+  /* 사주 화면 벤치마킹 흐름: 월향 할매 인사 → (신청) 순서·믿음 한 줄 → (결과) 한눈에 보기·이렇게 읽은 이유 */
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* 신청 화면 */
+  const hd = document.querySelector('.page-hd');
+  if ($('stepper') && hd) {
+    const hello = document.createElement('section');
+    hello.className = 'bs-hello';
+    hello.setAttribute('aria-label', '이용 안내');
+    hello.innerHTML =
+      '<span class="bs-name">월향 할매</span>' +
+      '<p class="bs-bubble">어서 오게. 태어난 날만 알려 주면 이 할미가 사주를 세워서 차근차근 풀어 주마. 태어난 시간을 몰라도 괜찮아.</p>' +
+      '<ol class="bs-steps"><li><b>1</b><span>태어난 날 넣기</span></li><li><b>2</b><span>사주 세우기</span></li><li><b>3</b><span>풀이와 할 일 보기</span></li></ol>' +
+      '<p class="bs-trust">생년월일은 이 기기 안에서만 계산하고 밖으로 보내지 않아요. 시험판이라 실제 결제나 청구는 없어요.</p>';
+    const vb=document.createElement('button');vb.type='button';vb.className='bs-voice';vb.textContent='🔊 목소리 듣기';let au=null;vb.addEventListener('click',()=>{try{if(!au){au=new Audio('../voice/saju-hello.wav');au.addEventListener('error',()=>{vb.hidden=true;});}au.currentTime=0;au.play().catch(()=>{vb.hidden=true;});}catch(x){vb.hidden=true;}});
+    hello.querySelector('.bs-bubble').insertAdjacentElement('afterend', vb);
+    hd.insertAdjacentElement('afterend', hello);
+  }
+
+  /* 결과 화면 */
+  const rp = ['rpChar', 'rpYearNow', 'rpMoney', 'rpWork', 'rpLove', 'rpHealth'];
+  const labels = { rpChar: '타고난 바탕', rpYearNow: '올해 흐름', rpMoney: '재물', rpWork: '일', rpLove: '사람과 사랑', rpHealth: '몸과 마음' };
+  if ($('rpChar')) {
+    const glance = document.createElement('section');
+    glance.className = 'bs-glance';
+    glance.hidden = true;
+    glance.setAttribute('aria-label', '한눈에 보기');
+    const why = document.createElement('details');
+    why.className = 'bs-why';
+    why.hidden = true;
+    const anchor = $('topSummary') || ($('rpChar').closest('.fbox'));
+    if (!anchor) return;
+    if ($('topSummary')) { anchor.insertAdjacentElement('afterend', why); anchor.insertAdjacentElement('afterend', glance); }
+    else { anchor.insertAdjacentElement('beforebegin', glance); anchor.insertAdjacentElement('beforebegin', why); }
+
+    const firstSentence = id => {
+      const box = $(id);
+      if (!box) return '';
+      const p = Array.from(box.querySelectorAll('p.rp-p')).find(e => (e.textContent || '').trim().length > 8);
+      if (!p) return '';
+      const t = p.textContent.trim();
+      const m = t.match(/^[^.!?。]+(\([^)]*\))?[^.!?。]*[.!?。]/);
+      return (m ? m[0] : t.slice(0, 60)).trim();
+    };
+    const fill = () => {
+      const rows = rp.map(id => [labels[id], firstSentence(id)]).filter(r => r[1]);
+      if (rows.length < 3) { glance.hidden = true; why.hidden = true; return; }
+      glance.innerHTML = '<span class="bs-name">월향 할매</span><h3>먼저 짚어 주는 한눈에 보기</h3><ul>' +
+        rows.map(r => '<li><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</li>').join('') + '</ul>';
+      why.innerHTML = '<summary>이렇게 읽은 이유</summary>' +
+        '<p>태어난 날로 네 기둥을 세우고, 나를 나타내는 글자의 기운과 다섯 기운의 개수, 올해와 내년의 흐름이 나와 어떤 사이인지를 바탕으로 읽었어요.</p>' +
+        '<p>사주는 앞날을 못 박는 것이 아니라 결을 살피는 참고 글이에요. 건강은 아프면 병원에, 돈과 큰 결정은 전문가와 상의하세요.</p>';
+      glance.hidden = false; why.hidden = false;
+    };
+    let t = null;
+    const later = () => { clearTimeout(t); t = setTimeout(fill, 150); };
+    rp.forEach(id => { if ($(id)) new MutationObserver(later).observe($(id), { childList: true, subtree: true }); });
+    fill();
+  }
+  /* 사주 첫 화면: 월향 할매 인사 + 결과지에 들어 있는 것 미리 보기 */
+  const hero = document.querySelector('.hero');
+  const pick = $('pick');
+  if (hero && pick) {
+    const hi = document.createElement('section');
+    hi.className = 'bs-hello bs-wide';
+    hi.setAttribute('aria-label', '월향 할매 인사');
+    hi.innerHTML = '<span class="bs-name">월향 할매</span>' +
+      '<p class="bs-bubble">어서 오게. 마음에 걸리는 고민 하나만 고르게. 태어난 날로 사주를 세워서, 그 고민부터 짚어 주마.</p>';
+    const vb = document.createElement('button');
+    vb.type = 'button'; vb.className = 'bs-voice'; vb.textContent = '🔊 목소리 듣기';
+    let au = null;
+    vb.addEventListener('click', () => { try { if (!au) { au = new Audio('../voice/saju-hello.wav'); au.addEventListener('error', () => { vb.hidden = true; }); } au.currentTime = 0; au.play().catch(() => { vb.hidden = true; }); } catch (x) { vb.hidden = true; } });
+    hi.appendChild(vb);
+    hero.insertAdjacentElement('afterend', hi);
+
+    const items = [
+      ['사주 명식표', '네 기둥과 다섯 기운(오행) 분포를 한눈에'],
+      ['타고난 바탕', '성격과 재능을 글자 하나하나까지'],
+      ['올해 흐름', '올해와 내년의 세운, 좋은 때와 조심할 때'],
+      ['10년 큰 흐름', '대운이 바뀌는 시기와 지금의 자리'],
+      ['달마다의 결', '1월부터 12월까지 핵심과 조심할 점'],
+      ['고민별 풀이', '재물·일·사랑·건강·소망·사업·이동까지, 근거와 할 일 함께']
+    ];
+    const pre = document.createElement('section');
+    pre.className = 'bs-hello bs-wide bs-pre';
+    pre.setAttribute('aria-label', '결과지에 들어 있는 것');
+    pre.innerHTML = '<h2>결과지에는 이런 게 들어 있어요</h2><ul>' +
+      items.map(i => '<li><b>' + esc(i[0]) + '</b><span>' + esc(i[1]) + '</span></li>').join('') + '</ul>' +
+      '<p class="bs-trust">풀이마다 내 사주의 근거 한 줄과 오늘부터 해 볼 일 한 줄이 함께 나와요. 건강은 참고 글이고, 돈과 큰 결정은 전문가와 상의하세요.</p>';
+    pick.insertAdjacentElement('afterend', pre);
+  }
+  /* 사주 결과 다음 단계 */
+  const body = $('body');
+  if (body && $('rpChar')) {
+    const nx = document.createElement('section');
+    nx.className = 'bs-hello bs-next bs-wide';
+    nx.setAttribute('aria-label', '다음 단계');
+    nx.innerHTML = '<span class="bs-name">월향 할매</span><h3>다음에는 무엇을 볼 텐가</h3>' +
+      '<a href="apply.html?v=35&bench=1&from=saju"><b>다른 고민으로 다시 풀기</b><span>재물·일·사랑·건강 중 다른 고민 하나를 골라 보게</span></a>' +
+      '<a href="../index.html" class="bs-n2"><b>타로로도 보기</b><span>별빛타로에서 오늘의 카드 한 장 · 무료</span></a>' +
+      '<a href="index.html"><b>사주보살 처음으로</b><span>고민 6칸과 이용 안내</span></a>';
+    body.insertAdjacentElement('afterend', nx);
+  }
+  /* 운세캐스트식: 첫 화면에서 바로 생년월일 넣고 시작. 값은 주소창에 싣지 않고 이 탭의 임시 저장소로만 신청 화면에 넘긴다. */
+  const QK = 'bs-quick';
+  const hello2 = document.querySelector('.bs-hello.bs-wide:not(.bs-pre)');
+  if (hello2 && $('pick')) {
+    const q = document.createElement('form');
+    q.className = 'bs-quick';
+    q.setAttribute('aria-label', '바로 시작');
+    q.noValidate = true;
+    q.innerHTML = '<p class="bs-q-t">태어난 날부터 알려 주게</p>' +
+      '<div class="bs-q-row"><label><input id="qy" inputmode="numeric" maxlength="4" placeholder="1965" aria-label="태어난 해"><span>년</span></label>' +
+      '<label><input id="qm" inputmode="numeric" maxlength="2" placeholder="10" aria-label="태어난 달"><span>월</span></label>' +
+      '<label><input id="qd" inputmode="numeric" maxlength="2" placeholder="13" aria-label="태어난 날"><span>일</span></label></div>' +
+      '<div class="bs-q-sex" role="radiogroup" aria-label="성별"><label><input type="radio" name="qs" value="남성"><span>남</span></label><label><input type="radio" name="qs" value="여성"><span>여</span></label><label><input type="radio" name="qs" value="선택 안 함" checked><span>선택 안 함</span></label></div>' +
+      '<p class="bs-q-err" id="qerr" role="alert" hidden></p>' +
+      '<button type="submit" class="bs-q-go">내 사주 보기</button>' +
+      '<p class="bs-trust">양력 기준이에요. 음력과 태어난 시간은 다음 화면에서 고르게. 생년월일은 이 기기 밖으로 보내지 않아요.</p>';
+    hello2.appendChild(q);
+    q.addEventListener('submit', e => {
+      e.preventDefault();
+      const y = +$('qy').value, m = +$('qm').value, d = +$('qd').value, err = $('qerr');
+      const now = new Date().getFullYear();
+      if (!(y >= 1900 && y <= now) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) {
+        err.textContent = '년 4자리, 월, 일을 숫자로 넣어 주게. 예: 1965년 10월 13일'; err.hidden = false; return;
+      }
+      const sex = (q.querySelector('input[name=qs]:checked') || {}).value || '선택 안 함';
+      try { sessionStorage.setItem(QK, JSON.stringify({ y, m, d, sex })); } catch (x) {}
+      location.href = 'apply.html?v=35&bench=1&from=saju&cat=all';
+    });
+  }
+  /* 신청 화면: 첫 화면에서 넘어온 값을 칸에 채운다 */
+  if ($('stepper') && $('y') && $('m') && $('d')) {
+    let v = null;
+    try { v = JSON.parse(sessionStorage.getItem(QK) || 'null'); sessionStorage.removeItem(QK); } catch (x) {}
+    if (v) {
+      const set = (el, val) => { el.value = String(val); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+      set($('y'), v.y); set($('m'), v.m); set($('d'), v.d);
+      const r = document.querySelector('input[name=sex][value="' + v.sex + '"]');
+      if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); r.dispatchEvent(new Event('click', { bubbles: true })); }
+    }
+  }
+})();

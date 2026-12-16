@@ -1,0 +1,812 @@
+/* First-screen review only. Keep the source artwork and other views untouched. */
+#starlight-main.entry-view {
+  --edge-side:clamp(54px,15.4vw,86px);
+  --edge-cap:calc(var(--edge-side) * 1.5);
+  --safe-x:clamp(28px,9vw,55px);
+  aspect-ratio:auto!important;
+  justify-content:flex-start!important;
+  min-height:clamp(690px,197vw,846px)!important;
+  padding:calc(var(--edge-cap) + 17px) var(--safe-x) calc(var(--edge-cap) + 21px)!important;
+  background:
+    radial-gradient(ellipse at 50% 32%,#72355b3b 0%,transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='150' height='150' opacity='.23' filter='url(%23n)'/%3E%3C/svg%3E"),
+    #290e2e!important;
+  background-blend-mode:screen,soft-light,normal!important;
+}
+#starlight-main.entry-view:before {
+  content:""!important;display:block!important;position:absolute!important;
+  z-index:-1;inset:0!important;pointer-events:none;opacity:1!important;
+  background:none!important;transform:none!important;border-radius:inherit;
+  border:solid transparent;
+  border-width:var(--edge-cap) var(--edge-side);
+  border-image:url('../img/entry-card-velvet.png') 510 340 510 340 / var(--edge-cap) var(--edge-side) / 0 stretch;
+}
+#starlight-main.entry-view .tarot-entry {width:100%;max-width:440px;gap:14px;margin:27px auto 0}
+#starlight-main.entry-view .entry-paid {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#starlight-main.entry-view .tarot-entry .entry-free,
+#starlight-main.entry-view .entry-paid button {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;text-align:left;
+  gap:5px 10px;min-height:88px;padding:14px;color:#fff5ec;
+  background:#2d1736;border-color:#735035;box-shadow:none;border-radius:8px;
+}
+#starlight-main.entry-view .tarot-entry .entry-free {min-height:102px;background:#49264f;border-color:#ddaf68}
+#starlight-main.entry-view .entry-free b,#starlight-main.entry-view .entry-paid b {grid-row:1;grid-column:1;font-size:clamp(20px,5.35vw,25px);line-height:1.25;color:#fff6eb}
+#starlight-main.entry-view .entry-free .entry-badge {grid-row:1;grid-column:2;padding:4px 9px;border-radius:999px;color:#301c15;background:#f3d58d;white-space:nowrap;font-size:12px}
+#starlight-main.entry-view .entry-free .entry-note {grid-column:1/-1;grid-row:2;color:#fff3e5;font-size:14px}
+#starlight-main.entry-view .entry-paid button span {grid-row:2;grid-column:1;font-size:14px;color:#eddaef}
+#starlight-main.entry-view .entry-paid strong {grid-column:2;grid-row:1/3;justify-self:end;font-size:17px;white-space:nowrap;color:#FFD400}
+#starlight-main.entry-view .entry-foot {font-size:13px;line-height:1.6;margin:0;padding:2px 3px;word-break:keep-all}
+#starlight-main.entry-view .entry-guide {min-height:49px;font-size:16px;background:#2d1736;border-color:#735035}
+#starlight-main.entry-view .tarot-entry button:is(:hover,:focus-visible) {filter:brightness(1.16);outline-color:#ffe4a2}
+@media(max-width:365px){
+  #starlight-main.entry-view {--safe-x:26px}
+  #starlight-main.entry-view .tarot-entry .entry-free,#starlight-main.entry-view .entry-paid button{padding-inline:10px}
+  #starlight-main.entry-view .entry-free .entry-badge {padding-inline:6px;font-size:11px}
+}
+/* Use uniform image scale for the four original fleuron corners; draw only the connecting rails. */
+body:has(#starlight-main.entry-view){
+ background:radial-gradient(ellipse at top,#462842,#221225 73%)!important;
+}
+body:has(#starlight-main.entry-view) .tarot-shell{margin-top:24px;padding-bottom:24px}
+#starlight-main.entry-view:before{
+ inset:8px!important;border:1px solid #d7aa62!important;
+ border-image:none!important;border-radius:8px;
+ box-shadow:0 0 0 1px #2f1623,0 0 0 2px #a57948,inset 0 0 0 3px #321930,inset 0 0 0 4px #8f633a;
+}
+#starlight-main .entry-ornaments{display:none}
+#starlight-main.entry-view .entry-ornaments{display:block;position:absolute;inset:14px;z-index:-1;pointer-events:none}
+.entry-ornaments i{
+  position:absolute;width:clamp(65px,20vw,99px);aspect-ratio:.76;
+  background-image:url('../img/entry-card-velvet.png');
+  background-size:clamp(224px,62vw,330px) auto;background-repeat:no-repeat;
+  --shift:-8px;
+}
+.entry-ornaments i:nth-child(1){left:0;top:0;background-position:left var(--shift) top var(--shift);mask-image:linear-gradient(132deg,#000 25%,#000 51%, transparent 86%)}
+.entry-ornaments i:nth-child(2){right:0;top:0;background-position:right var(--shift) top var(--shift);mask-image:linear-gradient(228deg,#000 25%,#000 51%, transparent 86%)}
+.entry-ornaments i:nth-child(3){left:0;bottom:0;background-position:left var(--shift) bottom var(--shift);mask-image:linear-gradient(48deg,#000 25%,#000 51%,transparent 86%)}
+.entry-ornaments i:nth-child(4){right:0;bottom:0;background-position:right var(--shift) bottom var(--shift);mask-image:linear-gradient(312deg,#000 25%,#000 51%,transparent 86%)}
+#starlight-main.entry-view .entry-free :is(b,.entry-note),
+#starlight-main.entry-view .entry-paid :is(b,span){justify-self:start;text-align:left;}
+html:has(#starlight-main.entry-view) {background:#221225!important;background-image:none!important}
+body:has(#starlight-main.entry-view) .tarot-shell{
+  background:transparent!important;margin-top:23px!important;margin-bottom:24px!important;
+}
+.entry-ornaments i:nth-child(odd){
+ mask-image:linear-gradient(to right,#000 0 81%,transparent 100%),linear-gradient(var(--fade-y),#000 0 80%,transparent 100%);
+ mask-composite:intersect;
+}
+.entry-ornaments i:nth-child(even){
+ mask-image:linear-gradient(to left,#000 0 81%,transparent 100%),linear-gradient(var(--fade-y),#000 0 80%,transparent 100%);
+ mask-composite:intersect;
+}
+.entry-ornaments i:nth-child(-n+2){--fade-y:to bottom}
+.entry-ornaments i:nth-child(n+3){--fade-y:to top}
+/* Preserve the original moon band and the leaf scrolls BETWEEN the corners. */
+.entry-ornaments .edge-motif{
+ position:absolute;display:block;background-image:url('../img/entry-card-velvet.png');
+ background-repeat:no-repeat;background-size:300px auto;
+}
+.entry-ornaments .edge-top,.entry-ornaments .edge-bottom{
+ width:124px;height:26px;left:50%;transform:translateX(-50%);
+ mask-image:linear-gradient(to right,transparent,#000 9% 91%,transparent);
+}
+.entry-ornaments .edge-top{top:0;background-position:center -12px}
+.entry-ornaments .edge-bottom{bottom:0;background-position:center bottom -12px}
+.entry-ornaments .edge-left,.entry-ornaments .edge-right{
+ top:24%;width:26px;height:77px;
+ mask-image:linear-gradient(to bottom,transparent,#000 12% 87%,transparent);
+}
+.entry-ornaments .edge-left{left:0;background-position:left -13px top -111px}
+.entry-ornaments .edge-right{right:0;background-position:right -13px top -111px}
+.entry-ornaments .edge-left.lower,.entry-ornaments .edge-right.lower{top:auto;bottom:24%}
+.entry-ornaments .edge-left.lower{background-position:left -13px top -249px}
+.entry-ornaments .edge-right.lower{background-position:right -13px top -249px}
+
+/* The title divider is not ornamentation for the entry view. */
+#starlight-main.entry-view .brand-rule{visibility:hidden!important}
+
+/* Each corner and its running vine is one continuous, uniformly scaled crop. */
+.entry-ornaments i {
+  aspect-ratio:auto;
+  height:clamp(140px,38vw,198px);
+}
+.entry-ornaments i:nth-child(odd){
+  mask-image:linear-gradient(to right,#000 0 81%,transparent 100%),
+    linear-gradient(var(--fade-y),#000 0 92%,transparent 100%);
+}
+.entry-ornaments i:nth-child(even){
+  mask-image:linear-gradient(to left,#000 0 81%,transparent 100%),
+    linear-gradient(var(--fade-y),#000 0 92%,transparent 100%);
+}
+
+/* Add room below content, not between or inside the buttons. */
+#starlight-main.entry-view{
+  --vine-depth:clamp(140px,38vw,198px);
+  padding-bottom:calc(var(--vine-depth) + 37px)!important;
+}
+#starlight-main.entry-view .entry-ornaments i{height:var(--vine-depth)}
+
+#starlight-main.entry-view .entry-welcome {
+  margin:0;
+  padding:0 4px 3px;
+  color:#FFD400;
+  font-size:clamp(14px,4.15vw,17px);
+  line-height:1.4;
+  text-align:center;
+}
+#starlight-main.entry-view .entry-paid .entry-shortfall {
+  grid-column:1/-1;grid-row:3;justify-self:start;
+  color:#ebd9ef;font-weight:600;font-size:12px;line-height:1.4;
+}
+
+/* Raised gold molding on the four entry menus only. */
+#starlight-main.entry-view #tarot-entry{
+ --menu-molding:linear-gradient(172deg,#ffe4a4 0%,#e7b960 24%,#a16c36 53%,#daab59 72%,#7d471f 100%);
+}
+#starlight-main.entry-view #tarot-entry button{
+ --menu-purple:#2d1736;
+ border:2px solid transparent;
+ background:linear-gradient(var(--menu-purple),var(--menu-purple)) padding-box,var(--menu-molding) border-box;
+ box-shadow:
+  inset 0 1px 0 #fff8c75a,
+  inset 0 2px 2px #ad784848,
+  inset 0 -1px 0 #1b0914ba,
+  0 2px 0 #633818,
+  0 4px 0 #2e160e,
+  0 7px 7px -2px #0b040cba;
+}
+#starlight-main.entry-view #tarot-entry button.entry-free{--menu-purple:#49264f}
+#starlight-main.entry-view #tarot-entry button:is(:hover,:focus-visible){--menu-purple:#512859;border-color:transparent}
+#starlight-main.entry-view #tarot-entry button:active{
+ box-shadow:inset 0 1px 0 #fff8c75a,0 1px 0 #633818,0 3px 4px #0b040c9c;
+}
+
+#daily-join-dialog{
+  width:min(420px,calc(100% - 32px));
+  padding:25px 22px 23px;
+  color:#fff6ec;background:linear-gradient(155deg,#4a2450,#2b162f);
+  border:2px solid #edbb6a;border-radius:13px;
+  box-shadow:0 4px 0 #6f411d,0 18px 44px #130818c9;
+}
+#daily-join-dialog::backdrop{background:#160c1cbb}
+#daily-join-dialog h2{margin:0 0 14px;font-size:clamp(19px,6vw,25px);color:#fff3dc}
+#daily-join-dialog p{margin:0 0 13px;font-size:15px;line-height:1.65}
+#daily-join-dialog strong{color:#FFD400;font-size:19px}
+#daily-join-dialog .daily-demo-note{font-size:13px;color:#ecd9ed}
+#daily-join-dialog .daily-join-actions{display:grid;gap:9px}
+#daily-join-dialog button{
+ width:100%;min-height:45px;border-radius:7px;border:1px solid #ebbc73;
+ background:var(--tarot-yellow);color:#261729;font-size:15px;font-weight:800;cursor:pointer;
+}
+#daily-join-dialog form{margin:0}
+#daily-join-dialog form button{background:#321737;color:#fff3df}
+
+/* Only the first-page title gets the approved compass beneath it. */
+#starlight-main .entry-compass {display:none}
+#starlight-main.entry-view .brand-rule {display:none!important}
+#starlight-main:is(.entry-view,.daily-design) .entry-compass {
+  position:relative;display:grid;place-items:center;width:clamp(108px,32vw,154px);
+  margin:13px auto 0;line-height:0;isolation:isolate;
+  filter:drop-shadow(0 4px 5px #0a040cdb) drop-shadow(0 0 7px #e9a13a41);
+}
+#starlight-main:is(.entry-view,.daily-design) .entry-compass img {
+  display:block;width:100%;height:auto;
+  clip-path:polygon(49.81% 5.55%,50.19% 5.55%,50.38% 5.73%,50.77% 5.73%,50.96% 5.92%,51.15% 5.92%,51.83% 6.58%,51.83% 6.77%,52.02% 6.95%,52.02% 7.14%,52.21% 7.33%,52.21% 7.71%,52.40% 7.89%,52.40% 8.46%,52.60% 8.65%,52.60% 9.02%,52.79% 9.21%,52.79% 9.59%,52.98% 9.77%,52.98% 10.34%,53.17% 10.53%,53.17% 10.90%,53.37% 11.09%,53.37% 11.65%,54.42% 12.69%,54.81% 12.69%,55.00% 12.88%,55.96% 12.88%,56.15% 13.06%,56.92% 13.06%,57.12% 13.25%,57.69% 13.25%,57.88% 13.44%,58.46% 13.44%,58.65% 13.63%,59.04% 13.63%,59.23% 13.82%,59.62% 13.82%,59.81% 14.00%,60.19% 14.00%,60.38% 14.19%,60.77% 14.19%,60.96% 14.38%,61.35% 14.38%,61.54% 14.57%,61.92% 14.57%,62.12% 14.76%,62.50% 14.76%,62.69% 14.94%,63.27% 14.38%,63.46% 14.38%,63.65% 14.19%,63.85% 14.19%,64.04% 14.00%,65.19% 14.00%,65.38% 14.19%,65.77% 14.19%,66.44% 14.85%,66.44% 15.04%,66.63% 15.23%,66.63% 15.79%,66.83% 15.98%,66.83% 16.54%,67.88% 17.58%,68.08% 17.58%,68.46% 17.95%,68.65% 17.95%,68.85% 18.14%,69.04% 18.14%,69.42% 18.52%,69.62% 18.52%,70.00% 18.89%,70.19% 18.89%,70.38% 19.08%,70.58% 19.08%,71.15% 19.64%,71.35% 19.64%,71.73% 20.02%,71.92% 20.02%,72.88% 20.96%,73.08% 20.96%,73.65% 21.52%,73.85% 21.52%,74.42% 22.09%,74.62% 22.09%,74.81% 22.27%,75.00% 22.09%,75.19% 22.09%,75.58% 21.71%,75.77% 21.71%,75.96% 21.52%,76.15% 21.52%,76.54% 21.15%,76.73% 21.15%,76.92% 20.96%,77.12% 20.96%,77.50% 20.58%,77.69% 20.58%,78.08% 20.21%,78.46% 20.21%,78.65% 20.02%,79.81% 20.02%,80.00% 20.21%,80.19% 20.21%,80.38% 20.39%,80.58% 20.39%,80.67% 20.49%,80.67% 20.68%,81.06% 21.05%,81.06% 21.43%,81.25% 21.62%,81.25% 22.56%,81.06% 22.74%,81.06% 22.93%,80.87% 23.12%,80.87% 23.50%,80.48% 23.87%,80.48% 24.06%,80.29% 24.25%,80.29% 24.44%,80.10% 24.62%,80.10% 24.81%,79.90% 25.00%,79.90% 25.19%,79.71% 25.38%,79.71% 25.56%,79.52% 25.75%,79.52% 25.94%,79.33% 26.13%,79.33% 26.32%,79.13% 26.50%,79.13% 27.07%,79.71% 27.63%,79.71% 27.82%,80.48% 28.57%,80.48% 28.76%,80.67% 28.95%,80.67% 29.14%,81.25% 29.70%,81.25% 29.89%,81.44% 30.08%,81.44% 30.26%,82.02% 30.83%,82.02% 31.02%,82.21% 31.20%,82.21% 31.39%,82.60% 31.77%,82.60% 31.95%,82.79% 32.14%,82.79% 32.33%,82.98% 32.52%,82.98% 32.71%,83.37% 33.08%,83.37% 33.27%,83.56% 33.46%,83.56% 33.65%,84.62% 34.68%,84.81% 34.49%,85.00% 34.68%,85.77% 34.68%,85.96% 34.87%,86.15% 34.87%,86.63% 35.34%,86.63% 35.53%,86.83% 35.71%,86.83% 36.09%,87.02% 36.28%,87.02% 37.41%,86.83% 37.59%,86.83% 37.78%,86.63% 37.97%,86.63% 38.16%,86.25% 38.53%,86.25% 39.29%,86.44% 39.47%,86.44% 39.85%,86.63% 40.04%,86.63% 40.60%,86.83% 40.79%,86.83% 41.17%,87.02% 41.35%,87.02% 41.73%,87.21% 41.92%,87.21% 42.48%,87.40% 42.67%,87.40% 43.05%,87.60% 43.23%,87.60% 43.98%,87.79% 44.17%,87.79% 44.74%,87.98% 44.92%,87.98% 46.05%,88.17% 46.24%,88.17% 46.43%,89.23% 47.46%,89.62% 47.46%,89.81% 47.65%,90.19% 47.65%,90.38% 47.84%,91.15% 47.84%,91.35% 48.03%,91.92% 48.03%,92.12% 48.21%,92.50% 48.21%,92.69% 48.40%,93.27% 48.40%,93.46% 48.59%,93.65% 48.59%,93.94% 48.87%,93.94% 49.06%,94.13% 49.25%,94.13% 49.44%,94.33% 49.62%,94.33% 51.13%,94.13% 51.32%,94.13% 51.69%,93.65% 52.16%,93.27% 52.16%,93.08% 52.35%,92.69% 52.35%,92.50% 52.54%,91.92% 52.54%,91.73% 52.73%,91.54% 52.73%,90.96% 53.29%,90.58% 52.91%,90.38% 52.91%,90.19% 53.10%,89.81% 53.10%,88.75% 54.14%,88.75% 55.45%,88.56% 55.64%,88.56% 57.33%,88.37% 57.52%,88.37% 58.65%,88.17% 58.83%,88.17% 59.77%,87.98% 59.96%,87.98% 60.71%,87.79% 60.90%,87.79% 61.84%,88.56% 62.59%,88.56% 62.78%,88.75% 62.97%,88.75% 63.16%,88.94% 63.35%,88.94% 65.04%,88.75% 65.23%,88.75% 65.41%,88.08% 66.07%,87.88% 66.07%,87.69% 66.26%,87.50% 66.26%,87.12% 66.64%,86.92% 66.64%,86.73% 66.82%,86.54% 66.82%,85.48% 67.86%,85.48% 68.05%,85.29% 68.23%,85.29% 68.42%,85.10% 68.61%,85.10% 68.80%,84.90% 68.98%,84.90% 69.36%,84.71% 69.55%,84.71% 69.74%,84.33% 70.11%,84.33% 70.30%,84.13% 70.49%,84.13% 70.68%,83.94% 70.86%,83.94% 71.05%,83.75% 71.24%,83.75% 71.43%,83.37% 71.80%,83.37% 71.99%,82.98% 72.37%,82.98% 72.56%,82.79% 72.74%,82.79% 72.93%,82.40% 73.31%,82.40% 73.50%,82.21% 73.68%,82.21% 74.62%,82.40% 74.81%,82.40% 75.00%,82.79% 75.38%,82.79% 75.56%,82.98% 75.75%,82.98% 75.94%,83.37% 76.32%,83.37% 76.50%,83.75% 76.88%,83.75% 77.07%,83.94% 77.26%,83.94% 77.44%,84.13% 77.63%,84.13% 77.82%,84.33% 78.01%,84.33% 78.20%,84.52% 78.38%,84.52% 78.95%,84.71% 79.14%,84.71% 79.70%,84.52% 79.89%,84.52% 80.45%,84.33% 80.64%,84.33% 80.83%,83.85% 81.30%,83.65% 81.30%,83.46% 81.48%,83.27% 81.48%,83.08% 81.67%,82.69% 81.67%,82.50% 81.86%,81.92% 81.86%,81.73% 82.05%,81.15% 82.05%,80.96% 81.86%,80.38% 81.86%,80.19% 81.67%,80.00% 81.67%,79.81% 81.48%,79.62% 81.48%,79.42% 81.30%,79.23% 81.30%,78.85% 80.92%,78.65% 80.92%,78.46% 80.73%,78.27% 80.73%,77.88% 80.36%,77.69% 80.36%,77.50% 80.17%,76.92% 80.17%,76.73% 80.36%,76.54% 80.36%,76.15% 80.73%,75.96% 80.73%,75.19% 81.48%,75.00% 81.48%,74.23% 82.24%,74.04% 82.24%,73.65% 82.61%,73.46% 82.61%,73.27% 82.80%,73.08% 82.80%,72.50% 83.36%,72.31% 83.36%,71.92% 83.74%,71.73% 83.74%,70.67% 84.77%,71.06% 85.15%,70.67% 85.53%,70.67% 86.09%,70.48% 86.28%,70.48% 86.47%,70.67% 86.65%,69.62% 87.69%,69.23% 87.69%,69.04% 87.88%,68.65% 87.88%,68.46% 88.06%,67.88% 88.06%,67.69% 88.25%,67.12% 88.25%,66.92% 88.06%,66.54% 88.06%,66.35% 87.88%,66.15% 87.88%,65.96% 87.69%,65.77% 87.69%,65.58% 87.50%,63.46% 87.50%,63.27% 87.69%,62.69% 87.69%,62.50% 87.88%,62.31% 87.88%,62.12% 88.06%,61.35% 88.06%,61.15% 88.25%,60.58% 88.25%,60.38% 88.44%,59.81% 88.44%,59.62% 88.63%,59.04% 88.63%,58.85% 88.82%,58.65% 88.82%,57.40% 90.04%,57.40% 90.23%,57.21% 90.41%,57.21% 91.35%,56.83% 91.73%,56.83% 91.92%,57.02% 92.11%,57.02% 92.29%,56.83% 92.48%,56.83% 93.23%,56.63% 93.42%,56.63% 94.17%,56.44% 94.36%,56.44% 94.74%,56.25% 94.92%,56.25% 95.30%,55.77% 95.77%,55.58% 95.77%,55.38% 95.96%,55.19% 95.96%,55.00% 96.15%,54.62% 96.15%,54.42% 96.33%,53.85% 96.33%,53.65% 96.52%,52.88% 96.52%,52.69% 96.33%,52.31% 96.33%,52.12% 96.15%,51.92% 96.15%,51.25% 95.49%,51.25% 95.30%,51.06% 95.11%,51.06% 94.92%,50.87% 94.74%,50.87% 94.17%,50.67% 93.98%,50.67% 93.42%,50.48% 93.23%,50.48% 92.67%,50.29% 92.48%,50.29% 92.11%,50.10% 91.92%,50.10% 91.35%,49.90% 91.17%,49.90% 90.60%,48.65% 89.38%,47.88% 89.38%,47.69% 89.19%,46.54% 89.19%,46.35% 89.00%,45.19% 89.00%,45.00% 88.82%,44.23% 88.82%,44.04% 88.63%,43.27% 88.63%,43.08% 88.44%,42.50% 88.44%,42.31% 88.25%,41.92% 88.25%,41.73% 88.06%,40.58% 88.06%,40.19% 88.44%,40.00% 88.44%,39.81% 88.63%,39.42% 88.63%,39.23% 88.82%,38.65% 88.82%,38.46% 89.00%,37.12% 89.00%,36.92% 88.82%,36.73% 88.82%,36.54% 88.63%,36.35% 88.63%,36.25% 88.53%,36.25% 88.35%,35.87% 87.97%,35.87% 87.78%,35.67% 87.59%,35.67% 87.22%,35.48% 87.03%,35.48% 86.47%,34.04% 85.06%,33.85% 85.06%,33.65% 84.87%,33.46% 84.87%,33.27% 84.68%,33.08% 84.68%,32.88% 84.49%,32.69% 84.49%,32.31% 84.12%,32.12% 84.12%,31.92% 83.93%,31.73% 83.93%,31.54% 83.74%,31.35% 83.74%,30.96% 83.36%,30.77% 83.36%,30.38% 82.99%,30.19% 82.99%,29.81% 82.61%,29.62% 82.61%,29.04% 82.05%,28.85% 82.05%,28.27% 81.48%,28.08% 81.48%,27.69% 81.11%,27.50% 81.11%,27.31% 80.92%,26.54% 80.92%,26.35% 81.11%,26.15% 81.11%,25.96% 81.30%,25.77% 81.30%,25.38% 81.67%,25.19% 81.67%,24.81% 82.05%,24.62% 82.05%,24.23% 82.42%,24.04% 82.42%,23.85% 82.61%,23.65% 82.61%,23.46% 82.80%,23.27% 82.80%,23.08% 82.99%,22.88% 82.99%,22.69% 83.18%,22.31% 83.18%,22.12% 83.36%,21.35% 83.36%,21.15% 83.18%,20.77% 83.18%,20.58% 82.99%,20.38% 82.99%,19.52% 82.14%,19.52% 81.95%,19.33% 81.77%,19.33% 81.02%,19.13% 80.83%,19.33% 80.64%,19.33% 80.08%,19.52% 79.89%,19.52% 79.51%,19.71% 79.32%,19.71% 79.14%,19.90% 78.95%,19.90% 78.76%,20.10% 78.57%,20.10% 78.38%,20.29% 78.20%,20.29% 78.01%,20.48% 77.82%,20.48% 77.63%,20.87% 77.26%,20.87% 77.07%,21.06% 76.88%,21.06% 76.69%,21.25% 76.50%,21.25% 76.32%,21.44% 76.13%,21.44% 75.94%,21.63% 75.75%,21.63% 75.56%,21.44% 75.38%,21.44% 75.19%,20.87% 74.62%,20.87% 74.44%,20.10% 73.68%,20.10% 73.50%,19.52% 72.93%,19.52% 72.74%,19.13% 72.37%,19.13% 72.18%,18.56% 71.62%,18.56% 71.43%,18.17% 71.05%,18.17% 70.86%,17.79% 70.49%,17.79% 70.30%,17.60% 70.11%,17.60% 69.92%,17.21% 69.55%,17.21% 69.36%,16.83% 68.98%,16.83% 68.80%,15.77% 67.76%,15.58% 67.76%,15.38% 67.58%,14.81% 67.58%,14.62% 67.39%,14.23% 67.39%,14.04% 67.20%,13.85% 67.20%,13.17% 66.54%,13.17% 66.17%,12.98% 65.98%,12.98% 65.79%,12.79% 65.60%,12.79% 64.29%,12.98% 64.10%,12.98% 63.72%,13.37% 63.35%,13.37% 63.16%,13.56% 62.97%,13.56% 62.78%,13.75% 62.59%,13.75% 62.03%,13.56% 61.84%,13.56% 61.47%,13.37% 61.28%,13.37% 61.09%,13.17% 60.90%,13.17% 60.53%,12.98% 60.34%,12.98% 59.96%,12.79% 59.77%,12.79% 59.21%,12.60% 59.02%,12.60% 58.65%,12.40% 58.46%,12.40% 57.71%,12.21% 57.52%,12.21% 56.95%,12.02% 56.77%,12.02% 56.02%,11.83% 55.83%,11.83% 55.08%,11.63% 54.89%,11.63% 54.51%,10.38% 53.29%,9.81% 53.29%,9.62% 53.10%,9.04% 53.10%,8.85% 52.91%,8.08% 52.91%,7.88% 52.73%,7.50% 52.73%,7.31% 52.54%,6.73% 52.54%,6.54% 52.35%,6.15% 52.35%,5.96% 52.16%,5.77% 52.16%,4.90% 51.32%,4.90% 50.94%,4.71% 50.75%,4.71% 49.06%,4.90% 48.87%,4.90% 48.68%,6.15% 47.46%,6.35% 47.46%,6.54% 47.27%,6.73% 47.27%,6.92% 47.09%,7.31% 47.09%,7.50% 46.90%,8.27% 46.90%,8.46% 46.71%,9.04% 46.71%,9.23% 46.52%,10.00% 46.52%,10.19% 46.33%,10.38% 46.33%,11.44% 45.30%,11.44% 44.74%,11.63% 44.55%,11.63% 43.05%,11.83% 42.86%,11.83% 42.11%,12.02% 41.92%,12.02% 41.17%,12.21% 40.98%,12.21% 40.41%,12.40% 40.23%,12.40% 39.66%,12.60% 39.47%,12.60% 38.91%,12.79% 38.72%,12.79% 38.16%,12.98% 37.97%,12.98% 37.59%,12.40% 37.03%,12.40% 36.65%,12.21% 36.47%,12.21% 36.28%,12.02% 36.09%,12.02% 34.77%,12.21% 34.59%,12.21% 34.21%,12.40% 34.02%,12.40% 33.83%,13.65% 32.61%,14.04% 32.61%,14.23% 32.42%,14.62% 32.42%,15.87% 31.20%,15.87% 31.02%,16.06% 30.83%,16.06% 30.64%,16.25% 30.45%,16.25% 30.26%,17.21% 29.32%,17.02% 29.14%,17.21% 28.95%,17.21% 28.76%,17.98% 28.01%,17.98% 27.82%,18.56% 27.26%,18.56% 27.07%,18.94% 26.69%,18.94% 26.50%,19.33% 26.13%,19.33% 25.94%,19.52% 25.75%,19.52% 25.56%,19.71% 25.38%,19.71% 24.62%,19.33% 24.25%,19.33% 24.06%,18.94% 23.68%,18.94% 23.50%,18.75% 23.31%,18.75% 23.12%,18.37% 22.74%,18.37% 22.56%,17.98% 22.18%,17.98% 21.99%,17.60% 21.62%,17.60% 21.43%,17.40% 21.24%,17.40% 20.86%,17.21% 20.68%,17.21% 18.98%,17.40% 18.80%,17.40% 18.61%,18.17% 17.86%,18.17% 17.67%,18.46% 17.39%,18.85% 17.39%,19.04% 17.20%,19.23% 17.20%,19.42% 17.01%,20.19% 17.01%,20.38% 17.20%,20.96% 17.20%,21.15% 17.39%,21.35% 17.39%,21.54% 17.58%,21.73% 17.58%,21.92% 17.76%,22.12% 17.76%,22.69% 18.33%,22.88% 18.33%,23.08% 18.52%,23.27% 18.52%,23.46% 18.70%,23.65% 18.70%,24.04% 19.08%,24.23% 19.08%,24.42% 19.27%,24.62% 19.27%,25.00% 19.64%,25.77% 19.64%,26.35% 19.08%,26.54% 19.08%,27.12% 18.52%,27.31% 18.52%,27.69% 18.14%,27.88% 18.14%,28.27% 17.76%,28.46% 17.76%,28.65% 17.58%,28.85% 17.58%,29.23% 17.20%,29.42% 17.20%,29.81% 16.82%,30.00% 16.82%,30.19% 16.64%,30.38% 16.64%,30.58% 16.45%,30.77% 16.45%,31.15% 16.07%,31.35% 16.07%,32.40% 15.04%,32.40% 14.29%,32.60% 14.10%,32.60% 13.91%,34.04% 12.50%,34.42% 12.50%,34.62% 12.31%,35.00% 12.31%,35.19% 12.12%,35.38% 12.12%,35.58% 12.31%,36.15% 12.31%,36.35% 12.50%,36.73% 12.50%,37.69% 13.44%,38.27% 13.44%,38.46% 13.25%,39.04% 13.25%,39.23% 13.06%,39.81% 13.06%,40.00% 12.88%,40.77% 12.88%,40.96% 12.69%,41.92% 12.69%,42.12% 12.50%,43.08% 12.50%,43.27% 12.31%,44.23% 12.31%,44.42% 12.12%,45.38% 12.12%,46.44% 11.09%,46.44% 10.53%,47.02% 9.96%,46.63% 9.59%,46.63% 9.40%,47.02% 9.02%,47.02% 8.83%,46.83% 8.65%,46.83% 8.46%,47.02% 8.27%,47.02% 7.71%,47.21% 7.52%,47.21% 7.14%,47.50% 6.86%,47.69% 6.86%,48.65% 5.92%,48.85% 5.92%,49.04% 5.73%,49.62% 5.73%,49.81% 5.55%,49.81% 5.55%);
+  filter:sepia(.56) saturate(1.62) brightness(1.42) contrast(1.07);
+}
+#starlight-main.entry-view .tarot-entry {margin-top:21px}
+
+/* One normal color and one selected color for every entry menu. */
+#starlight-main.entry-view #tarot-entry button.entry-free{--menu-purple:#2d1736}
+#starlight-main.entry-view #tarot-entry button:is(:hover,:focus-visible,:active){
+ --menu-purple:#FFD400; color:#211519; filter:none;
+}
+#starlight-main.entry-view #tarot-entry button:is(:hover,:focus-visible,:active) :is(b,span,strong,small){
+ color:#211519;
+}
+#starlight-main.entry-view #tarot-entry button.entry-free:is(:hover,:focus-visible,:active) .entry-badge{
+ background:#211519;color:#FFD400;
+}
+#daily-join-dialog #daily-join-go{background:var(--tarot-yellow);border-color:var(--tarot-yellow);color:#211519}
+
+/* Step two is the matchmaking visual continuation of the approved entry.
+   Scope it to the picker: the old reading/output and 78-card data stay intact. */
+html:has(#starlight-main.daily-design:not(.result-view)),
+body:has(#starlight-main.daily-design:not(.result-view)){
+  background:#221225!important;
+}
+body:has(#starlight-main.daily-design:not(.result-view)) .tarot-shell{
+  background:transparent!important;
+  margin-top:23px!important;
+}
+#starlight-main.daily-design:not(.result-view){
+  position:relative;isolation:isolate;border:0!important;
+  border-radius:18px!important;
+  background:radial-gradient(ellipse at 50% 36%,#60346144 0%,transparent 62%),#290e2e var(--tarot-velvet) center/cover!important;
+  box-shadow:0 6px 0 #210f22,0 13px 24px #260f3063!important;
+  padding-top:clamp(82px,24vw,112px)!important;
+  padding-bottom:clamp(155px,43vw,210px)!important;
+}
+#starlight-main.daily-design:not(.result-view):before {
+  content:"";display:block!important;position:absolute;inset:8px;pointer-events:none;
+  z-index:-1;border:1px solid #d7aa62;border-radius:8px;background:none!important;
+  box-shadow:0 0 0 1px #2f1623,0 0 0 2px #a57948,inset 0 0 0 3px #321930,inset 0 0 0 4px #8f633a;
+}
+#starlight-main.daily-design:not(.result-view):after,
+#starlight-main.daily-design:not(.result-view) .tarot-frame,
+#starlight-main.daily-design:not(.result-view) .brand-rule {display:none!important}
+#starlight-main.daily-design:not(.result-view) .entry-ornaments{
+  display:block;position:absolute;inset:14px;z-index:-1;pointer-events:none;
+}
+#starlight-main.daily-design:not(.result-view) #starlight-title{
+  font-family:StarlightTitle,"Noto Serif KR","Batang",serif!important;
+  font-size:clamp(27px,8.1vw,45px)!important;
+  color:#fff0b4!important;-webkit-text-fill-color:#fff0b4!important;text-shadow:0 2px 3px #170a1a!important;
+}
+#starlight-main.daily-design:not(.result-view) #starlight-title .brand-starlight{display:none}
+#starlight-main.daily-design:not(.result-view) #intro{
+  color:#f7e8f0!important;font-size:clamp(15px,4.7vw,21px)!important;text-shadow:0 1px 3px #16061d!important;
+}
+#starlight-main.daily-design:not(.result-view) :is(#intro .brand-daily,#intro strong,#intro strong em){
+  color:#FFD400!important;
+}
+#starlight-main.daily-design:not(.result-view) #chooser .count,
+#starlight-main.daily-design:not(.result-view) #chooser .count *{color:#fff0de!important}
+#starlight-main.daily-design:not(.result-view) #chooser .count strong{color:#FFD400!important}
+#starlight-main.daily-design:not(.result-view) #chooser button.arrow{
+  background:#2d1736!important;color:#FFD400!important;border-color:#d6ad65!important;
+}
+#starlight-main.daily-design:not(.result-view) #chooser button.arrow:is(:hover,:focus-visible,:active){
+  background:#FFD400!important;color:#211519!important;
+}
+#starlight-main.daily-design:not(.result-view) .lum-jump{color:#FFD400!important}
+#starlight-main.daily-design:not(.result-view) .chooser-crest img{
+  filter:hue-rotate(54deg) drop-shadow(0 4px 3px #100314b0) drop-shadow(0 8px 8px #0d051499)!important;
+}
+#starlight-main.daily-design:not(.result-view) .entry-ornaments::before{
+  position:absolute;content:"";inset:-6px;pointer-events:none;border-radius:8px;
+  border:1px solid #d7aa62;
+  box-shadow:0 0 0 1px #2f1623,0 0 0 2px #a57948,inset 0 0 0 3px #321930,inset 0 0 0 4px #8f633a;
+}
+#starlight-main.daily-design:not(.result-view) .belt{
+  background:radial-gradient(ellipse at 50% 48%,#a364c94f,transparent 66%);
+}
+#starlight-main.daily-design:not(.result-view) .chooser-crest img{
+  filter:hue-rotate(54deg) saturate(.56) drop-shadow(0 4px 3px #100314b0) drop-shadow(0 8px 8px #0d051499)!important;
+}
+
+/* The same logo stays visible throughout the daily three-step path. */
+#starlight-main.daily-design .entry-compass {width:clamp(68px,19vw,96px);margin:9px auto 0}
+#starlight-main.daily-design .brand-rule,
+#starlight-main.daily-design #starlight-title .brand-starlight {display:none!important}
+#starlight-main.daily-design #starlight-title{
+  font-family:StarlightTitle,"Noto Serif KR","Batang",serif!important;
+  font-size:clamp(27px,8.1vw,45px)!important;
+  color:#fff0b4!important;-webkit-text-fill-color:#fff0b4!important;
+  text-shadow:0 2px 3px #170a1a!important;
+}
+/* The reading: the whole card stays centered, and the text has its own quiet background. */
+html:has(#starlight-main.daily-design.result-view),
+body:has(#starlight-main.daily-design.result-view){background:#221225!important}
+body:has(#starlight-main.daily-design.result-view) .tarot-shell{background:transparent!important;margin-top:23px!important}
+#starlight-main.daily-design.result-view{
+ position:relative;isolation:isolate;border:0!important;border-radius:18px!important;
+ background:radial-gradient(ellipse at 50% 28%,#63336146,transparent 65%),#290e2e var(--tarot-velvet) center/cover!important;
+ box-shadow:0 6px 0 #210f22,0 13px 24px #260f3063!important;
+ padding-top:clamp(82px,24vw,112px)!important;
+ padding-bottom:clamp(166px,43vw,218px)!important;
+}
+#starlight-main.daily-design.result-view::before,
+#starlight-main.daily-design.result-view::after,
+#starlight-main.daily-design.result-view .tarot-frame{display:none!important}
+#starlight-main.daily-design.result-view .entry-ornaments{display:block;position:absolute;inset:14px;z-index:-1;pointer-events:none}
+#starlight-main.daily-design.result-view .entry-ornaments::before{
+ position:absolute;content:"";inset:-6px;pointer-events:none;border-radius:8px;border:1px solid #d7aa62;
+ box-shadow:0 0 0 1px #2f1623,0 0 0 2px #a57948,inset 0 0 0 3px #321930,inset 0 0 0 4px #8f633a;
+}
+#starlight-main.daily-design.result-view .result{gap:24px!important}
+#starlight-main.daily-design.result-view #reading{
+ color:#fbf0e8!important;background:#211027!important;
+ border:1px solid #bc884c!important;border-radius:12px;
+ padding:18px clamp(12px,4.3vw,22px) 20px!important;
+}
+#starlight-main.daily-design.result-view #reading .eyebrow{
+ background:#4b2851!important;border:1px solid #be8c51;border-radius:999px;
+ color:#FFD400!important;-webkit-text-fill-color:#ffe2a3;
+ height:auto!important;min-height:36px;line-height:1.25!important;display:inline-grid!important;place-items:center;
+ padding:5px 18px!important;box-sizing:border-box!important;font-size:15px!important;
+}
+#starlight-main.daily-design.result-view #reading .eyebrow::before,
+#starlight-main.daily-design.result-view #reading .eyebrow::after,
+#starlight-main.daily-design.result-view #daily-art-status{display:none!important}
+#starlight-main.daily-design.result-view #reading h2{color:#fff3dd!important}
+#starlight-main.daily-design.result-view #reading .key{color:#FFD400!important;font-size:clamp(17px,5vw,22px)!important}
+#starlight-main.daily-design.result-view #reading #words{
+ color:#fff6ee!important;font-size:clamp(20px,5.5vw,25px)!important;
+ text-indent:0!important;text-align:left!important;word-break:keep-all!important;
+}
+#starlight-main.daily-design.result-view .daily-action{border-color:#aa774a!important;color:#f3e6f0!important}
+#starlight-main.daily-design.result-view .daily-action b{color:#FFD400!important}
+#starlight-main.daily-design.result-view #daily-guide,
+#starlight-main.daily-design.result-view #again{
+ background:#32173c!important;border:1px solid #d3a464!important;color:#FFD400!important;
+}
+#starlight-main.daily-design.result-view :is(#daily-guide,#again):is(:hover,:focus-visible){
+ background:#FFD400!important;color:#211519!important;
+}
+#starlight-main.daily-design.result-view #again{margin-top:12px!important;min-height:48px;}
+
+/* First page only: yellow-gold relief, near-white reflections at the light-facing edge. */
+#starlight-main.entry-view .entry-ornaments :is(i,.edge-motif){
+  filter:url(#entry-brilliant-gold);
+}
+#starlight-main.entry-view .entry-compass img{
+  filter:url(#entry-brilliant-gold) brightness(1.04) contrast(1.09);
+}
+#starlight-main.entry-view .entry-compass::after{
+  position:absolute;pointer-events:none;content:"";z-index:1;
+  width:22%;aspect-ratio:1;left:23%;top:21%;mix-blend-mode:screen;
+  background:radial-gradient(ellipse at center,#fffef2ea 0%,#ffedaf9b 11%,#ffe07744 29%,transparent 71%);
+}
+#starlight-main.entry-view::before{
+  border-color:#edca72!important;
+  box-shadow:0 -1px 0 #fff1c08c,0 0 0 2px #b68134,inset 0 0 0 3px #351b30,inset 0 0 0 4px #b78a41!important;
+}
+
+/* Apply the approved first-page gold to the second page without moving the fan. */
+#starlight-main.daily-design:not(.result-view) .entry-ornaments :is(i,.edge-motif){
+ filter:url(#entry-brilliant-gold);
+}
+#starlight-main.daily-design:not(.result-view) .entry-compass img{
+ filter:url(#entry-brilliant-gold) brightness(1.04) contrast(1.09);
+}
+#starlight-main.daily-design:not(.result-view) .entry-compass::after{
+ position:absolute;pointer-events:none;content:"";z-index:1;
+ width:22%;aspect-ratio:1;left:23%;top:21%;mix-blend-mode:screen;
+ background:radial-gradient(ellipse at center,#fffef2ea 0%,#ffedaf9b 11%,#ffe07744 29%,transparent 71%);
+}
+#starlight-main.daily-design:not(.result-view) .entry-ornaments::before{
+ border-color:#edca72;
+ box-shadow:0 -1px 0 #fff1c08c,0 0 0 2px #b68134,inset 0 0 0 3px #351b30,inset 0 0 0 4px #b78a41;
+}
+#starlight-main.daily-design:not(.result-view) #chooser button.card img{
+ filter:drop-shadow(1px 4px 2px #100619cf) drop-shadow(2px 7px 5px #0f0615a3);
+}
+#starlight-main.daily-design.result-view #turn .face{
+ box-shadow:0 5px 7px #0b050ebf,0 12px 16px -3px #0b050eaa!important;
+}
+#starlight-main.daily-design.result-view #reading{
+ --reading-metal:linear-gradient(165deg,#fff0bb 0%,#e9bd65 25%,#92602d 58%,#dbab52 80%,#79501f 100%);
+ border:2px solid transparent!important;
+ background:linear-gradient(#26122c,#211027) padding-box,var(--reading-metal) border-box!important;
+ box-shadow:inset 0 1px 0 #fff3ba42,0 2px 0 #805222,0 5px 0 #3e210e,0 8px 11px #120617a6!important;
+ padding:clamp(25px,7.1vw,35px) clamp(16px,5.45vw,30px) clamp(26px,8vw,40px)!important;
+ gap:clamp(17px,4.85vw,22px)!important;
+}
+#starlight-main.daily-design.result-view #reading .eyebrow{
+ display:inline-flex!important;
+ align-items:center!important;justify-content:center!important;
+ min-height:47px;min-width:min(186px,100%);
+ padding:9px 19px!important; margin:0!important;
+ border:2px solid transparent;border-radius:8px;
+ background:linear-gradient(#412445,#301934) padding-box,var(--reading-metal) border-box!important;
+ box-shadow:inset 0 1px 0 #fff7c746,0 2px 0 #805222,0 4px 0 #3d220f,0 6px 8px #0e0413a8;
+ font-size:16px!important;line-height:1.3!important;
+}
+#starlight-main.daily-design.result-view #reading .eyebrow span{
+ display:block;text-align:center;line-height:1.3;
+}
+#starlight-main.daily-design.result-view #reading .daily-action{
+ margin-top:0;padding-top:14px;line-height:1.6;
+}
+/* Gold throughout the compass relief, including previously slate-dark rings. */
+#starlight-main.entry-view .entry-compass img,
+#starlight-main.daily-design:not(.result-view) .entry-compass img{
+ filter:url(#compass-rich-gold) brightness(1.06);
+}
+#starlight-main.entry-view #tarot-entry button.entry-free .entry-badge,
+#starlight-main.daily-design:not(.result-view) .daily-free-label{
+  display:inline-grid;place-items:center;min-width:65px;height:33px;padding:3px 10px;
+  color:#FFD400!important;
+  background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.19' d='M0 0h90v90H0z'/%3E%3C/svg%3E"),
+   radial-gradient(ellipse at 35% 0%,#b12948,#870d2c 54%,#650b21 100%)!important;
+  background-blend-mode:soft-light,normal;
+  border:1px solid #e0af55;border-radius:999px;
+  box-shadow:inset 0 1px 0 #ffcf9269,0 2px 4px #1807189b;
+  font-size:clamp(16px,4.8vw,21px);font-weight:900;letter-spacing:.025em;
+  text-shadow:0 1px 1px #420a16;
+}
+#starlight-main.daily-design:not(.result-view) .daily-free-label{
+ min-width:55px;height:29px;margin-left:7px;vertical-align:middle;font-size:16px;
+}
+#starlight-main.daily-design:not(.result-view) #chooser button.card img{
+ filter:drop-shadow(1px 4px 2px #100619cf) drop-shadow(2px 7px 5px #0f0615a3)!important;
+}
+
+/* Same gold palette as the compass, applied only to warm metal pixels. */
+#starlight-main:is(.entry-view,.daily-design) .entry-ornaments :is(i,.edge-motif){
+ filter:url(#corner-rich-gold)!important;
+}
+
+/* Product selection continues into one focused review screen. */
+html:has(#lumina.paid-entry-view),body:has(#lumina.paid-entry-view) {background:#221225!important}
+#lumina.paid-entry-view{
+ width:min(calc(100% - 24px),520px);margin:21px auto;
+ padding:18px clamp(17px,5vw,32px) 25px;
+ background:radial-gradient(ellipse at top,#50305175,transparent 65%),#2b112f;
+ border:2px solid #e7b96a;border-radius:16px;
+ box-shadow:0 0 0 2px #795025,0 7px 0 #4a2816,0 13px 20px #0e0518b8;
+}
+#lumina.paid-entry-view .paid-brand{
+ position:relative;display:grid;place-items:center;padding:19px 0 0;margin-bottom:8px;
+}
+#lumina.paid-entry-view .paid-brand img{
+ display:block;width:78px;height:auto;border:0;border-radius:50%;object-fit:contain;
+ mask-image:radial-gradient(circle,#000 0 61%,transparent 68%);
+ filter:url(#compass-rich-gold) brightness(1.02);
+}
+#lumina.paid-entry-view .paid-brand #paid-back{
+ position:absolute;top:0;left:0;z-index:1;font-size:13px;
+}
+#lumina.paid-entry-view .lum-label,#lumina.paid-entry-view h2{text-align:center}
+#lumina.paid-entry-view .lum-label{color:#FFD400}
+#lumina.paid-entry-view > p:not([role=status]),#lumina.paid-entry-view .lum-grid{display:none}
+#lumina.paid-entry-view .lum-wallet{margin:18px 0 15px;background:#4c2955;border:1px solid #855845}
+#lumina.paid-entry-view :is(#lum-order,#lum-outcome){
+ padding:clamp(17px,5vw,24px);background:#24122d;
+ border:1px solid #d8a65c;border-radius:12px;
+}
+#lumina.paid-entry-view #lum-next{color:#FFD400}
+#lumina.paid-entry-view #lum-primary{
+ width:100%;display:block;font-size:17px;min-height:53px;margin:14px 0 9px;
+ background:var(--tarot-yellow);border-color:#ffe39d;
+ box-shadow:0 2px #8c5a2b,0 4px #392216;
+}
+#lumina.paid-entry-view button.lum-quiet{background:#35193c;border-color:#b48656}
+#lumina.paid-entry-view button:is(:hover,:focus-visible){
+ background:#FFD400!important;color:#211519!important;
+}
+
+#lumina.paid-entry-view .paid-brand img{mask-image:none;border-radius:0;clip-path:polygon(49.81% 5.55%,50.19% 5.55%,50.38% 5.73%,50.77% 5.73%,50.96% 5.92%,51.15% 5.92%,51.83% 6.58%,51.83% 6.77%,52.02% 6.95%,52.02% 7.14%,52.21% 7.33%,52.21% 7.71%,52.40% 7.89%,52.40% 8.46%,52.60% 8.65%,52.60% 9.02%,52.79% 9.21%,52.79% 9.59%,52.98% 9.77%,52.98% 10.34%,53.17% 10.53%,53.17% 10.90%,53.37% 11.09%,53.37% 11.65%,54.42% 12.69%,54.81% 12.69%,55.00% 12.88%,55.96% 12.88%,56.15% 13.06%,56.92% 13.06%,57.12% 13.25%,57.69% 13.25%,57.88% 13.44%,58.46% 13.44%,58.65% 13.63%,59.04% 13.63%,59.23% 13.82%,59.62% 13.82%,59.81% 14.00%,60.19% 14.00%,60.38% 14.19%,60.77% 14.19%,60.96% 14.38%,61.35% 14.38%,61.54% 14.57%,61.92% 14.57%,62.12% 14.76%,62.50% 14.76%,62.69% 14.94%,63.27% 14.38%,63.46% 14.38%,63.65% 14.19%,63.85% 14.19%,64.04% 14.00%,65.19% 14.00%,65.38% 14.19%,65.77% 14.19%,66.44% 14.85%,66.44% 15.04%,66.63% 15.23%,66.63% 15.79%,66.83% 15.98%,66.83% 16.54%,67.88% 17.58%,68.08% 17.58%,68.46% 17.95%,68.65% 17.95%,68.85% 18.14%,69.04% 18.14%,69.42% 18.52%,69.62% 18.52%,70.00% 18.89%,70.19% 18.89%,70.38% 19.08%,70.58% 19.08%,71.15% 19.64%,71.35% 19.64%,71.73% 20.02%,71.92% 20.02%,72.88% 20.96%,73.08% 20.96%,73.65% 21.52%,73.85% 21.52%,74.42% 22.09%,74.62% 22.09%,74.81% 22.27%,75.00% 22.09%,75.19% 22.09%,75.58% 21.71%,75.77% 21.71%,75.96% 21.52%,76.15% 21.52%,76.54% 21.15%,76.73% 21.15%,76.92% 20.96%,77.12% 20.96%,77.50% 20.58%,77.69% 20.58%,78.08% 20.21%,78.46% 20.21%,78.65% 20.02%,79.81% 20.02%,80.00% 20.21%,80.19% 20.21%,80.38% 20.39%,80.58% 20.39%,80.67% 20.49%,80.67% 20.68%,81.06% 21.05%,81.06% 21.43%,81.25% 21.62%,81.25% 22.56%,81.06% 22.74%,81.06% 22.93%,80.87% 23.12%,80.87% 23.50%,80.48% 23.87%,80.48% 24.06%,80.29% 24.25%,80.29% 24.44%,80.10% 24.62%,80.10% 24.81%,79.90% 25.00%,79.90% 25.19%,79.71% 25.38%,79.71% 25.56%,79.52% 25.75%,79.52% 25.94%,79.33% 26.13%,79.33% 26.32%,79.13% 26.50%,79.13% 27.07%,79.71% 27.63%,79.71% 27.82%,80.48% 28.57%,80.48% 28.76%,80.67% 28.95%,80.67% 29.14%,81.25% 29.70%,81.25% 29.89%,81.44% 30.08%,81.44% 30.26%,82.02% 30.83%,82.02% 31.02%,82.21% 31.20%,82.21% 31.39%,82.60% 31.77%,82.60% 31.95%,82.79% 32.14%,82.79% 32.33%,82.98% 32.52%,82.98% 32.71%,83.37% 33.08%,83.37% 33.27%,83.56% 33.46%,83.56% 33.65%,84.62% 34.68%,84.81% 34.49%,85.00% 34.68%,85.77% 34.68%,85.96% 34.87%,86.15% 34.87%,86.63% 35.34%,86.63% 35.53%,86.83% 35.71%,86.83% 36.09%,87.02% 36.28%,87.02% 37.41%,86.83% 37.59%,86.83% 37.78%,86.63% 37.97%,86.63% 38.16%,86.25% 38.53%,86.25% 39.29%,86.44% 39.47%,86.44% 39.85%,86.63% 40.04%,86.63% 40.60%,86.83% 40.79%,86.83% 41.17%,87.02% 41.35%,87.02% 41.73%,87.21% 41.92%,87.21% 42.48%,87.40% 42.67%,87.40% 43.05%,87.60% 43.23%,87.60% 43.98%,87.79% 44.17%,87.79% 44.74%,87.98% 44.92%,87.98% 46.05%,88.17% 46.24%,88.17% 46.43%,89.23% 47.46%,89.62% 47.46%,89.81% 47.65%,90.19% 47.65%,90.38% 47.84%,91.15% 47.84%,91.35% 48.03%,91.92% 48.03%,92.12% 48.21%,92.50% 48.21%,92.69% 48.40%,93.27% 48.40%,93.46% 48.59%,93.65% 48.59%,93.94% 48.87%,93.94% 49.06%,94.13% 49.25%,94.13% 49.44%,94.33% 49.62%,94.33% 51.13%,94.13% 51.32%,94.13% 51.69%,93.65% 52.16%,93.27% 52.16%,93.08% 52.35%,92.69% 52.35%,92.50% 52.54%,91.92% 52.54%,91.73% 52.73%,91.54% 52.73%,90.96% 53.29%,90.58% 52.91%,90.38% 52.91%,90.19% 53.10%,89.81% 53.10%,88.75% 54.14%,88.75% 55.45%,88.56% 55.64%,88.56% 57.33%,88.37% 57.52%,88.37% 58.65%,88.17% 58.83%,88.17% 59.77%,87.98% 59.96%,87.98% 60.71%,87.79% 60.90%,87.79% 61.84%,88.56% 62.59%,88.56% 62.78%,88.75% 62.97%,88.75% 63.16%,88.94% 63.35%,88.94% 65.04%,88.75% 65.23%,88.75% 65.41%,88.08% 66.07%,87.88% 66.07%,87.69% 66.26%,87.50% 66.26%,87.12% 66.64%,86.92% 66.64%,86.73% 66.82%,86.54% 66.82%,85.48% 67.86%,85.48% 68.05%,85.29% 68.23%,85.29% 68.42%,85.10% 68.61%,85.10% 68.80%,84.90% 68.98%,84.90% 69.36%,84.71% 69.55%,84.71% 69.74%,84.33% 70.11%,84.33% 70.30%,84.13% 70.49%,84.13% 70.68%,83.94% 70.86%,83.94% 71.05%,83.75% 71.24%,83.75% 71.43%,83.37% 71.80%,83.37% 71.99%,82.98% 72.37%,82.98% 72.56%,82.79% 72.74%,82.79% 72.93%,82.40% 73.31%,82.40% 73.50%,82.21% 73.68%,82.21% 74.62%,82.40% 74.81%,82.40% 75.00%,82.79% 75.38%,82.79% 75.56%,82.98% 75.75%,82.98% 75.94%,83.37% 76.32%,83.37% 76.50%,83.75% 76.88%,83.75% 77.07%,83.94% 77.26%,83.94% 77.44%,84.13% 77.63%,84.13% 77.82%,84.33% 78.01%,84.33% 78.20%,84.52% 78.38%,84.52% 78.95%,84.71% 79.14%,84.71% 79.70%,84.52% 79.89%,84.52% 80.45%,84.33% 80.64%,84.33% 80.83%,83.85% 81.30%,83.65% 81.30%,83.46% 81.48%,83.27% 81.48%,83.08% 81.67%,82.69% 81.67%,82.50% 81.86%,81.92% 81.86%,81.73% 82.05%,81.15% 82.05%,80.96% 81.86%,80.38% 81.86%,80.19% 81.67%,80.00% 81.67%,79.81% 81.48%,79.62% 81.48%,79.42% 81.30%,79.23% 81.30%,78.85% 80.92%,78.65% 80.92%,78.46% 80.73%,78.27% 80.73%,77.88% 80.36%,77.69% 80.36%,77.50% 80.17%,76.92% 80.17%,76.73% 80.36%,76.54% 80.36%,76.15% 80.73%,75.96% 80.73%,75.19% 81.48%,75.00% 81.48%,74.23% 82.24%,74.04% 82.24%,73.65% 82.61%,73.46% 82.61%,73.27% 82.80%,73.08% 82.80%,72.50% 83.36%,72.31% 83.36%,71.92% 83.74%,71.73% 83.74%,70.67% 84.77%,71.06% 85.15%,70.67% 85.53%,70.67% 86.09%,70.48% 86.28%,70.48% 86.47%,70.67% 86.65%,69.62% 87.69%,69.23% 87.69%,69.04% 87.88%,68.65% 87.88%,68.46% 88.06%,67.88% 88.06%,67.69% 88.25%,67.12% 88.25%,66.92% 88.06%,66.54% 88.06%,66.35% 87.88%,66.15% 87.88%,65.96% 87.69%,65.77% 87.69%,65.58% 87.50%,63.46% 87.50%,63.27% 87.69%,62.69% 87.69%,62.50% 87.88%,62.31% 87.88%,62.12% 88.06%,61.35% 88.06%,61.15% 88.25%,60.58% 88.25%,60.38% 88.44%,59.81% 88.44%,59.62% 88.63%,59.04% 88.63%,58.85% 88.82%,58.65% 88.82%,57.40% 90.04%,57.40% 90.23%,57.21% 90.41%,57.21% 91.35%,56.83% 91.73%,56.83% 91.92%,57.02% 92.11%,57.02% 92.29%,56.83% 92.48%,56.83% 93.23%,56.63% 93.42%,56.63% 94.17%,56.44% 94.36%,56.44% 94.74%,56.25% 94.92%,56.25% 95.30%,55.77% 95.77%,55.58% 95.77%,55.38% 95.96%,55.19% 95.96%,55.00% 96.15%,54.62% 96.15%,54.42% 96.33%,53.85% 96.33%,53.65% 96.52%,52.88% 96.52%,52.69% 96.33%,52.31% 96.33%,52.12% 96.15%,51.92% 96.15%,51.25% 95.49%,51.25% 95.30%,51.06% 95.11%,51.06% 94.92%,50.87% 94.74%,50.87% 94.17%,50.67% 93.98%,50.67% 93.42%,50.48% 93.23%,50.48% 92.67%,50.29% 92.48%,50.29% 92.11%,50.10% 91.92%,50.10% 91.35%,49.90% 91.17%,49.90% 90.60%,48.65% 89.38%,47.88% 89.38%,47.69% 89.19%,46.54% 89.19%,46.35% 89.00%,45.19% 89.00%,45.00% 88.82%,44.23% 88.82%,44.04% 88.63%,43.27% 88.63%,43.08% 88.44%,42.50% 88.44%,42.31% 88.25%,41.92% 88.25%,41.73% 88.06%,40.58% 88.06%,40.19% 88.44%,40.00% 88.44%,39.81% 88.63%,39.42% 88.63%,39.23% 88.82%,38.65% 88.82%,38.46% 89.00%,37.12% 89.00%,36.92% 88.82%,36.73% 88.82%,36.54% 88.63%,36.35% 88.63%,36.25% 88.53%,36.25% 88.35%,35.87% 87.97%,35.87% 87.78%,35.67% 87.59%,35.67% 87.22%,35.48% 87.03%,35.48% 86.47%,34.04% 85.06%,33.85% 85.06%,33.65% 84.87%,33.46% 84.87%,33.27% 84.68%,33.08% 84.68%,32.88% 84.49%,32.69% 84.49%,32.31% 84.12%,32.12% 84.12%,31.92% 83.93%,31.73% 83.93%,31.54% 83.74%,31.35% 83.74%,30.96% 83.36%,30.77% 83.36%,30.38% 82.99%,30.19% 82.99%,29.81% 82.61%,29.62% 82.61%,29.04% 82.05%,28.85% 82.05%,28.27% 81.48%,28.08% 81.48%,27.69% 81.11%,27.50% 81.11%,27.31% 80.92%,26.54% 80.92%,26.35% 81.11%,26.15% 81.11%,25.96% 81.30%,25.77% 81.30%,25.38% 81.67%,25.19% 81.67%,24.81% 82.05%,24.62% 82.05%,24.23% 82.42%,24.04% 82.42%,23.85% 82.61%,23.65% 82.61%,23.46% 82.80%,23.27% 82.80%,23.08% 82.99%,22.88% 82.99%,22.69% 83.18%,22.31% 83.18%,22.12% 83.36%,21.35% 83.36%,21.15% 83.18%,20.77% 83.18%,20.58% 82.99%,20.38% 82.99%,19.52% 82.14%,19.52% 81.95%,19.33% 81.77%,19.33% 81.02%,19.13% 80.83%,19.33% 80.64%,19.33% 80.08%,19.52% 79.89%,19.52% 79.51%,19.71% 79.32%,19.71% 79.14%,19.90% 78.95%,19.90% 78.76%,20.10% 78.57%,20.10% 78.38%,20.29% 78.20%,20.29% 78.01%,20.48% 77.82%,20.48% 77.63%,20.87% 77.26%,20.87% 77.07%,21.06% 76.88%,21.06% 76.69%,21.25% 76.50%,21.25% 76.32%,21.44% 76.13%,21.44% 75.94%,21.63% 75.75%,21.63% 75.56%,21.44% 75.38%,21.44% 75.19%,20.87% 74.62%,20.87% 74.44%,20.10% 73.68%,20.10% 73.50%,19.52% 72.93%,19.52% 72.74%,19.13% 72.37%,19.13% 72.18%,18.56% 71.62%,18.56% 71.43%,18.17% 71.05%,18.17% 70.86%,17.79% 70.49%,17.79% 70.30%,17.60% 70.11%,17.60% 69.92%,17.21% 69.55%,17.21% 69.36%,16.83% 68.98%,16.83% 68.80%,15.77% 67.76%,15.58% 67.76%,15.38% 67.58%,14.81% 67.58%,14.62% 67.39%,14.23% 67.39%,14.04% 67.20%,13.85% 67.20%,13.17% 66.54%,13.17% 66.17%,12.98% 65.98%,12.98% 65.79%,12.79% 65.60%,12.79% 64.29%,12.98% 64.10%,12.98% 63.72%,13.37% 63.35%,13.37% 63.16%,13.56% 62.97%,13.56% 62.78%,13.75% 62.59%,13.75% 62.03%,13.56% 61.84%,13.56% 61.47%,13.37% 61.28%,13.37% 61.09%,13.17% 60.90%,13.17% 60.53%,12.98% 60.34%,12.98% 59.96%,12.79% 59.77%,12.79% 59.21%,12.60% 59.02%,12.60% 58.65%,12.40% 58.46%,12.40% 57.71%,12.21% 57.52%,12.21% 56.95%,12.02% 56.77%,12.02% 56.02%,11.83% 55.83%,11.83% 55.08%,11.63% 54.89%,11.63% 54.51%,10.38% 53.29%,9.81% 53.29%,9.62% 53.10%,9.04% 53.10%,8.85% 52.91%,8.08% 52.91%,7.88% 52.73%,7.50% 52.73%,7.31% 52.54%,6.73% 52.54%,6.54% 52.35%,6.15% 52.35%,5.96% 52.16%,5.77% 52.16%,4.90% 51.32%,4.90% 50.94%,4.71% 50.75%,4.71% 49.06%,4.90% 48.87%,4.90% 48.68%,6.15% 47.46%,6.35% 47.46%,6.54% 47.27%,6.73% 47.27%,6.92% 47.09%,7.31% 47.09%,7.50% 46.90%,8.27% 46.90%,8.46% 46.71%,9.04% 46.71%,9.23% 46.52%,10.00% 46.52%,10.19% 46.33%,10.38% 46.33%,11.44% 45.30%,11.44% 44.74%,11.63% 44.55%,11.63% 43.05%,11.83% 42.86%,11.83% 42.11%,12.02% 41.92%,12.02% 41.17%,12.21% 40.98%,12.21% 40.41%,12.40% 40.23%,12.40% 39.66%,12.60% 39.47%,12.60% 38.91%,12.79% 38.72%,12.79% 38.16%,12.98% 37.97%,12.98% 37.59%,12.40% 37.03%,12.40% 36.65%,12.21% 36.47%,12.21% 36.28%,12.02% 36.09%,12.02% 34.77%,12.21% 34.59%,12.21% 34.21%,12.40% 34.02%,12.40% 33.83%,13.65% 32.61%,14.04% 32.61%,14.23% 32.42%,14.62% 32.42%,15.87% 31.20%,15.87% 31.02%,16.06% 30.83%,16.06% 30.64%,16.25% 30.45%,16.25% 30.26%,17.21% 29.32%,17.02% 29.14%,17.21% 28.95%,17.21% 28.76%,17.98% 28.01%,17.98% 27.82%,18.56% 27.26%,18.56% 27.07%,18.94% 26.69%,18.94% 26.50%,19.33% 26.13%,19.33% 25.94%,19.52% 25.75%,19.52% 25.56%,19.71% 25.38%,19.71% 24.62%,19.33% 24.25%,19.33% 24.06%,18.94% 23.68%,18.94% 23.50%,18.75% 23.31%,18.75% 23.12%,18.37% 22.74%,18.37% 22.56%,17.98% 22.18%,17.98% 21.99%,17.60% 21.62%,17.60% 21.43%,17.40% 21.24%,17.40% 20.86%,17.21% 20.68%,17.21% 18.98%,17.40% 18.80%,17.40% 18.61%,18.17% 17.86%,18.17% 17.67%,18.46% 17.39%,18.85% 17.39%,19.04% 17.20%,19.23% 17.20%,19.42% 17.01%,20.19% 17.01%,20.38% 17.20%,20.96% 17.20%,21.15% 17.39%,21.35% 17.39%,21.54% 17.58%,21.73% 17.58%,21.92% 17.76%,22.12% 17.76%,22.69% 18.33%,22.88% 18.33%,23.08% 18.52%,23.27% 18.52%,23.46% 18.70%,23.65% 18.70%,24.04% 19.08%,24.23% 19.08%,24.42% 19.27%,24.62% 19.27%,25.00% 19.64%,25.77% 19.64%,26.35% 19.08%,26.54% 19.08%,27.12% 18.52%,27.31% 18.52%,27.69% 18.14%,27.88% 18.14%,28.27% 17.76%,28.46% 17.76%,28.65% 17.58%,28.85% 17.58%,29.23% 17.20%,29.42% 17.20%,29.81% 16.82%,30.00% 16.82%,30.19% 16.64%,30.38% 16.64%,30.58% 16.45%,30.77% 16.45%,31.15% 16.07%,31.35% 16.07%,32.40% 15.04%,32.40% 14.29%,32.60% 14.10%,32.60% 13.91%,34.04% 12.50%,34.42% 12.50%,34.62% 12.31%,35.00% 12.31%,35.19% 12.12%,35.38% 12.12%,35.58% 12.31%,36.15% 12.31%,36.35% 12.50%,36.73% 12.50%,37.69% 13.44%,38.27% 13.44%,38.46% 13.25%,39.04% 13.25%,39.23% 13.06%,39.81% 13.06%,40.00% 12.88%,40.77% 12.88%,40.96% 12.69%,41.92% 12.69%,42.12% 12.50%,43.08% 12.50%,43.27% 12.31%,44.23% 12.31%,44.42% 12.12%,45.38% 12.12%,46.44% 11.09%,46.44% 10.53%,47.02% 9.96%,46.63% 9.59%,46.63% 9.40%,47.02% 9.02%,47.02% 8.83%,46.83% 8.65%,46.83% 8.46%,47.02% 8.27%,47.02% 7.71%,47.21% 7.52%,47.21% 7.14%,47.50% 6.86%,47.69% 6.86%,48.65% 5.92%,48.85% 5.92%,49.04% 5.73%,49.62% 5.73%,49.81% 5.55%,49.81% 5.55%);}
+
+#lumina #lum-cancel{
+ display:flex;align-items:center;justify-content:center;
+ margin:14px auto 0;padding:0 24px;min-width:106px;min-height:45px;
+ text-align:center;line-height:1.25;
+}
+
+#lumina.paid-entry-view .lum-wallet{
+ display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:center;align-items:center;text-align:center;
+ min-height:128px;gap:11px;
+ padding:clamp(17px,5vw,25px) 12px clamp(18px,5.5vw,28px);
+ border:1px solid #b7864b;
+ background:radial-gradient(ellipse at 50% 58%,#65406a70 0%,transparent 75%),#412149;
+}
+#lumina.paid-entry-view .lum-wallet-copy>strong{
+ display:block;color:#fff1d9;font-size:clamp(16px,4.8vw,20px);font-weight:800;
+}
+#lumina.paid-entry-view #lum-balance{
+ display:grid;justify-items:center;gap:2px;margin-top:5px;
+}
+#lumina.paid-entry-view #lum-balance-label{font-size:14px;color:#f2dfec}
+#lumina.paid-entry-view #lum-balance-value{
+ display:block;color:#FFD400;font-size:clamp(36px,11vw,53px);
+ font-weight:950;line-height:1.15;white-space:nowrap;letter-spacing:-.025em;
+ text-shadow:0 2px 2px #211023;
+}
+
+/* One yellow accent on the payment screen; gold edges get depth from shadow. */
+#lumina.paid-entry-view{
+ --starlight-action-yellow:var(--tarot-yellow);
+ --raised-gold:inset 0 1px 0 #fff3b572,inset 0 -1px 0 #6b3f13,0 2px 0 #93601d,0 4px 0 #4e2b0f,0 8px 11px -3px #16071bbd;
+}
+#lumina.paid-entry-view :is(.lum-wallet,#lum-order){
+ border:2px solid var(--starlight-action-yellow);
+ box-shadow:var(--raised-gold);
+}
+#lumina.paid-entry-view :is(#lum-balance-value,#lum-next,#lum-fiat,#lum-status,.lum-label,.lum-tag){
+ color:var(--starlight-action-yellow);
+}
+#lumina.paid-entry-view #lum-balance-label{
+ font-size:clamp(19px,5.4vw,23px);font-weight:800;color:#fff1dc;line-height:1.4;
+}
+#lumina.paid-entry-view :is(#lum-primary,#lum-join){
+ background:var(--starlight-action-yellow)!important;color:#211519;
+ border:2px solid var(--starlight-action-yellow);box-shadow:var(--raised-gold);
+}
+#lumina.paid-entry-view #lum-cancel{
+ display:grid;place-items:center;min-width:120px;min-height:55px;
+ margin:18px auto 0;padding:8px 21px;
+ border:1px solid var(--starlight-action-yellow);color:var(--starlight-action-yellow);
+ line-height:1.35;text-align:center;
+}
+#lumina.paid-entry-view #lum-cancel span{display:block;transform:translateY(1px)}
+#lumina.paid-entry-view button:is(:hover,:focus-visible){
+ background:var(--starlight-action-yellow)!important;color:#211519!important;
+}
+
+/* Wallet heading matches the amount. Keep the balance label in white. */
+#lumina.paid-entry-view .lum-wallet-copy>strong{color:var(--starlight-action-yellow)}
+
+/* Step five: the reading, with the approved violet palette and warm relief edges. */
+#lumina.paid-entry-view:has(#lum-outcome:not([hidden])) .lum-wallet{display:none}
+#lumina.paid-entry-view:has(#lum-outcome:not([hidden]))> #lum-status{
+ position:absolute; width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+#lumina.paid-entry-view #lum-outcome{
+ padding:20px clamp(12px,4vw,20px) 22px;box-shadow:var(--raised-gold);
+}
+#lumina.paid-entry-view #lum-out-title{
+ margin:0 0 8px;text-align:center;color:#fff1d6;font-size:clamp(23px,7vw,32px);
+}
+#lumina.paid-entry-view #lum-outcome :is(.lum-result-tag,.lum-result-ledger){
+ text-align:center;color:var(--starlight-action-yellow);
+}
+#lumina.paid-entry-view #lum-outcome .lum-result-tag{font-weight:800;font-size:14px}
+#lumina.paid-entry-view #lum-outcome .lum-result-ledger{
+ font-size:14px;line-height:1.55;padding:9px 5px;margin:0 auto 20px;
+ border-radius:10px;background:#351a42;
+}
+#lumina.paid-entry-view #lum-spread article{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr);
+ justify-items:center;gap:16px;padding:20px clamp(12px,4vw,21px);
+ background:#2e1836;border:1px solid #b78a51;border-radius:10px;
+ box-shadow:0 3px 0 #61421e,0 7px 12px #14081cb0;margin-bottom:19px;
+}
+#lumina.paid-entry-view #lum-spread img{
+ display:block;width:min(100%,165px);height:auto;aspect-ratio:2/3;object-fit:contain;
+ border-radius:8px;box-shadow:0 9px 15px #0e0612bd;
+}
+#lumina.paid-entry-view #lum-spread article>div{width:100%;min-width:0}
+#lumina.paid-entry-view #lum-spread article :is(b,strong,.lum-result-keys){display:block;text-align:center}
+#lumina.paid-entry-view #lum-spread article b{margin:0 0 9px;color:var(--starlight-action-yellow);font-size:16px}
+#lumina.paid-entry-view #lum-spread article strong{font-size:21px;color:#fff1e4}
+#lumina.paid-entry-view #lum-spread article .lum-result-keys{font-size:14px;color:#FFD400;line-height:1.5;margin:4px 0 8px}
+#lumina.paid-entry-view #lum-spread article p{font-size:16px;line-height:1.66;word-break:keep-all;overflow-wrap:anywhere;margin:0 0 13px}
+#lumina.paid-entry-view #lum-spread .guide-inline{
+ display:block;min-height:42px;margin:0 auto;text-align:center;background:#3c2250;color:#ffebbc;border-color:#b38652;
+}
+#lumina.paid-entry-view #lum-spread .guide-inline:is(:hover,:focus-visible){background:var(--starlight-action-yellow);color:#211519}
+#lumina.paid-entry-view #lum-outcome>.lum-saju{
+ display:block;text-align:center;background:var(--starlight-action-yellow);color:#211519;border-color:var(--starlight-action-yellow);
+}
+@media(min-width:640px){
+ #lumina.paid-entry-view #lum-spread article{grid-template-columns:105px minmax(0,1fr);justify-items:stretch;align-items:start}
+ #lumina.paid-entry-view #lum-spread img{width:105px}
+}
+
+/* One card per result view, with full-size reading text. */
+#lumina.paid-entry-view #lum-spread article{
+ grid-template-columns:minmax(0,1fr);justify-items:center;
+}
+#lumina.paid-entry-view #lum-spread img{width:min(100%,192px)}
+#lumina.paid-entry-view #lum-spread article b{font-size:19px}
+#lumina.paid-entry-view #lum-spread article strong{font-size:clamp(24px,6.8vw,30px)}
+#lumina.paid-entry-view #lum-spread article .lum-result-keys{font-size:17px}
+#lumina.paid-entry-view #lum-spread article p{font-size:clamp(19px,5.25vw,24px)}
+#lumina .lum-card-pager{
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:6px 0 21px;
+}
+#lumina .lum-card-pager button{min-width:0;padding:8px 5px;text-align:center}
+#lumina .lum-card-pager button:disabled{opacity:.65}
+#lumina .lum-card-pager span{color:#FFD400;font-weight:800;white-space:nowrap}
+
+/* 레드팀 2차 5: 왼쪽 정렬 + 자연 한글 줄바꿈 (단어 사이 벌어짐 없앰, 들여쓰기 없음) */
+#lumina #lum-spread article p,
+#starlight-main.daily-design.result-view #reading #words,
+#starlight-main.daily-design.result-view #reading #daily-action,
+#card-guide :is(#guide-meaning,#guide-context,#guide-action){
+ text-indent:0!important;
+ text-align:left!important;text-align-last:left!important;
+ word-break:keep-all!important;line-break:strict!important;overflow-wrap:break-word;
+ letter-spacing:-.015em!important;
+}
+#starlight-main.daily-design.result-view #reading #daily-action{display:block}
+
+
+#lumina.paid-entry-view .lum-special-intro{
+ text-align:center;margin:12px 0 16px;padding:14px 11px 12px;
+ border:1px solid #a37546;background:#301936;border-radius:10px;
+}
+#lumina.paid-entry-view .lum-special-intro p{color:#fff1dd;font-size:16px;font-weight:700}
+#lumina.paid-entry-view .lum-special-intro ol{
+ display:flex;justify-content:center;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;
+}
+#lumina.paid-entry-view .lum-special-intro li{
+ color:var(--starlight-action-yellow);border:1px solid #885b43;border-radius:999px;padding:3px 9px;font-size:13px;
+}
+#lumina.paid-entry-view:has(#lum-outcome:not([hidden])) .lum-special-intro{display:none}
+#credit-checkout{
+ box-sizing:border-box;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);
+ color:#fff0e4;background:#321a3b;border:2px solid #FFD400;
+ border-radius:14px;padding:22px clamp(16px,5vw,26px);text-align:left;
+ box-shadow:0 4px 0 #754716,0 15px 42px #150913b0;
+}
+#credit-checkout::backdrop{background:#16091dbe}
+#credit-checkout h2{font-size:23px;margin:0 0 12px;line-height:1.4}
+#credit-checkout h2 small{color:#FFD400;font-size:13px;margin-left:4px}
+#credit-checkout dl{margin:0 0 14px;padding:12px;background:#23112c;border:1px solid #b18446;border-radius:9px}
+#credit-checkout dl div{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:7px 0}
+#credit-checkout dt{font-size:15px}
+#credit-checkout dd{margin:0;color:#FFD400;font-weight:800;white-space:nowrap}
+#credit-checkout p{font-size:15px;line-height:1.55;margin:0 0 15px}
+#credit-checkout .credit-checkout-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#credit-checkout button{
+ min-height:45px;padding:7px 10px;border-radius:8px;border:1px solid #FFD400;background:#321a3b;
+ color:#ffedc4;font-weight:800;font-size:15px;
+}
+#credit-checkout #checkout-approve{grid-column:1/-1;background:#FFD400;color:#211519}
+#credit-checkout button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+#credit-success{--gold:#FFD400;box-sizing:border-box;width:min(100% - 30px,440px);max-height:calc(100dvh - 30px);overflow:auto;color:#fff2df;background:radial-gradient(ellipse at 50% 0,#4b2959,#26132c 72%);border:2px solid var(--gold);border-radius:13px;box-shadow:inset 0 0 0 3px #80592a,0 5px 0 #754716,0 20px 48px #14071ecf;text-align:center;padding:25px clamp(16px,5vw,28px) 19px}
+#credit-success::backdrop{background:#16091dbe}
+#credit-success .credit-success-kicker{font-size:15px;font-weight:800;color:var(--gold)}
+#credit-success h2{font-size:clamp(24px,7vw,31px);line-height:1.25;margin:9px 0 11px}
+#credit-success h2:focus{outline:none}
+#credit-success p{font-size:17px;line-height:1.48;margin:13px 0}
+#credit-success .credit-success-balance{background:#27152f;border:1px solid var(--gold);border-radius:10px;box-shadow:0 3px #815526,inset 0 1px #ffe99586;margin:20px 0 16px;padding:13px 10px 15px;display:grid;gap:2px}
+#credit-success .credit-success-balance span{font-size:18px;font-weight:750}
+#credit-success .credit-success-balance strong{font-size:clamp(36px,11vw,51px);line-height:1.18;color:var(--gold);font-weight:900}
+#credit-success .credit-success-note{font-size:15px;color:#efcce9;margin-bottom:19px}
+#credit-success button{display:block;width:100%;min-height:48px;border-radius:8px;border:1px solid var(--gold);padding:9px 10px;font-size:17px;font-weight:850}
+#credit-success-read{color:#23151f;background:var(--gold)}
+#credit-success-later{margin-top:10px;color:#fff2df;background:#301934}
+#credit-success-later:hover,#credit-success-later:focus-visible{background:var(--gold);color:#23151f}
+#credit-success button:focus-visible{outline:2px solid white;outline-offset:2px}
+
+@font-face{font-family:CreditGothic;src:url("../fonts/tarot-credit-kr.woff") format("woff");font-weight:700;font-display:swap}
+#credit-success{width:min(100% - 26px,470px);padding:clamp(23px,6vw,32px) clamp(16px,5vw,29px) 25px;max-height:calc(100dvh - 24px);font-family:CreditGothic,"Noto Sans KR","Malgun Gothic",sans-serif;font-weight:700;overscroll-behavior:contain}
+#credit-success h2{margin:10px 0 18px}
+#credit-success .credit-success-art{
+ position:relative;isolation:isolate;display:grid;place-items:center;padding:10px 12px;
+ background:radial-gradient(ellipse at 52% 56%,#c1a5d376 0%,#8f72bc55 39%,#3e1d4900 72%);
+}
+#credit-success .credit-success-art img{
+ width:clamp(112px,36vw,152px);height:auto;aspect-ratio:2/3;display:block;
+ border:1px solid #ffd97a;border-radius:8px;box-shadow:0 3px 1px #6c4f31,0 12px 21px #110a22bf;
+}
+#credit-success .credit-success-scrollwork{height:27px;background:url("../img/plate/mid_t.png") center / 80px auto no-repeat;margin:11px auto 8px}
+#credit-success .credit-success-scrollwork.lower{background-image:url("../img/plate/mid_b.png");margin:10px auto 9px}
+#credit-success .credit-success-balance{margin:0;padding:13px 10px 15px;gap:4px;background:linear-gradient(150deg,#503357,#2a1734)}
+#credit-success .credit-success-balance strong{font-family:inherit;font-weight:700;font-size:clamp(34px,10vw,47px);line-height:1.22}
+#credit-success #credit-success-receipt{font-size:14px;color:#efdbef}
+#credit-success #credit-success-after{margin:0 0 19px;font-size:16px}
+#credit-success button{
+ font-family:CreditGothic,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:clamp(16px,4.8vw,19px);font-weight:700;
+ font-synthesis:none;line-height:1.45;letter-spacing:0;font-variant-numeric:normal;
+ min-height:52px;padding:12px 7px;white-space:nowrap;text-align:center;
+}
+#credit-success #credit-success-later{margin-top:12px}
+#credit-success .credit-success-scrollwork{filter:url(#credit-gold-cutout)}
+
+/* 오늘의 타로: 무료 풀이와 리딩의 주제/가격 화면을 분리합니다. */
+body{isolation:isolate}
+.starlight-sky{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 42% 15%,#42254c,#1d1028 78%)}
+.starlight-sky i{
+ position:absolute;top:var(--y);left:var(--x);width:var(--n);height:var(--n);border-radius:50%;
+ background:#fff3c7;box-shadow:0 0 6px 1px #e0b7f1;opacity:.4;
+ animation:star-drift-review var(--duration) linear var(--phase) infinite,star-glow-review var(--twinkle) ease-in-out var(--phase) infinite alternate;
+}
+.starlight-sky i:nth-child(7n){background:#eed0ff}
+@keyframes star-drift-review{
+ 0%{translate:-15px 19px;scale:.8}100%{translate:65px -84px;scale:1}
+}
+@keyframes star-glow-review{0%{opacity:.13}42%{opacity:.45}100%{opacity:.89}}
+@media(prefers-reduced-motion:reduce){.starlight-sky i{animation:none;opacity:.47}}
+#starlight-route{display:flex;justify-content:center;gap:8px;margin:15px 0 23px;padding-inline:8px}
+#starlight-route button,#reading-topics button{font:inherit}
+#starlight-route button,#topic-daily,#topic-change{
+ color:#ffe8bb;background:#382143;border:1px solid #c6a16b;border-radius:999px;min-height:44px;
+ padding:8px 15px;font-size:15px;font-weight:800;
+}
+#starlight-route button:hover,#starlight-route button:focus-visible,#reading-topics button:hover,#reading-topics button:focus-visible,
+#entry-topics:hover{color:#211519;background-color:#FFD400}
+#reading-topics{
+ max-width:930px;width:min(calc(100% - 24px),930px);margin:20px auto 35px;padding:clamp(16px,3vw,30px);
+ background:#27162dE8;color:#fff3e3;border:1px solid #d5af69;border-radius:14px;
+ box-shadow:0 4px #7c522c,0 14px 32px #100719a0;text-align:center;
+}
+#reading-topics .topic-kicker{display:block;margin-top:21px;color:#FFD400;font-size:16px;font-weight:800}
+#reading-topics h2{font-size:clamp(31px,7vw,46px);margin:8px 0}
+#reading-topics>p{font-size:18px;margin:0 0 21px}
+#topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.5vw,20px)}
+#topic-grid button{display:grid;grid-template-rows:auto auto 1fr;align-items:start;gap:4px;overflow:hidden;text-align:left;color:#fff4df;background:#43274f;border:1px solid #b38b5f;border-radius:11px;padding:0 0 12px;box-shadow:0 4px #211124}
+#topic-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 39%;display:block}
+#topic-grid b,#topic-grid span{margin-inline:10px}
+#topic-grid b{font-size:clamp(17px,4.4vw,23px);margin-top:5px}
+#topic-grid span{font-size:clamp(13px,3.5vw,17px);opacity:.92}
+#topic-choice h3{font-size:29px;color:#FFD400}
+#topic-choice p{font-size:18px;line-height:1.6;max-width:540px;margin:0 auto 25px}
+.topic-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 23px}
+.topic-options button{display:grid;gap:8px;background:#3f2347;color:#fff2da;border:1px solid #d5af69;border-radius:10px;padding:16px 8px;min-height:80px}
+.topic-options b{font-size:18px}.topic-options span{font-size:16px}
+#starlight-main.daily-design.result-view{
+ padding-top:clamp(65px,19vw,109px)!important;
+ background:radial-gradient(ellipse at 50% 22%,#663a6670,transparent 57%),linear-gradient(#2c1231ef,#260f2deb)!important;
+}
+#starlight-main.daily-design.result-view #reading{background:#211027ed!important}
+#starlight-main.daily-design.result-view #reading .daily-story {display:flex;flex-direction:column;align-self:stretch;text-align:left;margin:8px 0}
+#starlight-main.daily-design.result-view #reading .daily-story section{
+ width:100%;padding:clamp(13px,4vw,22px);background:#38223c;border:1px solid #846048;border-radius:10px;
+}
+#starlight-main.daily-design.result-view #reading .daily-story h3{
+ color:#FFD400;font:800 clamp(18px,4.8vw,23px)/1.35 "Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",sans-serif;margin:0 0 10px;
+}
+#starlight-main.daily-design.result-view #reading .daily-story p,#starlight-main.daily-design.result-view #reading .daily-story #words{
+ font:400 clamp(17px,4.5vw,21px)/1.72 "Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",sans-serif!important;
+ color:#fff4ea!important;margin:0!important;letter-spacing:-.014em!important;
+ text-indent:0!important;text-align:left!important;text-align-last:left!important;word-break:keep-all!important;overflow-wrap:break-word!important;
+ word-break:normal!important;overflow-wrap:anywhere;
+}
+#starlight-main.daily-design.result-view #reading .daily-story #daily-detail{margin-top:.8em!important}
+.daily-divider{height:24px;margin:11px 0;background:url("../img/plate/mid_t.png") center / 72px auto no-repeat;filter:url(#credit-gold-cutout)}
+.daily-divider.lower{background-image:url("../img/plate/mid_b.png")}
+#lum-spread section{margin:14px 0 17px}
+#lum-spread section h4{color:#FFD400;font-size:18px;line-height:1.4;margin:0 0 7px}
+@media(max-width:700px){#topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:860px){
+ body:has(#starlight-main.daily-design.result-view) .tarot-shell{max-width:960px;width:min(100% - 28px,960px)!important;margin-inline:auto}
+ #starlight-main.daily-design.result-view{max-width:900px!important;width:100%!important}
+ #starlight-main.daily-design.result-view .result{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);align-items:start!important;gap:25px!important;
+ }
+ #starlight-main.daily-design.result-view .turn{max-width:290px!important;width:100%!important;position:sticky;top:16px}
+ #starlight-main.daily-design.result-view :is(#result-crest,#again){grid-column:1/-1}
+}
+#starlight-main.daily-design.result-view #toSaju{display:none!important}
+#starlight-main,#reading-topics,#lumina{position:relative;isolation:isolate}
+.starlight-sky.starlight-local{position:absolute;z-index:-1;background:none;border-radius:inherit}
+#starlight-main .starlight-local{inset:18px}
+#starlight-main .starlight-local i,#reading-topics .starlight-local i,#lumina .starlight-local i{box-shadow:0 0 5px 1px #ebc5ffc0}
+#starlight-route [aria-current=true]{background:#4b2a51;border-color:#eed18c;color:#ffeecb}
+
+/* 정우석 님 03:27:04: PC와 모바일 모두 카드 위, 풀이는 아래 한 줄. */
+#starlight-main.daily-design.result-view .result{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ gap:clamp(28px,6vw,54px)!important;
+}
+#starlight-main.daily-design.result-view .turn{
+ position:static!important;width:clamp(190px,62vw,286px)!important;
+ margin-inline:auto!important;
+}
+#starlight-main.daily-design.result-view #reading{
+ width:100%!important;max-width:775px!important;
+ padding:clamp(15px,4vw,37px)!important;
+}
+#starlight-main.daily-design.result-view #reading .daily-story{
+ margin-block:clamp(14px,3vw,23px);
+}
+#starlight-main.daily-design.result-view #reading .daily-story section{
+ padding:clamp(14px,3.25vw,27px);
+}
+#starlight-main.daily-design.result-view #reading .daily-story p,
+#starlight-main.daily-design.result-view #reading .daily-story #words{
+ word-break:keep-all!important;overflow-wrap:anywhere;
+}
+#starlight-main.daily-design.result-view #reading .daily-story #daily-detail{
+ margin-top:1em!important;
+}
+.daily-divider{margin-block:clamp(12px,3vw,22px)}
+
+/* 리딩: 큰 제목과 짧은 설명을 색으로도 구분. */
+#reading-topics :is(h2,#topic-grid b,.topic-options b){color:#FFD400}
+#reading-topics > p,#reading-topics :is(#topic-grid span,.topic-options span){color:#ead6f2}
+#reading-topics .topic-kicker{color:#ead6f2}
+#reading-topics :is(#topic-grid,.topic-options) button:is(:hover,:focus-visible) :is(b,span){color:#211519;opacity:1}
+
+/* 03:33 마감 기준: 무료 풀이의 큰 카드명, 둥근 입체 금테. */
+#starlight-main.daily-design.result-view #reading{
+ border:4px solid #f4c45d!important;border-radius:clamp(22px,5vw,31px)!important;
+ background:radial-gradient(ellipse at 50% 0,#503057aa 0%,transparent 66%),linear-gradient(163deg,#39223e,#2a192e 75%)!important;
+ box-shadow:0 2px 0 #fff1bc inset,0 5px 0 #926328,0 7px 0 #4e2c20,0 17px 25px #0d061bbd,inset 0 0 0 1px #8c571f,inset 0 0 0 3px #ecca7c!important;
+ outline:none!important;
+}
+#starlight-main.daily-design.result-view #reading #name{
+ font-size:clamp(30px,8.5vw,45px)!important;font-weight:850!important;
+ margin:6px 0 2px!important;line-height:1.2!important;color:#fff1be!important;
+}
+#starlight-main.daily-design.result-view #reading .daily-story section{
+ background:linear-gradient(153deg,#513450,#392339);
+}
+

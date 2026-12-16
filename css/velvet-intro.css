@@ -1,0 +1,45 @@
+/* B9: the approved tarot-card back is the entry frame. The card picker stays as before. */
+@font-face{font-family:StarlightTitle;src:url(../saju/fonts/noto-serif-kr-900.woff2) format("woff2");font-weight:900;font-display:swap}
+#starlight-main.entry-view{
+ --intro-pad:clamp(24px,8.4vw,68px);
+ isolation:isolate;position:relative;aspect-ratio:2/3;
+ min-height:0!important;
+ justify-content:center;
+ border:0!important;border-radius:clamp(10px,4vw,22px)!important;
+ padding:clamp(33px,13vw,81px) var(--intro-pad)!important;
+ background:#2a102e url(../img/entry-card-velvet.png) center / contain no-repeat!important;
+ box-shadow:0 6px 0 #210f22,0 13px 24px #260f3063!important;
+}
+#starlight-main.entry-view:before,#starlight-main.entry-view:after{display:none!important}
+#starlight-main.entry-view .tarot-frame{display:none!important}
+#starlight-main.entry-view header{max-width:100%;margin:0;width:100%}
+#starlight-main.entry-view #starlight-title{
+ margin:0!important;gap:0;
+ font-family:StarlightTitle,"Noto Serif KR","Batang",serif!important;font-size:clamp(30px,8.9vw,53px)!important;
+ color:#fff0b4!important;-webkit-text-fill-color:#fff0b4!important;
+ text-shadow:0 2px 3px #170a1a,0 0 14px #dba95133!important;
+}
+#starlight-main.entry-view #starlight-title .brand-starlight{display:none}
+#starlight-main .brand-rule{position:relative;display:block;height:15px;width:128px;margin:8px auto 9px;}
+#starlight-main .brand-rule:before,#starlight-main .brand-rule:after{display:none}
+#starlight-main .brand-rule img{position:absolute;left:50%;top:50%;width:12px;height:auto;transform:translate(-50%,-50%) rotate(90deg);filter:url(#entry-ornament)}
+#starlight-main.entry-view .brand-rule{height:15px;margin:9px auto 9px}
+#starlight-main.entry-view .tarot-entry{width:100%;max-width:400px;gap:8px;margin:4px auto 0}
+#starlight-main.entry-view .tarot-entry button{
+ background:#32163ce8;color:#fff6ea;border:1px solid #c99545;
+ box-shadow:0 3px 8px #14081578;border-radius:8px;
+}
+#starlight-main.entry-view .tarot-entry button:is(:hover,:focus-visible){border-color:#ffdf89;background:#4a2855;outline-color:#ffe4a2}
+#starlight-main.entry-view .tarot-entry .entry-free{background:var(--tarot-yellow);color:#291529;border-color:#f9da88;min-height:91px;padding:8px}
+#starlight-main.entry-view .entry-free .entry-badge{color:#633b18}
+#starlight-main.entry-view .entry-note{font-size:13px}
+#starlight-main.entry-view .entry-paid button{min-height:78px;padding:8px 6px;gap:2px}
+#starlight-main.entry-view .entry-paid strong{color:#FFD400}
+#starlight-main.entry-view .entry-guide{min-height:40px;padding:5px;font-size:15px;color:#fff1ca}
+#starlight-main.entry-view .entry-foot{color:#f7e6cd;line-height:1.3;font-size:12px;min-height:16px}
+@media(max-width:360px){
+ #starlight-main.entry-view{padding:33px 28px!important}
+ #starlight-main.entry-view .tarot-entry{gap:6px}
+ #starlight-main.entry-view .entry-free{min-height:81px}
+ #starlight-main.entry-view .entry-paid button{min-height:70px}
+}

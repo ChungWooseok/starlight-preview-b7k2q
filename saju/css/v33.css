@@ -1,0 +1,129 @@
+/* ============================================================
+   사주보살 v33 (2026-12-12 우석님 지시)
+   - 금색 한국 전통 문양(ㄱ·ㄷ 회문 모서리 + 금색 이중선 + 문양 띠)
+   - 편지지 한 장 한 장(장별 카드) · 분야별 사각 박스
+   - 맨 위 흑백 워터마크 할머니 · 끝 장면 독립 버튼
+   기존 v31~v32 규칙(30px 좌우 여백·자간 -0.028em·강조·분 입력·노랑 선택)은 건드리지 않습니다.
+   ============================================================ */
+:root{
+  --kf-gold:#C59B27; --kf-gold2:#D4AF37; --kf-gold3:#E6C465; --kf-gold4:#B8892E;
+  --kf-line:#DCC08A; --kf-hanji:#FFFDF6; --kf-hanji2:#FBF3DE;
+  --kf-c1:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2044%2044%27%3E%3Cg%20transform%3D%27rotate%280%2022%2022%29%27%3E%3Cpath%20d%3D%27M1.6%2042.4V1.6h40.8%27%20fill%3D%27none%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%272.1%27%2F%3E%3Cpath%20d%3D%27M7.2%2036.8V7.2h29.6%27%20fill%3D%27none%27%20stroke%3D%27%23DDBE72%27%20stroke-width%3D%271.3%27%2F%3E%3Cpath%20d%3D%27M12.8%2031.2V12.8h18.4%27%20fill%3D%27none%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%2712.8%27%20cy%3D%2712.8%27%20r%3D%271.7%27%20fill%3D%27%23B8892E%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --kf-c2:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2044%2044%27%3E%3Cg%20transform%3D%27rotate%2890%2022%2022%29%27%3E%3Cpath%20d%3D%27M1.6%2042.4V1.6h40.8%27%20fill%3D%27none%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%272.1%27%2F%3E%3Cpath%20d%3D%27M7.2%2036.8V7.2h29.6%27%20fill%3D%27none%27%20stroke%3D%27%23DDBE72%27%20stroke-width%3D%271.3%27%2F%3E%3Cpath%20d%3D%27M12.8%2031.2V12.8h18.4%27%20fill%3D%27none%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%2712.8%27%20cy%3D%2712.8%27%20r%3D%271.7%27%20fill%3D%27%23B8892E%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --kf-c3:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2044%2044%27%3E%3Cg%20transform%3D%27rotate%28270%2022%2022%29%27%3E%3Cpath%20d%3D%27M1.6%2042.4V1.6h40.8%27%20fill%3D%27none%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%272.1%27%2F%3E%3Cpath%20d%3D%27M7.2%2036.8V7.2h29.6%27%20fill%3D%27none%27%20stroke%3D%27%23DDBE72%27%20stroke-width%3D%271.3%27%2F%3E%3Cpath%20d%3D%27M12.8%2031.2V12.8h18.4%27%20fill%3D%27none%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%2712.8%27%20cy%3D%2712.8%27%20r%3D%271.7%27%20fill%3D%27%23B8892E%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --kf-c4:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2044%2044%27%3E%3Cg%20transform%3D%27rotate%28180%2022%2022%29%27%3E%3Cpath%20d%3D%27M1.6%2042.4V1.6h40.8%27%20fill%3D%27none%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%272.1%27%2F%3E%3Cpath%20d%3D%27M7.2%2036.8V7.2h29.6%27%20fill%3D%27none%27%20stroke%3D%27%23DDBE72%27%20stroke-width%3D%271.3%27%2F%3E%3Cpath%20d%3D%27M12.8%2031.2V12.8h18.4%27%20fill%3D%27none%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%2712.8%27%20cy%3D%2712.8%27%20r%3D%271.7%27%20fill%3D%27%23B8892E%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --kf-v:data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2714%27%20height%3D%2734%27%3E%3Cpath%20d%3D%27M7%200v34%27%20stroke%3D%27%23E7D3A0%27%20stroke-width%3D%270.7%27%2F%3E%3Cpath%20d%3D%27M2%205v11h9%27%20fill%3D%27none%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%271%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M12%2022v11H3%27%20fill%3D%27none%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%271%27%20stroke-linecap%3D%27square%27%2F%3E%3Ccircle%20cx%3D%277%27%20cy%3D%2718%27%20r%3D%271%27%20fill%3D%27%23D4AF37%27%2F%3E%3C%2Fsvg%3E;
+  --kf-h:data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2712%27%3E%3Cpath%20d%3D%27M0%206h48%27%20stroke%3D%27%23E7D3A0%27%20stroke-width%3D%270.7%27%2F%3E%3Cpath%20d%3D%27M4%201.5h11v8%27%20fill%3D%27none%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%271%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M29%202.5h11v8h-11%27%20fill%3D%27none%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%271%27%20stroke-linecap%3D%27square%27%2F%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%276%27%20r%3D%271.1%27%20fill%3D%27%23B8892E%27%2F%3E%3C%2Fsvg%3E;
+  --kf-div:data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27132%27%20height%3D%2718%27%3E%3Cpath%20d%3D%27M0%209h40M92%209h40%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M66%203.4l5.6%205.6-5.6%205.6L60.4%209z%27%20fill%3D%27none%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%271.2%27%2F%3E%3Cpath%20d%3D%27M50%209h6M76%209h6%27%20stroke%3D%27%23D4AF37%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%279%27%20r%3D%271.5%27%20fill%3D%27%23B8892E%27%2F%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%279%27%20r%3D%270.9%27%20fill%3D%27%23C59B27%27%2F%3E%3Ccircle%20cx%3D%2786%27%20cy%3D%279%27%20r%3D%270.9%27%20fill%3D%27%23C59B27%27%2F%3E%3C%2Fsvg%3E;
+  --kf-seal:data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2044%2044%27%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2722%27%20r%3D%2719.4%27%20fill%3D%27%23FFFDF4%27%20stroke%3D%27%23C59B27%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M22%205.6a16.4%2016.4%200%200%201%200%2032.8%208.2%208.2%200%200%201%200-16.4%208.2%208.2%200%200%200%200-16.4z%27%20fill%3D%27%23C59B27%27%2F%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2713.8%27%20r%3D%272.6%27%20fill%3D%27%23FFFDF4%27%2F%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2730.2%27%20r%3D%272.6%27%20fill%3D%27%23C59B27%27%2F%3E%3C%2Fsvg%3E;
+}
+
+/* ── 1) 모서리 장식 + 안쪽 이중 금선 (카드 안에 <span class="kf-cn"> 한 줄) ── */
+.card,.kf-host{position:relative}
+.kf-cn{position:absolute;inset:7px;pointer-events:none;border:1px solid rgba(197,155,39,.5);border-radius:2px;
+  background:var(--kf-c1) left top/30px 30px no-repeat,var(--kf-c2) right top/30px 30px no-repeat,
+             var(--kf-c3) left bottom/30px 30px no-repeat,var(--kf-c4) right bottom/30px 30px no-repeat}
+@media (max-width:860px){.kf-cn{inset:6px;background-size:24px 24px,24px 24px,24px 24px,24px 24px}}
+
+/* ── 2) 머리글·바닥 금테 ── */
+.hd{border-bottom:1px solid var(--kf-gold3)!important}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;pointer-events:none;
+  background:var(--kf-h) left top/48px 9px repeat-x;opacity:.85}
+.ft{border-top:2px solid var(--kf-gold)!important}
+.ft::before{content:"";display:block;height:9px;margin:-2px 0 18px;
+  background:var(--kf-h) left top/48px 9px repeat-x;opacity:.7}
+
+/* ── 3) 문양 구분선 ── */
+.kf-div{height:18px;margin:26px 0;border:0;background:var(--kf-div) center/132px 18px repeat-x;opacity:.9}
+.kf-div.tight{margin:14px 0}
+
+/* ── 4) 편지지 한 장 (다른 화면의 큰 판) ── */
+.kf-paper{position:relative;background:var(--kf-v) left 13px top 20px/11px 30px repeat-y,
+  var(--kf-v) right 13px top 20px/11px 30px repeat-y,
+  linear-gradient(180deg,var(--kf-hanji),var(--kf-hanji2));
+  border:1.5px solid var(--kf-gold);border-radius:6px;
+  box-shadow:0 0 0 3px #FBF1D6,0 0 0 4.5px var(--kf-gold3),0 12px 26px rgba(96,68,20,.14);
+  padding:30px 26px}
+
+/* ── 5) 분야별 딱딱 사각 박스 ── */
+.fbox{position:relative;border:1.3px solid var(--kf-line);border-radius:3px;background:#FFFDFA;
+  padding:14px 14px 12px;margin:0 0 14px}
+.fbox:last-child{margin-bottom:0}
+.fbox-h{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:17px;color:#5C4231;
+  margin:-14px -14px 12px;padding:9px 14px;background:linear-gradient(180deg,#FBF0D2,#F3E1B8);
+  border-bottom:1.3px solid var(--kf-line);letter-spacing:-.01em}
+.fbox-h::before{content:"";width:7px;height:7px;background:var(--kf-gold4);transform:rotate(45deg);flex:none}
+.fbox-h small{font-family:var(--sans);font-size:13.5px;font-weight:600;color:#8A6A32}
+.fbox > :last-child{margin-bottom:0}
+.fbox .card{box-shadow:none}
+.fbox table,.fbox .pillars{margin-top:2px}
+@media (max-width:860px){.fbox{padding:13px 12px 10px}.fbox-h{margin:-13px -12px 11px;padding:8px 12px;font-size:16px}}
+
+/* ── 6) 맨 위 흑백 워터마크 할머니 (틀·테두리 없음) ── */
+.kf-gm{display:block;text-align:center;margin:0 auto 6px;pointer-events:none;line-height:0}
+.kf-gm img{display:block;margin:0 auto;width:176px;height:auto;opacity:.42;
+  filter:grayscale(100%) contrast(.92) brightness(1.02);
+  -webkit-mask-image:radial-gradient(ellipse 70% 72% at 50% 46%,#000 46%,rgba(0,0,0,.55) 74%,transparent 100%);
+  mask-image:radial-gradient(ellipse 70% 72% at 50% 46%,#000 46%,rgba(0,0,0,.55) 74%,transparent 100%)}
+.kf-gm.small img{width:120px;opacity:.34}
+@media (max-width:360px){.kf-gm img{width:158px}}
+@media print{.kf-gm img{opacity:.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ── 7) 끝 장면 독립 버튼 ── */
+.kf-end{position:relative;margin:26px 0 18px;padding:24px 20px 20px;border:1.5px solid var(--kf-gold);border-radius:8px;
+  background:var(--kf-v) left 12px top 20px/10px 28px repeat-y,var(--kf-v) right 12px top 20px/10px 28px repeat-y,
+    linear-gradient(180deg,#FFFDF6,#FBF2DA);
+  box-shadow:0 0 0 3px #FBF1D6,0 0 0 4.5px var(--kf-gold3),0 12px 26px rgba(96,68,20,.16)}
+.kf-end h2{font-family:var(--serif);font-size:22px;line-height:1.35;color:#3A2A10;margin:0 0 8px;text-align:center}
+.kf-end .kf-end-k{display:block;text-align:center;font-size:13.5px;letter-spacing:2px;color:#A2762A;font-weight:700;margin-bottom:6px}
+.kf-end p{font-size:16.5px;line-height:1.7;color:#3F3628;margin:0 0 10px}
+.kf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+.kf-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:12px 14px;
+  border-radius:6px;border:1.5px solid var(--kf-gold);background:#FFFDF6;color:#4A3718;
+  font-weight:800;font-size:16.5px;line-height:1.3;text-align:center;text-decoration:none;word-break:keep-all;
+  box-shadow:inset 0 0 0 2px #FFFDF6,inset 0 0 0 3px rgba(228,192,112,.55)}
+.kf-btn .ic{font-size:19px;line-height:1}
+.kf-btn.gold{background:linear-gradient(180deg,#EFD285,#D2A93A 55%,#C59B27);border-color:#A6791F;color:#2A1D06;
+  box-shadow:inset 0 0 0 2px rgba(255,248,222,.55),0 3px 0 #A6791F,0 6px 14px rgba(120,86,20,.22)}
+.kf-btn.dark{background:linear-gradient(180deg,#8C6A4E,#6B4C34);border-color:#5C4231;color:#FFF7E6;
+  box-shadow:inset 0 0 0 2px rgba(255,244,214,.35),0 3px 0 #4A3323}
+.kf-btn.span2{grid-column:1/-1}
+.kf-btn.small{min-height:48px;font-size:15px;font-weight:700}
+.kf-btn:active{transform:translateY(1px)}
+.kf-end .kf-cs{font-size:15px;color:#5C5142;margin:12px 0 0}
+.kf-end .kf-cs a{color:#8A5A1F;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:520px){.kf-grid{grid-template-columns:1fr}.kf-btn{min-height:58px;font-size:17px}}
+@media print{.kf-end{box-shadow:none;border-color:#B8892E}.kf-grid{display:none}}
+
+/* ── 8) 화면 맨 끝 안내(작은 판) ── */
+.kf-tail{margin:22px 0 10px;padding:18px 16px;border:1.3px solid var(--kf-line);border-radius:6px;
+  background:linear-gradient(180deg,#FFFDF6,#FBF3DE)}
+.kf-tail h2{font-family:var(--serif);font-size:20px;color:#3A2A10;margin:0 0 6px;text-align:center}
+.kf-tail p{font-size:16px;color:#4A4234;line-height:1.65;margin:0 0 8px;text-align:center}
+
+/* ── 9) 끝 안내 안 사업자 정보 ── */
+.kf-end .bizbox{font-size:14.5px;line-height:1.85;color:#6E6150;margin:14px 0 0;padding-top:13px;border-top:1px dashed var(--kf-line)}
+.kf-end .bizbox b{color:#8A5A1F;font-weight:700}
+.kf-end .bizbox .nw{white-space:nowrap}
+
+/* ── 10) 보통 카드에도 금색 이중선 + 회문 모서리 (luxe 카드는 kf-cn 을 씀) ── */
+main .card:not(.luxe):not(.luxe-h){border-color:#E2C88F}
+main .card:not(.luxe):not(.luxe-h)::before{content:"";position:absolute;inset:6px;pointer-events:none;
+  border:1px solid rgba(197,155,39,.42);border-radius:2px;
+  background:var(--kf-c1) left top/26px 26px no-repeat,var(--kf-c2) right top/26px 26px no-repeat,
+             var(--kf-c3) left bottom/26px 26px no-repeat,var(--kf-c4) right bottom/26px 26px no-repeat}
+
+/* 제5장 — 상자 제목과 겹치는 안쪽 소제목은 감춤 */
+#rpMoney>h3.sub:first-child,#rpWork>h3.sub:first-child,#rpLove>h3.sub:first-child,#rpHealth>h3.sub:first-child{display:none}
+
+/* ── 11) 금테 테두리 버튼(밝은 배경용) ── */
+.btn-outline{background:#FFFDF6;color:#5C4231;border:1.5px solid var(--kf-gold);box-shadow:inset 0 0 0 2px #FFFDF6,inset 0 0 0 3px rgba(228,192,112,.5)}
+@media (max-width:860px){.btn-outline{width:100%;max-width:340px}}
+
+/* ── 12) 약관 화면 탭: 폰에서 네 칸이 짓눌려 잘리지 않게 두 줄로 ── */
+@media (max-width:560px){
+  .tabs{flex-wrap:wrap;border-radius:14px;gap:8px}
+  .tabs a{flex:1 1 calc(50% - 8px);min-width:0;height:44px;border-radius:10px;font-size:15px;
+    border:1px solid var(--kf-line);background:#FFFDF6;color:#5C4231}
+  .tabs a[aria-current="page"]{background:linear-gradient(180deg,#E9C55E,#C59B27);color:#2A1D06;border-color:#A6791F}
+}

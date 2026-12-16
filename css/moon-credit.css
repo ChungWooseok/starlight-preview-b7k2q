@@ -1,0 +1,78 @@
+#lumina{box-sizing:border-box;position:relative;width:min(100%,580px);margin:30px auto 14px;padding:clamp(15px,4vw,28px);text-align:left;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;color:#f9efff;background:#301544;border:1px solid #9872a8;border-radius:17px;line-height:1.55}
+#lumina [hidden]{display:none!important}
+#lumina h2,#lumina h3,#lumina p{margin:0 0 .65em;letter-spacing:normal;text-indent:0}
+#lumina h2{font-size:clamp(25px,6vw,34px);line-height:1.25;color:#fff8ee}
+#lumina h3{font-size:21px;line-height:1.3;color:#fff8ee}
+#lumina p{font-size:16px;color:#f0def7}
+#lumina .lum-label,#lumina .lum-tag{font-weight:800;color:#FFD400;font-size:14px}
+#lumina .lum-label{margin-bottom:5px}
+#lumina .lum-wallet{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#4b2965;border-radius:12px;padding:13px;margin:16px 0}
+#lum-balance{font-size:15px;color:#fbebff}
+#lumina .lum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+#lumina article,#lum-order,#lum-outcome{min-width:0;padding:14px;background:#412354;border-radius:12px;border:1px solid #87649a}
+#lumina article p{margin-bottom:12px}
+#lumina button,#lumina .lum-saju{display:inline-block;padding:9px 13px;min-height:44px;border:1px solid #ffce55;border-radius:8px;background:var(--tarot-yellow);color:#251233;font:800 15px/1.35 "Noto Sans KR","Malgun Gothic",sans-serif;cursor:pointer;text-decoration:none;white-space:normal}
+#lumina button:hover,#lumina button:focus-visible,#lumina .lum-saju:focus-visible{background:var(--tarot-yellow);outline:2px solid #fff;outline-offset:2px}
+#lumina button.lum-quiet{background:#321644;color:#fff;border-color:#af83ba}
+#lum-order,#lum-outcome{margin-top:13px}
+#lum-summary{margin:12px 0 14px;padding:12px 14px;background:#412354;border:1px solid #d9b35a;border-radius:12px;text-align:left;word-break:keep-all;line-height:1.5}
+#lumina #lum-summary h4{margin:0 0 6px;font-size:15px;color:#FFD400}
+#lumina #lum-summary p{margin:0 0 4px;font-size:16px;line-height:1.5;text-align:left;word-break:keep-all}
+#lumina small{display:block;font-size:13px;color:#e4cce9;margin-top:9px}
+#lum-status:empty{display:none}
+#lumina #lum-status{margin-top:10px;color:#FFD400}
+#lumina #lum-spread article{display:grid;grid-template-columns:62px 1fr;gap:12px;margin-bottom:10px}
+#lumina #lum-spread img{width:62px;aspect-ratio:2/3;object-fit:contain}
+#lumina #lum-spread article b{color:#FFD400;display:block;margin-bottom:4px}
+#lumina #lum-spread article p{margin:4px 0 0}
+#lumina button:disabled{border-color:#c8add0;background:#563661;color:#fff;cursor:default}
+.tarot-page.result-view .reading .daily-action{align-self:stretch;border-top:1px solid #bda78d;padding-top:12px;color:#241719;font:700 17px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif!important;text-align:left}
+.tarot-page.result-view .reading .daily-action b{display:block;color:#83372a}
+.tarot-page .lum-jump{display:inline-block;position:relative;z-index:2;margin:14px 0 0;padding:8px 10px;font:800 15px/1.45 "Noto Sans KR","Malgun Gothic",sans-serif;color:#42304b;text-underline-offset:3px}
+.tarot-page .lum-jump:hover{color:#832d31}
+.tarot-page header .brand-starlight{display:grid;place-items:center;margin:3px auto 7px}
+.tarot-page header .brand-starlight img{width:clamp(42px,13vw,64px);height:auto;border:1px solid #9c7744;border-radius:8px;display:block}
+.tarot-page header .brand-daily{display:inline-block;font-weight:800;color:#65377f;margin-bottom:5px;font-size:16px}
+#lumina #lum-fiat{font-weight:800;color:#FFD400}
+
+/* Gold compass preview: keep the original asset; light only the upper-left. */
+.tarot-page header .brand-starlight{display:block;position:relative;isolation:isolate;width:clamp(58px,17vw,84px);margin:4px auto 9px;overflow:hidden;border:1px solid #b9944e;border-radius:9px;background:#352620}
+.tarot-page header .brand-starlight img{width:100%;display:block;border:0;border-radius:0;filter:sepia(.43) saturate(1.7) contrast(1.12) brightness(1.07)}
+.brand-starlight-light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 35% 30%,#fff5baa8, #ffbf3470 14%, #f3ad192e 35%,transparent 58%); }
+.brand-starlight-light::after{content:"";position:absolute;width:24%;aspect-ratio:1;left:23%;top:17%;background:#fff0ae;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);filter:drop-shadow(0 0 2px #ffdf69);animation:compass-shine 4.8s ease-in-out infinite}
+@keyframes compass-shine{0%,66%,100%{opacity:.62;transform:scale(.63)} 82%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.brand-starlight-light::after{animation:none;opacity:.85;transform:scale(.82)}}
+
+/* Independent Starlight entry. The former green chapter ribbon is not a brand title. */
+.tarot-page.entry-view #intro,.tarot-page.entry-view #chooser,.tarot-page.entry-view .chooser-crest{display:none!important}
+.tarot-page.entry-view{min-height:0!important;padding-bottom:calc(var(--frame-bottom,45px) + 22px)!important}
+.tarot-page header .brand-starlight{width:clamp(82px,25vw,114px);background:#fbf1cf;border:1px solid #b0842d}
+.tarot-page header .brand-starlight img{filter:sepia(.88) saturate(2.65) brightness(1.24) contrast(1.10)}
+.brand-starlight-light{background:radial-gradient(ellipse at 38% 27%,#fffbe8ba,#ffd74da6 14%,#ed9c1050 36%,transparent 60%)}
+.brand-starlight-light::after{background:#ffffd9;left:24%;top:16%}
+#starlight-title{display:block!important;position:relative!important;width:auto!important;height:auto!important;max-width:100%!important;box-sizing:border-box!important;padding:0!important;margin:14px 0 0!important;line-height:1.18!important;background:none!important;color:#4b253f!important;-webkit-text-fill-color:#4b253f!important;font-family:"Noto Serif KR","Batang","바탕",serif!important;font-weight:900!important;font-size:clamp(41px,11.2vw,64px)!important;letter-spacing:-.045em!important;white-space:normal!important;text-shadow:0 1px #fff6d5!important}
+#starlight-title::before,#starlight-title::after{display:none!important;content:none!important}
+.brand-rule{display:flex;align-items:center;gap:11px;justify-content:center;color:#a36f16;width:min(62%,240px);margin:9px auto 13px;font-size:19px}
+.brand-rule:before,.brand-rule:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#aa741d)}
+.brand-rule:after{transform:rotate(180deg)}
+.tarot-entry{position:relative;z-index:2;width:min(100%,420px);display:grid;gap:10px;margin:11px auto 5px;text-align:center;color:#351d3c;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
+.tarot-entry button{width:100%;min-width:0;display:grid;justify-items:center;align-content:center;gap:5px;padding:11px 8px;background:#f9eedc;color:#4b253f;border:1px solid #b78837;border-radius:9px;cursor:pointer;font:inherit}
+.tarot-entry button:focus-visible{outline:3px solid #663f78;outline-offset:3px}
+.tarot-entry button:hover{background:#f8e4b5}
+.tarot-entry .entry-free{color:#351d3c;background:#f3dca1;border:2px solid #a97628;min-height:116px}
+.tarot-entry .entry-free b{font:900 clamp(23px,6.2vw,30px)/1.2 "Noto Sans KR","Malgun Gothic",sans-serif}
+.tarot-entry .entry-badge{font-size:13px;font-weight:800;color:#6c3b1c;line-height:1.25}
+.tarot-entry .entry-note{font-size:14px;font-weight:700;line-height:1.4}
+.tarot-entry .entry-paid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tarot-entry .entry-paid b{font-size:clamp(15px,4.5vw,21px);line-height:1.3;white-space:nowrap}
+.tarot-entry .entry-paid span{font-size:13px}
+.tarot-entry .entry-paid strong{font-size:17px;color:#603574}
+.tarot-entry .entry-foot{font-size:13px;color:#603958;font-weight:700;margin:1px 0}
+.tarot-page.result-view .brand-rule{display:none}
+
+/* B7: gold compass beside the first letter, not in its own plaque. */
+#starlight-title{display:flex!important;align-items:center;justify-content:center;gap:.21em;font-size:clamp(32px,9vw,58px)!important;white-space:nowrap!important;margin:12px auto 0!important}
+#starlight-title .brand-starlight{flex:0 0 1.18em;width:1.18em;height:1.18em;margin:0;display:block;border:0;border-radius:50%;background:none;overflow:hidden}
+#starlight-title .brand-starlight img{display:block;width:100%;height:100%;object-fit:contain;border:none;border-radius:0;mask-image:radial-gradient(circle,black 60%,transparent 74%)}
+#starlight-title .brand-starlight-light{mask-image:radial-gradient(circle,black 58%,transparent 71%)}
+.tarot-page.entry-view .tarot-entry{margin-top:8px}
