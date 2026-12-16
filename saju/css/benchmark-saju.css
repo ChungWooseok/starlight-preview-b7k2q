@@ -385,3 +385,8 @@ html:root body section.kf-end .kf-btn:not(#z#z#z){width:100%!important}
 
 html:root body section.kf-end .kf-grid:not(#z#z#z){width:88%!important;max-width:300px!important}
 html:root body section.kf-end .kf-btn:not(#z#z#z){white-space:nowrap;font-size:16px!important}
+
+html:root body .hero .pic:not(#z#z#z)::after,html:root body .hero .pic:not(#z#z#z)::before{display:none!important}
+/* 액자 밑 구름은 액자에서 떨어뜨려 여유 있게 */
+html:root body :is(.u-gold,.bs-glance,.bs-why,.bs-hello,.hero .wrap>div:not([class]),section.product-intro,article#body.body):not(#z#z#z):not(#y#y#y):not(#x#x#x)::after{top:calc(100% + 26px)!important}
+html:root body :is(.u-gold,.bs-glance,.bs-why,.bs-hello,.hero .wrap>div:not([class]),section.product-intro):not(#z#z#z){margin-bottom:112px!important}
