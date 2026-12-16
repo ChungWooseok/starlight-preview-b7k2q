@@ -334,3 +334,11 @@ html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,ar
 html:root body #pick.bs-pick-open:not(#z#z#z){outline:0!important}
 
 .bs-orn.k13{-webkit-mask-image:url(../img/orn-r10.png);mask-image:url(../img/orn-r10.png)}
+
+/* 생년칸 더 넓게, 위아래는 줄이기 / 안내는 할매 말투 명조 */
+html:root body .bs-quick:not(#z#z#z){width:100%!important;max-width:none!important}
+html:root body .bs-q-row input:not(#z#z#z){height:46px!important}
+html:root body .bs-q-sex span:not(#z#z#z){padding:11px 4px!important}
+html:root body .bs-q-go:not(#z#z#z){min-height:54px!important}
+html:root body .bs-q-t.bs-bubble:not(#z#z#z){text-align:center!important;margin:0 0 12px!important}
+html:root body .bs-q-t .bs-all:not(#z#z#z){font-family:'Nanum Myeongjo','Noto Serif KR',serif!important;font-weight:900!important;font-size:clamp(15px,4.4vw,20px)!important;color:#2b1b10!important;line-height:1.7!important}
