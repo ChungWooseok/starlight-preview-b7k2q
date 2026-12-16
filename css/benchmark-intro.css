@@ -132,3 +132,8 @@ main.tarot-page .bm-price li,main.tarot-page .bm-kinds button,main.tarot-page .b
 #card-guide .guide-head .guide-kicker,#card-guide .guide-head h2{color:#ffd400!important}
 #card-guide .guide-head .sent{color:#ffffff!important}
 .bm-shuffle{background:radial-gradient(ellipse at 50% 35%,#63336166,transparent 70%),#290e2e var(--tarot-velvet) center/cover!important}
+
+/* 타로 리딩 주제 고르기: 벨벳 진보라 · 노랑은 진노랑 · 안내는 흰색 */
+#reading-topics{background:radial-gradient(ellipse at 50% 28%,#63336146,transparent 65%),#290e2e var(--tarot-velvet) center/cover!important}
+#reading-topics>button:first-child,#reading-topics button.back,#reading-topics #topic-back{color:#ffd400!important}
+#reading-topics .topic-kicker,#reading-topics p,#reading-topics #topic-grid button span{color:#ffffff!important}#reading-topics button:not(#topic-grid *){color:#ffd400!important;-webkit-text-fill-color:#ffd400!important}
