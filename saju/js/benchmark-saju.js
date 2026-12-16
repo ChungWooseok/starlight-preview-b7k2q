@@ -253,3 +253,9 @@ window.addEventListener('load',function(){run();setTimeout(run,500)});document.a
  top.forEach(function(x){t.appendChild(x)});bot.forEach(function(x){b.appendChild(x)});
  g.appendChild(t);g.appendChild(o);g.appendChild(b);})}
  window.addEventListener('load',function(){setTimeout(run,300);setTimeout(run,900)});document.addEventListener('DOMContentLoaded',function(){setTimeout(run,200)});})();
+/* bs-doc-head: 약관 액자 맨 위에 문서 이름 → 문양 → 가로 목차 → 본문 */
+(function(){function run(){var d=document.querySelector('.doc'),t=document.getElementById('title');if(!d||!t||d.dataset.dh)return;d.dataset.dh='1';
+ var h=document.createElement('h2');h.className='bs-doc-title';var o=document.createElement('div');o.className='bs-orn';o.setAttribute('aria-hidden','true');
+ d.insertBefore(o,d.firstChild);d.insertBefore(h,d.firstChild);
+ function sync(){h.textContent=t.textContent}sync();new MutationObserver(sync).observe(t,{childList:true,characterData:true,subtree:true});}
+ window.addEventListener('load',function(){setTimeout(run,300)});document.addEventListener('DOMContentLoaded',function(){setTimeout(run,200)});})();
