@@ -390,3 +390,14 @@ html:root body .hero .pic:not(#z#z#z)::after,html:root body .hero .pic:not(#z#z#
 /* 액자 밑 구름은 액자에서 떨어뜨려 여유 있게 */
 html:root body :is(.u-gold,.bs-glance,.bs-why,.bs-hello,.hero .wrap>div:not([class]),section.product-intro,article#body.body):not(#z#z#z):not(#y#y#y):not(#x#x#x)::after{top:calc(100% + 26px)!important}
 html:root body :is(.u-gold,.bs-glance,.bs-why,.bs-hello,.hero .wrap>div:not([class]),section.product-intro):not(#z#z#z){margin-bottom:112px!important}
+/* 생년월일: 전체 폭은 줄이되 연도 네 자리 폭은 따로 확보 */
+html:root body .bs-quick:not(#z#z#z){width:84%!important;max-width:250px!important}
+html:root body .bs-q-row:not(#z#z#z){gap:6px!important}
+html:root body .bs-q-row label:first-child:not(#z#z#z){flex:0 0 98px!important}
+html:root body .bs-q-row label:not(:first-child):not(#z#z#z){flex:1 1 0!important}
+html:root body .bs-q-row input:not(#z#z#z){font-size:18px!important;padding:0!important}
+html:root body .bs-q-row label:first-child input:not(#z#z#z){min-width:68px}
+/* 액자 사이 간격 넓게, 구름은 작게 */
+html:root body :is(.u-gold,.bs-glance,.bs-why,.bs-hello,.hero .wrap>div:not([class]),section.product-intro):not(#z#z#z){margin-bottom:150px!important}
+html:root body :is(.u-gold,.bs-glance,.bs-why,.bs-hello,.hero .wrap>div:not([class]),section.product-intro,article#body.body):not(#z#z#z):not(#y#y#y):not(#x#x#x):not(#w#w#w)::after{
+ top:calc(100% + 40px)!important;background-size:58px auto,58px auto!important;background-position:16% 50%,84% 50%!important}
