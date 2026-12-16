@@ -166,8 +166,8 @@ html:root body :is(.hero,.picksec,.sec,.trust,.steps-sec,.kf-end):not(#z#z#z){pa
 /* 액자 아래 빈 한지 여백에 전통 구름 3개 묶음 */
 html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why,.hero .pic):not(#z#z#z)::after{
  content:"";position:absolute;left:0;right:0;top:100%;height:68px;pointer-events:none;z-index:-1;
- background-image:url(../img/cloud-a.png),url(../img/cloud-c.png),url(../img/cloud-b.png);
- background-repeat:no-repeat;background-position:5% 62%,50% 38%,96% 66%;background-size:54px auto,92px auto,78px auto}
+ background-image:url(../img/cloud-a.png),url(../img/cloud-a-flip.png);
+ background-repeat:no-repeat;background-position:14% 50%,86% 50%;background-size:88px auto,88px auto}
 html:root body .u-gold .u-gold:not(#z#z#z)::after{display:none}
 html:root body .hero .pic:not(#z#z#z){position:relative}
 /* 용 문양(흐린 회색): 결과 맨 끝 가장 중요한 문장 상자 가운데 */
@@ -292,3 +292,11 @@ html:root body section.trust.u-gold :is(p,li):not(#z#z#z){font-size:15px!importa
 html:root body section.trust.u-gold>.wrap>*:first-child:not(#z#z#z){margin-top:0!important}
 html:root body section.trust.u-gold>.wrap>*:last-child:not(#z#z#z){margin-bottom:0!important}
 html:root body :is(section.bs-glance,details.bs-why,section.bs-hello):not(#z#z#z){width:min(calc(100vw - 60px),460px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+
+/* 마크가 글자보다 크게 */
+a.star-home.saju-home{font-size:25px!important;height:76px!important}
+a.star-home.saju-home img{width:60px!important;height:60px!important}
+a.logo::before{width:30px!important;height:30px!important;margin-right:6px!important;vertical-align:-8px!important}
+html:root body header.hd .logo:not(#z#z#z){font-size:15px!important}
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why,details.bs-why):not(#z#z#z)::before{background-color:#fffdf6!important;border-radius:4px}
+html:root body #pick.bs-pick-open:not(#z#z#z)::before{display:none!important}
