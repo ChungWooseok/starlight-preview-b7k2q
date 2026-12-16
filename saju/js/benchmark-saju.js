@@ -112,11 +112,11 @@
     q.className = 'bs-quick';
     q.setAttribute('aria-label', '바로 시작');
     q.noValidate = true;
-    q.innerHTML = '<p class="bs-q-t">태어난 날부터 알려 주게</p>' +
+    q.innerHTML = '<p class="bs-q-t bs-bubble"><span class="bs-all">“태어난 날부터 알려 주게.”</span></p>' +
       '<div class="bs-q-row"><label><input id="qy" inputmode="numeric" maxlength="4" placeholder="1965" aria-label="태어난 해"><span>년</span></label>' +
       '<label><input id="qm" inputmode="numeric" maxlength="2" placeholder="10" aria-label="태어난 달"><span>월</span></label>' +
       '<label><input id="qd" inputmode="numeric" maxlength="2" placeholder="13" aria-label="태어난 날"><span>일</span></label></div>' +
-      '<div class="bs-q-sex" role="radiogroup" aria-label="성별"><label><input type="radio" name="qs" value="남성"><span>남</span></label><label><input type="radio" name="qs" value="여성" checked><span>여</span></label><label><input type="radio" name="qs" value="선택 안 함"><span>선택 안 함</span></label></div>' +
+      '<div class="bs-q-sex" role="radiogroup" aria-label="성별"><label><input type="radio" name="qs" value="남성" checked><span>남</span></label><label><input type="radio" name="qs" value="여성"><span>여</span></label><label><input type="radio" name="qs" value="선택 안 함"><span>선택 안 함</span></label></div>' +
       '<p class="bs-q-err" id="qerr" role="alert" hidden></p>' +
       '<button type="submit" class="bs-q-go">내 사주 보기</button>' +
       '<p class="bs-bubble bs-trust"><span class="bs-all">“양력 기준이라네. 음력과 태어난 시간은 다음 화면에서 고르게. 생년월일은 이 기기 밖으로 보내지 않는다네.”</span></p>';
