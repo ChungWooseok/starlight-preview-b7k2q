@@ -238,4 +238,11 @@ html:root body .pickcard .go::before{content:"풀어 보기";font-size:16px;font
 html:root body .pickcard .go::after{font-size:44px!important}html:root body .bs-hello .bs-voice:not(#z#z#z){display:flex!important;align-items:center;justify-content:center;width:88%!important;max-width:300px;margin:18px auto 0!important}
 html:root body .bs-hello .bs-bubble:not(#z#z#z){line-height:1.7!important;margin-bottom:0!important}
 html:root body .bs-hello .bs-bubble .bs-all:not(#z#z#z){line-height:1.7!important}
-html:root body .bs-hello .bs-orn:not(#z#z#z){height:96px;margin:6px auto;background-size:84px auto}
+html:root body .bs-hello .bs-orn:not(#z#z#z){height:96px;margin:6px auto;background-size:84px auto}/* 회색 문양 돌려 쓰기 */
+.bs-orn.k1{background-image:url(../img/orn-crane.png)!important}
+.bs-orn.k2{background-image:url(../img/orn-haetae.png)!important}
+.bs-orn.k3{background-image:url(../img/orn-flower.png)!important}
+.bs-orn.k1,.bs-orn.k2{background-size:108px auto!important}
+.bs-orn.k3{background-size:92px auto!important}
+html:root body .bs-quick:not(#z#z#z){width:100%!important;max-width:none!important}
+html:root body .bs-quick .bs-orn:not(#z#z#z){height:84px;margin:10px auto}
