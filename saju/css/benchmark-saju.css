@@ -401,3 +401,10 @@ html:root body .bs-q-row label:first-child input:not(#z#z#z){min-width:68px}
 html:root body :is(.u-gold,.bs-glance,.bs-why,.bs-hello,.hero .wrap>div:not([class]),section.product-intro):not(#z#z#z){margin-bottom:150px!important}
 html:root body :is(.u-gold,.bs-glance,.bs-why,.bs-hello,.hero .wrap>div:not([class]),section.product-intro,article#body.body):not(#z#z#z):not(#y#y#y):not(#x#x#x):not(#w#w#w)::after{
  top:calc(100% + 40px)!important;background-size:58px auto,58px auto!important;background-position:16% 50%,84% 50%!important}
+/* 고민 고르기: 한 액자 안에 제목 · 문양 · 카드 */
+html:root body #pick.u-gold>.wrap:not(#z#z#z){width:100%!important;max-width:none!important;padding:56px 26px 60px!important;margin:0!important}
+html:root body #pick .sec-hd:not(#z#z#z){margin:0!important;padding:0!important;text-align:center}
+html:root body #pick .pickgrid:not(#z#z#z){display:flex;flex-direction:column;gap:14px;margin:0!important;padding:0!important}
+html:root body #pick .bs-orn:not(#z#z#z){height:110px;margin:20px auto 14px!important}
+html:root body #pick .pickcard b:not(#z#z#z){white-space:nowrap;font-size:16px!important;letter-spacing:-.02em}
+html:root body #pick .pickcard .ic:not(#z#z#z){width:26px!important;font-size:21px!important}
