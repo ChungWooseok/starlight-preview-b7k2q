@@ -2,13 +2,21 @@
   var h=document.getElementById('starlight-title'); if(!h||h.querySelector('.bm-gold3d'))return;
   var NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');
   s.setAttribute('class','bm-gold3d');s.setAttribute('viewBox','0 0 440 120');s.setAttribute('aria-hidden','true');
-  var T='<text x="220" y="88" text-anchor="middle" font-family="\'Noto Sans KR\',sans-serif" font-weight="900" font-size="88" letter-spacing="5" stroke-linejoin="round" stroke-linecap="round">별빛 타로</text>';
-  var depth='';for(var i=12;i>=1;i--){var c=i>8?'#5e3304':(i>4?'#8c5207':'#b57009');depth+='<g transform="translate('+(i*.55)+','+(i*.95)+')" fill="'+c+'" stroke="'+c+'" stroke-width="10">'+T+'</g>';}
-  s.innerHTML='<defs><linearGradient id="bmg1" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="100"><stop offset="0" stop-color="#ffe777"/><stop offset=".5" stop-color="#f5b81c"/><stop offset="1" stop-color="#c9810a"/></linearGradient><linearGradient id="bmg2" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="100"><stop offset="0" stop-color="#fffbd0"/><stop offset=".42" stop-color="#ffd84a"/><stop offset=".55" stop-color="#f0ac14"/><stop offset="1" stop-color="#e29a10"/></linearGradient></defs>'
+  var A='x="220" y="88" text-anchor="middle" font-family="StarlightTitle,\'Noto Serif KR\',Batang,serif" font-weight="900" font-size="84" letter-spacing="6" stroke-linejoin="round" stroke-linecap="round"';
+  var T='<text '+A+'>별빛 타로</text>';
+  var depth='';for(var i=11;i>=1;i--){var c=i>7?'#4e2903':(i>3?'#774606':'#a56309');depth+='<g transform="translate('+(i*.5)+','+(i*.9)+')" fill="'+c+'" stroke="'+c+'" stroke-width="3">'+T+'</g>';}
+  s.innerHTML='<defs><clipPath id="bmc"><text '+A+'>별빛 타로</text></clipPath></defs>'
    +depth
-   +'<g fill="url(#bmg1)" stroke="url(#bmg1)" stroke-width="10">'+T+'</g>'
-   +'<g fill="url(#bmg2)" stroke="url(#bmg2)" stroke-width="4.5">'+T+'</g>'
-   +'<g transform="translate(-1.6,-2.2)" fill="none" stroke="#fffdf0" stroke-opacity=".5" stroke-width="1">'+T+'</g>';
+   +'<g fill="#b87a0c" stroke="#b87a0c" stroke-width="3">'+T+'</g>'
+   +'<g clip-path="url(#bmc)">'
+   +'<g fill="#ffe97e">'+T+'</g>'
+   +'<g fill="none" stroke="#a96b0a" stroke-width="12">'+T+'</g>'
+   +'<g fill="none" stroke="#d9960f" stroke-width="9">'+T+'</g>'
+   +'<g fill="none" stroke="#f0b31d" stroke-width="6.5">'+T+'</g>'
+   +'<g fill="none" stroke="#ffd445" stroke-width="4">'+T+'</g>'
+   +'<g fill="none" stroke="#ffeb86" stroke-width="2">'+T+'</g>'
+   +'<g transform="translate(2,2)" fill="none" stroke="#fffbe0" stroke-opacity=".85" stroke-width="1.6">'+T+'</g>'
+   +'</g>';
   h.appendChild(s);
 })();
 (() => {
