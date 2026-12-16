@@ -119,3 +119,18 @@ body::before{background:url(../img/hanji-tile.jpg) 0 0/900px auto repeat!importa
 /* 가운데 워터마크 문양은 절반 크기 */
 html:root body :is(div.page-hd,section.product-intro,article#body.body,.bs-glance,.bs-why):not(#z#z#z)::before{background-size:50px auto,50px auto,50px auto,50px auto,min(31%,115px) auto!important}html{background:#f6f3ec url(../img/hanji-tile.jpg) 0 0/380px auto repeat!important}
 body::before{background:url(../img/hanji-tile.jpg) 0 0/380px auto repeat!important}
+
+/* 한지 더 작게(원본 샘플 크기에 가깝게 반복) */
+html{background:#f6f3ec url(../img/hanji-tile.jpg) 0 0/250px auto repeat!important}
+body::before{background:url(../img/hanji-tile.jpg) 0 0/250px auto repeat!important}
+/* 위쪽 로고 앞에도 마크(연한 회색) */
+a.logo::before{content:"";display:inline-block;width:28px;height:28px;margin-right:8px;vertical-align:-7px;background:url(../img/saju-mark.png) center/contain no-repeat;filter:grayscale(1) brightness(1.25);opacity:.55}
+/* 액자 둘레에 한지 여백 + 그림자 */
+main .wrap{padding-left:28px!important;padding-right:28px!important;box-sizing:border-box}
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why):not(#z#z#z){
+ box-shadow:inset 0 0 0 2px #fff3c4,inset 0 0 0 3px #b98a17,0 10px 18px -4px #3a280e66,0 3px 6px #3a280e4d!important;margin-bottom:30px!important}
+html:root body :is(.hero .pic,.hero .wrap>div:not([class]),.bs-hello.bs-wide):not(#z#z#z){width:min(calc(100vw - 56px),500px)!important}
+html:root body .hero .pic img:not(#z#z#z){box-shadow:0 10px 18px -4px #3a280e66,0 3px 6px #3a280e4d!important}
+main{padding-bottom:70px!important}
+/* 붉은 제목은 가운데 */
+html:root body :is(.u-gold,.hero .wrap>div:not([class]),section.product-intro,article#body.body,.bs-hello,.bs-glance,.bs-why) :is(h1,h2,h3):not(#z#z#z){text-align:center!important;text-indent:0!important}html:root body .hero h1:not(#z#z#z){font-size:clamp(20px,5.6vw,30px)!important;white-space:nowrap}
