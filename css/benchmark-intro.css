@@ -91,12 +91,12 @@ a.bm-saju{display:block;margin-top:10px;padding:14px;border:2px solid #d4ae3a;bo
 main.tarot-page.entry-view .starlight-sky.starlight-local{--reading-outer:transparent}
 /* 별빛 타로 글씨: 빛나는 황금 */
 main.tarot-page header h1 span{
-  background:linear-gradient(180deg,#fffbd0 0%,#ffe36a 24%,#f2b51c 50%,#fff0a0 70%,#d9911a 100%)!important;
+  background:linear-gradient(180deg,#fff6b8 0%,#ffe066 18%,#f7c01f 38%,#fff3a6 50%,#e9a514 62%,#b8730a 82%,#8a4f05 100%)!important;
   background-size:100% 100%;
   -webkit-background-clip:text!important;background-clip:text!important;
   -webkit-text-fill-color:transparent!important;color:transparent!important;
   text-shadow:none!important;
-  filter:drop-shadow(0 1px 0 #6a3d05);
+  filter:drop-shadow(-1px -1px 0 #fff4b0) drop-shadow(1px 1px 0 #7a4308) drop-shadow(0 2px 0 #4f2903);
   font-weight:800;letter-spacing:.04em;
 }
 @media(prefers-reduced-motion:no-preference){
