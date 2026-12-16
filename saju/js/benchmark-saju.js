@@ -229,3 +229,6 @@ window.addEventListener('load',function(){run();setTimeout(run,300)});document.a
 /* bs-tarot-order: 제목(한 줄) → 카드 3장 → 글 → 버튼 */
 (function(){function run(){var s=document.querySelector('section.tarot .wrap.in');if(!s||s.dataset.o)return;var tx=s.querySelector(':scope>div:not(.pics)'),pics=s.querySelector(':scope>.pics'),h=tx&&tx.querySelector('h2');if(!tx||!pics||!h)return;s.dataset.o='1';h.insertAdjacentElement('afterend',pics);pics.classList.add('bs-pics-row');}
 window.addEventListener('load',function(){run();setTimeout(run,300)});document.addEventListener('DOMContentLoaded',run);})();
+/* bs-pic-narrow: 할매 사진은 세로 액자 안쪽 선 안에 들어오도록 가로를 줄임 (인라인) */
+(function(){function run(){var p=document.querySelector('.hero .pic');if(!p)return;var w=Math.min(window.innerWidth-60,460)*0.74;p.style.setProperty('width',w+'px','important');p.style.setProperty('margin-left','auto','important');p.style.setProperty('margin-right','auto','important');var i=p.querySelector('img');if(i){i.style.setProperty('width','100%','important');i.style.setProperty('aspect-ratio','4/5','important');i.style.setProperty('object-fit','cover','important');i.style.setProperty('object-position','center 22%','important');i.style.setProperty('border-radius','12px','important')}}
+window.addEventListener('load',function(){run();setTimeout(run,300)});window.addEventListener('resize',run);})();
