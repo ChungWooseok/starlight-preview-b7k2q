@@ -106,7 +106,7 @@
     nx.innerHTML = '<span class="bs-name">월향 할매</span><h3>다음에는 무엇을 볼 텐가</h3>' +
       '<a href="apply.html?v=35&bench=1&from=saju"><b>다른 고민으로 다시 풀기</b><span>재물·일·사랑·건강 중 다른 고민 하나를 골라 보게</span></a>' +
       '<a href="../index.html" class="bs-n2"><b>타로로도 보기</b><span>별빛타로에서 오늘의 카드 한 장 · 무료</span></a>' +
-      '<a href="index.html"><b>사주보살 처음으로</b><span>고민 6칸과 이용 안내</span></a>';
+      '<a href="index.html"><b>사주도사 처음으로</b><span>고민 6칸과 이용 안내</span></a>';
     body.insertAdjacentElement('afterend', nx);
   }
   /* 운세캐스트식: 첫 화면에서 바로 생년월일 넣고 시작. 값은 주소창에 싣지 않고 이 탭의 임시 저장소로만 신청 화면에 넘긴다. */

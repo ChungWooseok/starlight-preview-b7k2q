@@ -193,7 +193,7 @@
       '<p class="bm-menu-sub">마음에 걸리는 주제를 누르면 바로 시작해요.</p><div class="bm-kinds">' +
       kinds.map(k => '<button type="button" data-k="' + k[0] + '"><b>' + k[1] + '</b><span>' + k[2] + '</span></button>').join('') + '</div>' +
       '<ul class="bm-price"><li><b>3장 풀이</b><span><em>150별빛</em> · 자리별 풀이 3개</span></li><li><b>5장 스페셜</b><span><em>250별빛</em> · 자리별 풀이 5개</span></li><li><b>오늘의 타로</b><span><em>무료 한 장</em> · 다시 뽑기 가능</span></li></ul>' +
-      '<a class="bm-saju" href="saju/index.html"><span class="bm-saju-ask">내 사주도 보고 싶다면</span><strong class="bm-saju-name">사주보살 →</strong></a>';
+      '<a class="bm-saju" href="saju/index.html"><span class="bm-saju-ask">내 사주도 보고 싶다면</span><strong class="bm-saju-name">사주도사 →</strong></a>';
     nav.insertAdjacentElement('afterend', menu);
     menu.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
       $('entry-topics').click();

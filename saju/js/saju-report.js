@@ -303,7 +303,7 @@
   function renderHead(box, f) {
     var i = f.orderInput || {};
     var full = f.option === 'full';
-    var kick = box.querySelector('.l-kicker'); if (kick) kick.textContent = full ? '사주보살 · 종합 감정서' : '사주보살 · 기본 사주';
+    var kick = box.querySelector('.l-kicker'); if (kick) kick.textContent = full ? '사주도사 · 종합 감정서' : '사주도사 · 기본 사주';
     var tit = box.querySelector('.l-title'); if (tit) tit.textContent = full ? '손님께 드리는 사주 편지' : '손님의 사주 풀이';
     var calName = { solar: '양력', lunar: '음력', leap: '음력(윤달)' }[i.cal] || '양력';
     var dp = (i.date || '').split('-');
@@ -429,15 +429,15 @@
       p(box, '지금은 ' + f.dwCur.gapja + ' 흐름(' + f.dwCur.age + '세부터 ' + (f.dwCur.age + 9) + '세까지)이에요. 이 흐름에서는 ' + YEAR_LONG[kd].title + ' 때라, 그 결에 맞춰 일의 방향을 잡으면 좋아요.' +
         (f.dwNext ? ' 다음 흐름은 ' + f.dwNext.gapja + '(' + f.dwNext.age + '세, ' + f.dwNext.year + '년부터)이고, 그때는 ' + YEAR_LONG[f.me ? rel(f.me, ELEM[f.dwNext.gapja[0]]) : 'help'].title + ' 때가 됩니다. 그 전에 지금 흐름에서 할 일을 매듭지어 두세요.' : ''));
     }
-    p(box, '올해(' + f.y + '년)는 ‘' + YEAR_LONG[ky].title + '’예요. ' +
+    if (!f.senior) p(box, '올해(' + f.y + '년)는 ‘' + YEAR_LONG[ky].title + '’예요. ' +
       (ky === 'press' ? '맡은 일이 늘어나는 해라, 지금 자리에서 결과를 남기면 다음 자리를 잡기 좋습니다.' :
         ky === 'grow' ? '알리고 펼치는 해라, 내가 한 일을 밖에 보여 주면 옮길 자리가 먼저 찾아옵니다.' :
           ky === 'win' ? '성과를 챙기는 해라, 옮기기보다 지금 자리에서 값을 받아 내는 편이 낫습니다.' :
             ky === 'help' ? '배우고 채우는 해라, 지금 옮기기보다 준비를 갖추는 편이 낫습니다.' :
               '사람과 함께 움직이는 해라, 아는 사람을 통해 자리가 생깁니다.'));
-    p(box, '옮기거나 그만둘 때는 다음 자리가 정해진 뒤에 움직이세요. 사직은 마지막에 하는 일입니다.');
+    p(box, f.senior ? '이 나이의 일은 오래 하는 것이 이기는 것이에요. 몸에 무리가 없는 만큼만 맡고, 쌓아 온 경험을 필요한 사람에게 나눠 주세요.' : '옮기거나 그만둘 때는 다음 자리가 정해진 뒤에 움직이세요. 사직은 마지막에 하는 일입니다.');
     h3(box, '일에서 써먹는 법');
-    list(box, WORK_DO);
+    list(box, f.senior ? ['몸에 무리가 없는 일의 양을 먼저 정해 두세요.', '돈이 걸린 동업이나 보증은 가족과 상의한 뒤에 정하세요.', WORK_DO[3]] : WORK_DO);
   }
 
   function renderLove(box, f) {
@@ -496,7 +496,7 @@
     p(box, '혼저 옵서. 여기까지 다 읽어 주셔서 고맙습니다.');
     p(box, '이 편지를 다 읽고 나면, 여러 조언 중 오늘 해 볼 만한 것 하나만 골라 보세요. 거창한 결심보다 해낸 작은 일이 오래 남아요. 사주는 정해진 답이 아니라, 지금의 내 모습을 비춰 보는 거울입니다. 잘못 보이는 것은 바꿀 수 있고, 좋은 때가 보이면 그때 힘을 쓰면 됩니다.');
     p(box, '바람이 세어지는 날엔 겉옷 하나 더 챙기시고, 밥은 거르지 마세요. 다음에 또 펼쳐 보시면 그때의 사정으로 다시 읽어 드릴게요.');
-    p(box, '— 사주보살 · 월향 할매 드림');
+    p(box, '— 사주도사 · 월향 할매 드림');
   }
 
   /* ───── 우석님 지시(2026-12-15): 내년 달마다 보기 1~12월 + 연애·재물 자세히 ─────
@@ -523,6 +523,8 @@
       money: '돈은 솜씨와 아이디어로 들어오는 달이에요. 다만 보여 주는 데 드는 비용은 미리 상한을 정하세요.',
       care: '말이 많아지면 실수도 늘어요. 약속은 지킬 수 있는 만큼만 하세요.' }
   };
+  var MONTH_DO = { help: '물어볼 것 하나를 정해 믿는 사람에게 먼저 물어보세요.', press: '이달에 꼭 끝낼 일 세 가지를 종이에 적으세요.', win: '받을 돈과 끝낸 일을 확인해 챙기세요.', same: '함께할 한 사람에게 먼저 연락하세요.', grow: '만들어 둔 것이나 하고 싶던 말 하나를 꺼내 보이세요.' };
+  var MONTH_NO = { help: '남에게 다 맡기지 마세요.', press: '보증과 급한 결정은 미루세요.', win: '한 번에 크게 걸지 마세요.', same: '말로만 하는 돈 약속은 하지 마세요.', grow: '지키지 못할 약속은 하지 마세요.' };
   var SCORE = { help: 2, win: 2, grow: 1.5, same: 1, press: 0 };
   function monthsOf(f, Y) {
     var out = [];
@@ -537,6 +539,8 @@
     }
     return out;
   }
+  function badNums(ms) { return ms.slice().sort(function (a, b) { return b.sc - a.sc || a.m - b.m; }).slice(-2).concat(ms.filter(function (x) { return x.ks === 'press'; })).map(function (x) { return x.m; }); }
+  function notBad(ms) { var b = badNums(ms); return function (x) { return b.indexOf(x.m) < 0; }; }
   function names(arr) { return arr.map(function (x) { return x.m + '월'; }).join(', '); }
   function renderMonths(box, f) {
     if (!f.me) { p(box, '이 날짜로는 달마다의 결을 정하지 못했어요.', 'why'); return; }
@@ -544,7 +548,7 @@
     renderSeasons(box,f,ms);
     var sorted = ms.slice().sort(function (a, b) { return b.sc - a.sc || a.m - b.m; });
     var good = sorted.slice(0, 3).sort(function (a, b) { return a.m - b.m; });
-    var bad = sorted.slice(-2).sort(function (a, b) { return a.m - b.m; });
+    var bad = ms.filter(function (x) { return badNums(ms).indexOf(x.m) >= 0; });
     var h1 = ms.slice(0, 6), h2 = ms.slice(6);
     var avg = function (a) { return a.reduce(function (s, x) { return s + x.sc; }, 0) / a.length; };
     h3(box, Y + '년 한눈에 보기');
@@ -555,13 +559,14 @@
       var s = MONTH_K[x.ks];
       h3(box, x.m + '월 (' + x.gz + ') · ' + s.t);
       var basis = '이달의 윗글자 ' + x.gz[0] + '은 손님에게 ‘' + REL_WORD_I(x.ks) + '’이고, 아랫글자 ' + x.gz[1] + '(' + EL_WORD[x.be] + ')은 ‘' + REL_WORD_I(x.kb) + '’이에요.';
-      if (f.few.indexOf(x.be) >= 0) basis += ' 원국에 적은 ‘' + EL_WORD[x.be] + '’ 기운을 채워 주는 달이라 몸과 마음이 한결 편해집니다.';
-      else if (f.most.indexOf(x.be) >= 0) basis += ' 원국에 이미 많은 ‘' + EL_WORD[x.be] + '’ 기운이 더해지는 달이라, 그 힘이 지나치지 않게 조절하세요.';
-      p(box, basis);
+      if (f.few.indexOf(x.be) >= 0) basis += ' 타고난 글자에 적은 ‘' + EL_WORD[x.be] + '’ 기운을 채워 주는 달이라 몸과 마음이 한결 편해집니다.';
+      else if (f.most.indexOf(x.be) >= 0) basis += ' 타고난 글자에 이미 많은 ‘' + EL_WORD[x.be] + '’ 기운이 더해지는 달이라, 그 힘이 지나치지 않게 조절하세요.';
       p(box, s.core);
       p(box, '연애: ' + s.love);
       p(box, '재물: ' + s.money);
-      p(box, '조심: ' + s.care);
+      p(box, '할 일: ' + MONTH_DO[x.ks]);
+      p(box, '피할 일: ' + MONTH_NO[x.ks] + ' ' + s.care);
+      p(box, '이유: ' + basis);
     });
     p(box, '달의 기둥은 양력 달 기준으로 잡은 근삿값이에요. 절기가 바뀌는 매달 4일~8일 무렵은 앞뒤 달의 기운이 섞여 있다고 보세요.', 'why');
   }
@@ -575,14 +580,14 @@
   function renderLoveDeep(box, f) {
     if (!f.me) return;
     var Y = f.y + 1, ms = monthsOf(f, Y), ky = rel(f.me, ELEM[yearGz(Y)[0]]);
-    var loveGood = ms.filter(function (x) { return x.ks === 'grow' || x.ks === 'help' || x.ks === 'same'; }).slice(0, 4);
+    var loveGood = ms.filter(notBad(ms)).filter(function (x) { return x.ks === 'grow' || x.ks === 'help' || x.ks === 'same'; }).slice(0, 4);
     var loveBad = ms.filter(function (x) { return x.ks === 'press'; });
     h3(box, '연애운 자세히');
     p(box, LOVE_ME[f.me]);
     p(box, Y + '년 연애의 결은 ‘' + YEAR_LONG[ky].title + '’예요. ' + MONTH_K[ky].love);
     if (loveGood.length) p(box, '마음을 전하거나 새 사람을 만나기 좋은 달은 ' + names(loveGood) + '이에요. 이 달에 약속을 잡고, 소개나 모임 자리도 마다하지 마세요.');
     if (loveBad.length) p(box, '말 한마디가 무겁게 남기 쉬운 달은 ' + names(loveBad) + '이에요. 이 달에는 큰 결정이나 이별 이야기를 미루고, 서운한 일은 글로 정리한 뒤 말하세요.');
-    h3(box, '연인이 있다면');
+    h3(box, f.senior ? '배우자·연인이 있다면' : '연인이 있다면');
     p(box, f.dom === 'press' ? '참는 쪽이 되기 쉬운 사주예요. 참은 것을 한 달에 한 번은 꺼내 놓는 날을 정해 두세요. 쌓아 두면 한 번에 터집니다.' :
       f.dom === 'win' || f.dom === 'grow' ? '내가 먼저 챙기는 쪽이에요. 챙기는 것만큼 받는 것도 연습하세요. 상대가 해 주는 일에 고맙다고 말하면 관계가 단단해집니다.' :
         f.dom === 'help' ? '도움을 주고받는 힘이 있는 사주예요. 둘이 함께 배우거나 준비하는 일을 하나 정하면 사이가 깊어집니다.' :
@@ -602,9 +607,9 @@
     if (!f.me) return;
     var Y = f.y + 1, ms = monthsOf(f, Y), ky = rel(f.me, ELEM[yearGz(Y)[0]]), wEl = CTL[f.me];
     var leak = ms.filter(function (x) { return x.ks === 'press' || x.ks === 'same'; }).slice(0, 4);
-    var gain = ms.filter(function (x) { return x.ks === 'win' || x.ks === 'grow'; }).slice(0, 4);
+    var gain = ms.filter(notBad(ms)).filter(function (x) { return x.ks === 'win' || x.ks === 'grow'; }).slice(0, 4);
     h3(box, '재물운 다섯 갈래');
-    p(box, '재물 바탕: 손님에게 재물은 ‘' + EL_WORD[wEl] + '’ 기운이에요. 원국에 그 기운이 ' + f.cnt[wEl] + '개 있어요. ' +
+    p(box, '재물 바탕: 손님에게 재물은 ‘' + EL_WORD[wEl] + '’ 기운이에요. 타고난 여덟 글자에 그 기운이 ' + f.cnt[wEl] + '개 있어요. ' +
       (f.cnt[wEl] >= 2 ? '돈을 보는 눈이 있고 기회가 자주 오는 편이라, 고르는 힘이 중요합니다.' : f.cnt[wEl] === 1 ? '돈이 한 줄기로 꾸준히 들어오는 편이라, 그 줄기를 키우는 것이 먼저입니다.' : '돈이 저절로 들어오기보다 내 솜씨와 일을 통해 만들어지는 사주예요. 실력이 곧 재물입니다.'));
     p(box, '유리한 때: ' + EL_WORD[wEl] + ' 기운이 강해지는 ' + WEALTH_SEASON[wEl] + '에 돈 이야기가 잘 풀려요.' + (gain.length ? ' ' + Y + '년에는 특히 ' + names(gain) + '에 받을 돈과 결과를 챙기세요.' : ''));
     p(box, '돈이 새어 나갈 때: ' + (leak.length ? names(leak) + '에는 나가는 돈이 늘기 쉬워요. ' : '') + '사람 사이의 부탁, 갑작스러운 모임, 기분에 따른 구매로 새기 쉬운 사주예요. 이 달에는 큰 지출을 하루 미루는 규칙을 지켜 보세요.');
@@ -633,7 +638,7 @@
     var weak = f.few[0], strong = f.most[0];
     var tired = ms.filter(function (x) { return x.ks === 'press'; }).slice(0, 4);
     h3(box, '건강운 자세히');
-    p(box, weak ? '원국에 ‘' + EL_WORD[weak] + '’ 기운이 적어요. 이 기운과 이어진 ' + BODY_EL[weak] + '을 먼저 살피세요. ' + BODY_CARE[weak] : '원국의 다섯 기운이 고르게 퍼져 있어 큰 쏠림은 없어요. 그래도 같은 자세와 같은 음식이 오래 이어지지 않게 하세요.');
+    p(box, weak ? '타고난 글자에 ‘' + EL_WORD[weak] + '’ 기운이 적어요. 이 기운과 이어진 ' + BODY_EL[weak] + '을 먼저 살피세요. ' + BODY_CARE[weak] : '타고난 다섯 기운이 고르게 퍼져 있어 큰 쏠림은 없어요. 그래도 같은 자세와 같은 음식이 오래 이어지지 않게 하세요.');
     p(box, strong && strong !== weak ? '‘' + EL_WORD[strong] + '’ 기운은 이미 많아요. ' + BODY_EL[strong] + '은 힘이 넘쳐 무리하기 쉬우니, 괜찮다고 느낄 때 오히려 쉬어 가세요.' : '넘치는 기운은 두드러지지 않아요. 몸의 신호가 오면 바로 쉬는 습관이 가장 좋은 보약입니다.');
     p(box, Y + '년 몸의 결은 ‘' + YEAR_LONG[ky].title + '’이에요. ' + MONTH_K[ky].care);
     if (tired.length) p(box, '몸과 마음이 지치기 쉬운 달은 ' + names(tired) + '이에요. 이 달에는 일정을 한 칸씩 비워 두고, 잠을 줄이는 약속은 피하세요.');
@@ -643,14 +648,14 @@
   function renderWorkDeep(box, f) {
     if (!f.me) return;
     var Y = f.y + 1, ms = monthsOf(f, Y), ky = rel(f.me, ELEM[yearGz(Y)[0]]);
-    var push = ms.filter(function (x) { return x.ks === 'win' || x.ks === 'help' || x.ks === 'grow'; }).slice(0, 4);
+    var push = ms.filter(notBad(ms)).filter(function (x) { return x.ks === 'win' || x.ks === 'help' || x.ks === 'grow'; }).slice(0, 4);
     var hold = ms.filter(function (x) { return x.ks === 'press'; }).slice(0, 3);
-    var move = ms.filter(function (x) { return x.ks === 'grow' || x.ks === 'same'; }).slice(0, 3);
-    var good = ms.filter(function (x) { return x.sc >= 2; }).slice(0, 3);
-    h3(box, '직장 관록운');
+    var move = ms.filter(notBad(ms)).filter(function (x) { return x.ks === 'grow' || x.ks === 'same'; }).slice(0, 3);
+    var good = ms.filter(notBad(ms)).filter(function (x) { return x.sc >= 2; }).slice(0, 3);
+    h3(box, '직장운');
     p(box, WORK_ME[f.me]);
-    if (push.length) p(box, '평가와 기회가 따라오기 쉬운 달은 ' + names(push) + '이에요. 이 달에 보고와 제안을 몰아서 하세요.');
-    if (hold.length) p(box, '윗사람이나 동료와 부딪치기 쉬운 달은 ' + names(hold) + '이에요. 이 달에는 직접 따지기보다 기록을 남기고 한 박자 늦게 답하세요.');
+    if (push.length) p(box, '평가와 기회가 따라오기 쉬운 달은 ' + names(push) + '이에요. ' + (f.senior ? '하고 싶던 일이나 부탁할 일은 이 달에 꺼내세요.' : '이 달에 보고와 제안을 몰아서 하세요.'));
+    if (hold.length) p(box, (f.senior ? '가족이나 함께 일하는 사람과' : '윗사람이나 동료와') + ' 부딪치기 쉬운 달은 ' + names(hold) + '이에요. 이 달에는 직접 따지기보다 기록을 남기고 한 박자 늦게 답하세요.');
     h3(box, '사업 거래운');
     p(box, '손님에게 거래의 열쇠는 ‘' + EL_WORD[CTL[f.me]] + '’ 기운이에요. ' + (f.cnt[CTL[f.me]] >= 2 ? '거래 기회는 자주 오니, 조건을 글로 적어 두고 고르는 힘을 쓰세요.' : '큰 거래보다 믿는 사람과의 작은 거래가 쌓여 커지는 쪽이에요.'));
     p(box, good.length ? '계약과 새 거래를 밀어 보기 좋은 달은 ' + names(good) + '이에요. 서명 전에는 금액과 기한을 한 번 더 읽으세요.' : '올해는 새로 벌이기보다 기존 거래를 다지는 쪽이 이로워요. 서명 전에는 금액과 기한을 한 번 더 읽으세요.');
@@ -668,35 +673,36 @@
     const themes={same:'동료와 각자의 몫을 나누는 일',help:'도움을 구하고 배우는 일',grow:'생각을 표현하고 결과를 만드는 일',press:'책임과 한계를 정하는 일',win:'시간과 비용을 관리하는 일'};
     const data=[
       ['건강과 생활 리듬','목','이번 주에는 일어난 시각과 잠든 시각을 적어 내 생활의 리듬을 살펴보세요','일정표에 쉴 시간을 먼저 표시해 두세요','건강 풀이는 참고 글로만 읽고 아프면 병원에서 진료받으세요'],
-      ['직장과 관록','금','가장 공들인 일 하나를 골라 달라진 점을 한 줄로 써 보세요','새 업무를 맡기 전에 내가 결정할 범위를 동료와 맞춰 보세요','다음 평가 전에 맡고 싶은 역할과 필요한 경험을 상사에게 물어보세요'],
+      ['직장과 자리','금','가장 공들인 일 하나를 골라 달라진 점을 한 줄로 써 보세요','새 업무를 맡기 전에 내가 결정할 범위를 동료와 맞춰 보세요','다음 평가 전에 맡고 싶은 역할과 필요한 경험을 상사에게 물어보세요'],
       ['소망을 이루는 과정','화','바라는 일이 이루어진 날의 모습을 한 문장으로 그려 보세요','이번 주 안에 해볼 수 있는 첫걸음을 달력에 적으세요','한 달 뒤에도 이어갈 일 하나를 골라 진행 상황을 돌아보세요'],
       ['사업과 거래','토','거래를 시작할 때 비용과 대금이 들어올 날짜를 한 장에 적어 보세요','상대와 납품 기준과 취소 조건을 문서로 확인하세요','계약이나 투자처럼 큰 결정은 전문가와 상의하세요'],
       ['여행과 이사','수','후보지 두 곳을 같은 시간대에 둘러보고 이동 시간을 비교해 보세요','출발 전 예산에 교통비와 일정 변경 비용을 따로 잡아 두세요','장기 체류나 이사 전에는 평일 동선을 직접 걸어 보세요']
     ];
+    if(f.senior) data[1]=['일과 소일거리','금','가장 공들여 온 일 하나를 골라 잘된 점을 한 줄로 써 보세요','새 일을 맡기 전에 몸이 감당할 만큼인지 먼저 따져 보세요','쌓아 온 경험 가운데 나눠 줄 것을 하나 정해 보세요'];
     for(const [title,e,first,second,third] of data){
       h3(box,title);
-      p(box,'일간은 '+f.me+'이고 원국에서 '+e+' 기운은 '+f.cnt[e]+'개로, '+({목:'하루의 시작',금:'일의 기준',화:'꿈을 말로 꺼내는 과정',토:'거래의 기반',수:'이동의 흐름'}[e])+'을 살펴봐요. '+first+'.');
+      p(box,'태어난 날의 글자는 '+f.me+'이고 타고난 글자에서 '+e+' 기운은 '+f.cnt[e]+'개로, '+({목:'하루의 시작',금:'일의 기준',화:'꿈을 말로 꺼내는 과정',토:'거래의 기반',수:'이동의 흐름'}[e])+'을 살펴봐요. '+first+'.');
       const focus={목:'휴식 계획',금:'역할 분담',화:'목표 설정',토:'계약 조건',수:'이동 계획'}[e];
-      p(box,f.y+'년 '+now+'의 윗글자와 일간 '+f.me+'의 관계를 '+focus+'에 적용하면 '+themes[a]+'이 중요해요. '+second+'.');
-      p(box,(f.y+1)+'년 '+next+'의 윗글자는 일간 '+f.me+'에 ‘'+REL_WORD_I(b)+'’에 해당하니 '+focus+'을 다시 살펴볼 시기로 읽어요. '+third+'.');
+      p(box,f.y+'년 '+now+'의 윗글자와 태어난 날 글자 '+f.me+'의 관계를 '+focus+'에 적용하면 '+themes[a]+'이 중요해요. '+second+'.');
+      p(box,(f.y+1)+'년 '+next+'의 윗글자는 태어난 날 글자 '+f.me+'에 ‘'+REL_WORD_I(b)+'’에 해당하니 '+focus+'을 다시 살펴볼 시기로 읽어요. '+third+'.');
     }
   }
   function renderCycle(box,f){
     if(!f.me)return;
     const year=yearGz(f.y), k=rel(f.me,ELEM[year[0]]);
-    h3(box,'올해 세운과 지금의 대운');
-    p(box,f.y+'년 '+year+'의 세운은 일간 '+f.me+'와 견주면 ‘'+YEAR_LONG[k].title+'’에 가까워요. '+MONTH_K[k].core);
+    h3(box,'올해 흐름과 10년 흐름');
+    p(box,f.y+'년 '+year+'의 흐름은 태어난 날 글자 '+f.me+'와 견주면 ‘'+YEAR_LONG[k].title+'’에 가까워요. '+MONTH_K[k].core);
     if(f.dwCur && f.dwCur.gapja){
       const d=rel(f.me,ELEM[f.dwCur.gapja[0]]);
-      p(box,'현재 '+f.dwCur.gapja+' 대운은 ‘'+YEAR_LONG[d].title+'’에 해당해요. '+(k===d?'두 흐름의 방향이 같으니 올해 가장 중요한 목표 한 가지에 시간을 모아 보세요.':'두 흐름의 초점이 다르니 오래 지킬 계획과 올해만 시도할 일을 구분해 보세요.'));
-    }else p(box,'현재 연도에 해당하는 대운 자료가 없어 세운만 소개해요.');
+      p(box,'현재 '+f.dwCur.gapja+' 10년 흐름은 ‘'+YEAR_LONG[d].title+'’에 해당해요. '+(k===d?'두 흐름의 방향이 같으니 올해 가장 중요한 목표 한 가지에 시간을 모아 보세요.':'두 흐름의 초점이 다르니 오래 지킬 계획과 올해만 시도할 일을 구분해 보세요.'));
+    }else p(box,'올해의 10년 흐름 자료가 없어 올해 흐름만 소개해요.');
     p(box,'월향 할매가 권하는 방법이에요. 타로에서 고른 오늘의 행동을 올해 계획에 작은 실천 하나로 적어 보세요.');
   }
   function renderSeasons(box,f,ms){
     h3(box,'절기로 보는 전반기와 후반기');
     ['전반기 · 입춘부터 2~4월','전반기 · 입하부터 5~7월','후반기 · 입추부터 8~10월','후반기 · 입동부터 11월~이듬해 1월'].forEach((label,i)=>{
       const m=ms[1+3*i];
-      p(box,label+'은 첫 달 '+m.gz+'의 윗글자와 일간 '+f.me+'의 관계를 보면 ‘'+REL_WORD_I(m.ks)+'’에 해당해요. '+MONTH_K[m.ks].core);
+      p(box,label+'은 첫 달 '+m.gz+'의 윗글자와 태어난 날 글자 '+f.me+'의 관계를 보면 ‘'+REL_WORD_I(m.ks)+'’에 해당해요. '+MONTH_K[m.ks].core);
     });
     p(box,'각 구간은 절기 시작 무렵을 기준으로 본 대략적인 흐름이에요. 달력의 1일과 절기가 바뀌는 날은 다를 수 있어요.');
   }
@@ -705,6 +711,8 @@
     var f = facts(r, order || {});
     f.orderInput = (order && order.input) || {};
     f.option = (order && order.option) || 'basic';
+    var by = parseInt(String(f.orderInput.date || '').slice(0, 4), 10);
+    f.senior = !!by && f.y - by >= 60;
     try { var lh = document.getElementById('letterHead'); if (lh) renderHead(lh, f); } catch (e) {}
     var map = {
       rpSumTop: renderSummary, rpChar: renderChar, rpYearNow: renderYearNow,

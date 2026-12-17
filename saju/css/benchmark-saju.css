@@ -47,13 +47,13 @@
 .bs-q-err{margin:6px 0;color:#a8231a;font-size:17px;font-weight:700}
 .bs-q-go{width:100%;min-height:56px;border:2px solid #b8963a;border-radius:12px;background:#ffd400;color:#2a1738;font-size:21px;font-weight:800}
 
-/* 사주보살: 보라색 전부 걷어내고 흰 전통 한지 바탕 */
+/* 사주도사: 보라색 전부 걷어내고 흰 전통 한지 바탕 */
 :root{--reading-outer:transparent;--reading-ink:#2b1b10;--hanji:#fbf8ef}
 html{background:var(--hanji)!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .62  0 0 0 0 .52  0 0 0 0 .36  0 0 0 .55 -.18'/></filter><rect width='300' height='300' filter='url(%23f)'/></svg>"),
  radial-gradient(ellipse at 50% 0,#fffdf6,#f7f1e1 80%);opacity:.9}
-/* 위쪽 홈 표시: 사주보살 + 마크 */
+/* 위쪽 홈 표시: 사주도사 + 마크 */
 a.star-home.saju-home{width:fit-content;min-width:150px;padding:0 20px 0 12px;height:50px;background:#fffdf6;color:#2b1b10;border:1.5px solid #b48b4b;font:900 18px/1 "Noto Serif KR","Nanum Myeongjo",serif;letter-spacing:.06em}
 a.star-home.saju-home img{width:34px;height:34px;clip-path:none;filter:none}
 a.star-home.saju-home:is(:hover,:focus-visible){background:#FFD400;color:#2b1b10}
@@ -192,7 +192,7 @@ html:root body #topSummary :has(>.ts-chip):not(#z#z#z){display:flex!important;fl
 html:root body #topSummary .ts-chip:not(#z#z#z){display:inline-flex;align-items:center;justify-content:center;margin:0!important}
 html:root body #topSummary .ts-pillars:not(#z#z#z){margin-left:auto!important;margin-right:auto!important}
 
-/* 맨 위 금색 사주보살이 메인 제목(크게), 아래 로고는 작게 메뉴 맨 앞 한 줄 */
+/* 맨 위 금색 사주도사가 메인 제목(크게), 아래 로고는 작게 메뉴 맨 앞 한 줄 */
 a.star-home.saju-home{height:72px!important;min-width:220px!important;padding:0 30px 0 20px!important;font-size:30px!important;gap:12px!important;letter-spacing:.08em!important}
 a.star-home.saju-home img{width:48px!important;height:48px!important}
 html:root body header.hd:not(#z#z#z){background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
