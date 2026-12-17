@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6efe0">
+  <meta name="description" content="사주도사 결과지 겉틀 시범 화면입니다. 실제 풀이 문장과 계산은 아직 연결되지 않았습니다.">
+  <title>신년운세 결과지 (겉틀 시범) | 사주도사</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <style>
+    :root{
+      --ink:#211d18; --ink-soft:#443c31; --cream:#fbf5e8; --paper:#f2e9d7;
+      --gold-deep:#8d6a1c; --gold:#c39c40; --gold-light:#f0dca4; --red:#a3262d; --red-deep:#7d1a20;
+      --font-title:"Noto Serif KR","본명조","Nanum Myeongjo",Batang,"AppleMyungjo",serif;
+      --font-body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+      --serif:var(--font-title);
+      --sans:var(--font-body);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.8;-webkit-font-smoothing:antialiased;
+      background-image:radial-gradient(circle at 12% 6%,rgba(195,156,64,.16),transparent 42%),radial-gradient(circle at 88% 94%,rgba(163,38,45,.08),transparent 46%);}
+    a{color:inherit;text-decoration:none}
+    .topbar{padding:8px 14px;background:#e9dcc0;color:#4b422f;text-align:center;font-size:13px;letter-spacing:.02em}
+    .page{width:min(100% - 34px,558px);margin:0 auto;padding:30px 0 52px}
+
+    /* 1) 외곽 금테 — 네 면이 고르게 빛나는 황금 사각형 */
+    .gold-frame{position:relative;padding:12px;border-radius:6px;
+      border:1.5px solid #d4af4a;
+      background:
+        linear-gradient(135deg,#c99e38 0%,#fff2be 18%,#d6ae4b 36%,#fff6d1 52%,#c49732 72%,#f5df96 88%,#b8892a 100%);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255,253,238,.95),
+        inset 0 -1.5px 3px rgba(128,92,20,.55),
+        0 26px 54px rgba(58,42,16,.28),
+        0 10px 20px rgba(58,42,16,.18),
+        0 3px 6px rgba(58,42,16,.14);}
+    .gold-frame::before{content:"";position:absolute;inset:4px;border:1px solid rgba(255,251,230,.92);border-radius:3px;pointer-events:none}
+
+    /* 2) 그 안 레드 사각 테두리 — 네 면 대칭 */
+    .red-frame{position:relative;padding:28px 22px 24px;background:var(--cream);border:2.5px solid var(--red);border-radius:2px;
+      box-shadow:inset 0 0 0 1px rgba(163,38,45,.22),inset 0 2px 10px rgba(120,90,40,.06);}
+    .red-frame::before{content:"";position:absolute;inset:7px;border:1px solid rgba(163,38,45,.3);pointer-events:none}
+
+    /* 3) 금색 타이틀 */
+    .head{position:relative;padding:20px 12px 17px;text-align:center}
+    .head .brandline{margin:0;color:var(--gold-deep);font:600 15px/1.4 var(--serif);letter-spacing:.24em}
+    .head h1{margin:10px 0 0;color:var(--gold-deep);font:800 31px/1.35 var(--serif);font-size:clamp(23px,7.1vw,31px);letter-spacing:-.03em;word-break:keep-all;
+      background:linear-gradient(180deg,#a8821f,#e3c168 42%,#8d6a1c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .head .sub{margin:9px 0 0;color:#5d5340;font-size:16px;font-weight:700}
+    .head .who{margin:12px 0 0;display:inline-flex;align-items:center;gap:9px;padding:7px 13px 7px 8px;border:1px solid rgba(141,106,28,.4);border-radius:999px;background:rgba(255,255,255,.6)}
+    .head .who img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:center 22%;border:1.5px solid var(--gold)}
+    .head .who span{color:#4b412f;font-size:14px;font-weight:750}
+    .rule{display:flex;align-items:center;gap:9px;margin:16px 10px 0;color:var(--gold)}
+    .rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .rule b{font:12px/1 var(--serif);letter-spacing:.3em}
+
+    /* 4) 본문 문단 */
+    .body{padding:10px 20px 30px}
+    .chap{margin:26px 0 0}
+    .chap:first-child{margin-top:18px}
+    .chap h2{margin:0 0 12px;color:var(--red-deep);font:800 22px/1.45 var(--serif);letter-spacing:-.02em}
+    .chap h2 .no{margin-right:9px;color:var(--gold-deep);font:600 15px/1 var(--serif);letter-spacing:.1em;vertical-align:2px}
+    .chap p{margin:0 0 13px;color:var(--ink-soft);font-size:16.5px;font-weight:600;line-height:1.92;word-break:keep-all}
+    .chap p:last-child{margin-bottom:0}
+    .chap .art{margin:14px 0 16px;padding:10px;border:1px solid rgba(141,106,28,.32);border-radius:4px;background:#fffdf6;text-align:center}
+    .chap .art img{width:100%;max-width:300px;aspect-ratio:16/9;object-fit:cover;border-radius:2px;filter:saturate(.95)}
+    .chap .art figcaption{margin-top:8px;color:#7a6c50;font-size:13px}
+    .divider{margin:26px 0 0;display:flex;align-items:center;gap:10px}
+    .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(150,118,84,.45),transparent)}
+    .divider i{width:34px;height:34px;flex:none;opacity:.4;
+      background:url(assets/knot-corner-brown.png) no-repeat center/contain;transform:scaleX(-1)}
+
+    /* 5) 끝맺음 — 도사님 말씀 구역 배경에만 도깨비 워터마크 */
+    .closing{position:relative;margin:34px 0 6px;padding:42px 14px 36px;text-align:center;overflow:hidden}
+    .closing::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+      width:190px;height:170px;opacity:.22;
+      background:url(assets/wm-dokkaebi.png) no-repeat center/contain;filter:sepia(.15)}
+    .closing > *{position:relative;z-index:1}
+    .closing h3{margin:0 0 12px;color:var(--gold-deep);font:700 17px/1.4 var(--serif);letter-spacing:.18em}
+    .closing p{margin:0 auto 10px;max-width:22em;color:#3a3229;font-size:16.5px;font-weight:650;line-height:1.95;word-break:keep-all}
+    .closing p:last-of-type{margin-bottom:0}
+    .signoff{margin:22px auto 0;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding-top:14px;border-top:1px solid rgba(141,106,28,.22)}
+    .signoff span{color:#3a3229;font:700 17px/1.2 var(--serif);letter-spacing:.12em}
+    .signoff img{width:54px;height:54px;object-fit:contain;opacity:.92;transform:rotate(-2deg)}
+
+    /* 6) 빨간 테두리 안 네 모퉁이 매듭 문양 */
+    .knot{position:absolute !important;width:48px;height:48px;z-index:2 !important;pointer-events:none;opacity:.92;
+      background:url(assets/knot-corner.png) no-repeat center/contain;
+      filter:drop-shadow(0 1px 1px rgba(120,85,20,.28))}
+    .knot.tl{top:10px;left:10px;transform:scaleX(-1)}
+    .knot.tr{top:10px;right:10px}
+    .knot.bl{bottom:10px;left:10px;transform:rotate(180deg)}
+    .knot.br{bottom:10px;right:10px;transform:scaleY(-1)}
+
+    .seal{display:flex;justify-content:center;margin:24px 0 4px}
+    .seal span{display:grid;place-items:center;width:58px;height:58px;border:2.5px solid var(--red);border-radius:6px;color:var(--red);font:800 17px/1.15 var(--serif);letter-spacing:.06em;transform:rotate(-3deg);opacity:.9}
+    .disclaimer{margin:18px 0 0;padding:13px 14px;border:1px dashed rgba(141,106,28,.5);border-radius:6px;background:#fdf8ea;color:#6b5f45;font-size:13px;line-height:1.8}
+    .disclaimer strong{color:#4b412f}
+
+    .cross{margin:18px 0 0;text-align:center}
+    .cross a{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border:1px solid rgba(141,106,28,.5);border-radius:999px;background:rgba(255,255,255,.72);color:#6a5320;font-size:15px;font-weight:750}
+    .back{margin:16px 0 0;text-align:center;color:#6b5f45;font-size:14px}
+    .back a{text-decoration:underline;text-underline-offset:4px}
+  </style>
+</head>
+<body>
+  <div class="topbar">사주도사 · 결과지 <strong>겉틀 시범</strong> (실제 풀이 문장·계산 미연결)</div>
+
+  <main class="page">
+    <div class="gold-frame">
+      <div class="red-frame">
+        <span class="knot tl" aria-hidden="true"></span><span class="knot tr" aria-hidden="true"></span>
+        <span class="knot bl" aria-hidden="true"></span><span class="knot br" aria-hidden="true"></span>
+
+        <header class="head">
+          <p class="brandline">사 주 도 사</p>
+          <h1>2027 신년운세 결과지</h1>
+          <p class="sub" id="planLine">종합 풀이</p>
+          <p class="who"><img id="teacherFace" src="assets/teacher-03-wolhyang.webp" alt=""><span id="teacherLine">월향보살 선생님 · ○○○ 님</span></p>
+          <div class="rule" aria-hidden="true"><b>光</b></div>
+        </header>
+
+        <div class="body">
+          <section class="chap">
+            <h2><span class="no">一</span>총평</h2>
+            <p>이 자리에 총평 문장이 들어갑니다. 한 해의 큰 흐름을 한두 문장으로 먼저 짚어 주고, 이어서 그 흐름이 어디서 오는지 풀어 놓습니다.</p>
+            <p>문단은 이렇게 나누어 읽습니다. 한 문단에 한 가지 이야기만 담고, 문단 사이는 넉넉히 띄워 폰에서도 빽빽해 보이지 않게 합니다.</p>
+          </section>
+
+          <div class="divider" aria-hidden="true"><i></i></div>
+
+          <section class="chap">
+            <h2><span class="no">二</span>타고난 성향</h2>
+            <p>타고난 기질을 이야기하는 자리입니다. 여기에 성향 문단이 두세 개 들어가고, 그 사이에 이 사람을 닮은 그림 한 장이 들어갑니다.</p>
+            <figure class="art">
+              <img src="assets/teacher-video-poster.jpg" alt="전통 문양과 함께 놓인 결과지 삽화 자리">
+              <figcaption>그림·전통 문양이 들어갈 자리 (지금은 자리만 잡아 둔 겉틀)</figcaption>
+            </figure>
+            <p>그림 아래에서 다시 문단이 이어집니다. 글자는 본문 16.5px, 줄 간격 1.9로 두어 손으로 화면을 들고 읽어도 편하게 했습니다.</p>
+          </section>
+
+          <div class="divider" aria-hidden="true"><i></i></div>
+
+          <section class="chap">
+            <h2><span class="no">三</span>일과 재물</h2>
+            <p>일과 돈의 흐름을 다루는 자리입니다. 영역을 나누어 각각 두 문단씩, 모두 네 문단이 들어갈 자리입니다.</p>
+            <p>중요한 말은 굵게 두고, 숫자나 시기는 한 줄로 따로 빼서 눈에 띄게 정리하는 방식으로 채웁니다.</p>
+          </section>
+
+          <section class="chap">
+            <h2><span class="no">四</span>관계와 인연</h2>
+            <p>사람 사이의 흐름을 다루는 자리입니다. 이 겉틀에서는 문단 길이만 확인합니다.</p>
+          </section>
+
+          <section class="chap">
+            <h2><span class="no">五</span>월별 흐름</h2>
+            <p>1월부터 12월까지 달마다 한 단락씩 들어갈 자리입니다. 달마다 다른 문장이 들어가야 하며, 두 달이 같은 문장으로 겹치면 안 됩니다.</p>
+          </section>
+
+          <div class="closing">
+            <h3>도사님 말씀</h3>
+            <p>서두르지 않을 때 가장 크게 열리는 한 해입니다.</p>
+            <p>작은 시작 하나가 여름을 지나 크게 자라니, 오늘의 한 걸음을 가볍게 보지 마세요.</p>
+            <div class="signoff">
+              <span>사주도사 올림</span>
+              <img src="assets/seal-sajudosa.png" alt="사주도사 직인">
+            </div>
+          </div>
+
+          <p class="disclaimer"><strong>겉틀 시범 안내</strong> · 이 화면은 결과지의 겉모습(금테 → 붉은 테두리 → 금색 제목 → 문단 → 그림·문양)을 확인하기 위한 것입니다. 실제 명식 계산과 풀이 문장은 아직 연결되지 않았고, 위 문장은 모두 자리 표시용입니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="cross"><a href="tarot.html">✦ 별빛 타로도 보기</a></p>
+    <p class="back"><a href="index.html">← 첫 화면 두 문으로 돌아가기</a></p>
+  </main>
+
+  <script src="teachers.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const teacherId = params.get('teacher') || 'wolhyang';
+    const plan = params.get('plan') === 'premium' ? 'premium' : 'basic';
+    const teacher = (window.SAJUBOSAL_TEACHERS || {})[teacherId];
+    if (teacher) {
+      document.getElementById('teacherFace').src = teacher.portrait;
+      document.getElementById('teacherLine').textContent = `${teacher.name} 선생님 · ○○○ 님`;
+    }
+    document.getElementById('planLine').textContent = plan === 'premium' ? '종합 풀이' : '기본 풀이';
+    document.title = `${teacher ? teacher.name + ' · ' : ''}신년운세 결과지 (겉틀 시범) | 사주도사`;
+  </script>
+</body>
+</html>

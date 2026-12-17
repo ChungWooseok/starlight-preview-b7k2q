@@ -1,0 +1,36 @@
+/* 사주도사 공통 글씨체
+   제목 = 본명조(Noto Serif KR) · 본문 = 프리텐다드(Pretendard)
+   모든 글꼴은 assets/fonts/ 안의 로컬 파일만 씁니다(외부 CDN 없음). */
+
+@font-face {
+  font-family: "Noto Serif KR";
+  src: url("fonts/NotoSerifKR-Variable.woff2") format("woff2-variations"),
+       url("fonts/NotoSerifKR-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("fonts/PretendardVariable.woff2") format("woff2-variations"),
+       url("fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 45 930;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-title: "Noto Serif KR", "본명조", "Nanum Myeongjo", Batang, "AppleMyungjo", serif;
+  --font-body: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+}
+
+/* 제목 계열은 본명조 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+}
+
+/* 본문·버튼·입력창·표·안내문은 프리텐다드 */
+body, button, input, select, textarea, table, caption, th, td, label, summary, figcaption, small, dt, dd {
+  font-family: var(--font-body);
+}

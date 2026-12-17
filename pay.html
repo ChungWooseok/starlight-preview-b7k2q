@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a32">
+  <meta name="description" content="사주도사 결제 직전 화면 미리보기입니다. 실제 카드 결제는 아직 열지 않았습니다.">
+  <title>결제 안내 | 사주도사</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <style>
+    :root{--night:#101a32;--ink:#1b2234;--paper:#f8f3e9;--cream:#fffaf1;--gold:#d8b66a;--gold-light:#f2dda8;--red:#a8282f;--muted:#6f6757;--font-title:"Noto Serif KR","본명조","Nanum Myeongjo",Batang,"AppleMyungjo",serif;--font-body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--serif:var(--font-title);--sans:var(--font-body)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}
+    .preview-note{padding:6px 12px;background:#e7d8b5;color:#443719;text-align:center;font-size:12px;letter-spacing:.04em}
+    .site-header{position:sticky;top:0;z-index:10;background:rgba(16,26,50,.97);color:var(--cream);border-bottom:1px solid rgba(216,182,106,.35)}
+    .header-inner{max-width:900px;height:64px;margin:auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:9px}.mark{width:36px;height:36px;flex:0 0 auto;padding:2px;border:1px solid rgba(216,182,106,.82);border-radius:50%;display:grid;place-items:center;background:rgba(255,250,241,.05)}.mark img{display:block;width:100%;height:100%;object-fit:contain}.brand-name{font:600 19px var(--serif)}
+    .home-link{color:var(--gold-light);font-size:12px}
+    .wrap{width:min(100% - 28px,560px);margin:0 auto}
+    .head{padding:20px 0 4px;background:var(--night);color:var(--cream)}
+    .head-card{padding:24px 21px;border:1px solid rgba(216,182,106,.68);border-radius:16px;background:radial-gradient(ellipse at 85% 0%,rgba(216,182,106,.13),transparent 38%),linear-gradient(135deg,#172442,#0c1428)}
+    .kicker{margin:0 0 8px;color:var(--gold-light);font-size:12px;font-weight:750;letter-spacing:.12em}
+    .head h1{margin:0;font:600 30px/1.35 var(--serif);letter-spacing:-.04em}
+    .head p{margin:10px 0 0;color:rgba(255,250,241,.8);font-size:15px;line-height:1.8}
+    .body{padding:20px 0 54px}
+    .sheet{padding:20px;border:1px solid rgba(51,43,32,.16);border-radius:14px;background:var(--cream);box-shadow:0 12px 30px rgba(26,25,22,.07)}
+    .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid rgba(51,43,32,.12)}
+    .row:first-child{padding-top:0}
+    .row dt{color:var(--muted);font-size:15px;margin:0}
+    .row dd{margin:0;font-size:17px;font-weight:750}
+    .row.total{border-bottom:0;padding-bottom:0}
+    .row.total dt{color:var(--ink);font-size:16px}
+    .row.total dd{color:var(--red);font-size:28px;font-weight:800;letter-spacing:-.02em}
+    .pay-btn{margin-top:18px;width:100%;min-height:56px;border:0;border-radius:10px;background:#cfc9b8;color:#5c5748;font-size:17px;font-weight:800;cursor:not-allowed}
+    .pay-note{margin:12px 0 0;padding:13px 14px;border-left:3px solid var(--gold);background:#f2ecdf;color:#5f5745;font-size:14px;line-height:1.8}
+    .pay-note strong{color:#3f3a2d}
+    .next{margin-top:16px;display:grid;gap:9px}
+    .next a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;border:1px solid rgba(51,43,32,.18);border-radius:10px;background:#fffdf8;font-size:15px;font-weight:750}
+    .next a span{color:#8a7440;font-size:14px;font-weight:700}
+    .next a.demo{border-style:dashed;border-color:rgba(168,40,47,.4);color:#7c2b31}
+    .foot{margin:18px 0 0;color:#6f6757;font-size:13px;line-height:1.8}
+  </style>
+</head>
+<body>
+  <div class="preview-note">사주도사 · 결제 직전 화면 (실제 카드 결제 미연결)</div>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="사주도사 홈"><span class="mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span><span class="brand-name">사주도사</span></a><a class="home-link" href="index.html#teachers">선생님 목록</a></div></header>
+
+  <section class="head"><div class="wrap"><div class="head-card">
+    <p class="kicker">결제 안내</p>
+    <h1 id="payTitle">선생님과 가격을 확인해 주세요</h1>
+    <p id="paySub">고르신 선생님과 풀이 가격입니다. 아래에서 결제 수단을 확인하실 수 있습니다.</p>
+  </div></div></section>
+
+  <main class="body"><div class="wrap">
+    <div class="sheet">
+      <dl style="margin:0">
+        <div class="row"><dt>선생님</dt><dd id="rowTeacher">—</dd></div>
+        <div class="row"><dt>풀이</dt><dd id="rowPlan">—</dd></div>
+        <div class="row"><dt>결제 수단</dt><dd>카드 · 간편결제 <span style="font-weight:400;color:#6f6757;font-size:14px">(KG이니시스)</span></dd></div>
+        <div class="row total"><dt>결제 금액</dt><dd id="rowAmount">—</dd></div>
+      </dl>
+      <button class="pay-btn" type="button" disabled aria-disabled="true">결제 준비 중입니다</button>
+      <p class="pay-note"><strong>아직 결제되지 않습니다.</strong> KG이니시스 전자계약이 끝나야 실제 카드 결제를 열 수 있습니다. 이 화면은 고르기 → 가격 → 결제로 이어지는 순서를 확인하기 위한 시험 화면이며, 결제 승인이나 영수증은 만들어지지 않습니다.</p>
+    </div>
+
+    <div class="next">
+      <a href="saju.html" id="inputLink">사주 정보 먼저 입력하기 <span>이름·생년월일·태어난 때 →</span></a>
+      <a class="demo" href="result.html" id="resultLink">결과지 겉틀 시범으로 보기 <span>결제 없이 화면만 확인 →</span></a>
+    </div>
+    <p class="foot">사주도사 · 별빛 타로 미리보기. 지금 가격은 공개된 사이트 가격(기본 9,900원 · 종합 25,900원)이며 최종 확정 전입니다.</p>
+  </div></main>
+
+  <script src="teachers.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const teacherId = params.get('teacher') || 'wolhyang';
+    const plan = params.get('plan') === 'premium' ? 'premium' : 'basic';
+    const teacher = (window.SAJUBOSAL_TEACHERS || {})[teacherId];
+    const PLANS = { basic: { name: '기본 풀이', price: '9,900원' }, premium: { name: '종합 풀이', price: '25,900원' } };
+    const chosen = PLANS[plan];
+    document.getElementById('rowTeacher').textContent = teacher ? teacher.name : '선생님 미선택';
+    document.getElementById('rowPlan').textContent = chosen.name;
+    document.getElementById('rowAmount').textContent = chosen.price;
+    document.getElementById('payTitle').textContent = teacher ? `${teacher.name} · ${chosen.name}` : chosen.name;
+    document.getElementById('paySub').textContent = teacher
+      ? `${teacher.role} — 이 가격으로 다음 단계(결제)로 바로 넘어갑니다.`
+      : '선생님을 고르면 이 자리에 선생님 이름과 가격이 함께 나옵니다.';
+    document.getElementById('inputLink').href = `saju.html?teacher=${encodeURIComponent(teacherId)}`;
+    document.getElementById('resultLink').href = `result.html?teacher=${encodeURIComponent(teacherId)}&plan=${plan}`;
+    document.title = `${teacher ? teacher.name + ' · ' : ''}${chosen.name} 결제 안내 | 사주도사`;
+  </script>
+</body>
+</html>

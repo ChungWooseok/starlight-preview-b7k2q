@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a32">
+  <meta name="description" content="별빛 타로 — 질문 주제 선택과 카드 선택, 결과까지 한자리에서 끝나는 미리보기입니다.">
+  <title>별빛 타로 | 카드 한 장에 담는 오늘의 마음</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23101a32' stroke='%23d7b66b' stroke-width='3'/%3E%3Cpath d='M39 11a22 22 0 1 0 14 36A20 20 0 0 1 39 11Z' fill='%23f4d98f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <style>
+    :root{--night:#101a32;--night2:#192746;--ink:#1b2234;--paper:#f8f3e9;--cream:#fffaf1;--gold:#d8b66a;--gold-light:#f2dda8;--plum:#71384e;--muted:#77766f;--line:rgba(216,182,106,.42);--font-title:"Noto Serif KR","본명조","Nanum Myeongjo",Batang,"AppleMyungjo",serif;--font-body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--serif:var(--font-title);--sans:var(--font-body);}
+    *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;max-width:100%}:focus-visible{outline:3px solid #ba8d3b;outline-offset:4px}.skip{position:fixed;top:-60px;left:12px;z-index:99;padding:9px 12px;background:#fff;color:#111}.skip:focus{top:12px}
+    .preview-note{padding:5px 12px;background:#e7d8b5;color:#443719;text-align:center;font-size:10px;letter-spacing:.08em}.site-header{position:sticky;top:0;z-index:20;background:rgba(16,26,50,.97);color:var(--cream);border-bottom:1px solid rgba(216,182,106,.35);backdrop-filter:blur(14px)}.header-inner{max-width:1120px;height:68px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:inline-flex;align-items:center;gap:10px}.brand-mark{width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold-light);font-size:16px;position:relative}.brand-mark:after{content:"";position:absolute;inset:4px;border:1px solid rgba(240,220,169,.38);border-radius:50%}.brand-name{font:600 21px/1 var(--serif);letter-spacing:-.05em}.brand-sub{display:block;margin-top:5px;color:rgba(255,250,241,.58);font-size:8px;letter-spacing:.14em}.home-link{padding:8px 13px;color:var(--gold-light);border:1px solid rgba(240,220,169,.5);border-radius:999px;font-size:11px}
+    main{overflow:hidden}.wrap{width:min(100% - 40px,920px);margin:0 auto}.intro-wrap{padding:28px 20px 0;background:var(--night)}.intro{position:relative;isolation:isolate;overflow:hidden;max-width:1120px;min-height:390px;margin:0 auto;padding:47px clamp(24px,7vw,86px) 40px;color:var(--cream);border:1px solid rgba(216,182,106,.72);border-radius:24px 24px 4px 4px;background:radial-gradient(ellipse at 80% 20%,rgba(216,182,106,.12),transparent 34%),radial-gradient(ellipse at 15% 90%,rgba(113,56,78,.28),transparent 42%),linear-gradient(135deg,#121d38,#0c1428)}.intro:before,.intro:after{content:"";position:absolute;z-index:-1;width:54px;height:54px;pointer-events:none}.intro:before{top:14px;left:14px;border-top:1px solid var(--gold-light);border-left:1px solid var(--gold-light)}.intro:after{right:14px;bottom:14px;border-right:1px solid var(--gold-light);border-bottom:1px solid var(--gold-light)}.moon-orbit{position:absolute;z-index:-1;right:7%;top:38px;width:236px;height:236px;border:1px solid rgba(216,182,106,.18);border-radius:50%;box-shadow:0 0 0 18px rgba(216,182,106,.035),0 0 0 38px rgba(216,182,106,.025)}.moon-orbit:before{content:"☾";position:absolute;top:16px;right:27px;color:rgba(242,221,168,.42);font-size:39px}.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 15px;color:var(--gold-light);font-size:10px;font-weight:700;letter-spacing:.19em}.eyebrow:before{content:"";width:24px;height:1px;background:var(--gold)}h1,h2,h3,p{margin-top:0}.intro h1{max-width:620px;margin:0;color:#fffaf1;font:500 clamp(32px,7vw,54px)/1.38 var(--serif);letter-spacing:-.065em;text-wrap:balance}.intro-copy{max-width:510px;margin:15px 0 0;color:rgba(255,250,241,.78);font-size:13px;line-height:1.9}.flowline{display:flex;align-items:center;gap:9px;margin-top:24px;color:rgba(255,250,241,.72);font-size:10px}.flowstep{display:flex;align-items:center;gap:7px}.flow-no{width:21px;height:21px;display:grid;place-items:center;border:1px solid rgba(240,220,169,.53);border-radius:50%;color:var(--gold-light);font:12px var(--serif)}.flow-arrow{color:var(--gold);font-size:12px}.prototype-alert{display:inline-flex;align-items:center;gap:7px;margin-top:22px;padding:8px 11px;border:1px solid rgba(240,220,169,.27);border-radius:7px;background:rgba(255,250,241,.055);color:#f3e3bd;font-size:10px}.prototype-alert b{font-weight:750}.teacher-context{display:inline-flex;margin:0 0 12px;padding:7px 10px;border:1px solid rgba(240,220,169,.3);border-radius:999px;color:#f2dda8;background:rgba(255,255,255,.04);font-size:10px}
+    .steps{padding:32px 0 78px}.section-intro{margin-bottom:17px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.step-label{margin:0 0 5px;color:#967447;font-size:10px;font-weight:750;letter-spacing:.15em}.section-intro h2{margin:0;color:var(--night);font:500 24px/1.45 var(--serif);letter-spacing:-.045em}.helper{margin:0;color:var(--muted);font-size:11px}.topic-panel,.deck-panel{position:relative;padding:21px;border:1px solid rgba(51,43,32,.14);border-radius:14px;background:var(--cream);box-shadow:0 12px 32px rgba(26,25,22,.055)}.topic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.topic-btn{min-height:83px;padding:12px 10px;text-align:left;color:var(--night);border:1px solid rgba(43,42,35,.13);border-radius:10px;background:#fffdf8;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}.topic-btn:hover{transform:translateY(-2px);border-color:#bd9b55}.topic-btn[aria-pressed="true"]{border-color:#9a7540;background:#f4ecd9;box-shadow:inset 0 0 0 1px rgba(154,117,64,.15)}.topic-icon{display:block;margin-bottom:4px;color:#997440;font:19px/1 var(--serif)}.topic-name{display:block;font-size:12px;font-weight:750}.topic-detail{display:block;margin-top:3px;color:var(--muted);font-size:9px}.selection-note{min-height:21px;margin:12px 0 0;color:#796646;font-size:11px}.deck-heading{margin:34px 0 15px}.deck-panel{padding:21px}.deck-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}.tarot-back{position:relative;min-width:0;aspect-ratio:2/3;padding:7px;overflow:hidden;border:1px solid #b89348;border-radius:9px;background:radial-gradient(ellipse at 50% 45%,rgba(197,158,80,.22),transparent 44%),linear-gradient(145deg,#202b49,#111a32);color:#f1daa0;cursor:pointer;box-shadow:0 5px 12px rgba(18,24,40,.15);transition:transform .2s,border-color .2s,box-shadow .2s}.tarot-back:before{content:"";position:absolute;inset:7px;border:1px solid rgba(242,221,168,.72);border-radius:5px;pointer-events:none}.tarot-back:after{content:"";position:absolute;inset:14px;border:1px solid rgba(216,182,106,.34);border-radius:3px;pointer-events:none}.tarot-back:hover:not(:disabled){transform:translateY(-5px);box-shadow:0 10px 18px rgba(18,24,40,.22)}.tarot-back:disabled{cursor:not-allowed;opacity:.53;filter:saturate(.62)}.tarot-back[aria-pressed="true"]{transform:translateY(-5px);border-color:#fff0bd;box-shadow:0 0 0 3px rgba(216,182,106,.22),0 10px 18px rgba(18,24,40,.23)}.card-symbol{position:relative;z-index:1;width:35px;height:35px;margin:0 auto;display:grid;place-items:center;border:1px solid rgba(242,221,168,.72);border-radius:50%;color:#f3dfa8;font:17px var(--serif);box-shadow:0 0 0 5px rgba(216,182,106,.06)}.card-number{position:absolute;z-index:1;bottom:12px;left:0;right:0;text-align:center;color:rgba(242,221,168,.82);font:10px var(--serif);letter-spacing:.12em}.deck-hint{margin:13px 0 0;color:var(--muted);font-size:10px}
+    .result-section{margin-top:34px;scroll-margin-top:90px}.result-status{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:#6f5731;font-size:10px;font-weight:700;letter-spacing:.08em}.status-dot{width:7px;height:7px;background:#b18a45;border-radius:50%;box-shadow:0 0 0 4px rgba(177,138,69,.12)}.result-shell{position:relative;padding:10px;border:1px solid #b9944d;border-radius:17px;background:linear-gradient(135deg,#d8b66a,#f3dfaa 18%,#b88e41 45%,#f0d78e 72%,#a57b32);box-shadow:0 18px 42px rgba(30,26,19,.16)}.result-shell:before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,250,230,.85);border-radius:12px;pointer-events:none}.result-card{position:relative;z-index:1;display:grid;grid-template-columns:minmax(220px,.86fr) 1.14fr;gap:0;overflow:hidden;border:1px solid rgba(247,227,176,.8);border-radius:10px;background:#111b33;color:var(--cream)}.result-art{position:relative;min-width:0;padding:18px;background:radial-gradient(ellipse at 50% 40%,rgba(217,182,106,.16),transparent 57%),#101a32}.result-art:before{content:"✦";position:absolute;top:8px;left:50%;z-index:2;transform:translateX(-50%);color:#f3dc9b;font-size:13px;text-shadow:0 0 9px #d8b66a}.result-art img{width:100%;height:100%;min-height:300px;max-height:390px;object-fit:cover;object-position:center;border:1px solid rgba(242,221,168,.66);border-radius:5px;box-shadow:0 8px 22px rgba(0,0,0,.24)}.art-fallback{display:none;min-height:300px;place-items:center;color:#f3dda5;font-size:76px}.result-copy{padding:28px clamp(21px,4vw,42px);display:flex;flex-direction:column;justify-content:center}.result-eyebrow{margin:0 0 7px;color:#f0d99d;font-size:10px;font-weight:750;letter-spacing:.16em}.result-copy h3{margin:0;color:#fff9e9;font:500 clamp(24px,4vw,34px)/1.42 var(--serif);letter-spacing:-.05em}.ornament-divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:#e8ce89;font:15px var(--serif)}.ornament-divider:before,.ornament-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(216,182,106,.8))}.ornament-divider:after{transform:scaleX(-1)}.sample-title{margin:0 0 6px;color:#f1dca5;font-size:11px;font-weight:750}.sample-copy{margin:0;color:rgba(255,250,241,.86);font:14px/1.9 var(--serif)}.sample-disclaimer{margin:14px 0 0;padding:10px 11px;border-left:2px solid #d5b465;background:rgba(255,255,255,.055);color:rgba(255,250,241,.7);font-size:10px;line-height:1.7}.result-topic{margin:16px 0 0;color:rgba(255,250,241,.62);font-size:10px}.result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.action-btn{min-height:41px;padding:0 15px;border:1px solid rgba(240,220,169,.52);border-radius:7px;color:#f7e5b4;background:transparent;font-size:11px;font-weight:700;cursor:pointer}.action-btn.primary{color:#2d2515;border:0;background:linear-gradient(135deg,#f2d88f,#d5ad55)}.hidden{display:none!important}.end-note{margin:21px 0 0;padding:12px 14px;border:1px solid rgba(113,56,78,.18);border-radius:9px;background:#f4e9e3;color:#654450;font-size:10px;line-height:1.8}.end-note strong{color:#52303d}.cross-link{margin:20px 0 0;padding-top:16px;border-top:1px solid rgba(240,220,169,.34);font-size:13px;color:rgba(255,250,241,.72)}.cross-link a{display:inline-flex;gap:7px;color:#f2dda8;font-weight:750;text-decoration:underline;text-underline-offset:4px}.site-footer{padding:27px 20px 37px;color:rgba(255,250,241,.72);background:var(--night);border-top:1px solid rgba(216,182,106,.28);font-size:10px}.footer-inner{max-width:920px;margin:auto;display:flex;justify-content:space-between;gap:20px}.footer-brand{color:var(--gold-light);font:500 17px var(--serif)}.footer-note{max-width:530px;margin:0;text-align:right;line-height:1.8}
+    @media(max-width:700px){.header-inner{height:62px;padding:0 16px}.brand-name{font-size:19px}.home-link{padding:7px 10px;font-size:10px}.intro-wrap{padding:12px 12px 0}.intro{min-height:355px;padding:42px 23px 28px;border-radius:19px 19px 3px 3px}.intro h1{font-size:clamp(24px,7.1vw,30px)}.intro-copy{font-size:12px}.moon-orbit{right:-50px;top:30px;width:190px;height:190px}.flowline{gap:6px;font-size:9px}.flowstep{gap:5px}.flow-no{width:19px;height:19px}.prototype-alert{font-size:9px}.wrap{width:min(100% - 28px,560px)}.steps{padding:26px 0 64px}.section-intro{display:block}.section-intro h2{font-size:22px}.helper{margin-top:6px}.topic-panel,.deck-panel{padding:15px}.topic-grid{grid-template-columns:repeat(2,1fr);gap:8px}.topic-btn{min-height:74px}.topic-name{font-size:11px}.topic-detail{font-size:9px}.deck-heading{margin-top:27px}.deck-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tarot-back{max-height:155px}.card-symbol{width:31px;height:31px;font-size:15px}.result-section{margin-top:28px}.result-shell{padding:7px;border-radius:14px}.result-card{grid-template-columns:1fr}.result-art{padding:16px 24px 12px}.result-art img{width:min(100%,240px);height:auto;min-height:0;max-height:none;aspect-ratio:2/3;margin:0 auto;object-fit:cover}.result-copy{padding:20px 19px 22px}.result-copy h3{font-size:26px}.sample-copy{font-size:13px}.footer-inner{display:block}.footer-note{margin-top:10px;text-align:left}.site-footer{padding-bottom:28px}}
+    @media(max-width:365px){.intro h1{font-size:clamp(23px,7.2vw,26px)}.flowline{font-size:8px;gap:4px}.flow-no{width:17px;height:17px}.topic-panel,.deck-panel{padding:12px}.topic-btn{padding:10px 8px}.deck-grid{gap:7px}.tarot-back{padding:5px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <div class="preview-note">별빛 타로 · 미리보기</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="사주도사 홈으로">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span><span class="brand-name">별빛 타로</span><span class="brand-sub">BY 사주도사</span></span>
+      </a>
+      <a class="home-link" id="homeLink" href="index.html">홈으로 돌아가기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro-wrap" aria-labelledby="page-title">
+      <div class="intro">
+        <div class="moon-orbit" aria-hidden="true"></div>
+        <p class="eyebrow">FREE TAROT · A MOMENT FOR YOU</p>
+        <h1 id="page-title">마음에 남은 질문,<br>카드 한 장에 담아볼까요?</h1>
+        <p class="intro-copy">지금 궁금한 주제를 고르고, 눈길이 머무는 카드 한 장을 선택해 보세요. 나를 향한 이야기를 시작하는 화면을 미리 경험할 수 있어요.</p>
+        <p class="teacher-context" id="teacherContext" hidden></p>        <div class="flowline" aria-label="체험 순서">
+          <span class="flowstep"><span class="flow-no">1</span> 주제 고르기</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flowstep"><span class="flow-no">2</span> 카드 고르기</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flowstep"><span class="flow-no">3</span> 결과 화면</span>
+        </div>
+        <div class="prototype-alert"><span aria-hidden="true">✦</span><span><b>프로토타입</b> · 선택 흐름을 보여주는 미리보기입니다</span></div>
+      </div>
+    </section>
+    <div class="wrap steps">
+      <section aria-labelledby="topic-title">
+        <div class="section-intro">
+          <div><p class="step-label">STEP 01 · YOUR QUESTION</p><h2 id="topic-title">지금 가장 궁금한 주제는 무엇인가요?</h2></div>
+          <p class="helper">마음에 가까운 항목 하나를 골라주세요.</p>
+        </div>
+        <div class="topic-panel">
+          <div class="topic-grid" role="group" aria-label="질문 주제 선택">
+            <button class="topic-btn" type="button" data-topic="인연과 관계" aria-pressed="false"><span class="topic-icon" aria-hidden="true">♡</span><span class="topic-name">인연과 관계</span><span class="topic-detail">마음 · 관계 · 대화</span></button>
+            <button class="topic-btn" type="button" data-topic="일과 새로운 기회" aria-pressed="false"><span class="topic-icon" aria-hidden="true">✧</span><span class="topic-name">일과 새로운 기회</span><span class="topic-detail">일 · 진로 · 변화</span></button>
+            <button class="topic-btn" type="button" data-topic="선택과 방향" aria-pressed="false"><span class="topic-icon" aria-hidden="true">☼</span><span class="topic-name">선택과 방향</span><span class="topic-detail">결정 · 시작 · 계획</span></button>
+            <button class="topic-btn" type="button" data-topic="나의 마음" aria-pressed="false"><span class="topic-icon" aria-hidden="true">☾</span><span class="topic-name">나의 마음</span><span class="topic-detail">쉼 · 용기 · 자기이해</span></button>
+          </div>
+          <p class="selection-note" id="topicNote" aria-live="polite">주제를 선택하면 카드가 열립니다.</p>
+        </div>
+      </section>
+      <section aria-labelledby="deck-title" class="deck-heading">
+        <div class="section-intro">
+          <div><p class="step-label">STEP 02 · CHOOSE A CARD</p><h2 id="deck-title">마음이 끌리는 카드 한 장을 골라보세요</h2></div>
+          <p class="helper">정답은 없어요. 첫눈에 닿은 카드면 충분해요.</p>
+        </div>
+        <div class="deck-panel">
+          <div class="deck-grid" role="group" aria-label="카드 선택">
+            <button class="tarot-back" type="button" data-card="01" aria-label="첫 번째 카드 선택" aria-pressed="false" disabled><span class="card-symbol" aria-hidden="true">✦</span><span class="card-number">NO. 01</span></button>
+            <button class="tarot-back" type="button" data-card="02" aria-label="두 번째 카드 선택" aria-pressed="false" disabled><span class="card-symbol" aria-hidden="true">☾</span><span class="card-number">NO. 02</span></button>
+            <button class="tarot-back" type="button" data-card="03" aria-label="세 번째 카드 선택" aria-pressed="false" disabled><span class="card-symbol" aria-hidden="true">❋</span><span class="card-number">NO. 03</span></button>
+            <button class="tarot-back" type="button" data-card="04" aria-label="네 번째 카드 선택" aria-pressed="false" disabled><span class="card-symbol" aria-hidden="true">☼</span><span class="card-number">NO. 04</span></button>
+            <button class="tarot-back" type="button" data-card="05" aria-label="다섯 번째 카드 선택" aria-pressed="false" disabled><span class="card-symbol" aria-hidden="true">♧</span><span class="card-number">NO. 05</span></button>
+            <button class="tarot-back" type="button" data-card="06" aria-label="여섯 번째 카드 선택" aria-pressed="false" disabled><span class="card-symbol" aria-hidden="true">✧</span><span class="card-number">NO. 06</span></button>
+          </div>
+          <p class="deck-hint" id="deckHint" aria-live="polite">먼저 질문 주제를 골라주세요.</p>
+        </div>
+      </section>
+      <section class="result-section hidden" id="resultSection" aria-labelledby="resultHeading" aria-live="polite">
+        <div class="section-intro">
+          <div><p class="step-label">STEP 03 · A SAMPLE RESULT</p><h2 id="resultHeading">선택한 카드의 결과 화면</h2></div>
+          <p class="helper">카드 <span id="chosenCard">01</span> 선택</p>
+        </div>
+        <div class="result-status"><span class="status-dot" aria-hidden="true"></span> 프로토타입 결과 카드 · 샘플 문구</div>
+        <div class="result-shell">
+          <article class="result-card">
+            <div class="result-art"><img src="assets/tarot-guardian-bird.webp" alt="짙은 남색 바탕에 금박 장식으로 그린 수호의 새 타로 카드 일러스트" onerror="this.hidden=true;this.nextElementSibling.style.display='grid'"><span class="art-fallback" aria-hidden="true">✦</span></div>
+            <div class="result-copy">
+              <p class="result-eyebrow">별빛 타로 · 오늘의 카드</p>
+              <h3>마음의 빛을<br>따라가는 순간</h3>
+              <div class="ornament-divider" aria-hidden="true">✦</div>
+              <p class="sample-title">화면 시연용 예시 메시지</p>
+              <p class="sample-copy">지금은 답을 서두르기보다, 이미 마음속에 있는 기준을 조금 더 선명하게 들여다볼 때예요. 작은 확신 하나가 다음 걸음을 비춰줄 수 있어요.</p>
+              <p class="sample-disclaimer"><strong>샘플 안내</strong> · 이 문구는 카드 선택 결과를 보여주는 예시일 뿐, 실제 카드 해석이나 운세 풀이가 아닙니다. 주제·카드와 연동된 판독 기능은 아직 연결되지 않았습니다.</p>
+              <p class="result-topic">선택한 주제: <span id="chosenTopic">—</span></p>
+              <div class="result-actions"><button class="action-btn primary" id="resetBtn" type="button">다른 카드 골라보기</button><a class="action-btn" href="index.html">홈으로</a></div>
+              <p class="cross-link">타로는 여기서 끝입니다. 사주가 궁금하면 → <a href="index.html#doors">사주도사 문으로 가기</a></p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <p class="end-note"><strong>서비스 연결 안내</strong> · 회원가입, 상담 신청, 실제 타로 해석, 결제 및 결과 저장은 이 미리보기에서 작동하지 않습니다. 본 페이지는 모바일 화면과 선택 흐름을 확인하기 위한 프로토타입입니다.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner"><div><div class="footer-brand">별빛 타로</div><div>사주도사 · 카드 한 장에 담는 오늘의 마음</div></div><p class="footer-note">별빛 타로 미리보기입니다. 실제 해석과 결제 기능은 연결되지 않았습니다.</p></div>
+  </footer>
+  <script src="teachers.js"></script>
+  <script>
+    const topicButtons=[...document.querySelectorAll('.topic-btn')];
+    const cardButtons=[...document.querySelectorAll('.tarot-back')];
+    const topicNote=document.getElementById('topicNote');
+    const deckHint=document.getElementById('deckHint');
+    const resultSection=document.getElementById('resultSection');
+    let selectedTopic='';
+    topicButtons.forEach(button=>button.addEventListener('click',()=>{
+      selectedTopic=button.dataset.topic;
+      topicButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      cardButtons.forEach(card=>card.disabled=false);
+      topicNote.textContent=`'${selectedTopic}' 주제를 골랐어요. 이제 카드 한 장을 선택해 주세요.`;
+      deckHint.textContent='카드를 누르면 샘플 결과 화면이 펼쳐집니다.';
+    }));
+    cardButtons.forEach(button=>button.addEventListener('click',()=>{
+      if(!selectedTopic)return;
+      cardButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      document.getElementById('chosenCard').textContent=button.dataset.card;
+      document.getElementById('chosenTopic').textContent=selectedTopic;
+      resultSection.classList.remove('hidden');
+      deckHint.textContent=`카드 ${button.dataset.card}을 선택했어요. 아래는 화면 흐름을 보여주는 샘플 결과입니다.`;
+      resultSection.scrollIntoView({behavior:'smooth',block:'start'});
+    }));
+    document.getElementById('resetBtn').addEventListener('click',()=>{
+      cardButtons.forEach(card=>card.setAttribute('aria-pressed','false'));
+      resultSection.classList.add('hidden');
+      deckHint.textContent='카드 한 장을 다시 선택해 보세요.';
+      document.querySelector('.deck-heading').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  </script>
+</body>
+</html>
