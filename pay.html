@@ -51,6 +51,7 @@
     .precheck-links{margin:11px 0 0;padding-top:11px;border-top:1px solid rgba(51,43,32,.16);color:#6f6757;font-size:13px;line-height:1.8}
     .precheck-links a{color:#7c2b31;font-weight:750;text-decoration:underline;text-underline-offset:3px}
   </style>
+<style id="brandStyle">.site-header .brand-mark,.site-header .brand .mark,header .brand-mark{width:54px!important;height:54px!important;flex:0 0 54px}.brand-mark img,.brand .mark img{width:100%;height:100%;object-fit:contain}.brand-sub{display:none!important}.brand-name{font-size:24px!important;display:flex;align-items:center}.brand{display:flex;align-items:center;gap:10px}</style>
 </head>
 <body>
   <div class="preview-note">사주도사 · 결제 직전 화면 (실제 카드 결제 미연결)</div>
@@ -124,5 +125,6 @@
     document.getElementById('resultLink').href = `result.html?teacher=${encodeURIComponent(teacherId)}&plan=${plan}`;
     document.title = `${teacher ? teacher.name + ' · ' : ''}${chosen.name} 결제 안내 | 사주도사`;
   </script>
+<p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:22px 12px;background:#121a33;color:#FFD400;font:800 26px Pretendard,sans-serif;text-align:center">홈페이지 · 사주도사.com</p>
 </body>
 </html>
