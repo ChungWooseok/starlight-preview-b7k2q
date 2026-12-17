@@ -27,7 +27,7 @@ window.SAJUBOSAL_TEACHERS = {
     name: '천수도사(千手道士)',
     role: '인생 큰 흐름 · 신비감',
     description: '삶의 큰 굴곡과 전환점을 신비롭고 따뜻한 시선으로 살펴봅니다.',
-    portrait: 'assets/teacher-05-cheonsu.webp'
+    portrait: 'assets/teacher-05-cheonsu-v2.webp'
   },
   cheongi: {
     name: '천기도사(天機道士)',
