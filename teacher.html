@@ -78,7 +78,7 @@
   b.onclick=function(){if(a.paused){a.currentTime=0;a.play();}else a.pause();};
   a.onplay=a.onpause=a.onended=label;label();document.body.appendChild(b);a.play().catch(function(){});})();
   </script>
-<p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:22px 12px;background:#121a33;color:#fff;font:700 24px Pretendard,sans-serif;text-align:center">사주도사.com</p>
+<p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:22px 12px;background:#121a33;color:#fff;font:700 24px Pretendard,sans-serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px">사주도사.com</a></p>
   <script>/* 선생님 사진 대신 움직이는 영상 + 첫 인사 글 */
   (function(){var id=new URLSearchParams(location.search).get('teacher');if(!/^(wolha|cheongun|wolhyang|taesan|cheonsu|cheongi)$/.test(id))return;
   var img=[].find.call(document.querySelectorAll('main img'),function(i){return /teacher-0/.test(i.getAttribute('src')||'');});if(!img)return;
