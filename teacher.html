@@ -85,7 +85,7 @@
   var v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');
   v.poster='assets/teacher-'+id+'-poster-v2.jpg';v.src='assets/teacher-'+id+'-v2.mp4';v.id='teacherClip';v.setAttribute('aria-label',img.alt);
   v.style.cssText='display:block;width:100%;max-width:420px;height:auto;aspect-ratio:9/16;margin:0 auto;border-radius:14px;box-shadow:0 18px 30px rgba(0,0,0,.5)';
-  img.replaceWith(v);function go(){if(v.paused)v.play().catch(function(){});}go();v.addEventListener('canplay',go);['touchstart','click','scroll','pageshow'].forEach(function(n){window.addEventListener(n,go,{passive:true});});document.addEventListener('visibilitychange',go);
+  img.replaceWith(v);var underClip=document.getElementById('helloBtn');if(underClip){underClip.style.cssText+=';position:static;transform:none;display:flex;align-items:center;justify-content:center;margin:18px auto 6px';v.after(underClip);}function go(){if(v.paused)v.play().catch(function(){});}go();v.addEventListener('canplay',go);['touchstart','click','scroll','pageshow'].forEach(function(n){window.addEventListener(n,go,{passive:true});});document.addEventListener('visibilitychange',go);
   var h=document.querySelector('main h1');if(h){var q=document.createElement('p');q.id='helloText';q.innerHTML='“오늘 어떤 이야기가 궁금해서 찾아오셨어요?<br>편하게 마음 열고 말씀해 주세요.”';q.style.cssText='font:800 22px/1.6 Pretendard,sans-serif;color:#FFD400;text-align:center;margin:14px 0;word-break:keep-all';h.after(q);}})();
   </script></body>
 </html>
