@@ -161,6 +161,9 @@
       deckHint.textContent='78장을 다시 섞었어요. 한 장을 골라 주세요.';
       document.querySelector('.deck-heading').scrollIntoView({behavior:'smooth',block:'start'});
     });
+    topicButtons[0].click(); /* 첫 주제를 미리 골라 카드를 바로 누를 수 있게 */
+    topicNote.textContent='첫 주제를 골라 두었어요. 바꾸셔도 되고, 바로 카드를 눌러도 돼요.';
+    deckHint.textContent='78장을 섞었어요. 한 장을 눌러 주세요.';
   </script>
 </body>
 </html>
