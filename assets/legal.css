@@ -1,0 +1,37 @@
+/* 사주도사 공통 약관·고객센터 꼬리말
+   모든 화면(index·teacher·saju·tarot·pay·result·support·policy)에서 같은 모양으로 쓴다. */
+
+.legal-bar {
+  padding: 26px 20px 34px;
+  background: #0b1224;
+  color: rgba(255, 250, 241, .68);
+  border-top: 1px solid rgba(216, 182, 106, .26);
+  font-family: var(--font-body, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif);
+  font-size: 12.5px;
+  line-height: 1.85;
+}
+.legal-bar .legal-inner { max-width: 920px; margin: 0 auto; }
+.legal-brand { color: #f0dca9; font: 500 17px/1.4 var(--font-title, "Noto Serif KR", serif); letter-spacing: -.02em; }
+.legal-brand span { display: block; margin-top: 4px; color: rgba(255, 250, 241, .55); font-family: var(--font-body, "Pretendard", sans-serif); font-size: 11.5px; letter-spacing: .02em; }
+
+.legal-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 14px 0 0; font-size: 12.5px; }
+.legal-links a {
+  color: #f2dda8;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(242, 221, 168, .38);
+  padding: 2px 0;
+}
+.legal-links a:hover, .legal-links a:focus-visible { color: #fffaf1; border-bottom-color: #fffaf1; }
+.legal-links .bar { margin: 0 10px; color: rgba(255, 250, 241, .28); }
+
+.biz-line { margin: 12px 0 0; color: rgba(255, 250, 241, .6); font-size: 11.5px; line-height: 1.9; word-break: keep-all; }
+.biz-line b { color: rgba(255, 250, 241, .82); font-weight: 600; }
+.biz-line .dot { margin: 0 7px; color: rgba(255, 250, 241, .28); }
+.legal-copy { margin: 12px 0 0; color: rgba(255, 250, 241, .42); font-size: 11px; }
+
+@media (max-width: 560px) {
+  .legal-bar { padding: 22px 16px 28px; }
+  .legal-links { gap: 6px 0; font-size: 13px; }
+  .legal-links .bar { margin: 0 8px; }
+  .biz-line { font-size: 11.5px; }
+}

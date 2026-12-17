@@ -7,6 +7,7 @@
   <meta name="description" content="사주도사 결제 직전 화면 미리보기입니다. 실제 카드 결제는 아직 열지 않았습니다.">
   <title>결제 안내 | 사주도사</title>
   <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/legal.css">
   <style>
     :root{--night:#101a32;--ink:#1b2234;--paper:#f8f3e9;--cream:#fffaf1;--gold:#d8b66a;--gold-light:#f2dda8;--red:#a8282f;--muted:#6f6757;--font-title:"Noto Serif KR","본명조","Nanum Myeongjo",Batang,"AppleMyungjo",serif;--font-body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--serif:var(--font-title);--sans:var(--font-body)}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}
@@ -38,6 +39,17 @@
     .next a span{color:#8a7440;font-size:14px;font-weight:700}
     .next a.demo{border-style:dashed;border-color:rgba(168,40,47,.4);color:#7c2b31}
     .foot{margin:18px 0 0;color:#6f6757;font-size:13px;line-height:1.8}
+    .precheck{margin-top:16px;padding:18px 19px;border:1px solid rgba(141,106,28,.34);border-radius:12px;background:#f6efe0}
+    .precheck h2{margin:0 0 10px;color:#5f4a17;font:700 17px/1.4 var(--serif);letter-spacing:-.02em}
+    .precheck ul{margin:0;padding:0;list-style:none}
+    .precheck li{position:relative;padding:9px 0 9px 18px;border-top:1px dashed rgba(51,43,32,.18);color:#4d473a;font-size:14px;line-height:1.8;word-break:keep-all}
+    .precheck li:first-child{border-top:0;padding-top:0}
+    .precheck li::before{content:"·";position:absolute;left:4px;top:9px;color:#8a7440;font-weight:800}
+    .precheck li:first-child::before{top:0}
+    .precheck b{color:#3f3a2d}
+    .precheck a{color:#7c2b31;font-weight:750;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    .precheck-links{margin:11px 0 0;padding-top:11px;border-top:1px solid rgba(51,43,32,.16);color:#6f6757;font-size:13px;line-height:1.8}
+    .precheck-links a{color:#7c2b31;font-weight:750;text-decoration:underline;text-underline-offset:3px}
   </style>
 </head>
 <body>
@@ -66,8 +78,32 @@
       <a href="saju.html" id="inputLink">사주 정보 먼저 입력하기 <span>이름·생년월일·태어난 때 →</span></a>
       <a class="demo" href="result.html" id="resultLink">결과지 겉틀 시범으로 보기 <span>결제 없이 화면만 확인 →</span></a>
     </div>
+
+    <div class="precheck">
+      <h2>결제 전에 꼭 확인해 주세요</h2>
+      <ul>
+        <li><b>맞춤형 디지털 콘텐츠입니다.</b> 결과지를 보내 드린 뒤에는 단순 변심이나 해석에 대한 불만족으로 환불되지 않습니다. <a href="policy.html#refund">환불 기준 보기</a></li>
+        <li><b>적으신 정보가 풀이의 바탕입니다.</b> 생년월일과 태어난 시가 사실과 같아야 하며, 잘못 적은 경우 결과지를 받은 날부터 7일 안에 1회 무료로 다시 만들어 드립니다. <a href="policy.html#terms-7">이용약관 제7조 보기</a></li>
+        <li>풀이는 명리·타로 해석에 바탕을 둔 <b>참고 자료</b>이며, 미래를 확정하거나 보장하지 않습니다.</li>
+      </ul>
+      <p class="precheck-links">전문 보기: <a href="policy.html#terms">이용약관</a> · <a href="policy.html#privacy">개인정보처리방침</a> · <a href="policy.html#refund">환불 및 청약철회 규정</a></p>
+    </div>
     <p class="foot">사주도사 · 별빛 타로 미리보기. 지금 가격은 공개된 사이트 가격(기본 9,900원 · 종합 25,900원)이며 최종 확정 전입니다.</p>
   </div></main>
+
+  <footer class="legal-bar">
+    <div class="legal-inner">
+      <div class="legal-brand">사주도사<span>결제 안내 화면 · 실제 카드 결제 미연결</span></div>
+      <nav class="legal-links" aria-label="약관과 고객센터">
+        <a href="support.html">고객센터</a><span class="bar" aria-hidden="true">|</span>
+        <a href="policy.html#terms">이용약관</a><span class="bar" aria-hidden="true">|</span>
+        <a href="policy.html#privacy">개인정보처리방침</a><span class="bar" aria-hidden="true">|</span>
+        <a href="policy.html#refund">환불 및 청약철회</a>
+      </nav>
+      <p class="biz-line"><b>알랑가</b><span class="dot">·</span>대표 정우석<span class="dot">·</span>사업자등록번호 712-45-01141<span class="dot">·</span>통신판매업 신고 제2024-용담2동-056호<span class="dot">·</span>제주특별자치도 제주시 용연길 2-2, 303호<span class="dot">·</span>tonghapbiz@gmail.com</p>
+      <p class="legal-copy">사주도사는 명리·타로 해석에 바탕을 둔 참고 자료를 드립니다. 미래를 확정하거나 보장하지 않습니다.</p>
+    </div>
+  </footer>
 
   <script src="teachers.js"></script>
   <script>
