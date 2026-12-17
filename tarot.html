@@ -63,6 +63,16 @@
 .result-topic,.cross-link{text-align:center}
 </style>
 <style id="noRing">.brand-mark,.brand .mark,.footer .mark,.seal-ring{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;outline:0!important}.brand-mark:before,.brand-mark:after,.brand .mark:before,.brand .mark:after{display:none!important}</style>
+<style id="navyStyle">/* 고민 버튼: 진청색 바탕, 흰 글씨. 고른 것은 흰 굵은 테와 체크 */
+.topic-btn,.topic-btn[aria-pressed="true"]{position:relative;background:#121a33!important;border:3px solid #121a33!important;margin:3px}
+.topic-btn *,.topic-btn[aria-pressed="true"] *{color:#fff!important}
+.topic-btn .topic-name{font-size:19px!important;word-break:keep-all}
+.topic-btn .topic-detail{font-size:14px!important;font-weight:600}
+.topic-btn[aria-pressed="true"]{border-color:#fff!important;box-shadow:0 0 0 4px #121a33,0 10px 16px rgba(10,22,54,.5)!important}
+.topic-btn[aria-pressed="true"]:after{content:"\2713";position:absolute;top:4px;right:10px;color:#fff;font-size:24px;font-weight:900}
+.tarot-back[aria-pressed="true"]{box-shadow:0 0 0 4px #fff,0 22px 22px -2px rgba(4,10,34,.65)!important}
+.result-art img.rev{box-shadow:0 -22px 28px rgba(10,22,54,.6),0 -6px 10px rgba(10,22,54,.45)!important}
+</style>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -186,7 +196,7 @@
       if(!selectedTopic)return;
       cardButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
       const no=deck[i],card=window.CARD_TEXTS[no],rev=rand(2)===1,side=rev?card.rev:card.up,way=rev?'역방향':'정방향';
-      const img=document.getElementById('cardImg');img.src='assets/cards/'+no+'.webp';img.alt=card.name+' 카드 '+way;img.style.transform=rev?'rotate(180deg)':'';
+      const img=document.getElementById('cardImg');img.src='assets/cards/'+no+'.webp';img.alt=card.name+' 카드 '+way;img.style.transform=rev?'rotate(180deg)':'';img.classList.toggle('rev',rev);
       document.getElementById('cardNo').textContent='NO. '+no+' · '+way;
       document.getElementById('cardName').textContent=card.name;
       document.getElementById('cardKey').textContent=side.keyword;
