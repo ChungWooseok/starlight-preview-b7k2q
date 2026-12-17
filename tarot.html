@@ -21,6 +21,19 @@
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
   </style>
 <style>.result-art img{width:100%;height:auto;object-fit:contain;transition:none}.result-copy .sample-copy{font-size:19px;line-height:1.75;margin-bottom:14px}#cardKey{font-size:20px}</style>
+<style id="pickStyle">/* 고민 고르기를 눈에 띄게: 흰 바탕 위 진청색 상자, 큰 흰 글씨 */
+[aria-labelledby="topic-title"] .section-intro{display:block;background:#121a33;border:4px solid #121a33;border-radius:16px;padding:20px 18px;margin-bottom:14px}
+[aria-labelledby="topic-title"] .section-intro *{color:#fff}
+#topic-title{font-size:30px;font-weight:800;line-height:1.35;margin:0}
+[aria-labelledby="topic-title"] .helper{font-size:20px;font-weight:700;margin:8px 0 0;max-width:none;text-align:left}
+[aria-labelledby="topic-title"] .step-label{font-size:15px;margin:0 0 6px}
+.topic-panel{background:#fff;border:4px solid #121a33}
+.topic-btn{border:3px solid #121a33}
+.topic-btn .topic-name{font-size:21px;font-weight:800}
+.topic-btn[aria-pressed="true"]{background:#FFD400;border-color:#121a33}
+.topic-btn[aria-pressed="true"] *{color:#121a33}
+#topicNote{font-size:18px;font-weight:700}
+</style>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -51,8 +64,8 @@
     <div class="wrap steps">
       <section aria-labelledby="topic-title">
         <div class="section-intro">
-          <div><p class="step-label">STEP 01 · YOUR QUESTION</p><h2 id="topic-title">지금 가장 궁금한 주제는 무엇인가요?</h2></div>
-          <p class="helper">마음에 가까운 항목 하나를 골라주세요.</p>
+          <div><p class="step-label">STEP 01 · YOUR QUESTION</p><h2 id="topic-title">① 먼저 고민을 고르세요</h2></div>
+          <p class="helper">아래 네 가지 중 하나를 누르세요.</p>
         </div>
         <div class="topic-panel">
           <div class="topic-grid" role="group" aria-label="질문 주제 선택">
