@@ -204,5 +204,13 @@
     document.getElementById('planLine').textContent = plan === 'premium' ? '종합 풀이' : '기본 풀이';
     document.title = `${teacher ? teacher.name + ' · ' : ''}신년운세 결과지 (겉틀 시범) | 사주도사`;
   </script>
+  <script>/* 결과지: 고른 선생님의 마무리 인사 (눌러서 듣기) */
+  (function(){var id=new URLSearchParams(location.search).get('teacher')||'wolhyang';if(!/^(wolha|cheongun|wolhyang|taesan|cheonsu|cheongi)$/.test(id))return;
+  var a=new Audio('assets/voice/bye-'+id+'.mp3'),b=document.createElement('button');b.type='button';b.id='byeBtn';
+  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;font:700 20px Pretendard,sans-serif;background:#FFD400;color:#1b1b1b;border:0;border-radius:999px;padding:16px 28px;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap';
+  function label(){b.textContent=a.paused?'▶ 마무리 인사 듣기':'■ 멈추기';}
+  b.onclick=function(){if(a.paused){a.currentTime=0;a.play();}else a.pause();};
+  a.onplay=a.onpause=a.onended=label;label();document.body.appendChild(b);})();
+  </script>
 </body>
 </html>
