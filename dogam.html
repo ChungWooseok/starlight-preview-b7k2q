@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>타로 카드 도감 78장 | 사주도사</title><link rel="stylesheet" href="assets/fonts.css">
+<style>body{margin:0;background:#121a33;color:#f4ecdd;font-family:'Pretendard Variable',Pretendard,sans-serif;line-height:1.7;word-break:keep-all}main{max-width:860px;margin:0 auto;padding:20px 14px 80px}a{color:#e8cf8f}h1{margin:12px 0 4px}h2{margin:40px 0 12px;color:#e8cf8f}nav{display:flex;flex-wrap:wrap;gap:8px}nav a{border:1px solid #6f6248;border-radius:999px;padding:8px 14px;text-decoration:none}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}details{background:#1b2547;border:1px solid #6f6248;border-radius:12px;padding:8px}details[open]{grid-column:1/-1}summary{cursor:pointer;list-style:none;text-align:center;font-size:19px;font-weight:700}summary img{display:block;width:100%;max-width:240px;height:auto;margin:0 auto 6px;border-radius:8px}summary small{display:block;color:#e8cf8f;font-size:14px}h3{margin:16px 0 4px;color:#FFD400;font-size:19px}p{margin:0 0 10px;font-size:18px}</style></head>
+<body><main><a href="tarot.html">← 타로 뽑으러 가기</a><h1>타로 카드 도감</h1><p>78장의 번호·이름·뜻이에요. 카드를 누르면 펼쳐집니다.</p><nav id="nav"></nav><div id="list"></div></main>
+<script src="assets/card-texts.js"></script>
+<script>
+const groups=[['major','큰 카드',1,22],['wand','지팡이',23,36],['cup','컵',37,50],['sword','검',51,64],['coin','동전',65,78]];
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e;};
+for(const [id,name,a,b] of groups){
+  const link=el('a',name+' '+(b-a+1)+'장');link.href='#'+id;document.getElementById('nav').append(link);
+  const h=el('h2',name);h.id=id;const g=el('div','','grid');
+  for(let n=a;n<=b;n++){
+    const no=String(n).padStart(2,'0'),c=CARD_TEXTS[no],d=el('details'),s=el('summary'),img=el('img');
+    img.src='assets/cards/'+no+'.webp';img.alt=c.name;img.loading='lazy';img.width=420;img.height=714;
+    s.append(img,el('small','NO. '+no),el('span',c.name),el('small',c.en));d.append(s);
+    for(const [title,side] of [['정방향',c.up],['역방향',c.rev]]){d.append(el('h3',title+' · '+side.keyword),el('p',side.meaning));side.reading.forEach(t=>d.append(el('p',t)));}
+    g.append(d);
+  }
+  document.getElementById('list').append(h,g);
+}
+</script></body></html>
