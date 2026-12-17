@@ -53,6 +53,15 @@
 .result-shell:before{border:2px solid #fffbe0}
 </style>
 <style id="starStyle">.star-mark{font-style:normal;font-size:1.7em;line-height:1;margin-right:7px;vertical-align:-.12em;color:inherit}</style>
+<style id="topStyle">
+.brand-mark{width:52px!important;height:52px!important;font-size:36px!important;line-height:1!important;display:grid!important;place-items:center!important;color:#f0dca9}
+.brand-mark + *{font-size:24px!important;color:#f0dca9;display:flex;align-items:center}
+.deck-grid{row-gap:34px!important;padding-bottom:26px}
+.tarot-back,.tarot-back:disabled{box-shadow:0 10px 8px rgba(4,10,34,.75),0 22px 22px -2px rgba(4,10,34,.65)!important}
+.tarot-back[aria-pressed="true"]{box-shadow:0 0 0 4px #FFD400,0 22px 22px -2px rgba(4,10,34,.65)!important}
+.result-actions{justify-content:center}
+.result-topic,.cross-link{text-align:center}
+</style>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -61,7 +70,7 @@
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="사주도사 홈으로">
         <span class="brand-mark" aria-hidden="true">✦</span>
-        <span><span class="brand-name">별빛 타로</span><span class="brand-sub">BY 사주도사</span></span>
+        <span><span class="brand-name">별빛 타로</span></span>
       </a>
       <a class="home-link" id="homeLink" href="index.html">홈으로 돌아가기 <span aria-hidden="true">↗</span></a>
     </div>
