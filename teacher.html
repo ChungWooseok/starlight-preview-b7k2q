@@ -82,7 +82,7 @@
   (function(){var id=new URLSearchParams(location.search).get('teacher');if(!/^(wolha|cheongun|wolhyang|taesan|cheonsu|cheongi)$/.test(id))return;
   var img=[].find.call(document.querySelectorAll('main img'),function(i){return /teacher-0/.test(i.getAttribute('src')||'');});if(!img)return;
   var v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');
-  v.poster='assets/teacher-'+id+'-poster.jpg';v.src='assets/teacher-'+id+'.mp4';v.id='teacherClip';v.setAttribute('aria-label',img.alt);
+  v.poster='assets/teacher-'+id+'-poster-v2.jpg';v.src='assets/teacher-'+id+'-v2.mp4';v.id='teacherClip';v.setAttribute('aria-label',img.alt);
   v.style.cssText='display:block;width:100%;max-width:420px;height:auto;aspect-ratio:9/16;margin:0 auto;border-radius:14px;box-shadow:0 18px 30px rgba(0,0,0,.5)';
   img.replaceWith(v);v.play().catch(function(){});
   var h=document.querySelector('main h1');if(h){var q=document.createElement('p');q.id='helloText';q.innerHTML='“오늘 어떤 이야기가 궁금해서 찾아오셨어요?<br>편하게 마음 열고 말씀해 주세요.”';q.style.cssText='font:800 22px/1.6 Pretendard,sans-serif;color:#FFD400;text-align:center;margin:14px 0;word-break:keep-all';h.after(q);}})();
