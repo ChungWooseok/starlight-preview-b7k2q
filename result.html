@@ -104,6 +104,13 @@
     .back a{text-decoration:underline;text-underline-offset:4px}
   </style>
 <style id="noRing">.brand-mark,.brand .mark,.footer .mark,.seal-ring{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;outline:0!important}.brand-mark:before,.brand-mark:after,.brand .mark:before,.brand .mark:after{display:none!important}</style>
+<style id="markLine">/* 마크는 글자보다 조금만 크게, 글자와 가운데 높이 일치 */
+.brand{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}
+.brand>span{display:flex!important;align-items:center!important;margin:0!important;transform:none!important}
+.brand .brand-mark,.brand .mark,.site-header .brand .brand-mark,header .brand .brand-mark,header .brand .mark{width:32px!important;height:32px!important;min-width:32px!important;flex:0 0 32px!important;justify-content:center!important;margin:0!important;position:static!important;font-size:32px!important;line-height:1!important}
+.brand .brand-mark img,.brand .mark img{width:32px!important;height:32px!important;object-fit:contain;display:block;margin:0!important}
+.brand .brand-name{font-size:23px!important;line-height:32px!important;margin:0!important;padding:0!important}
+</style>
 </head>
 <body>
   <div class="topbar">사주도사 · 결과지 <strong>겉틀 시범</strong> (실제 풀이 문장·계산 미연결)</div>
