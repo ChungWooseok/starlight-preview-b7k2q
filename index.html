@@ -355,7 +355,7 @@
     /* 2026-12-18: 도사 구역이 overflow:hidden 이라 큰 액자 하단 그림자가 잘리고 뒤 구분선 배경에 덮여 안 보였다 -> 아래로는 넘치게 두고 구분선 위에 그린다 */
     .teachers-section { overflow-x: clip; overflow-y: visible; z-index: 2; }
     /* 2026-12-18: 제일 바깥 큰 액자(남색 도사 구역 전체) 아래 흰색(베이지) 바탕으로 떨어지는 그림자 */
-    .oct-divider.on-night:has(+ .tarot-section)::before { content:''; position:absolute; left:0; right:0; top:0; height:clamp(60px,6.5vw,72px); background:var(--night); box-shadow:0 22px 30px -6px rgba(0,0,0,.55), 0 8px 14px rgba(0,0,0,.30); z-index:1; pointer-events:none; }
+    .oct-divider.on-night:has(+ .tarot-section)::before { content:''; position:absolute; left:0; right:0; top:0; height:clamp(60px,6.5vw,72px); background:var(--night); box-shadow:0 30px 40px -4px rgba(0,0,0,.88), 0 12px 20px rgba(0,0,0,.6), 0 3px 6px rgba(0,0,0,.5); z-index:1; pointer-events:none; }
     .oct-divider.on-night:has(+ .tarot-section) .oct-mark { position:relative; z-index:2; }    .teacher-grid { padding-bottom:22px; }
     .teacher-card { box-shadow:0 20px 28px -8px rgba(0,0,0,.72), 0 8px 16px rgba(0,0,0,.45), 0 0 0 1px rgba(216,182,106,.10); }
     .teacher-card:hover { box-shadow:0 26px 40px -8px rgba(0,0,0,.8), 0 10px 20px rgba(0,0,0,.5); }
