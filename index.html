@@ -344,11 +344,14 @@
     /* 2026-12-18: 여섯 도사 카드(특히 맨 아래 줄 태산·천수·천기) 아래 그림자. 남색 바탕에서도 보이도록 진하게, 아래쪽으로 떨어지게 */
     .teacher-grid { padding-bottom:22px; }
     .teacher-card { box-shadow:0 20px 28px -8px rgba(0,0,0,.72), 0 8px 16px rgba(0,0,0,.45), 0 0 0 1px rgba(216,182,106,.10); }
-    .teacher-card:hover { box-shadow:0 26px 40px -8px rgba(0,0,0,.8), 0 10px 20px rgba(0,0,0,.5); }    /* 2026-12-18: 소제목 덩어리(작은 영문 제목+큰 제목)가 위 구분 영역 끝선에 붙지 않게, 덩어리 위 간격을 아래(카드→다음 문양) 간격과 같게 */
+    .teacher-card:hover { box-shadow:0 26px 40px -8px rgba(0,0,0,.8), 0 10px 20px rgba(0,0,0,.5); }
+    /* 2026-12-18: 소제목 덩어리가 위 구분 영역 끝선에 붙지 않게, 덩어리 위 간격 = 아래(카드→다음 문양) 간격 */
     .oct-divider + .guide-section,
-    .oct-divider + .faq-section { padding-top:clamp(44px,5vw,58px); }    @media (max-width:760px) {
-    /* 2026-12-18: "시작하기 전에 궁금한 점" 위 문양도 같은 규칙 - 모래색 칸 안이 아니라 모래색 끝과 종이색 칸 사이 빈 공간에. 모래색 칸 아래 여백 = 위 여백 */
-    .oct-divider.on-sand:has(+ .faq-section) { --oct-op:.9; padding-top:calc(clamp(44px,5vw,58px) + clamp(52px,7vw,72px)); padding-bottom:clamp(52px,7vw,72px); background:linear-gradient(#e8deca 0 clamp(44px,5vw,58px), var(--paper) clamp(44px,5vw,58px)); }      .oct-divider { padding-left:18px; padding-right:18px; }
+    .oct-divider + .faq-section { padding-top:clamp(44px,5vw,58px); }
+    /* 2026-12-18: "시작하기 전에 궁금한 점" 위 문양은 모래색 칸 안이 아니라 모래색 끝과 종이색 칸 사이 빈 공간에 둔다 */
+    .oct-divider.on-sand:has(+ .faq-section) { --oct-op:.9; padding-top:calc(clamp(44px,5vw,58px) + clamp(52px,7vw,72px)); padding-bottom:clamp(52px,7vw,72px); background:linear-gradient(#e8deca 0 clamp(44px,5vw,58px), var(--paper) clamp(44px,5vw,58px)); }
+    @media (max-width:760px) {
+      .oct-divider { padding-left:18px; padding-right:18px; }
     }
   </style>
   <link rel="stylesheet" href="assets/saju-wordmark.css">
