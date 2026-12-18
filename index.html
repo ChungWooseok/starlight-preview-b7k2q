@@ -329,7 +329,7 @@
     .oct-divider.on-beige { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.62; background:#efe6d7; }
     .oct-divider.on-sand { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.62; background:#e8deca; }
     /* 2026-12-18 수정(2차): 문양은 남색에 걸치지 않고, 남색 끝과 보라색 타로 카드 사이 베이지 여백 한가운데에 둔다. 위아래 간격을 넉넉하게. */
-    .oct-divider.on-night:has(+ .tarot-section) { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.9; padding-top:calc(clamp(60px,6.5vw,72px) + clamp(52px,7vw,72px)); padding-bottom:clamp(52px,7vw,72px); background:linear-gradient(var(--night) 0 clamp(60px,6.5vw,72px), #efe6d7 clamp(60px,6.5vw,72px)); } /* 남색 끝 = 도사 액자 아래 여유 */    .hero-wrap + .oct-divider { padding-top:clamp(16px,2.6vw,30px); }
+    .oct-divider.on-night:has(+ .tarot-section) { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.9; padding-top:calc(clamp(60px,6.5vw,72px) + clamp(52px,7vw,72px)); padding-bottom:clamp(52px,7vw,72px); background:#efe6d7; position:relative; } /* 남색 끝 = 도사 액자 아래 여유 */    .hero-wrap + .oct-divider { padding-top:clamp(16px,2.6vw,30px); }
     /* 맨 아래 푸터(남색)도 같은 규칙: 문양은 남색 안이 아니라 위 종이색 영역과 남색 사이 빈 공간에 두고 위아래 간격을 넉넉하게 */
     .oct-divider.on-night:has(+ .site-footer) { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.9; padding-top:0; padding-bottom:clamp(52px,7vw,72px); background:var(--paper); }
     /* 2026-12-18: 마지막 질문줄 ↔ 문양 ↔ 남색 푸터, 위아래 간격 같게(문양 정중앙) */
@@ -354,7 +354,9 @@
     .hero, .teachers-frame { box-shadow: 0 0 0 6px rgba(216,182,106,.07), inset 0 0 0 1px rgba(255,255,255,.08), 0 34px 36px -8px rgba(0,0,0,.95), 0 14px 20px rgba(0,0,0,.6); }
     /* 2026-12-18: 도사 구역이 overflow:hidden 이라 큰 액자 하단 그림자가 잘리고 뒤 구분선 배경에 덮여 안 보였다 -> 아래로는 넘치게 두고 구분선 위에 그린다 */
     .teachers-section { overflow-x: clip; overflow-y: visible; z-index: 2; }
-    .teacher-grid { padding-bottom:22px; }
+    /* 2026-12-18: 제일 바깥 큰 액자(남색 도사 구역 전체) 아래 흰색(베이지) 바탕으로 떨어지는 그림자 */
+    .oct-divider.on-night:has(+ .tarot-section)::before { content:''; position:absolute; left:0; right:0; top:0; height:clamp(60px,6.5vw,72px); background:var(--night); box-shadow:0 22px 30px -6px rgba(0,0,0,.55), 0 8px 14px rgba(0,0,0,.30); z-index:1; pointer-events:none; }
+    .oct-divider.on-night:has(+ .tarot-section) .oct-mark { position:relative; z-index:2; }    .teacher-grid { padding-bottom:22px; }
     .teacher-card { box-shadow:0 20px 28px -8px rgba(0,0,0,.72), 0 8px 16px rgba(0,0,0,.45), 0 0 0 1px rgba(216,182,106,.10); }
     .teacher-card:hover { box-shadow:0 26px 40px -8px rgba(0,0,0,.8), 0 10px 20px rgba(0,0,0,.5); }
     /* 2026-12-18: 여섯 도사 카드 밑 큰 안내 액자(카드를 누르면 소개와 함께...) 아래 그림자 */
