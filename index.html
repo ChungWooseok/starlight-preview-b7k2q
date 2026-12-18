@@ -341,7 +341,9 @@
     .guide-section:has(+ .oct-divider),
     .faq-section:has(+ .oct-divider) { padding-bottom:0; }
     .oct-divider + .site-footer { border-top:0; padding-top:0; }
-    @media (max-width:760px) {
+    /* 2026-12-18: 소제목 덩어리(작은 영문 제목+큰 제목)가 위 구분 영역 끝선에 붙지 않게, 덩어리 위 간격을 아래(카드→다음 문양) 간격과 같게 */
+    .oct-divider + .guide-section,
+    .oct-divider + .faq-section { padding-top:clamp(44px,5vw,58px); }    @media (max-width:760px) {
       .oct-divider { padding-left:18px; padding-right:18px; }
     }
   </style>
