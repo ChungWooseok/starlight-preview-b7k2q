@@ -450,7 +450,7 @@
 
   <script src="teachers.js"></script>
   <script src="assets/saju-flow.js"></script>
-<script src="assets/saju-extra.js?v=1"></script>
+<script src="assets/saju-extra.js?v=2"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
@@ -693,15 +693,16 @@
     /* ── 2027 한눈에 보기 ── */
     try {
       if (window.SajuExtra) {
-        var ex = window.SajuExtra.build(facts);
+        var ex = window.SajuExtra.build(facts, teacherId);
+        if (ex.open) $('chapGlance').querySelector('.glance-note').textContent = ex.open;
         var gf = $('glanceFlow'); gf.appendChild(h('p', '', ex.flow));
         ex.halves.forEach(function (x) { gf.appendChild(h('p', '', x.title + ' — ' + x.text)); });
         ex.domains.forEach(function (x) { $('glanceDomains').appendChild(h('dt', '', x.key)); $('glanceDomains').appendChild(h('dd', '', x.text)); });
         ex.wealth.forEach(function (x) { $('glanceWealth').appendChild(h('dt', '', x.key)); $('glanceWealth').appendChild(h('dd', '', x.text)); });
         var gz = $('glanceZodiac');
         if (ex.zodiac) {
-          gz.appendChild(h('p', '', ex.zodiac.own + '인 이 사주에게 잘 맞는 띠는 ' + ex.zodiac.good + '입니다.'));
-          gz.appendChild(h('p', '', '부딪히기 쉬운 띠는 ' + ex.zodiac.care + '입니다. 나쁜 사이라는 뜻이 아니라, 말과 약속을 더 챙기라는 뜻입니다.'));
+          gz.appendChild(h('p', '', ex.zodiac.own + '인 이 사주에게 잘 맞는 띠는 ' + ex.zodiac.good + (ex.S ? '예요.' : '입니다.')));
+          gz.appendChild(h('p', '', '부딪히기 쉬운 띠는 ' + ex.zodiac.care + (ex.S ? '예요. 나쁜 사이라는 뜻이 아니라, 말과 약속을 더 챙기라는 뜻이에요.' : '입니다. 나쁜 사이라는 뜻이 아니라, 말과 약속을 더 챙기라는 뜻입니다.')));
         } else { $('chapGlance').querySelectorAll('h3')[3].hidden = true; }
       } else { $('chapGlance').hidden = true; }
     } catch (e) { $('chapGlance').hidden = true; }
