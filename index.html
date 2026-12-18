@@ -328,7 +328,8 @@
     .oct-divider.on-night { background:var(--night); }
     .oct-divider.on-beige { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.62; background:#efe6d7; }
     .oct-divider.on-sand { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.62; background:#e8deca; }
-    /* 히어로 박스 아래 여백(hero-wrap padding-bottom 28px)과 합쳐 문양 위 여백이 폰 44px·PC 58px 이 되게 한다 */
+    /* 2026-12-18 수정: 남색(여섯 도사) 끝과 보라색 타로 카드가 딱 붙던 것을 떼어, 남색 줄을 줄이고 그 경계에 팔각 문양을 걸쳐 둔다 */
+    .oct-divider.on-night:has(+ .tarot-section) { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.9; padding-top:22px; padding-bottom:clamp(34px,4vw,44px); background:linear-gradient(var(--night) 0 calc(22px + clamp(23px,6.4vw,26px)), #efe6d7 0); }    /* 히어로 박스 아래 여백(hero-wrap padding-bottom 28px)과 합쳐 문양 위 여백이 폰 44px·PC 58px 이 되게 한다 */
     .hero-wrap + .oct-divider { padding-top:clamp(16px,2.6vw,30px); }
     /* 문양 양옆 섹션의 세로 패딩은 구분선 여백으로 넘겨 위아래 44px(폰)~58px(PC)를 고르게 둔다 */
     .oct-divider + .teachers-section,
