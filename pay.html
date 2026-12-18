@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101a32">
+  <meta name="theme-color" content="#393239">
   <meta name="description" content="사주도사 결제 화면(시험 모드)입니다. 실제 카드 결제나 청구는 일어나지 않습니다.">
   <title>결제 안내 | 사주도사</title>
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/legal.css?v=foot3">
   <style>
-    :root{--night:#101a32;--ink:#1b2234;--paper:#f8f3e9;--cream:#fffaf1;--gold:#d8b66a;--gold-light:#f2dda8;--red:#a8282f;--muted:#6f6757;--font-title:"Noto Serif KR","본명조","Nanum Myeongjo",Batang,"AppleMyungjo",serif;--font-body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--serif:var(--font-title);--sans:var(--font-body)}
+    :root{--night:#393239;--ink:#1b2234;--paper:#f8f3e9;--cream:#fffaf1;--gold:#d8b66a;--gold-light:#f2dda8;--red:#a8282f;--muted:#6f6757;--font-title:"Noto Serif KR","본명조","Nanum Myeongjo",Batang,"AppleMyungjo",serif;--font-body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--serif:var(--font-title);--sans:var(--font-body)}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}
     .preview-note{padding:6px 12px;background:#e7d8b5;color:#443719;text-align:center;font-size:12px;letter-spacing:.04em}
-    .site-header{position:sticky;top:0;z-index:10;background:rgba(16,26,50,.97);color:var(--cream)}
+    .site-header{position:sticky;top:0;z-index:10;background:rgba(57,50,57,.97);color:var(--cream)}
     .header-inner{max-width:900px;height:64px;margin:auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
     .brand{display:flex;align-items:center;gap:9px}.mark{width:38px;height:38px;flex:0 0 auto;padding:0;display:grid;place-items:center}.mark img{display:block;width:100%;height:100%;object-fit:contain}.brand-name{font:600 19px var(--serif)}
     .home-link{color:var(--gold-light);font-size:12px}
     .wrap{width:min(100% - 28px,560px);margin:0 auto}
     .head{padding:26px 0 4px;background:var(--night);color:var(--cream)}
-    .head-card{padding:24px 21px;border:1px solid rgba(216,182,106,.68);border-radius:16px;background:radial-gradient(ellipse at 85% 0%,rgba(216,182,106,.13),transparent 38%),linear-gradient(135deg,#172442,#0c1428)}
+    .head-card{padding:24px 21px;border:1px solid rgba(216,182,106,.68);border-radius:16px;background:radial-gradient(ellipse at 85% 0%,rgba(216,182,106,.13),transparent 38%),linear-gradient(135deg,#172442,#2f292f)}
     .kicker{margin:0 0 8px;color:var(--gold-light);font-size:12px;font-weight:750;letter-spacing:.12em}
     .head h1{margin:0;font:600 30px/1.35 var(--serif);letter-spacing:-.04em}
     .head p{margin:10px 0 0;color:rgba(255,250,241,.8);font-size:15px;line-height:1.8}
@@ -67,7 +67,7 @@
     .confirm-layer[hidden]{display:none}
     .confirm-card{width:min(100%,420px);max-height:calc(100vh - 36px);overflow:auto;padding:22px 20px 18px;border:1px solid #d4a922;border-radius:16px;background:#fffaf1;color:#1b2234;box-shadow:0 22px 60px rgba(0,0,0,.38)}
     .confirm-kicker{margin:0 0 5px;color:#8d6a1c;font-size:11px;font-weight:800;letter-spacing:.14em}
-    .confirm-card h2{margin:0 0 13px;color:#101a32;font:800 21px/1.4 var(--serif);letter-spacing:-.02em}
+    .confirm-card h2{margin:0 0 13px;color:#393239;font:800 21px/1.4 var(--serif);letter-spacing:-.02em}
     .confirm-sum{margin:0 0 12px;padding:4px 14px;border:1px solid rgba(51,43,32,.15);border-radius:10px;background:#f8f1e1}
     .confirm-sum div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(51,43,32,.1);font-size:14px}
     .confirm-sum div:last-child{border-bottom:0}
@@ -83,13 +83,13 @@
     .btn-ok{border:2px solid #d4a922;background:#ffd400;color:#111}
   /* 통일 액자: 금테 + 긴 매듭 모서리 + 직각 + 아래 그림자 */
 main.body{background:#f8f3e9!important}
-.head-card,.sheet{position:relative;background:#0e1730!important;border:2px solid #d8b66a!important;border-radius:0!important;box-shadow:0 0 0 6px rgba(216,182,106,.07),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 32px -8px rgba(0,0,0,.9),0 12px 18px rgba(0,0,0,.55)!important}
+.head-card,.sheet{position:relative;background:#393239!important;border:2px solid #d8b66a!important;border-radius:0!important;box-shadow:0 0 0 6px rgba(216,182,106,.07),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 32px -8px rgba(0,0,0,.9),0 12px 18px rgba(0,0,0,.55)!important}
 .head-card{padding:56px clamp(24px,5vw,44px)!important;margin:10px 0}
 .sheet{padding:62px clamp(22px,5vw,40px) 54px!important;margin-top:34px}
 .sj-k{position:absolute;width:clamp(46px,11vw,64px);height:clamp(46px,11vw,64px);background:#d8b66a;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;pointer-events:none;z-index:3}
 .sj-k1{left:5px;top:5px;transform:scaleX(-1)}.sj-k2{right:5px;top:5px}.sj-k3{left:5px;bottom:5px;transform:scale(-1,-1)}.sj-k4{right:5px;bottom:5px;transform:scaleY(-1)}.agree-box legend{float:left;width:100%;box-sizing:border-box;padding:6px 0 14px!important;margin:0 0 4px;text-align:center;font:800 clamp(20px,5vw,24px)/1.3 var(--serif,serif)!important;color:#ffd400!important}.agree-box legend+*{clear:both}.agree-box{padding-top:18px!important}
 /* 위 진청색 구역이 흰 바탕으로 뚝 잘리지 않게 서서히 밝아지는 그라데이션 + 사이 빈 곳에 팔각 문양 */
-section.head{padding-bottom:190px!important;background:linear-gradient(180deg,#101a32 0,#101a32 calc(100% - 170px),rgb(36,44,70) calc(100% - 145px),rgb(74,79,100) calc(100% - 120px),rgb(122,122,134) calc(100% - 95px),rgb(172,168,172) calc(100% - 70px),rgb(214,208,203) calc(100% - 45px),rgb(238,231,220) calc(100% - 22px),#f8f3e9 100%)!important}
+section.head{padding-bottom:190px!important;background:linear-gradient(180deg,#393239 0,#393239 calc(100% - 170px),rgb(76,69,75) calc(100% - 145px),rgb(105,98,101) calc(100% - 120px),rgb(143,137,136) calc(100% - 95px),rgb(172,166,163) calc(100% - 70px),rgb(210,204,198) calc(100% - 45px),rgb(238,231,220) calc(100% - 22px),#f8f3e9 100%)!important}
 main.body{padding-top:8px!important}
 .oct-gap{width:58px;height:58px;margin:0 auto 60px;background:#d8b262;-webkit-mask:url(assets/octagon-mark.png) center/contain no-repeat;mask:url(assets/octagon-mark.png) center/contain no-repeat;opacity:.9}
 .sheet{margin-top:0!important}</style>
@@ -99,31 +99,31 @@ main.body{padding-top:8px!important}
     .row.total #rowAmount{color:var(--saju-strong-yellow)}
   /* 통일 액자: 금테 + 긴 매듭 모서리 + 직각 + 아래 그림자 */
 main.body{background:#f8f3e9!important}
-.head-card,.sheet{position:relative;background:#0e1730!important;border:2px solid #d8b66a!important;border-radius:0!important;box-shadow:0 0 0 6px rgba(216,182,106,.07),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 32px -8px rgba(0,0,0,.9),0 12px 18px rgba(0,0,0,.55)!important}
+.head-card,.sheet{position:relative;background:#393239!important;border:2px solid #d8b66a!important;border-radius:0!important;box-shadow:0 0 0 6px rgba(216,182,106,.07),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 32px -8px rgba(0,0,0,.9),0 12px 18px rgba(0,0,0,.55)!important}
 .head-card{padding:56px clamp(24px,5vw,44px)!important;margin:10px 0}
 .sheet{padding:62px clamp(22px,5vw,40px) 54px!important;margin-top:34px}
 .sj-k{position:absolute;width:clamp(46px,11vw,64px);height:clamp(46px,11vw,64px);background:#d8b66a;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;pointer-events:none;z-index:3}
 .sj-k1{left:5px;top:5px;transform:scaleX(-1)}.sj-k2{right:5px;top:5px}.sj-k3{left:5px;bottom:5px;transform:scale(-1,-1)}.sj-k4{right:5px;bottom:5px;transform:scaleY(-1)}.agree-box legend{float:left;width:100%;box-sizing:border-box;padding:6px 0 14px!important;margin:0 0 4px;text-align:center;font:800 clamp(20px,5vw,24px)/1.3 var(--serif,serif)!important;color:#ffd400!important}.agree-box legend+*{clear:both}.agree-box{padding-top:18px!important}
 /* 위 진청색 구역이 흰 바탕으로 뚝 잘리지 않게 서서히 밝아지는 그라데이션 + 사이 빈 곳에 팔각 문양 */
-section.head{padding-bottom:190px!important;background:linear-gradient(180deg,#101a32 0,#101a32 calc(100% - 170px),rgb(36,44,70) calc(100% - 145px),rgb(74,79,100) calc(100% - 120px),rgb(122,122,134) calc(100% - 95px),rgb(172,168,172) calc(100% - 70px),rgb(214,208,203) calc(100% - 45px),rgb(238,231,220) calc(100% - 22px),#f8f3e9 100%)!important}
+section.head{padding-bottom:190px!important;background:linear-gradient(180deg,#393239 0,#393239 calc(100% - 170px),rgb(76,69,75) calc(100% - 145px),rgb(105,98,101) calc(100% - 120px),rgb(143,137,136) calc(100% - 95px),rgb(172,166,163) calc(100% - 70px),rgb(210,204,198) calc(100% - 45px),rgb(238,231,220) calc(100% - 22px),#f8f3e9 100%)!important}
 main.body{padding-top:8px!important}
 .oct-gap{width:58px;height:58px;margin:0 auto 60px;background:#d8b262;-webkit-mask:url(assets/octagon-mark.png) center/contain no-repeat;mask:url(assets/octagon-mark.png) center/contain no-repeat;opacity:.9}
 .sheet{margin-top:0!important}</style>
   <style id="pay-lower-blue">
     main.body{background:#dfeaf6}
-    main.body .sheet{background:#263a56;color:#f1f6fc}
+    main.body .sheet{background:#4a424a;color:#f1f6fc}
     main.body .sheet .row{border-bottom-color:rgba(223,234,246,.24)}
     main.body .sheet .row dt{color:#dbe6f3}
     main.body .sheet .row dd span{color:#dbe6f3!important}
   /* 통일 액자: 금테 + 긴 매듭 모서리 + 직각 + 아래 그림자 */
 main.body{background:#f8f3e9!important}
-.head-card,.sheet{position:relative;background:#0e1730!important;border:2px solid #d8b66a!important;border-radius:0!important;box-shadow:0 0 0 6px rgba(216,182,106,.07),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 32px -8px rgba(0,0,0,.9),0 12px 18px rgba(0,0,0,.55)!important}
+.head-card,.sheet{position:relative;background:#393239!important;border:2px solid #d8b66a!important;border-radius:0!important;box-shadow:0 0 0 6px rgba(216,182,106,.07),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 32px -8px rgba(0,0,0,.9),0 12px 18px rgba(0,0,0,.55)!important}
 .head-card{padding:56px clamp(24px,5vw,44px)!important;margin:10px 0}
 .sheet{padding:62px clamp(22px,5vw,40px) 54px!important;margin-top:34px}
 .sj-k{position:absolute;width:clamp(46px,11vw,64px);height:clamp(46px,11vw,64px);background:#d8b66a;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;pointer-events:none;z-index:3}
 .sj-k1{left:5px;top:5px;transform:scaleX(-1)}.sj-k2{right:5px;top:5px}.sj-k3{left:5px;bottom:5px;transform:scale(-1,-1)}.sj-k4{right:5px;bottom:5px;transform:scaleY(-1)}.agree-box legend{float:left;width:100%;box-sizing:border-box;padding:6px 0 14px!important;margin:0 0 4px;text-align:center;font:800 clamp(20px,5vw,24px)/1.3 var(--serif,serif)!important;color:#ffd400!important}.agree-box legend+*{clear:both}.agree-box{padding-top:18px!important}
 /* 위 진청색 구역이 흰 바탕으로 뚝 잘리지 않게 서서히 밝아지는 그라데이션 + 사이 빈 곳에 팔각 문양 */
-section.head{padding-bottom:190px!important;background:linear-gradient(180deg,#101a32 0,#101a32 calc(100% - 170px),rgb(36,44,70) calc(100% - 145px),rgb(74,79,100) calc(100% - 120px),rgb(122,122,134) calc(100% - 95px),rgb(172,168,172) calc(100% - 70px),rgb(214,208,203) calc(100% - 45px),rgb(238,231,220) calc(100% - 22px),#f8f3e9 100%)!important}
+section.head{padding-bottom:190px!important;background:linear-gradient(180deg,#393239 0,#393239 calc(100% - 170px),rgb(76,69,75) calc(100% - 145px),rgb(105,98,101) calc(100% - 120px),rgb(143,137,136) calc(100% - 95px),rgb(172,166,163) calc(100% - 70px),rgb(210,204,198) calc(100% - 45px),rgb(238,231,220) calc(100% - 22px),#f8f3e9 100%)!important}
 main.body{padding-top:8px!important}
 .oct-gap{width:58px;height:58px;margin:0 auto 60px;background:#d8b262;-webkit-mask:url(assets/octagon-mark.png) center/contain no-repeat;mask:url(assets/octagon-mark.png) center/contain no-repeat;opacity:.9}
 .sheet{margin-top:0!important}</style>
@@ -291,7 +291,7 @@ main.body{padding-top:8px!important}
       }
     });
   </script>
-  <p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:12px 12px;background:#101a32;color:#fff;font:800 15px/1.4 serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px"><b class="saju-wordmark">사주도사.com</b></a></p>
+  <p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:12px 12px;background:#393239;color:#fff;font:800 15px/1.4 serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px"><b class="saju-wordmark">사주도사.com</b></a></p>
 <script>document.querySelectorAll('.head-card,.sheet').forEach(function(e){for(var i=1;i<=4;i++){var k=document.createElement('i');k.className='sj-k sj-k'+i;e.appendChild(k)}})</script>
 <script>(function(){var m=document.querySelector('main.body');var w=m&&m.querySelector('.wrap');if(w){var o=document.createElement('div');o.className='oct-gap';o.setAttribute('aria-hidden','true');m.insertBefore(o,w);o.style.marginTop='0'}})()</script>
 </body>

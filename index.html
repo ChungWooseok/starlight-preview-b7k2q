@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101a32">
+  <meta name="theme-color" content="#393239">
   <meta name="description" content="별빛 타로와 사주도사, 두 문으로 들어와 오늘의 나를 천천히 들여다보는 미리보기입니다.">
   <title>사주도사 · 별빛 타로 | 오늘의 나를 다시 바라보는 시간</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23101a32' stroke='%23d7b66b' stroke-width='3'/%3E%3Cpath d='M39 11a22 22 0 1 0 14 36A20 20 0 0 1 39 11Z' fill='%23f4d98f'/%3E%3C/svg%3E">
@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/legal.css">
   <style>
     :root {
-      --night: #101a32;
+      --night: #393239;
       --night-2: #172442;
       --ink: #1b2234;
       --muted: #77766f;
@@ -38,7 +38,7 @@
     .skip-link { position: fixed; top: -100px; left: 16px; z-index: 99; background: var(--cream); color: var(--ink); padding: 10px 14px; border-radius: 8px; }
     .skip-link:focus { top: 10px; }
     .preview-note { min-height: 27px; padding: 4px 16px; background: #e7d8b5; color: #443719; text-align: center; font-size: 11px; letter-spacing: .08em; }
-    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(16,26,50,.96); color: #fffaf1; backdrop-filter: blur(16px); }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(57,50,57,.96); color: #fffaf1; backdrop-filter: blur(16px); }
     .header-inner { max-width: 1180px; height: 72px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 180px; }
     .brand-mark { width: 38px; height: 38px; flex: 0 0 auto; padding: 0; display: grid; place-items: center; }
@@ -51,7 +51,7 @@
     .header-cta { padding: 10px 17px; border: 1px solid rgba(240,220,169,.7); color: var(--gold-soft); border-radius: 999px; font-size: 13px; white-space: nowrap; }
 
     .hero-wrap { padding: 40px 24px 0; background: var(--night); }
-    .hero { --hero-knot: clamp(58px,18vw,116px); position: relative; isolation: isolate; max-width: 1320px; min-height: 650px; margin: 0 auto; overflow: hidden; border: 1px solid rgba(216,182,106,.72); border-radius: 0; background: #0e1730; box-shadow: 0 0 0 6px rgba(216,182,106,.07), inset 0 0 0 1px rgba(255,255,255,.08); }
+    .hero { --hero-knot: clamp(58px,18vw,116px); position: relative; isolation: isolate; max-width: 1320px; min-height: 650px; margin: 0 auto; overflow: hidden; border: 1px solid rgba(216,182,106,.72); border-radius: 0; background: #393239; box-shadow: 0 0 0 6px rgba(216,182,106,.07), inset 0 0 0 1px rgba(255,255,255,.08); }
     /* 큰 사각 테두리 안 네 귀퉁이 전통 매듭 (knot-corner.png = 오른쪽 위 귀퉁이 모양) */
     .hero-knots { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
     .hero-knot { position: absolute; width: var(--hero-knot); height: var(--hero-knot); background: linear-gradient(135deg,#f8e6b0 0%,#ddba6d 46%,#b98f47 100%); -webkit-mask: url(assets/knot-corner-long.png) center/contain no-repeat; mask: url(assets/knot-corner-long.png) center/contain no-repeat; opacity: .96; filter: drop-shadow(0 1px 2px rgba(0,0,0,.42)); }
@@ -151,7 +151,7 @@
     .saju-copy p { max-width: 470px; margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
     .saju-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
     .saju-tags span { padding: 7px 11px; color: #364b40; background: #e6eadd; border: 1px solid rgba(83,105,91,.16); border-radius: 999px; font-size: 11px; }
-    .saju-visual { min-height: 265px; display: grid; place-items: center; position: relative; overflow: hidden; border: 1px solid rgba(216,182,106,.62); border-radius: 12px; background: radial-gradient(circle at 52% 47%,rgba(216,182,106,.2),transparent 37%),linear-gradient(135deg,#1c3041,#101a32); }
+    .saju-visual { min-height: 265px; display: grid; place-items: center; position: relative; overflow: hidden; border: 1px solid rgba(216,182,106,.62); border-radius: 12px; background: radial-gradient(circle at 52% 47%,rgba(216,182,106,.2),transparent 37%),linear-gradient(135deg,#1c3041,#393239); }
     .saju-seal { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); color: #f2d88f; font: 500 30px/1.7 var(--serif); text-align: center; letter-spacing: .12em; }
     .saju-seal small { display: block; color: rgba(255,250,241,.7); font: 10px/1.8 var(--sans); letter-spacing: .2em; }
     .button-jade { margin-top: 23px; color: #fffaf1; background: var(--jade); }
@@ -204,7 +204,7 @@
       .hero { display: flex; flex-direction: column; min-height: 0; border-radius: 21px 21px 4px 4px; }
       .hero-media { position: relative; inset: auto; z-index: auto; flex: 0 0 auto; height: 304px; }
       @supports (aspect-ratio: 366 / 304) { .hero-media { height: auto; aspect-ratio: 366 / 304; } }
-      .hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(14,23,48,0) 0%, rgba(14,23,48,0) 62%, rgba(14,23,48,.46) 83%, #0e1730 100%); }
+      .hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(57,50,57,0) 0%, rgba(57,50,57,0) 62%, rgba(57,50,57,.46) 83%, #393239 100%); }
       .hero-poster, .hero-video { object-position: center 14%; }
       .hero-shade { background: linear-gradient(180deg, rgba(8,14,31,.52) 0%, rgba(8,14,31,.10) 11%, rgba(8,14,31,0) 42%, rgba(8,14,31,.16) 100%); }
       .hero-content { min-height: 0; display: block; padding: 2px 20px calc(var(--hero-knot) + 18px); }
@@ -251,7 +251,7 @@
       .footer-inner { display: block; }
       .footer-note { margin-top: 13px; text-align: left; }
       .site-footer { padding: 28px 20px 26px; }
-      .mobile-nav { position: fixed; z-index: 30; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(5,1fr); padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); color: rgba(255,250,241,.72); background: rgba(16,26,50,.97); border-top: 1px solid rgba(216,182,106,.36); backdrop-filter: blur(14px); }
+      .mobile-nav { position: fixed; z-index: 30; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(5,1fr); padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); color: rgba(255,250,241,.72); background: rgba(57,50,57,.97); border-top: 1px solid rgba(216,182,106,.36); backdrop-filter: blur(14px); }
       .mobile-nav a { display: grid; justify-items: center; gap: 2px; padding: 3px 0; font-size: 9px; }
       .mobile-nav .nav-icon { color: var(--gold-soft); font: 19px/1 var(--serif); }
       .mobile-nav a:hover, .mobile-nav a:focus-visible { color: #fff; }
@@ -345,7 +345,7 @@
     .oct-divider + .site-footer { border-top:0; padding-top:clamp(48px,6vw,64px); } /* 2026-12-18: 남색 푸터 위 여백 확보(로고가 남색 윗선에 붙어 잘려 보이던 것 수정) */
     /* 2026-12-18: 여섯 도사 카드(특히 맨 아래 줄 태산·천수·천기) 아래 그림자. 남색 바탕에서도 보이도록 진하게, 아래쪽으로 떨어지게 */
     /* 2026-12-18: 여섯 도사 구역도 위 큰 액자(금테 바깥 라인 + 네 귀퉁이 매듭)와 똑같은 액자로 감싼다 */
-    .teachers-frame { --hero-knot: clamp(58px,18vw,116px); /* 위 큰 액자(.hero)와 매듭 크기 규격 동일 */ position: relative; margin: 0 auto; padding: calc(var(--hero-knot) + 22px) clamp(16px,3vw,32px); border: 1px solid rgba(216,182,106,.72); border-radius: 0; background: #0e1730; box-shadow: 0 0 0 6px rgba(216,182,106,.07), inset 0 0 0 1px rgba(255,255,255,.08); }
+    .teachers-frame { --hero-knot: clamp(58px,18vw,116px); /* 위 큰 액자(.hero)와 매듭 크기 규격 동일 */ position: relative; margin: 0 auto; padding: calc(var(--hero-knot) + 22px) clamp(16px,3vw,32px); border: 1px solid rgba(216,182,106,.72); border-radius: 0; background: #393239; box-shadow: 0 0 0 6px rgba(216,182,106,.07), inset 0 0 0 1px rgba(255,255,255,.08); }
     .teachers-frame > .hero-knots { z-index: 0; }
     .teachers-frame > *:not(.hero-knots) { position: relative; z-index: 1; }
     /* 2026-12-18: 푸터 "사주와 타로, ..." 줄도 마크 밑이 아니라 "사주도사" 글자 첫 줄에 맞춘다(모든 화면 폭) */
@@ -678,7 +678,7 @@
       soundToggle.setAttribute('aria-pressed','false');
     });
   </script>
-  <p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:12px 12px;background:#101a32;color:#fff;font:800 15px/1.4 serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px"><b class="saju-wordmark">사주도사.com</b></a></p>
+  <p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:12px 12px;background:#393239;color:#fff;font:800 15px/1.4 serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px"><b class="saju-wordmark">사주도사.com</b></a></p>
   <script id="review-door-touch">
     (() => {
       const doors = document.querySelector('.doors');
