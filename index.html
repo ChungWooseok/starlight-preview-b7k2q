@@ -329,7 +329,7 @@
     .oct-divider.on-beige { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.62; background:#efe6d7; }
     .oct-divider.on-sand { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.62; background:#e8deca; }
     /* 2026-12-18 수정(2차): 문양은 남색에 걸치지 않고, 남색 끝과 보라색 타로 카드 사이 베이지 여백 한가운데에 둔다. 위아래 간격을 넉넉하게. */
-    .oct-divider.on-night:has(+ .tarot-section) { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.9; padding-top:calc(16px + clamp(52px,7vw,72px)); padding-bottom:clamp(52px,7vw,72px); background:linear-gradient(var(--night) 0 16px, #efe6d7 16px); }    .hero-wrap + .oct-divider { padding-top:clamp(16px,2.6vw,30px); }
+    .oct-divider.on-night:has(+ .tarot-section) { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.9; padding-top:calc(clamp(28px,3.5vw,36px) + clamp(52px,7vw,72px)); padding-bottom:clamp(52px,7vw,72px); background:linear-gradient(var(--night) 0 clamp(28px,3.5vw,36px), #efe6d7 clamp(28px,3.5vw,36px)); } /* 남색 끝 = 도사 액자 아래 여유 */    .hero-wrap + .oct-divider { padding-top:clamp(16px,2.6vw,30px); }
     /* 맨 아래 푸터(남색)도 같은 규칙: 문양은 남색 안이 아니라 위 종이색 영역과 남색 사이 빈 공간에 두고 위아래 간격을 넉넉하게 */
     .oct-divider.on-night:has(+ .site-footer) { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.9; padding-top:0; padding-bottom:clamp(52px,7vw,72px); background:var(--paper); }
     /* 2026-12-18: 마지막 질문줄 ↔ 문양 ↔ 남색 푸터, 위아래 간격 같게(문양 정중앙) */
