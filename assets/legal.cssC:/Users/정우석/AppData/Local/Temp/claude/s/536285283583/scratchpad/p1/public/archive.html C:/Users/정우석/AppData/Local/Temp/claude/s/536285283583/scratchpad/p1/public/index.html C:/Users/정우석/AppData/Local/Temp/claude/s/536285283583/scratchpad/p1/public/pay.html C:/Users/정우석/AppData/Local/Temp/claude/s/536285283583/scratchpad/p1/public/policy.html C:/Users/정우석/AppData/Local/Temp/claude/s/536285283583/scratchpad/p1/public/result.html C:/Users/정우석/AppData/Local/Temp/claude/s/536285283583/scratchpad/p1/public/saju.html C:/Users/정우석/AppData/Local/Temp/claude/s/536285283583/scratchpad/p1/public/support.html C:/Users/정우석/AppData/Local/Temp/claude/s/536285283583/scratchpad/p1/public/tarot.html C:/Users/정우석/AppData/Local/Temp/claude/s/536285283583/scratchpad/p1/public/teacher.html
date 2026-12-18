@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a32">
+  <meta name="description" content="사주도사 내 보관함입니다. 이 브라우저에서 본 사주 풀이 결과지를 다시 열어 볼 수 있습니다.">
+  <title>내 보관함 | 사주도사</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/legal.css?v=foot3">
+  <style>
+    :root{--night:#101a32;--ink:#1b2234;--paper:#f8f3e9;--cream:#fffaf1;--gold:#d8b66a;--gold-light:#f2dda8;--red:#a8282f;--muted:#6f6757;--font-title:"Noto Serif KR","본명조","Nanum Myeongjo",Batang,"AppleMyungjo",serif;--font-body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--serif:var(--font-title);--sans:var(--font-body)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}button{font:inherit}
+    :focus-visible{outline:3px solid #ba8d3b;outline-offset:3px}
+    .preview-note{padding:6px 12px;background:#e7d8b5;color:#443719;text-align:center;font-size:12px;letter-spacing:.04em}
+    .site-header{position:sticky;top:0;z-index:10;background:rgba(16,26,50,.97);color:var(--cream);backdrop-filter:blur(14px)}
+    .header-inner{max-width:900px;height:64px;margin:auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:9px}
+    .mark{width:38px;height:38px;flex:0 0 auto;padding:0;display:grid;place-items:center}
+    .mark img{display:block;width:100%;height:100%;object-fit:contain}
+    .brand-name{font:600 19px var(--serif)}
+    .home-link{color:var(--gold-light);font-size:12px}
+    .wrap{width:min(100% - 28px,560px);margin:0 auto}
+    .hero{padding:26px 0 4px;background:var(--night)}
+    .hero-card{padding:24px 21px;border:1px solid rgba(216,182,106,.68);border-radius:16px;background:radial-gradient(ellipse at 85% 0%,rgba(216,182,106,.13),transparent 38%),linear-gradient(135deg,#172442,#0c1428);color:var(--cream)}
+    .kicker{margin:0 0 8px;color:var(--gold-light);font-size:12px;font-weight:750;letter-spacing:.12em}
+    .hero h1{margin:0;font:600 30px/1.35 var(--serif);letter-spacing:-.04em}
+    .hero p{margin:10px 0 0;color:rgba(255,250,241,.8);font-size:15px;line-height:1.8}
+    .body{padding:20px 0 54px}
+    .list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
+    .list-head h2{margin:0;color:var(--night);font:700 20px/1.4 var(--serif)}
+    .clear-all{border:1px solid rgba(168,40,47,.35);border-radius:999px;background:#fffdf8;color:#8b1f25;padding:7px 12px;font-size:12px;font-weight:750;cursor:pointer}
+    .archive-list{display:grid;gap:11px}
+    .item{padding:16px 16px 14px;border:1px solid rgba(51,43,32,.16);border-radius:13px;background:var(--cream);box-shadow:0 8px 22px rgba(26,25,22,.05)}
+    .item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+    .badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#fff1b8;border:1px solid #d4a922;color:#4c3c14;font-size:11.5px;font-weight:800}
+    .badge.premium{background:#ffe07a}
+    .when{color:#8a7a5e;font-size:11.5px;font-weight:700}
+    .item h3{margin:0 0 4px;color:var(--night);font:700 18px/1.4 var(--serif);letter-spacing:-.02em}
+    .item .meta{margin:0 0 12px;color:#5d5340;font-size:13px;font-weight:650;line-height:1.65;word-break:keep-all}
+    .item-actions{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch}
+    .reopen{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 12px;border:2px solid #d4a922;border-radius:9px;background:var(--saju-strong-yellow,#ffd400);color:#111;font-size:14px;font-weight:800;text-align:center;word-break:keep-all}
+    .remove{min-height:46px;padding:8px 14px;border:1px solid rgba(51,43,32,.2);border-radius:9px;background:#fffdf8;color:#6f6757;font-size:13px;font-weight:750;cursor:pointer}
+    .empty{padding:28px 18px;border:1px dashed rgba(141,106,28,.5);border-radius:13px;background:#fdf8ea;text-align:center;color:#5d5340}
+    .empty{position:relative;margin:34px clamp(22px,5vw,44px) 40px;border:0;border-radius:0;background:#fdf8ea;padding:84px 54px;box-shadow:0 18px 26px -8px rgba(60,40,10,.45),0 6px 12px rgba(60,40,10,.25),0 0 0 1px rgba(184,146,58,.25)}
+.empty:before{content:"";position:absolute;inset:20px;border:2px solid #b8923a;box-shadow:inset 0 0 0 6px #fdf8ea,inset 0 0 0 7px rgba(184,146,58,.7);pointer-events:none}
+.empty .k{position:absolute;width:70px;height:70px;background:#b8923a;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;pointer-events:none}
+.empty .k1{left:17px;top:17px;transform:scaleX(-1)}.empty .k2{right:17px;top:17px}.empty .k3{left:17px;bottom:17px;transform:scale(-1,-1)}.empty .k4{right:17px;bottom:17px;transform:scaleY(-1)}
+.empty p{margin:0 0 14px;font-size:15px;font-weight:700}
+    .empty a.go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border:2px solid #d4a922;border-radius:10px;background:var(--saju-strong-yellow,#ffd400);color:#111;font-size:14.5px;font-weight:800}
+    .note{margin:16px 0 0;padding:12px 13px;border-left:3px solid var(--gold);background:#f2ecdf;color:#5f5745;font-size:12.5px;line-height:1.8;word-break:keep-all}
+  </style>
+  <style id="octagonDivider">
+    /* 상단 내 보관함 박스 ↔ 저장된 풀이 목록 사이 팔각 문양 구분선 (2026-12-18 지시)
+       첫 페이지(index.html)와 같은 assets/octagon-mark.png 마스크에 밝은 종이(#f8f3e9)용 금색을 입힌다.
+       크기·위아래 여백은 아래 값 하나로 정해진다. 위아래 간격은 hero padding-bottom(28px) + 구분선 padding + main.body padding-top(28px)으로 만들어진다. */
+    .oct-divider { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.62; display:flex; justify-content:center; align-items:center; padding:clamp(44px,5vw,58px) 24px; line-height:0; background:var(--paper); }
+    .oct-divider .oct-mark { display:block; flex:0 0 auto; width:clamp(46px,12.8vw,52px); aspect-ratio:1/1; background:linear-gradient(135deg,var(--oct-a) 0%,var(--oct-b) 46%,var(--oct-c) 100%); -webkit-mask:url(assets/octagon-mark.png) center/contain no-repeat; mask:url(assets/octagon-mark.png) center/contain no-repeat; opacity:var(--oct-op); }
+    @media (max-width:760px) { .oct-divider { padding-left:18px; padding-right:18px; } }
+  </style>
+  <link rel="stylesheet" href="assets/saju-wordmark.css">
+  <link rel="stylesheet" href="assets/saju-layout.css">
+</head>
+<body>
+  <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 내 보관함</div>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="사주도사 홈"><span class="mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span><span class="brand-name"><b class="saju-wordmark">사주도사</b></span></a><a class="home-link" href="index.html#teachers">도사 목록</a></div></header>
+
+  <section class="hero"><div class="wrap"><div class="hero-card">
+    <p class="kicker">MY ARCHIVE</p>
+    <h1>내 보관함</h1>
+    <p>이 브라우저에서 본 사주 풀이 결과지를 자동으로 저장해 두었습니다. 저장한 풀이를 언제든 다시 열어 볼 수 있습니다.</p>
+  </div></div></section>
+
+  <div class="oct-divider on-paper" aria-hidden="true"><span class="oct-mark"></span></div>
+
+  <main class="wrap body">
+    <div class="list-head">
+      <h2 id="archiveCount">저장된 풀이</h2>
+      <button type="button" class="clear-all" id="clearAll" hidden>전체 비우기</button>
+    </div>
+    <div class="archive-list" id="archiveList"></div>
+    <div class="empty" id="empty" hidden><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>
+      <p>아직 보관한 풀이가 없습니다.</p>
+      <a class="go" href="index.html#teachers">도사 고르고 풀이 보기 →</a>
+    </div>
+    <p class="note">보관함은 이 기기의 이 브라우저(localStorage)에만 저장됩니다. 다른 기기나 브라우저에는 보이지 않으며, 브라우저 기록을 지우면 함께 사라집니다.</p>
+  </main>
+
+  <footer class="legal-bar">
+    <div class="legal-inner">
+      <div class="legal-brand"><b class="saju-wordmark saju-footer-name"><img class="saju-footer-mark" src="assets/emblem-sajudosa.png" alt="" width="20" height="20">사주도사</b><span>내 보관함 · 최근 본 풀이 다시 보기</span></div>
+      <nav class="legal-links" aria-label="약관과 고객센터">
+        <a href="support.html">고객센터</a><span class="bar" aria-hidden="true">|</span>
+        <a href="policy.html#terms">이용약관</a><span class="bar" aria-hidden="true">|</span>
+        <a href="policy.html#privacy">개인정보처리방침</a><span class="bar" aria-hidden="true">|</span>
+        <a href="policy.html#refund">환불 및 청약철회</a>
+      </nav>
+      <p class="biz-line"><b>알랑가</b><span class="dot">·</span>대표 정우석<span class="dot">·</span>사업자등록번호 712-45-01141<span class="dot">·</span>통신판매업 신고 제2024-용담2동-056호<span class="dot">·</span>제주특별자치도 제주시 용연길 2-2, 303호<span class="dot">·</span>tonghapbiz@gmail.com</p>
+      <p class="legal-copy">사주도사는 명리·타로 해석에 바탕을 둔 참고 자료를 드립니다. 미래를 확정하거나 보장하지 않습니다.</p>
+    </div>
+  </footer>
+
+  <p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:12px 12px;background:#101a32;color:#fff;font:800 15px/1.4 serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px"><b class="saju-wordmark">사주도사.com</b></a></p>
+
+  <script src="teachers.js"></script>
+  <script src="assets/saju-flow.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var teachers = window.SAJUBOSAL_TEACHERS || {};
+    var list = document.getElementById('archiveList');
+    var empty = document.getElementById('empty');
+    var count = document.getElementById('archiveCount');
+    var clearAll = document.getElementById('clearAll');
+
+    function el(tag, cls, text) {
+      var node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    function render() {
+      var items = window.SajuFlow ? window.SajuFlow.getArchive() : [];
+      list.textContent = '';
+      count.textContent = items.length ? '저장된 풀이 ' + items.length + '건' : '저장된 풀이';
+      clearAll.hidden = items.length === 0;
+      empty.hidden = items.length !== 0;
+
+      items.forEach(function (item) {
+        var teacher = teachers[item.teacher];
+        var teacherName = teacher ? teacher.name : '도사';
+        var planName = item.plan === 'premium' ? '종합 풀이' : '기본 풀이';
+        var who = item.name ? item.name + ' 님' : '손님';
+
+        var card = el('article', 'item');
+        var top = el('div', 'item-top');
+        top.appendChild(el('span', 'badge' + (item.plan === 'premium' ? ' premium' : ''), planName));
+        top.appendChild(el('span', 'when', window.SajuFlow.formatWhen(item.savedAt) + ' 저장'));
+        card.appendChild(top);
+        card.appendChild(el('h3', '', teacherName + ' · ' + who));
+        card.appendChild(el('p', 'meta', window.SajuFlow.birthLabel(item)));
+
+        var actions = el('div', 'item-actions');
+        var link = el('a', 'reopen', '결과지 다시 보기 →');
+        link.href = 'result.html?' + window.SajuFlow.itemQuery(item).toString();
+        link.setAttribute('aria-label', teacherName + ' ' + planName + ' ' + who + ' 결과지 다시 보기');
+        var remove = el('button', 'remove', '삭제');
+        remove.type = 'button';
+        remove.addEventListener('click', function () {
+          if (!window.confirm('이 보관 기록을 지울까요? 저장된 결과지 목록에서만 사라집니다.')) return;
+          window.SajuFlow.removeArchive(item.id);
+          render();
+        });
+        actions.appendChild(link);
+        actions.appendChild(remove);
+        card.appendChild(actions);
+        list.appendChild(card);
+      });
+    }
+
+    clearAll.addEventListener('click', function () {
+      if (!window.confirm('보관함의 모든 기록을 지울까요?')) return;
+      window.SajuFlow.clearArchive();
+      render();
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
