@@ -197,3 +197,6 @@ main.tarot-page .bm-price li span{word-break:keep-all}.bm-emb{width:100%!importa
 main.tarot-page a.bm-saju{width:min(80%,320px);margin-left:auto!important;margin-right:auto!important;padding:13px 14px!important;gap:3px!important;border-radius:10px}
 main.tarot-page a.bm-saju .bm-saju-ask{font-size:15px!important}
 main.tarot-page a.bm-saju .bm-saju-name{font-size:25px!important;letter-spacing:.03em}
+/* 2026-12-18: 풀이 종류 버튼(사랑·직업·금전…)에 마우스를 올리면 노란 바탕이 되는데 글자도 노란색이라 사라지던 것 -> 올리거나 누르면 까만 글씨로 또렷하게 */
+main.tarot-page .bm-kinds button:hover b,main.tarot-page .bm-kinds button:focus-visible b,main.tarot-page .bm-kinds button:active b{color:#17101f!important;-webkit-text-fill-color:#17101f!important}
+main.tarot-page .bm-kinds button:hover span,main.tarot-page .bm-kinds button:focus-visible span,main.tarot-page .bm-kinds button:active span{color:#17101f!important;-webkit-text-fill-color:#17101f!important}
