@@ -331,7 +331,9 @@
     /* 2026-12-18 수정(2차): 문양은 남색에 걸치지 않고, 남색 끝과 보라색 타로 카드 사이 베이지 여백 한가운데에 둔다. 위아래 간격을 넉넉하게. */
     .oct-divider.on-night:has(+ .tarot-section) { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.9; padding-top:calc(16px + clamp(52px,7vw,72px)); padding-bottom:clamp(52px,7vw,72px); background:linear-gradient(var(--night) 0 16px, #efe6d7 16px); }    .hero-wrap + .oct-divider { padding-top:clamp(16px,2.6vw,30px); }
     /* 맨 아래 푸터(남색)도 같은 규칙: 문양은 남색 안이 아니라 위 종이색 영역과 남색 사이 빈 공간에 두고 위아래 간격을 넉넉하게 */
-    .oct-divider.on-night:has(+ .site-footer) { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.9; padding-top:clamp(52px,7vw,72px); padding-bottom:clamp(52px,7vw,72px); background:var(--paper); }    /* 문양 양옆 섹션의 세로 패딩은 구분선 여백으로 넘겨 위아래 44px(폰)~58px(PC)를 고르게 둔다 */
+    .oct-divider.on-night:has(+ .site-footer) { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.9; padding-top:0; padding-bottom:clamp(52px,7vw,72px); background:var(--paper); }
+    /* 2026-12-18: 마지막 질문줄 ↔ 문양 ↔ 남색 푸터, 위아래 간격 같게(문양 정중앙) */
+    body .faq-section:has(+ .oct-divider + .site-footer) { padding-bottom:clamp(52px,7vw,72px); }    /* 문양 양옆 섹션의 세로 패딩은 구분선 여백으로 넘겨 위아래 44px(폰)~58px(PC)를 고르게 둔다 */
     .oct-divider + .teachers-section,
     .oct-divider + .tarot-section,
     .oct-divider + .guide-section,
@@ -356,9 +358,9 @@
       .oct-divider { padding-left:18px; padding-right:18px; }
     }
     /* 2026-12-18 규칙: 푸터 마크 바로 밑에 글자가 오면 안 된다. 설명·약관 글자는 "사주도사" 글자 첫 줄(마크 오른쪽)에 맞춰 들여 쓴다 */
+    .footer-bottom { padding-left:calc(var(--saju-footer-mark-size,38px) + .42em); }
     @media (max-width:760px) {
       .footer-note { margin-left:calc(var(--saju-footer-mark-size,38px) + .42em); }
-      .footer-bottom { padding-left:calc(var(--saju-footer-mark-size,38px) + .42em); }
     }  </style>
   <link rel="stylesheet" href="assets/saju-wordmark.css">
   <link rel="stylesheet" href="assets/saju-layout.css">
