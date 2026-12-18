@@ -523,6 +523,15 @@
       place: params.get('place') || '',
       lon: params.get('lon') || ''
     };
+    if (!inp.y && window.SajuFlow) {
+      var stored = null, refId = params.get('ref');
+      if (refId && window.SajuFlow.getArchive) {
+        var arr = window.SajuFlow.getArchive() || [];
+        for (var ai = 0; ai < arr.length; ai++) { if (String(arr[ai].savedAt) === refId) { stored = arr[ai]; break; } }
+      }
+      if (!stored) stored = window.SajuFlow.getBirth();
+      if (stored) inp = { name: stored.name || '', cal: stored.cal === 'lunar' ? 'lunar' : 'solar', y: stored.y || '', m: stored.m || '', d: stored.d || '', time: stored.time || '', sex: stored.sex || '', place: stored.place || '', lon: stored.lon === undefined || stored.lon === null ? '' : String(stored.lon) };
+    }
     var hasBirth = /^\d{4}$/.test(inp.y) && /^\d{1,2}$/.test(inp.m) && /^\d{1,2}$/.test(inp.d);
     if (!hasBirth) {
       $('resultContent').hidden = true;

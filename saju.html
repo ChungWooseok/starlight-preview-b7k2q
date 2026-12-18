@@ -374,15 +374,6 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
       const query = new URLSearchParams();
       query.set('teacher', teacherId || 'wolhyang');
       query.set('plan', plan);
-      if (name) query.set('name', name);
-      query.set('cal', calValue);
-      query.set('y', String(year));
-      query.set('m', String(month));
-      query.set('d', String(day));
-      if (time24) query.set('time', time24);
-      if (gender) query.set('sex', gender);
-      if (place) query.set('place', place);
-      if (placeHit) query.set('lon', String(placeHit.lon));
 
       let facts;
       try {

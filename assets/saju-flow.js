@@ -101,17 +101,8 @@
     var t = normTeacher(teacherId) || normTeacher(birth && birth.teacher) || 'wolhyang';
     q.set('teacher', t);
     q.set('plan', normPlan(plan) || 'basic');
-    if (birth) {
-      if (birth.name) q.set('name', birth.name);
-      q.set('cal', birth.cal === 'lunar' ? 'lunar' : 'solar');
-      q.set('y', String(birth.y));
-      q.set('m', String(birth.m));
-      q.set('d', String(birth.d));
-      if (birth.time) q.set('time', birth.time);
-      if (birth.sex) q.set('sex', birth.sex);
-      if (birth.place) q.set('place', birth.place);
-      if (birth.lon !== '' && birth.lon !== null && birth.lon !== undefined) q.set('lon', String(birth.lon));
-    }
+    /* 개인정보(이름·생년월일시·지역)는 주소에 넣지 않는다. 이 브라우저 저장값에서 읽는다. */
+    if (birth && birth.savedAt) q.set('ref', String(birth.savedAt));
     if (extra) {
       Object.keys(extra).forEach(function (k) {
         if (extra[k] !== '' && extra[k] !== null && extra[k] !== undefined) q.set(k, String(extra[k]));
