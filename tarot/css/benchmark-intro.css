@@ -193,3 +193,7 @@ main.tarot-page .bm-price li span{word-break:keep-all}.bm-emb{width:100%!importa
 #lum-summary h4:nth-of-type(3)::before{background-image:url(../img/emb-3.png)}
 #lum-summary p{line-height:1.95!important;margin:0 0 24px!important}
 #lum-summary .lum-positions li{margin:0 0 20px!important;line-height:1.9!important}
+/* 2026-12-18: 맨 밑 "내 사주도 보고 싶다면 / 사주도사" 노란 버튼이 너무 크고 눈부셔서 좌우·위아래·글자를 적당히 줄임 */
+main.tarot-page a.bm-saju{width:min(80%,320px);margin-left:auto!important;margin-right:auto!important;padding:13px 14px!important;gap:3px!important;border-radius:10px}
+main.tarot-page a.bm-saju .bm-saju-ask{font-size:15px!important}
+main.tarot-page a.bm-saju .bm-saju-name{font-size:25px!important;letter-spacing:.03em}
