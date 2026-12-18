@@ -309,7 +309,7 @@
 .knot.tl{top:25px!important;left:25px!important}.knot.tr{top:25px!important;right:25px!important}.knot.bl{bottom:25px!important;left:25px!important}.knot.br{bottom:25px!important;right:25px!important}/* 기준 그림 근접 확인 반영: 얇고 매끈한 금 띠(바깥 진한 호박색 → 밝은 금 → 가운데 하이라이트 → 안쪽 진한 선), 흰 안쪽, 아래로 짙은 그림자 */
 .gold-frame{padding:11px!important;border-radius:3px!important;background:#e2b448!important;box-shadow:inset 0 0 1px 2px #a8721c,inset 0 0 1px 4px #e8bd52,inset 0 0 2px 6px #fde58f,inset 0 0 1px 8px #dca93e,inset 0 0 1px 10px #b17a20,inset 0 0 0 11px #fff6d4,7px 16px 14px -4px rgba(10,8,4,.62),3px 7px 8px rgba(10,8,4,.4)!important}
 .gold-frame::before{display:none!important}</style>
-</head>
+<style id="glance-css">#chapGlance .glance-note{font-size:15px;opacity:.75;margin:0 0 10px}#chapGlance .glance-list{margin:0;padding:0}#chapGlance .glance-list dt{font-weight:800;margin:14px 0 4px;font-size:18px}#chapGlance .glance-list dd{margin:0;line-height:1.6;font-size:17px}#chapGlance .glance-list+.subhead,#chapGlance #glanceFlow+.subhead{margin-top:26px}#chapGlance p{line-height:1.6;margin:.4em 0}</style></head>
 <body>
   <div class="topbar"><b class="saju-wordmark">사주도사</b> · 2027 신년운세 결과지</div>
 
@@ -399,6 +399,18 @@
               <div class="months-list" id="monthsList"></div>
             </section>
 
+            <section class="chap" id="chapGlance">
+              <h2><span class="no">七</span>2027년 한눈에 보기</h2>
+              <p class="glance-note">아래는 이 사주의 월별 흐름과 십성·강약을 계산해서 뽑은 요약입니다.</p>
+              <h3 class="subhead">상반기 · 하반기</h3>
+              <div id="glanceFlow"></div>
+              <h3 class="subhead">영역별 좋은 달 · 조심할 달</h3>
+              <dl class="glance-list" id="glanceDomains"></dl>
+              <h3 class="subhead">재물운 다섯 가지</h3>
+              <dl class="glance-list" id="glanceWealth"></dl>
+              <h3 class="subhead">띠 궁합</h3>
+              <div id="glanceZodiac"></div>
+            </section>
             <div class="closing" id="closing">
               <div class="closing-voice"><button class="voice-btn" id="closingVoiceBtn" type="button" data-label-idle="도사님 마무리 인사 듣기" data-label-playing="마무리 인사 멈춤" aria-pressed="false"><span data-voice-text>도사님 마무리 인사 듣기</span></button><p class="voice-note" id="closingVoiceNote">소리가 나오지 않으면 위 단추를 눌러 주세요.</p></div>
               <h3>도사님 말씀</h3>
@@ -438,6 +450,7 @@
 
   <script src="teachers.js"></script>
   <script src="assets/saju-flow.js"></script>
+<script src="assets/saju-extra.js?v=1"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
@@ -677,6 +690,21 @@
     });
 
     appendParas($('closingParas'), reading.closing);
+    /* ── 2027 한눈에 보기 ── */
+    try {
+      if (window.SajuExtra) {
+        var ex = window.SajuExtra.build(facts);
+        var gf = $('glanceFlow'); gf.appendChild(h('p', '', ex.flow));
+        ex.halves.forEach(function (x) { gf.appendChild(h('p', '', x.title + ' — ' + x.text)); });
+        ex.domains.forEach(function (x) { $('glanceDomains').appendChild(h('dt', '', x.key)); $('glanceDomains').appendChild(h('dd', '', x.text)); });
+        ex.wealth.forEach(function (x) { $('glanceWealth').appendChild(h('dt', '', x.key)); $('glanceWealth').appendChild(h('dd', '', x.text)); });
+        var gz = $('glanceZodiac');
+        if (ex.zodiac) {
+          gz.appendChild(h('p', '', ex.zodiac.own + '인 이 사주에게 잘 맞는 띠는 ' + ex.zodiac.good + '입니다.'));
+          gz.appendChild(h('p', '', '부딪히기 쉬운 띠는 ' + ex.zodiac.care + '입니다. 나쁜 사이라는 뜻이 아니라, 말과 약속을 더 챙기라는 뜻입니다.'));
+        } else { $('chapGlance').querySelectorAll('h3')[3].hidden = true; }
+      } else { $('chapGlance').hidden = true; }
+    } catch (e) { $('chapGlance').hidden = true; }
   })();
   </script>
   <p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:12px 12px;background:#393239;color:#fff;font:800 15px/1.4 serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px"><b class="saju-wordmark">사주도사.com</b></a></p>
