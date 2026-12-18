@@ -177,7 +177,7 @@ body>.tarot-shell,body>main{position:relative;z-index:1}
 
 /* 방패·문장 마크 구분선 + 넉넉한 세로 배치 */
 .bm-emb{display:block;height:96px;margin:26px auto;background-repeat:no-repeat;background-position:center;background-size:auto 84px;filter:drop-shadow(0 4px 6px #0008)}
-.bm-emb1{background-image:url(../img/emb-1.png)}.bm-emb2{background-image:url(../img/emb-2.png)}.bm-emb3{background-image:url(../img/emb-3.png?v=2)}
+.bm-emb1{background-image:url(../img/emb-1.png)}.bm-emb2{background-image:url(../img/emb-2.png)}.bm-emb3{background-image:url(../img/emb-3.png?v=3)}
 .bm-bill th,.bm-bill td{border-bottom:0!important;padding-top:13px!important;padding-bottom:13px!important}
 main.tarot-page .bm-kinds{grid-template-columns:1fr!important;gap:14px!important}
 main.tarot-page .bm-kinds button{display:flex!important;flex-direction:row!important;justify-content:space-between;align-items:center;gap:12px;padding:18px 18px!important;text-align:left}
@@ -190,7 +190,7 @@ main.tarot-page .bm-price li span{word-break:keep-all}.bm-emb{width:100%!importa
 #lum-summary h4:not(:first-child){margin-top:34px!important}
 #lum-summary h4:not(:first-child)::before{content:"";display:block;height:92px;margin-bottom:18px;background-repeat:no-repeat;background-position:center;background-size:auto 80px;filter:drop-shadow(0 4px 6px #0008)}
 #lum-summary h4:nth-of-type(2)::before{background-image:url(../img/emb-2.png)}
-#lum-summary h4:nth-of-type(3)::before{background-image:url(../img/emb-3.png?v=2)}
+#lum-summary h4:nth-of-type(3)::before{background-image:url(../img/emb-3.png?v=3)}
 #lum-summary p{line-height:1.95!important;margin:0 0 24px!important}
 #lum-summary .lum-positions li{margin:0 0 20px!important;line-height:1.9!important}
 /* 2026-12-18: 맨 밑 "내 사주도 보고 싶다면 / 사주도사" 노란 버튼이 너무 크고 눈부셔서 좌우·위아래·글자를 적당히 줄임 */
