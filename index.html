@@ -344,6 +344,10 @@
     .faq-section:has(+ .oct-divider) { padding-bottom:0; }
     .oct-divider + .site-footer { border-top:0; padding-top:clamp(48px,6vw,64px); } /* 2026-12-18: 남색 푸터 위 여백 확보(로고가 남색 윗선에 붙어 잘려 보이던 것 수정) */
     /* 2026-12-18: 여섯 도사 카드(특히 맨 아래 줄 태산·천수·천기) 아래 그림자. 남색 바탕에서도 보이도록 진하게, 아래쪽으로 떨어지게 */
+    /* 2026-12-18: 여섯 도사 구역도 위 큰 액자(금테 바깥 라인 + 네 귀퉁이 매듭)와 똑같은 액자로 감싼다 */
+    .teachers-frame { --hero-knot: clamp(46px,9vw,84px); position: relative; margin: 0 auto; padding: calc(var(--hero-knot) + 22px) clamp(16px,3vw,32px); border: 1px solid rgba(216,182,106,.72); border-radius: 28px 28px 4px 4px; background: #0e1730; box-shadow: 0 0 0 6px rgba(216,182,106,.07), inset 0 0 0 1px rgba(255,255,255,.08); }
+    .teachers-frame > .hero-knots { z-index: 0; }
+    .teachers-frame > *:not(.hero-knots) { position: relative; z-index: 1; }
     .teacher-grid { padding-bottom:22px; }
     .teacher-card { box-shadow:0 20px 28px -8px rgba(0,0,0,.72), 0 8px 16px rgba(0,0,0,.45), 0 0 0 1px rgba(216,182,106,.10); }
     .teacher-card:hover { box-shadow:0 26px 40px -8px rgba(0,0,0,.8), 0 10px 20px rgba(0,0,0,.5); }
@@ -430,6 +434,7 @@
 
     <section class="section teachers-section" id="teachers" aria-labelledby="teachers-title">
       <div class="container">
+<div class="teachers-frame"><div class="hero-knots" aria-hidden="true"><span class="hero-knot tl"></span><span class="hero-knot tr"></span><span class="hero-knot bl"></span><span class="hero-knot br"></span></div>
         <div class="section-heading">
           <div><p class="section-kicker">여섯 도사</p><h2 id="teachers-title"><b class="saju-wordmark">사주도사</b>, 여섯 도사 중 한 분을 고르세요</h2></div>
           <p>한 분을 고르면 그 자리에서 풀이 가격이 나오고, 결제 화면으로 바로 이어집니다.</p>
@@ -461,7 +466,7 @@
           </article>
         </div>
         <p class="teacher-note">카드를 누르면 소개와 함께 <strong>풀이 가격</strong>이 보이고, 결제 화면으로 이어집니다. <strong>첫인사 듣기</strong>를 누르면 그 자리에서 목소리를 들을 수 있어요.</p>
-      </div>
+      </div></div>
     </section>
 
     <div class="oct-divider on-night" aria-hidden="true"><span class="oct-mark"></span></div>
