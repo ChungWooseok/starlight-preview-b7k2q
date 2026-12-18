@@ -23,7 +23,7 @@
     const css = document.createElement('style');
     css.id = 'chunk-text-style';
     const S=':is(#k#k#k#k#k#k,html) body ';
-    css.textContent = S+'.chunked,'+S+'.one-sent,'+S+'.chunked>span.sent{line-height:1.42!important}'+S+'.chunked>span.sent{display:block!important;margin:0 0 .95em!important}'+S+'.chunked>span.sent:last-child{margin-bottom:0!important}'+S+'.sent-indent.one-sent,'+S+'.sent-indent>span.sent{text-indent:1em!important}'+S+'.sent-indent.chunked{text-indent:0!important}';
+    css.textContent = S+'.chunked,'+S+'.one-sent,'+S+'.chunked>span.sent{line-height:1.42!important}'+S+'.chunked>span.sent{display:block!important;margin:0 0 .95em!important}'+S+'.chunked>span.sent:last-child{margin-bottom:0!important}'+S+'.sent-indent.one-sent,'+S+'.sent-indent>span.sent{text-indent:1em!important}'+S+'.sent-indent.chunked{text-indent:0!important}'+S+'.bm-hello .chunked>span.sent{margin:0 0 .28em!important}'+S+'.bm-hello .chunked>span.sent:last-child{margin-bottom:0!important}';
     document.head.append(css);
     run(document);
     new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
