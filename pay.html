@@ -81,19 +81,37 @@
     .confirm-actions button{min-height:50px;border-radius:9px;font:800 14px/1.35 var(--sans);cursor:pointer;word-break:keep-all}
     .btn-cancel{border:1px solid rgba(51,43,32,.25);background:#fffdf8;color:#4d473a}
     .btn-ok{border:2px solid #d4a922;background:#ffd400;color:#111}
-  </style>
+  /* 통일 액자: 금테 + 긴 매듭 모서리 + 직각 + 아래 그림자 */
+main.body{background:#f8f3e9!important}
+.head-card,.sheet{position:relative;background:#0e1730!important;border:2px solid #d8b66a!important;border-radius:0!important;box-shadow:0 0 0 6px rgba(216,182,106,.07),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 32px -8px rgba(0,0,0,.9),0 12px 18px rgba(0,0,0,.55)!important}
+.head-card{padding:56px clamp(24px,5vw,44px)!important;margin:10px 0}
+.sheet{padding:62px clamp(22px,5vw,40px) 54px!important;margin-top:34px}
+.sj-k{position:absolute;width:clamp(46px,11vw,64px);height:clamp(46px,11vw,64px);background:#d8b66a;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;pointer-events:none;z-index:3}
+.sj-k1{left:5px;top:5px;transform:scaleX(-1)}.sj-k2{right:5px;top:5px}.sj-k3{left:5px;bottom:5px;transform:scale(-1,-1)}.sj-k4{right:5px;bottom:5px;transform:scaleY(-1)}</style>
   <link rel="stylesheet" href="assets/saju-wordmark.css">
   <link rel="stylesheet" href="assets/saju-layout.css">
   <style id="strong-price">
     .row.total #rowAmount{color:var(--saju-strong-yellow)}
-  </style>
+  /* 통일 액자: 금테 + 긴 매듭 모서리 + 직각 + 아래 그림자 */
+main.body{background:#f8f3e9!important}
+.head-card,.sheet{position:relative;background:#0e1730!important;border:2px solid #d8b66a!important;border-radius:0!important;box-shadow:0 0 0 6px rgba(216,182,106,.07),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 32px -8px rgba(0,0,0,.9),0 12px 18px rgba(0,0,0,.55)!important}
+.head-card{padding:56px clamp(24px,5vw,44px)!important;margin:10px 0}
+.sheet{padding:62px clamp(22px,5vw,40px) 54px!important;margin-top:34px}
+.sj-k{position:absolute;width:clamp(46px,11vw,64px);height:clamp(46px,11vw,64px);background:#d8b66a;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;pointer-events:none;z-index:3}
+.sj-k1{left:5px;top:5px;transform:scaleX(-1)}.sj-k2{right:5px;top:5px}.sj-k3{left:5px;bottom:5px;transform:scale(-1,-1)}.sj-k4{right:5px;bottom:5px;transform:scaleY(-1)}</style>
   <style id="pay-lower-blue">
     main.body{background:#dfeaf6}
     main.body .sheet{background:#263a56;color:#f1f6fc}
     main.body .sheet .row{border-bottom-color:rgba(223,234,246,.24)}
     main.body .sheet .row dt{color:#dbe6f3}
     main.body .sheet .row dd span{color:#dbe6f3!important}
-  </style>
+  /* 통일 액자: 금테 + 긴 매듭 모서리 + 직각 + 아래 그림자 */
+main.body{background:#f8f3e9!important}
+.head-card,.sheet{position:relative;background:#0e1730!important;border:2px solid #d8b66a!important;border-radius:0!important;box-shadow:0 0 0 6px rgba(216,182,106,.07),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 32px -8px rgba(0,0,0,.9),0 12px 18px rgba(0,0,0,.55)!important}
+.head-card{padding:56px clamp(24px,5vw,44px)!important;margin:10px 0}
+.sheet{padding:62px clamp(22px,5vw,40px) 54px!important;margin-top:34px}
+.sj-k{position:absolute;width:clamp(46px,11vw,64px);height:clamp(46px,11vw,64px);background:#d8b66a;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;pointer-events:none;z-index:3}
+.sj-k1{left:5px;top:5px;transform:scaleX(-1)}.sj-k2{right:5px;top:5px}.sj-k3{left:5px;bottom:5px;transform:scale(-1,-1)}.sj-k4{right:5px;bottom:5px;transform:scaleY(-1)}</style>
 </head>
 <body>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 결제 화면 (시험 모드 · 실제 청구 없음)</div>
@@ -259,5 +277,6 @@
     });
   </script>
   <p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:12px 12px;background:#101a32;color:#fff;font:800 15px/1.4 serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px"><b class="saju-wordmark">사주도사.com</b></a></p>
+<script>document.querySelectorAll('.head-card,.sheet').forEach(function(e){for(var i=1;i<=4;i++){var k=document.createElement('i');k.className='sj-k sj-k'+i;e.appendChild(k)}})</script>
 </body>
 </html>
