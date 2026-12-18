@@ -353,7 +353,11 @@
     @media (max-width:760px) {
       .oct-divider { padding-left:18px; padding-right:18px; }
     }
-  </style>
+    /* 2026-12-18 규칙: 푸터 마크 바로 밑에 글자가 오면 안 된다. 설명·약관 글자는 "사주도사" 글자 첫 줄(마크 오른쪽)에 맞춰 들여 쓴다 */
+    @media (max-width:760px) {
+      .footer-note { margin-left:calc(var(--saju-footer-mark-size,38px) + .42em); }
+      .footer-bottom { padding-left:calc(var(--saju-footer-mark-size,38px) + .42em); }
+    }  </style>
   <link rel="stylesheet" href="assets/saju-wordmark.css">
   <link rel="stylesheet" href="assets/saju-layout.css">
 </head>
