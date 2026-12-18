@@ -352,6 +352,8 @@
     .footer-tagline { margin-left:calc(var(--saju-footer-mark-size,38px) + var(--saju-footer-brand-size,20px)*.42); }
     /* 2026-12-18: 큰 액자 두 개(위 히어로, 여섯 도사) 하단 그림자 — 액자가 한 덩어리로 보이게 */
     .hero, .teachers-frame { box-shadow: 0 0 0 6px rgba(216,182,106,.07), inset 0 0 0 1px rgba(255,255,255,.08), 0 34px 36px -8px rgba(0,0,0,.95), 0 14px 20px rgba(0,0,0,.6); }
+    /* 2026-12-18: 도사 구역이 overflow:hidden 이라 큰 액자 하단 그림자가 잘리고 뒤 구분선 배경에 덮여 안 보였다 -> 아래로는 넘치게 두고 구분선 위에 그린다 */
+    .teachers-section { overflow-x: clip; overflow-y: visible; z-index: 2; }
     .teacher-grid { padding-bottom:22px; }
     .teacher-card { box-shadow:0 20px 28px -8px rgba(0,0,0,.72), 0 8px 16px rgba(0,0,0,.45), 0 0 0 1px rgba(216,182,106,.10); }
     .teacher-card:hover { box-shadow:0 26px 40px -8px rgba(0,0,0,.8), 0 10px 20px rgba(0,0,0,.5); }
