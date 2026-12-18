@@ -341,7 +341,10 @@
     .guide-section:has(+ .oct-divider),
     .faq-section:has(+ .oct-divider) { padding-bottom:0; }
     .oct-divider + .site-footer { border-top:0; padding-top:clamp(48px,6vw,64px); } /* 2026-12-18: 남색 푸터 위 여백 확보(로고가 남색 윗선에 붙어 잘려 보이던 것 수정) */
-    /* 2026-12-18: 소제목 덩어리(작은 영문 제목+큰 제목)가 위 구분 영역 끝선에 붙지 않게, 덩어리 위 간격을 아래(카드→다음 문양) 간격과 같게 */
+    /* 2026-12-18: 여섯 도사 카드(특히 맨 아래 줄 태산·천수·천기) 아래 그림자. 남색 바탕에서도 보이도록 진하게, 아래쪽으로 떨어지게 */
+    .teacher-grid { padding-bottom:22px; }
+    .teacher-card { box-shadow:0 20px 28px -8px rgba(0,0,0,.72), 0 8px 16px rgba(0,0,0,.45), 0 0 0 1px rgba(216,182,106,.10); }
+    .teacher-card:hover { box-shadow:0 26px 40px -8px rgba(0,0,0,.8), 0 10px 20px rgba(0,0,0,.5); }    /* 2026-12-18: 소제목 덩어리(작은 영문 제목+큰 제목)가 위 구분 영역 끝선에 붙지 않게, 덩어리 위 간격을 아래(카드→다음 문양) 간격과 같게 */
     .oct-divider + .guide-section,
     .oct-divider + .faq-section { padding-top:clamp(44px,5vw,58px); }    @media (max-width:760px) {
     /* 2026-12-18: "시작하기 전에 궁금한 점" 위 문양도 같은 규칙 - 모래색 칸 안이 아니라 모래색 끝과 종이색 칸 사이 빈 공간에. 모래색 칸 아래 여백 = 위 여백 */
