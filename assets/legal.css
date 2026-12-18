@@ -3,7 +3,7 @@
 
 .legal-bar {
   padding: 26px 20px 34px;
-  background: #0b1224;
+  background: #101a32;
   color: rgba(255, 250, 241, .68);
   border-top: 1px solid rgba(216, 182, 106, .26);
   font-family: var(--font-body, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif);
@@ -38,3 +38,4 @@
 /* 모든 페이지 푸터 공통 규칙: 마크 밑에 글자 금지, 설명 글자는 '사주도사' 글자 밑에서 시작 */
 .legal-brand>span{display:block;margin-left:calc(var(--saju-footer-mark-size,20px) + .42em)}
 .legal-copy{margin-left:0}
+.legal-bar{background:#101a32!important}
