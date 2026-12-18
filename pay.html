@@ -7,7 +7,7 @@
   <meta name="description" content="사주도사 결제 화면(시험 모드)입니다. 실제 카드 결제나 청구는 일어나지 않습니다.">
   <title>결제 안내 | 사주도사</title>
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="assets/legal.css?v=foot3">
+  <link rel="stylesheet" href="assets/legal.css?v=foot4">
   <style>
     :root{--night:#393239;--ink:#1b2234;--paper:#f8f3e9;--cream:#fffaf1;--gold:#d8b66a;--gold-light:#f2dda8;--red:#a8282f;--muted:#6f6757;--font-title:"Noto Serif KR","본명조","Nanum Myeongjo",Batang,"AppleMyungjo",serif;--font-body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--serif:var(--font-title);--sans:var(--font-body)}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}
@@ -93,7 +93,7 @@ section.head{padding-bottom:190px!important;background:linear-gradient(180deg,#3
 main.body{padding-top:8px!important}
 .oct-gap{width:58px;height:58px;margin:0 auto 60px;background:#d8b262;-webkit-mask:url(assets/octagon-mark.png) center/contain no-repeat;mask:url(assets/octagon-mark.png) center/contain no-repeat;opacity:.9}
 .sheet{margin-top:0!important}.agree-all{margin:6px 0 20px!important;padding:16px 18px!important;border:2px solid #ffd400!important;background:rgba(255,212,0,.1)!important}.agree-all b{font-size:20px!important;color:#ffd400!important}.agree-all small{font-size:14px!important}.agree-all input{width:26px;height:26px}
-</style>
+.sheet{margin-bottom:0!important}.oct-gap.after-sheet{margin:78px auto 70px!important}.next{margin-top:0!important}</style>
   <link rel="stylesheet" href="assets/saju-wordmark.css">
   <link rel="stylesheet" href="assets/saju-layout.css">
   <style id="strong-price">
@@ -110,7 +110,7 @@ section.head{padding-bottom:190px!important;background:linear-gradient(180deg,#3
 main.body{padding-top:8px!important}
 .oct-gap{width:58px;height:58px;margin:0 auto 60px;background:#d8b262;-webkit-mask:url(assets/octagon-mark.png) center/contain no-repeat;mask:url(assets/octagon-mark.png) center/contain no-repeat;opacity:.9}
 .sheet{margin-top:0!important}.agree-all{margin:6px 0 20px!important;padding:16px 18px!important;border:2px solid #ffd400!important;background:rgba(255,212,0,.1)!important}.agree-all b{font-size:20px!important;color:#ffd400!important}.agree-all small{font-size:14px!important}.agree-all input{width:26px;height:26px}
-</style>
+.sheet{margin-bottom:0!important}.oct-gap.after-sheet{margin:78px auto 70px!important}.next{margin-top:0!important}</style>
   <style id="pay-lower-blue">
     main.body{background:#dfeaf6}
     main.body .sheet{background:#4a424a;color:#f1f6fc}
@@ -129,12 +129,12 @@ section.head{padding-bottom:190px!important;background:linear-gradient(180deg,#3
 main.body{padding-top:8px!important}
 .oct-gap{width:58px;height:58px;margin:0 auto 60px;background:#d8b262;-webkit-mask:url(assets/octagon-mark.png) center/contain no-repeat;mask:url(assets/octagon-mark.png) center/contain no-repeat;opacity:.9}
 .sheet{margin-top:0!important}.agree-all{margin:6px 0 20px!important;padding:16px 18px!important;border:2px solid #ffd400!important;background:rgba(255,212,0,.1)!important}.agree-all b{font-size:20px!important;color:#ffd400!important}.agree-all small{font-size:14px!important}.agree-all input{width:26px;height:26px}
-</style>
+.sheet{margin-bottom:0!important}.oct-gap.after-sheet{margin:78px auto 70px!important}.next{margin-top:0!important}</style>
 <style id="unified-gold-frame">/* 기준 액자(우석님 그림 2026-12-18): 얇고 매끈한 금 띠 + 안쪽 가는 선 + 아래 깊은 그림자 — 전 페이지 통일, 둥글게 */
 .head-card{border:0!important;border-radius:3px!important;box-shadow:inset 0 0 0 20px #393239,inset 0 0 0 21.5px rgba(201,171,122,.65),0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
 .sheet{border:0!important;border-radius:3px!important;box-shadow:inset 0 0 0 20px #393239,inset 0 0 0 21.5px rgba(201,171,122,.65),0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
 .sj-k{display:none!important}.agree-all{margin:6px 0 20px!important;padding:16px 18px!important;border:2px solid #ffd400!important;background:rgba(255,212,0,.1)!important}.agree-all b{font-size:20px!important;color:#ffd400!important}.agree-all small{font-size:14px!important}.agree-all input{width:26px;height:26px}
-</style>
+.sheet{margin-bottom:0!important}.oct-gap.after-sheet{margin:78px auto 70px!important}.next{margin-top:0!important}</style>
 </head>
 <body>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 결제 화면 (시험 모드 · 실제 청구 없음)</div>
@@ -304,5 +304,6 @@ main.body{padding-top:8px!important}
 <script>document.querySelectorAll('.head-card,.sheet').forEach(function(e){for(var i=1;i<=4;i++){var k=document.createElement('i');k.className='sj-k sj-k'+i;e.appendChild(k)}})</script>
 <script>(function(){var m=document.querySelector('main.body');var w=m&&m.querySelector('.wrap');if(w){var o=document.createElement('div');o.className='oct-gap';o.setAttribute('aria-hidden','true');m.insertBefore(o,w);o.style.marginTop='0'}})()</script>
 <script>(function(){var a=document.getElementById('agreeAll');if(!a)return;var ids=['agreeTerms','agreePrivacy','agreeTest'].map(function(i){return document.getElementById(i)});function fire(e){e.dispatchEvent(new Event('change',{bubbles:true}));e.dispatchEvent(new Event('input',{bubbles:true}))}a.addEventListener('change',function(){ids.forEach(function(e){if(e.checked!==a.checked){e.checked=a.checked;fire(e)}})});ids.forEach(function(e){e.addEventListener('change',function(){a.checked=ids.every(function(x){return x.checked})})})})()</script>
+<script>(function(){var nx=document.querySelector('.next');if(nx){var o=document.createElement('div');o.className='oct-gap after-sheet';o.setAttribute('aria-hidden','true');nx.parentNode.insertBefore(o,nx)}})()</script>
 </body>
 </html>
