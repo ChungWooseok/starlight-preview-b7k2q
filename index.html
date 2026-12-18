@@ -329,7 +329,7 @@
     .oct-divider.on-beige { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.62; background:#efe6d7; }
     .oct-divider.on-sand { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.62; background:#e8deca; }
     /* 2026-12-18 수정(2차): 문양은 남색에 걸치지 않고, 남색 끝과 보라색 타로 카드 사이 베이지 여백 한가운데에 둔다. 위아래 간격을 넉넉하게. */
-    .oct-divider.on-night:has(+ .tarot-section) { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.9; padding-top:calc(clamp(28px,3.5vw,36px) + clamp(52px,7vw,72px)); padding-bottom:clamp(52px,7vw,72px); background:linear-gradient(var(--night) 0 clamp(28px,3.5vw,36px), #efe6d7 clamp(28px,3.5vw,36px)); } /* 남색 끝 = 도사 액자 아래 여유 */    .hero-wrap + .oct-divider { padding-top:clamp(16px,2.6vw,30px); }
+    .oct-divider.on-night:has(+ .tarot-section) { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.9; padding-top:calc(clamp(60px,6.5vw,72px) + clamp(52px,7vw,72px)); padding-bottom:clamp(52px,7vw,72px); background:linear-gradient(var(--night) 0 clamp(60px,6.5vw,72px), #efe6d7 clamp(60px,6.5vw,72px)); } /* 남색 끝 = 도사 액자 아래 여유 */    .hero-wrap + .oct-divider { padding-top:clamp(16px,2.6vw,30px); }
     /* 맨 아래 푸터(남색)도 같은 규칙: 문양은 남색 안이 아니라 위 종이색 영역과 남색 사이 빈 공간에 두고 위아래 간격을 넉넉하게 */
     .oct-divider.on-night:has(+ .site-footer) { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.9; padding-top:0; padding-bottom:clamp(52px,7vw,72px); background:var(--paper); }
     /* 2026-12-18: 마지막 질문줄 ↔ 문양 ↔ 남색 푸터, 위아래 간격 같게(문양 정중앙) */
@@ -351,7 +351,7 @@
     /* 2026-12-18: 푸터 "사주와 타로, ..." 줄도 마크 밑이 아니라 "사주도사" 글자 첫 줄에 맞춘다(모든 화면 폭) */
     .footer-tagline { margin-left:calc(var(--saju-footer-mark-size,38px) + var(--saju-footer-brand-size,20px)*.42); }
     /* 2026-12-18: 큰 액자 두 개(위 히어로, 여섯 도사) 하단 그림자 — 액자가 한 덩어리로 보이게 */
-    .hero, .teachers-frame { box-shadow: 0 0 0 6px rgba(216,182,106,.07), inset 0 0 0 1px rgba(255,255,255,.08), 0 26px 30px -12px rgba(0,0,0,.78), 0 12px 18px rgba(0,0,0,.42); }
+    .hero, .teachers-frame { box-shadow: 0 0 0 6px rgba(216,182,106,.07), inset 0 0 0 1px rgba(255,255,255,.08), 0 34px 36px -8px rgba(0,0,0,.95), 0 14px 20px rgba(0,0,0,.6); }
     .teacher-grid { padding-bottom:22px; }
     .teacher-card { box-shadow:0 20px 28px -8px rgba(0,0,0,.72), 0 8px 16px rgba(0,0,0,.45), 0 0 0 1px rgba(216,182,106,.10); }
     .teacher-card:hover { box-shadow:0 26px 40px -8px rgba(0,0,0,.8), 0 10px 20px rgba(0,0,0,.5); }
