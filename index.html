@@ -65,7 +65,7 @@
     .hero-video { opacity: 0; transition: opacity .45s ease; }
     .hero.has-video .hero-poster { opacity: 0; }
     .hero.has-video .hero-video { opacity: 1; }
-    .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,16,34,.92) 0%, rgba(9,16,34,.76) 38%, rgba(9,16,34,.17) 76%, rgba(9,16,34,.25) 100%), linear-gradient(0deg, rgba(7,14,31,.82) 0%, transparent 52%); }
+    .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(47,41,47,.92) 0%, rgba(47,41,47,.76) 38%, rgba(47,41,47,.17) 76%, rgba(47,41,47,.25) 100%), linear-gradient(0deg, rgba(47,41,47,.82) 0%, transparent 52%); }
     .hero-glint { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(108deg, transparent 35%, rgba(240,220,169,.10) 50%, transparent 65%); transform: translateX(-110%); animation: hero-glint 8s ease-in-out infinite; }
     .hero.has-video .hero-glint { animation: none; opacity: 0; }
     @keyframes hero-glint { 0%,35% { transform: translateX(-110%); } 75%,100% { transform: translateX(110%); } }
@@ -81,7 +81,7 @@
     .button-outline { color: #fffaf1; border: 1px solid rgba(240,220,169,.58); background: rgba(13,23,45,.44); }
     .hero-foot { margin: 18px 0 0; color: rgba(255,250,241,.63); font-size: 11px; letter-spacing: .04em; }
     .video-tools { position: absolute; right: calc(var(--hero-knot) + 26px); top: 26px; z-index: 5; display: flex; gap: 8px; }
-    .video-tool { border: 1px solid rgba(240,220,169,.48); border-radius: 999px; padding: 8px 12px; background: rgba(9,15,32,.52); color: #fffaf1; cursor: pointer; font-size: 11px; backdrop-filter: blur(12px); }
+    .video-tool { border: 1px solid rgba(240,220,169,.48); border-radius: 999px; padding: 8px 12px; background: rgba(47,41,47,.52); color: #fffaf1; cursor: pointer; font-size: 11px; backdrop-filter: blur(12px); }
     .video-tool[hidden] { display: none; }
     .hero-caption { position: absolute; right: calc(var(--hero-knot) + 26px); bottom: 34px; z-index: 4; color: rgba(255,250,241,.75); font-size: 11px; letter-spacing: .08em; writing-mode: vertical-rl; }
 
@@ -108,7 +108,7 @@
     .teachers-section .section-heading p { color: rgba(255,250,241,.68); }
     .teachers-section .section-kicker { color: var(--gold-soft); }
     .teacher-grid { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
-    .teacher-card { position: relative; display: block; overflow: hidden; text-align: left; color: #fffaf1; background: #182441; border: 1px solid rgba(216,182,106,.34); border-radius: 13px; padding: 0; cursor: pointer; transition: transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
+    .teacher-card { position: relative; display: block; overflow: hidden; text-align: left; color: #fffaf1; background: #4a424a; border: 1px solid rgba(216,182,106,.34); border-radius: 13px; padding: 0; cursor: pointer; transition: transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
     .teacher-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 16px 36px rgba(0,0,0,.25); }
     .teacher-card img { width: 100%; aspect-ratio: 4/4.7; object-fit: cover; object-position: center 24%; }
     .teacher-card:nth-child(2) img { object-position: center 20%; }
@@ -117,14 +117,14 @@
     .teacher-name { display: block; font: 500 21px/1.35 var(--serif); letter-spacing: -.04em; }
     .teacher-role { display: block; margin-top: 6px; color: rgba(255,250,241,.64); font-size: 11px; letter-spacing: .02em; }
     .teacher-open { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; color: var(--gold-soft); font-size: 10px; font-weight: 700; }
-    .teacher-index { position: absolute; top: 12px; left: 12px; padding: 5px 8px; color: #f7e5b4; background: rgba(12,19,37,.68); border: 1px solid rgba(240,220,169,.48); border-radius: 999px; font-size: 9px; letter-spacing: .12em; }
+    .teacher-index { position: absolute; top: 12px; left: 12px; padding: 5px 8px; color: #f7e5b4; background: rgba(47,41,47,.68); border: 1px solid rgba(240,220,169,.48); border-radius: 999px; font-size: 9px; letter-spacing: .12em; }
     .teacher-note { min-height: 48px; margin: 20px 0 0; padding: 14px 17px; color: rgba(255,250,241,.83); border-left: 2px solid var(--gold); background: rgba(255,255,255,.045); font-size: 13px; }
     .teacher-note strong { color: var(--gold-soft); }
     /* 카드 전체는 소개로 이동, 첫인사 단추만 음성 재생 */
     .teacher-hit { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
     .teacher-card .teacher-index { z-index: 0; }
     .teacher-name em { margin-left: 5px; font: 500 11px/1 var(--sans); font-style: normal; letter-spacing: .05em; color: rgba(255,250,241,.56); }
-    .teacher-voice { position: relative; z-index: 2; display: flex; width: fit-content; align-items: center; gap: 6px; margin-top: 10px; padding: 7px 12px; border: 1px solid rgba(240,220,169,.52); border-radius: 999px; background: rgba(10,17,36,.6); color: var(--gold-soft); font-size: 11px; font-weight: 700; letter-spacing: -.01em; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+    .teacher-voice { position: relative; z-index: 2; display: flex; width: fit-content; align-items: center; gap: 6px; margin-top: 10px; padding: 7px 12px; border: 1px solid rgba(240,220,169,.52); border-radius: 999px; background: rgba(47,41,47,.6); color: var(--gold-soft); font-size: 11px; font-weight: 700; letter-spacing: -.01em; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; }
     .teacher-voice:hover { background: rgba(240,220,169,.18); border-color: var(--gold); }
     .teacher-voice:active { transform: translateY(1px); }
     .teacher-voice.is-playing { color: #2d2515; background: linear-gradient(135deg,#f2d88f,#d5ad55); border-color: transparent; }
@@ -180,7 +180,7 @@
 
     /* 두 개의 문 — 별빛 타로 / 사주도사 */
     .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 22px; }
-    .door { position: relative; display: flex; flex-direction: column; padding: 16px 15px 15px; border: 1px solid rgba(240,220,169,.42); border-radius: 14px; background: rgba(10,17,36,.6); color: #fffaf1; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+    .door { position: relative; display: flex; flex-direction: column; padding: 16px 15px 15px; border: 1px solid rgba(240,220,169,.42); border-radius: 14px; background: rgba(47,41,47,.6); color: #fffaf1; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
     .door:hover { background: rgba(20,31,58,.9); border-color: var(--gold); transform: translateY(-2px); }
     .door-tarot { border-color: rgba(240,220,169,.72); }
     .door-head { display: flex; align-items: center; gap: 8px; }
@@ -298,7 +298,7 @@
       transition: transform .12s ease, box-shadow .12s ease;
     }
     .doors .door-tarot { background: linear-gradient(160deg, #61447e 0%, #412b5e 100%); }
-    .doors .door-saju { background: linear-gradient(160deg, #335e67 0%, #234753 100%); }
+    .doors .door-saju { background: linear-gradient(160deg, #5a4f5a 0%, #3f363f 100%); }
     .doors .door .door-line { color: #fffaf1; }
     .doors .door .door-go { color: #ffe197; }
     .doors .door span { transition-property: none; }
