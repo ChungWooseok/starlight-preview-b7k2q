@@ -1,0 +1,94 @@
+/* ============================================================
+   사주보살 v34 (2026-12-12 밤 우석님 지시)
+   ① 폰트를 사이트 안에 직접 넣어(@font-face) PagedNet CSP에 막히지 않게
+      - 제목: 두꺼운 명조(Noto Serif KR 900/700)
+      - 본문·결과지: 고딕 굵게(Noto Sans KR 700/500), 크게
+   ② 결과지 본문 20px · 줄간격 1.9 — 나이 드신 분도 폰에서 바로 읽게
+   ③ 긴 글은 문단마다 금색 문자선으로 끊어 한 번에 한 단만 읽히게
+   기존 v33 금테·문양·좌우 30px·자간 규칙은 그대로 둡니다.
+   ============================================================ */
+
+@font-face{font-family:'SB Serif';src:url('../fonts/noto-serif-kr-900.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'SB Serif';src:url('../fonts/noto-serif-kr-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'SB Sans';src:url('../fonts/noto-sans-kr-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'SB Sans';src:url('../fonts/noto-sans-kr-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+
+:root{
+  --serif:'SB Serif','Noto Serif KR','Nanum Myeongjo',serif;
+  --sans:'SB Sans','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+}
+html,body{font-family:var(--sans)}
+body{font-weight:500}
+
+/* ── 제목은 전부 두꺼운 명조 ── */
+h1,h2,h3,h4,
+.logo,.l-title,.card h2,.card h3,.fbox-h,.kf-end h2,.page-hd h1,
+.screen h1,.screen h2{
+  font-family:var(--serif)!important;
+  font-weight:900;
+  letter-spacing:-.012em;
+}
+.l-kicker,.eyebrow,.ch-no,.mine-kick{font-family:var(--sans)!important;font-weight:700}
+
+/* ── 결과지: 본문 글자를 크게, 줄을 넉넉히 ── */
+#body p,#body li,#body dd,
+#body .explain,#body .l-open,#body .say,#body .dict,#body .plist,
+#body .mine-care,#body .dw-now,#body .el-say{font-size:20px;line-height:1.9;font-weight:500}
+#body b,#body strong,#body .say .big{font-weight:700}
+#body .fbox-h{font-size:19px;line-height:1.5}
+#body .fbox-h small{font-size:16px;font-weight:700}
+#body .l-meta{font-size:18px;line-height:1.75}
+#body .l-note,#body .why{font-size:18px;line-height:1.85;font-weight:500}
+#body .dict h4,#body .card h3.sub{font-size:21px}
+#body .info{font-size:18px;line-height:1.8}
+#body .info dt{font-weight:700}
+#body .bizbox,#body .kf-cs,#body .note{font-size:16.5px;line-height:1.75}
+#body .hello{font-size:20px;line-height:1.85}
+#body .hello b{font-size:24px}
+#body .pick{font-size:19px;line-height:1.6}
+
+/* 문단 사이에 금색 문자선 — 한 문단 3~5줄에서 끊고 숨 고르게 */
+#body .fbox > p + p{margin-top:24px}
+.p-break{height:9px;margin:24px auto 22px;width:96px;opacity:.9;
+  background:radial-gradient(circle at 50% 50%, #B8892E 2px, transparent 2.4px) center/9px 9px no-repeat,
+             linear-gradient(90deg,transparent,#DCC08A 12%,#DCC08A 88%,transparent) center/96px 1px no-repeat}
+
+/* ── 버튼·입력·안내도 같은 체로 크게 ── */
+.btn,.kf-btn,.mbar a{font-family:var(--sans);font-weight:700}
+.btn{font-size:18px}
+.kf-btn{font-size:19px}
+.kf-btn.small{font-size:17px}
+input,select,textarea,.ctl{font-family:var(--sans);font-weight:700;font-size:20px}
+.fl,.dateHint,.timeHint,.readback,.policy,.hint{font-size:17px;line-height:1.7}
+.fp-name{font-size:19px;font-weight:700}
+.fp-sub{font-size:16px}
+.fp-item span{font-size:18px;font-weight:700}
+.opt .nm,.opt .pr,.opt .tg{font-family:var(--sans)}
+.state{font-size:17.5px}
+.stepper li{font-size:15px;white-space:nowrap}
+
+/* 화면 제목 크기 (폰에서도 시원하게) */
+.page-hd h1{font-size:32px}
+.card h2{font-size:23px}
+@media (max-width:520px){
+  .page-hd h1{font-size:28px}
+  .card h2{font-size:22px}
+  #body p,#body li,#body dd,#body .explain,#body .l-open,#body .say,#body .dict,#body .plist{font-size:20px;line-height:1.9}
+  #body .fbox-h{font-size:18px}
+  .kf-btn{font-size:18px}
+}
+@media print{
+  #body p,#body li,#body dd,#body .explain,#body .l-open,#body .say,#body .dict,#body .plist{font-size:15pt;line-height:1.75}
+}
+
+/* 표창장 느낌 — 편지 머리에 감정서 머리띠 */
+.cert-band{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 14px}
+.cert-band::before,.cert-band::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--kf-gold,#C59B27),transparent)}
+.cert-band b{font-family:var(--serif);font-weight:900;font-size:15px;letter-spacing:6px;color:#A2762A;white-space:nowrap}
+.cert-serial{margin:0 0 10px;text-align:center;font-size:14px;letter-spacing:.5px;color:#8A6A32;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cert-seal{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--kf-line,#DCC08A)}
+.cert-seal i{width:58px;height:58px;border-radius:50%;border:2px solid #B8892E;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:900;font-size:15px;color:#A2341F;letter-spacing:-1px;font-style:normal;
+  background:radial-gradient(circle at 50% 40%,#FFF6E2,#F7E4BB)}
+.cert-seal span{font-size:17px;font-weight:700;color:#5C4231}
+@media (max-width:360px){.cert-band b{letter-spacing:4px;font-size:14px}.cert-seal i{width:50px;height:50px;font-size:13px}}

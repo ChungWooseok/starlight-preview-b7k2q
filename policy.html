@@ -28,10 +28,10 @@
     .skip:focus { top: 12px; }
 
     .preview-note { padding: 6px 14px; background: #e7d8b5; color: #443719; text-align: center; font-size: 12px; letter-spacing: .06em; }
-    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(16,26,50,.97); color: var(--cream); border-bottom: 1px solid rgba(216,182,106,.34); backdrop-filter: blur(14px); }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(16,26,50,.97); color: var(--cream); backdrop-filter: blur(14px); }
     .header-inner { max-width: 1040px; height: 62px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; }
-    .brand-mark { width: 36px; height: 36px; flex: 0 0 auto; padding: 2px; display: grid; place-items: center; border: 1px solid rgba(216,182,106,.82); border-radius: 50%; background: rgba(255,250,241,.05); }
+    .brand-mark { width: 36px; height: 36px; flex: 0 0 auto; padding: 0; display: grid; place-items: center; }
     .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
     .brand-name { font: 600 20px/1.1 var(--serif); letter-spacing: -.04em; }
     .brand-sub { display: block; margin-top: 3px; color: rgba(255,250,241,.6); font-size: 9.5px; letter-spacing: .1em; }
@@ -159,28 +159,22 @@
       .doc h3 { page-break-after: avoid; }
       .doc p, .doc li { font-size: 10.5pt; line-height: 1.7; }
       .doc-head, .summary { border: 0; box-shadow: none; background: #fff; padding: 0 0 10px; }
+      #siteAddr { display: none !important; }
     }
   </style>
-<style id="starStyle">.star-mark{font-style:normal;font-size:1.7em;line-height:1;margin-right:7px;vertical-align:-.12em;color:inherit}</style>
-<style id="brandStyle">.site-header .brand-mark,.site-header .brand .mark,header .brand-mark{width:54px!important;height:54px!important;flex:0 0 54px}.brand-mark img,.brand .mark img{width:100%;height:100%;object-fit:contain}.brand-sub{display:none!important}.brand-name{font-size:24px!important;display:flex;align-items:center}.brand{display:flex;align-items:center;gap:10px}</style>
-<style id="noRing">.brand-mark,.brand .mark,.footer .mark,.seal-ring{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;outline:0!important}.brand-mark:before,.brand-mark:after,.brand .mark:before,.brand .mark:after{display:none!important}</style>
-<style id="markLine">/* 마크는 글자보다 조금만 크게, 글자와 가운데 높이 일치 */
-.brand{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}
-.brand>span{display:flex!important;align-items:center!important;margin:0!important;transform:none!important}
-.brand .brand-mark,.brand .mark,.site-header .brand .brand-mark,header .brand .brand-mark,header .brand .mark{width:32px!important;height:32px!important;min-width:32px!important;flex:0 0 32px!important;justify-content:center!important;margin:0!important;position:static!important;font-size:32px!important;line-height:1!important}
-.brand .brand-mark img,.brand .mark img{width:32px!important;height:32px!important;object-fit:contain;display:block;margin:0!important}
-.brand .brand-name{font-size:23px!important;line-height:32px!important;margin:0!important;padding:0!important}
-</style>
+  <style id="starStyle">.star-mark{font-style:normal;font-size:1.7em;line-height:1;margin-right:7px;vertical-align:-.12em;color:inherit}</style>
+  <link rel="stylesheet" href="assets/saju-wordmark.css">
+  <link rel="stylesheet" href="assets/saju-layout.css">
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
-  <div class="preview-note">사주도사 · 약관과 정책</div>
+  <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 약관과 정책</div>
 
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="사주도사 홈으로">
         <span class="brand-mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span>
-        <span><span class="brand-name">사주도사</span></span>
+        <span><span class="brand-name"><b class="saju-wordmark">사주도사</b></span><span class="brand-sub">별빛 타로 · 사주 풀이</span></span>
       </a>
       <nav class="header-nav" aria-label="주요 메뉴">
         <a href="support.html">고객센터</a>
@@ -214,7 +208,7 @@
       <!-- ① 이용약관 -->
       <section class="panel" id="panel-terms" role="tabpanel" aria-labelledby="tab-terms" tabindex="0">
         <div class="doc-head">
-          <h2>사주도사 이용약관</h2>
+          <h2><b class="saju-wordmark">사주도사</b> 이용약관</h2>
           <p class="doc-meta">시행일 2026년 12월 24일 · 최종 개정 2026년 12월 17일 · 사업자 알랑가 / 대표 정우석</p>
           <p class="doc-lead">이 약관은 알랑가(이하 “회사”)가 운영하는 사주도사(이하 “서비스”)에서 사주 풀이, 타로, 운세 콘텐츠를 사고파는 일에 필요한 조건과 절차, 회사와 이용자의 권리·의무·책임을 정합니다.</p>
           <div class="summary">
@@ -268,7 +262,7 @@
               <li><strong>이용자</strong>: 이 서비스에서 콘텐츠를 보거나 사는 사람.</li>
               <li><strong>풀이</strong>: 이용자가 적은 생년월일과 태어난 시를 바탕으로 회사가 만드는 사주 해석. 문장, 그림, 표, 요약을 모두 포함합니다.</li>
               <li><strong>결과지</strong>: 풀이를 화면으로 보거나 인쇄·PDF로 저장할 수 있게 만든 것.</li>
-              <li><strong>선생님</strong>: 풀이의 목소리와 말투를 맡는 여섯 인물(월하도사(月下道士), 청운도사(靑雲道士), 월향도사(月香道士), 태산도사(泰山道士), 천수도사(千手道士), 천기도사(天機道士)). 실제 사람 상담자가 아니라 회사가 만든 캐릭터입니다.</li>
+              <li><strong>도사</strong>: 풀이의 목소리와 말투를 맡는 여섯 인물(월하도사·청운도사·월향도사·태산도사·천수도사·천기도사). 실제 사람 상담자가 아니라 회사가 만든 캐릭터입니다.</li>
               <li><strong>무료 콘텐츠</strong>: 돈을 내지 않고 볼 수 있는 부분(무료 타로, 무료 사주 체험 등).</li>
               <li><strong>유료 콘텐츠</strong>: 돈을 내고 사는 풀이·결과지·타로 해석 등.</li>
               <li><strong>별빛</strong>: 타로의 유료 부분을 볼 때 쓰는 서비스 안의 이용 단위. 지금은 무료 시험 운영 중이며, 유료로 판매를 시작할 때는 단가와 유효 기간을 결제 화면에 먼저 고지합니다.</li>
@@ -293,7 +287,7 @@
             <ol>
               <li>회사가 제공하는 것은 다음과 같습니다.
                 <ol>
-                  <li><strong>사주 풀이</strong>: 여섯 선생님 중 이용자가 고른 한 분의 말투로 쓰는 맞춤 풀이. 분량과 항목에 따라 기본 풀이, 종합 풀이 등 여러 단계로 나뉩니다.</li>
+                  <li><strong>사주 풀이</strong>: 여섯 도사 중 이용자가 고른 한 분의 말투로 쓰는 맞춤 풀이. 분량과 항목에 따라 기본 풀이, 종합 풀이 등 여러 단계로 나뉩니다.</li>
                   <li><strong>별빛 타로</strong>: 궁금한 주제를 고르고 카드를 뽑아 해석을 보는 서비스. 무료로 볼 수 있는 부분과 별빛을 쓰는 부분이 있습니다.</li>
                   <li><strong>월간 띠별 운세 메일</strong>: 매달 한 번, 받기를 신청한 분께 보내는 무료 운세. 광고성 정보 수신에 따로 동의한 경우에만 보냅니다.</li>
                   <li><strong>결과지 열람과 저장</strong>: 결과를 화면으로 다시 보고, 인쇄하거나 PDF로 저장하는 기능.</li>
@@ -445,7 +439,7 @@
           <section id="terms-14">
             <h3>제14조 (지식재산권과 결과물의 이용)</h3>
             <ol>
-              <li>풀이 문장, 선생님 캐릭터와 그림, 화면 디자인, 상표 등 서비스에 쓰인 것의 권리는 회사에 있습니다. 다른 사람의 것(글꼴, 그림, 음악 등)은 그 권리자에게 있습니다.</li>
+              <li>풀이 문장, 도사 캐릭터와 그림, 화면 디자인, 상표 등 서비스에 쓰인 것의 권리는 회사에 있습니다. 다른 사람의 것(글꼴, 그림, 음악 등)은 그 권리자에게 있습니다.</li>
               <li>이용자는 받은 결과지를 <strong>자기 개인적인 용도</strong>로 보고, 인쇄·저장하고, 가족이나 지인에게 보여 줄 수 있습니다.</li>
               <li>다음은 회사의 서면 동의가 있어야 합니다. 결과지를 팔거나 유료로 나눠 주는 일 / 광고물, 출판물, 다른 웹사이트·사회관계망에 올리는 일 / 내용을 고쳐 다른 상품처럼 파는 일.</li>
               <li>이용자가 적은 정보와 질문은 풀이를 만들고 문의에 답하는 데에만 씁니다.</li>
@@ -552,7 +546,7 @@
       <!-- ② 개인정보처리방침 -->
       <section class="panel" id="panel-privacy" role="tabpanel" aria-labelledby="tab-privacy" tabindex="0" hidden>
         <div class="doc-head">
-          <h2>사주도사 개인정보처리방침</h2>
+          <h2><b class="saju-wordmark">사주도사</b> 개인정보처리방침</h2>
           <p class="doc-meta">시행일 2026년 12월 24일 · 최종 개정 2026년 12월 17일 · 개인정보 보호책임자 정우석</p>
           <p class="doc-lead">알랑가(이하 “회사”)는 사주도사(이하 “서비스”)를 운영하면서 이용자의 개인정보를 소중히 다룹니다. 이 방침은 회사가 <strong>어떤 정보를, 왜, 얼마 동안</strong> 받고 쓰는지, 그리고 이용자가 그 정보를 어떻게 보고 고치고 지울 수 있는지를 알려 드립니다.</p>
           <div class="summary">
@@ -791,7 +785,7 @@
       <!-- ③ 환불 및 청약철회 규정 -->
       <section class="panel" id="panel-refund" role="tabpanel" aria-labelledby="tab-refund" tabindex="0" hidden>
         <div class="doc-head">
-          <h2>사주도사 환불 및 청약철회 규정</h2>
+          <h2><b class="saju-wordmark">사주도사</b> 환불 및 청약철회 규정</h2>
           <p class="doc-meta">시행일 2026년 12월 24일 · 최종 개정 2026년 12월 17일 · 사업자 알랑가 / 대표 정우석</p>
           <p class="doc-lead">이 규정은 <a href="#terms-10" style="color:#7c2b31;font-weight:750;text-decoration:underline;text-underline-offset:3px">「사주도사 이용약관」 제10조</a>를 자세히 풀어 쓴 것입니다. 두 문서가 다르면 <strong>이 규정이 우선</strong>합니다.</p>
           <div class="summary">
@@ -1022,7 +1016,7 @@
 
   <footer class="legal-bar">
     <div class="legal-inner">
-      <div class="legal-brand">사주도사 · <i class="star-mark" aria-hidden="true">✦</i>별빛 타로<span>사주와 타로, 오늘의 나를 들여다보는 이야기</span></div>
+      <div class="legal-brand"><b class="saju-wordmark saju-footer-name"><img class="saju-footer-mark" src="assets/emblem-sajudosa.png" alt="" width="20" height="20">사주도사</b> · <i class="star-mark" aria-hidden="true">✦</i>별빛 타로<span>사주와 타로, 오늘의 나를 들여다보는 이야기</span></div>
       <nav class="legal-links" aria-label="약관과 고객센터">
         <a href="support.html">고객센터</a><span class="bar" aria-hidden="true">|</span>
         <a href="policy.html#terms">이용약관</a><span class="bar" aria-hidden="true">|</span>
@@ -1123,6 +1117,6 @@
       });
     })();
   </script>
-<p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:22px 12px;background:#121a33;color:#fff;font:700 24px Pretendard,sans-serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px">사주도사.com</a></p>
+  <p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:12px 12px;background:#121a33;color:#fff;font:800 15px/1.4 serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px"><b class="saju-wordmark">사주도사.com</b></a></p>
 </body>
 </html>

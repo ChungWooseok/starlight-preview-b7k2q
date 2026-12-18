@@ -1,0 +1,17 @@
+/* 사주도사 이름 표기 공통 규칙. 타로 제목, 본문, 글자 크기와 줄 높이는 건드리지 않음. */
+@font-face {
+  font-family: "Saju Wordmark Serif";
+  src: url("fonts/NotoSerifKR-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root .saju-wordmark {
+  font-family: "Saju Wordmark Serif", "Noto Serif KR", "Noto Serif CJK KR", "본명조", "Nanum Myeongjo", Batang, "AppleMyungjo", serif;
+  font-weight: 800;
+}
+
+:root { --saju-strong-yellow: #ffcf32; }
+.saju-footer-name { display: inline-flex; align-items: center; gap: .38em; vertical-align: baseline; }
+.saju-footer-mark { width: 1.13em; height: 1.13em; object-fit: contain; flex: none; }
+#siteAddr .saju-wordmark { font-size: 15px; line-height: 1.4; }

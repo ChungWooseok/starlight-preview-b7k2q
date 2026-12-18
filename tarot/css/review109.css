@@ -1,0 +1,86 @@
+
+@font-face{font-family:GuideSerif;src:url('../saju/fonts/noto-serif-kr-900.woff2') format('woff2');font-weight:900;font-display:swap}
+@layer review109 {
+@media screen {
+#card-guide #guide-detail .guide-reading h4{font:900 clamp(19px,5vw,22px)/1.25 GuideSerif,Batang,serif!important;color:#ffd400!important;margin:38px 0 14px!important;letter-spacing:0!important}
+#guide-detail .guide-reading p,#guide-detail .guide-reading p .sent{line-height:1.38!important;margin-block:0!important;padding-block:0!important;word-break:keep-all!important;overflow-wrap:anywhere!important}
+#guide-detail .guide-reading p .sent{display:inline!important}
+#guide-detail .guide-reading p .sent+.sent:before{content:" "}
+#guide-detail :is(#guide-meaning,#guide-context,#guide-action){text-indent:1em!important;color:#fff8ee!important}
+#benchFree #benchFreeHead{display:block!important;text-align:center!important;text-align-last:center!important;justify-content:center!important;width:100%!important;box-sizing:border-box!important;padding-inline:0!important}
+section.kf-end{background:#fff!important}
+.kf-end :is(.bs-grp-top,.bs-grp-bot){display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:min(88%,242px)!important;margin-inline:auto!important;gap:13px!important;justify-self:center!important}
+.kf-end a.kf-btn,a.nav-pick{display:flex!important;align-items:center!important;flex-flow:row nowrap!important;justify-content:center!important;gap:9px!important;text-indent:0!important}
+.kf-end a.kf-btn{width:100%!important;min-width:0!important;box-sizing:border-box!important;grid-column:1!important;margin:0!important;padding:12px 7px!important;min-height:50px!important;background:#673d29!important;color:white!important;font-size:16px!important;border:1px solid #482614!important;box-shadow:0 4px 6px #35190940!important}
+.kf-end :is(.kf-cn,.ic){display:none!important}
+.kf-nav-check,.fp-box,label.chip>span:before,label.fp-item>span:before,label.check>input[type=checkbox],label.opt .omark .dot{box-sizing:border-box!important;border:2px solid #080808!important;background-color:white!important;order:-1!important;border-radius:3px!important}
+.kf-nav-check{position:relative!important;inset:auto!important;display:inline-flex!important;flex:0 0 21px!important;width:21px!important;height:21px!important;margin:0!important;padding:0!important;transform:none!important;font-size:0!important;color:transparent!important;opacity:1!important}
+.kf-nav-check:before{content:none!important}
+.is-picked>.kf-nav-check:after{content:""!important;position:absolute!important;left:5px!important;top:-4px!important;width:8px!important;height:17px!important;border:solid #d40000!important;border-width:0 4px 4px 0!important;transform:rotate(43deg)!important;background:none!important}
+html body :is(button:not(:disabled),a[href],summary,[role=button],label.chip>span,label.fp-item>span,label.opt>.box):is(:hover,:focus-visible){background:#ffd400!important;color:#301907!important;text-shadow:none!important;transition:background-color .1s!important}
+html body :is(button:not(:disabled),a[href],summary,[role=button]):is(:hover,:focus-visible) :is(b,strong,span,small,em):not(.kf-nav-check,.fp-box,.dot,.omark){color:#301907!important}
+}
+}
+@layer review109 {
+@media screen {
+#card-guide{background:linear-gradient(119deg,#42185888,transparent 37%,#310d4588),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' opacity='.17' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E"),#663782!important;color:white!important}
+#card-guide :is(.guide-head h2,.guide-head p,.guide-kicker,#guide-art-status,.guide-foot,#guide-count){color:#fff4dc!important}
+#card-guide .guide-reading,#guide-grid button:not(:hover,:focus-visible){background:#210d30!important;color:#fff8ed!important;border:1px solid #ddba77!important;border-radius:12px!important;box-shadow:0 7px 14px #15062566!important}
+#card-guide .guide-reading{padding:20px clamp(18px,5vw,32px) 25px!important;margin-block:16px!important}
+#guide-image{box-shadow:0 6px 13px #090210cc!important}
+#card-guide .guide-reading #guide-card-title{color:#fff7ec!important}
+#guide-grid button:not(:hover,:focus-visible) :is(strong,span,small){color:#fff1d4!important}
+}}
+@layer review109 {body:has(#card-guide:not([hidden])) :is(#bm-stars,#stars){display:none!important} #card-guide{position:relative!important;z-index:5!important;isolation:isolate} #guide-card-title:focus{outline:none!important;box-shadow:none!important}}
+
+@layer review109 {
+.kf-end .kf-grid a.kf-btn{justify-content:flex-start!important;padding-inline:clamp(14px,5vw,22px) 8px!important;text-align:left!important;font-size:clamp(14px,4.1vw,16px)!important}
+#benchFree #benchFreeTitle,#benchFree #benchFreeTitle .sent,#benchFree #dailyTask>b{font:900 clamp(19px,5.4vw,23px)/1.3 GuideSerif,Batang,serif!important;text-indent:0!important}
+#card-guide #guide-detail #guide-card-title,#starlight-main #reading #name{font:900 clamp(32px,8vw,40px)/1.28 GuideSerif,Batang,serif!important;color:#ffd400!important;-webkit-text-fill-color:#ffd400!important;-webkit-text-stroke:3px #100817!important;paint-order:stroke fill!important;text-shadow:0 2px 3px #10041399!important;margin-block:7px 9px!important}
+#guide-grid button strong{font:900 18px/1.3 GuideSerif,Batang,serif!important}
+#guide-grid button:not(:hover,:focus-visible) strong{color:#ffd400!important;-webkit-text-stroke:2px #100817!important;paint-order:stroke fill!important}
+}
+@layer review109 {
+#card-guide #guide-neighbors{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(14px,5vw,24px)!important;width:92%!important;max-width:350px!important;margin:28px auto 30px!important;padding:0!important}
+#card-guide #guide-neighbors button{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:46px!important;padding:10px 3px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-size:clamp(13px,3.6vw,15px)!important;line-height:1.55!important;white-space:nowrap!important}
+}
+
+@layer review109 {
+#card-guide #guide-detail #guide-card-title,#starlight-main #reading #name{font-size:clamp(36px,9vw,44px)!important;-webkit-text-stroke:7px #000!important;letter-spacing:.055em!important;text-shadow:none!important;line-height:1.42!important}
+#guide-grid button:not(:hover,:focus-visible) strong{-webkit-text-stroke:4px #000!important;paint-order:stroke fill!important}
+}
+
+@layer review109 {#benchFree :is(#benchOffers,#benchEdit,summary),#benchFree :is(#benchOffers,#benchEdit,summary) *{font-family:GuideSerif,Batang,serif!important;font-weight:900!important;font-size:clamp(16px,4.6vw,20px)!important}}
+
+@layer review109 {#card-guide #guide-detail #guide-card-title,#starlight-main #reading #name{text-shadow:none!important;filter:none!important}}
+@layer review109 {
+#card-guide #guide-detail{padding-block:34px 34px!important;scroll-margin-top:10px!important}
+#card-guide #guide-detail #guide-back{display:block!important;width:fit-content!important;margin:0 auto 34px!important;padding:9px 18px!important;border:0!important;box-shadow:none!important;border-radius:18px!important;font:900 15px/1.45 GuideSerif,Batang,serif!important}
+#card-guide #guide-detail #guide-back:not(:hover,:focus-visible){background:transparent!important;color:#ffe7a5!important}
+#card-guide #guide-detail #guide-card-title,#card-guide #guide-detail #guide-card-title:focus-visible{outline:none!important;border:0!important;background:none!important;box-shadow:none!important;color:#ffd400!important;-webkit-text-stroke:8px black!important;paint-order:stroke fill!important;font:900 clamp(36px,9vw,44px)/1.34 GuideSerif,Batang,serif!important}
+#card-guide #guide-neighbors{width:min(100%,208px)!important;gap:24px!important;margin:34px auto 0!important}
+#card-guide #guide-detail :is(#guide-back,#guide-neighbors button){box-sizing:border-box!important;width:92px!important;min-height:34px!important;height:34px!important;font:900 12px/1.4 GuideSerif,Batang,serif!important;padding:0!important;border:1px solid #9769a9!important;border-radius:9px!important;box-shadow:none!important;-webkit-text-fill-color:currentColor!important}
+#card-guide #guide-detail :is(#guide-back,#guide-neighbors button):not(:hover,:focus-visible),#card-guide #guide-detail #guide-neighbors button:disabled{background:#260d39!important;color:#fff!important}
+#benchFree #benchFreeHead{margin-bottom:36px!important}
+#benchFree #benchFreeTitle{margin-bottom:0!important}
+#benchFree #benchFreeBody{margin-top:0!important;padding-top:18px!important}
+#benchFree #dailyTask{margin-block:40px 34px!important}
+#benchFree #dailyTask>b{display:block!important;margin:0!important;padding-bottom:18px!important}
+#benchFree #dailyTask #benchFreeTip{display:block!important;margin-top:0!important}
+#card-guide #guide-detail button:not(:disabled):is(:hover,:focus-visible){background:#ffd400!important;color:#291032!important}
+}
+@layer review109 {
+#card-guide #guide-detail #guide-card-title{position:relative!important;isolation:isolate!important}
+#card-guide #guide-detail #guide-card-title::before{content:none!important}
+#card-guide #guide-detail #guide-back:not(:hover,:focus-visible){background:#260d39!important;color:white!important}
+}
+@layer review109 {
+#card-guide #guide-detail .guide-reading{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:36px!important;padding-block:36px 40px!important}
+#card-guide #guide-detail #guide-image{justify-self:center!important;align-self:center!important;margin:0 auto!important;width:clamp(140px,42vw,208px)!important;box-shadow:0 12px 17px -3px #050109,0 4px 7px #09000dbb!important}
+#card-guide #guide-detail :is(#guide-number,#guide-card-title,#guide-other,#guide-card-art,#guide-keys),#card-guide #guide-detail :is(#guide-number,#guide-other,#guide-card-art,#guide-keys) .sent{text-align:left!important;text-indent:0!important;padding-inline:0!important;margin-inline:0!important}
+#card-guide #guide-detail #guide-card-title{margin-block:15px 19px!important;letter-spacing:.09em!important}
+#card-guide #guide-detail .guide-reading :is(#guide-other,#guide-card-art,#guide-keys){font:700 16px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif!important;margin-block:4px!important}
+#card-guide #guide-detail button#guide-back{width:128px!important;height:44px!important;font:700 17px/1.4 "Noto Sans KR","Malgun Gothic",sans-serif!important}
+#card-guide #guide-detail .guide-reading h4{margin:38px 0 14px!important}
+}
+@layer review109 {#card-guide #guide-detail #guide-card-title{filter:drop-shadow(0 4px 0 #090211) drop-shadow(0 5px 3px #000b)!important}}

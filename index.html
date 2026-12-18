@@ -38,10 +38,10 @@
     .skip-link { position: fixed; top: -100px; left: 16px; z-index: 99; background: var(--cream); color: var(--ink); padding: 10px 14px; border-radius: 8px; }
     .skip-link:focus { top: 10px; }
     .preview-note { min-height: 27px; padding: 4px 16px; background: #e7d8b5; color: #443719; text-align: center; font-size: 11px; letter-spacing: .08em; }
-    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(16,26,50,.96); color: #fffaf1; border-bottom: 1px solid rgba(216,182,106,.32); backdrop-filter: blur(16px); }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(16,26,50,.96); color: #fffaf1; backdrop-filter: blur(16px); }
     .header-inner { max-width: 1180px; height: 72px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 180px; }
-    .brand-mark { width: 36px; height: 36px; flex: 0 0 auto; padding: 2px; border: 1px solid rgba(216,182,106,.82); border-radius: 50%; position: relative; display: grid; place-items: center; background: rgba(255,250,241,.05); box-shadow: inset 0 0 0 1px rgba(240,220,169,.14); }
+    .brand-mark { width: 38px; height: 38px; flex: 0 0 auto; padding: 0; display: grid; place-items: center; }
     .brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .brand-name { font: 600 23px/1 var(--serif); letter-spacing: -.05em; }
     .brand-sub { display: block; margin-top: 5px; color: rgba(255,250,241,.62); font-size: 9px; letter-spacing: .13em; }
@@ -50,11 +50,15 @@
     .desktop-nav a:hover { color: var(--gold-soft); }
     .header-cta { padding: 10px 17px; border: 1px solid rgba(240,220,169,.7); color: var(--gold-soft); border-radius: 999px; font-size: 13px; white-space: nowrap; }
 
-    .hero-wrap { padding: 24px 24px 0; background: var(--night); }
-    .hero { position: relative; isolation: isolate; max-width: 1320px; min-height: 650px; margin: 0 auto; overflow: hidden; border: 1px solid rgba(216,182,106,.72); border-radius: 28px 28px 4px 4px; background: #0e1730; box-shadow: 0 0 0 6px rgba(216,182,106,.07), inset 0 0 0 1px rgba(255,255,255,.08); }
-    .hero::before, .hero::after { content: ""; position: absolute; z-index: 3; width: 42px; height: 42px; pointer-events: none; }
-    .hero::before { top: 15px; left: 15px; border-top: 1px solid var(--gold-soft); border-left: 1px solid var(--gold-soft); }
-    .hero::after { right: 15px; bottom: 15px; border-right: 1px solid var(--gold-soft); border-bottom: 1px solid var(--gold-soft); }
+    .hero-wrap { padding: 40px 24px 0; background: var(--night); }
+    .hero { --hero-knot: clamp(58px,18vw,116px); position: relative; isolation: isolate; max-width: 1320px; min-height: 650px; margin: 0 auto; overflow: hidden; border: 1px solid rgba(216,182,106,.72); border-radius: 28px 28px 4px 4px; background: #0e1730; box-shadow: 0 0 0 6px rgba(216,182,106,.07), inset 0 0 0 1px rgba(255,255,255,.08); }
+    /* 큰 사각 테두리 안 네 귀퉁이 전통 매듭 (knot-corner.png = 오른쪽 위 귀퉁이 모양) */
+    .hero-knots { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+    .hero-knot { position: absolute; width: var(--hero-knot); height: var(--hero-knot); background: linear-gradient(135deg,#f8e6b0 0%,#ddba6d 46%,#b98f47 100%); -webkit-mask: url(assets/knot-corner.png) center/contain no-repeat; mask: url(assets/knot-corner.png) center/contain no-repeat; opacity: .96; filter: drop-shadow(0 1px 2px rgba(0,0,0,.42)); }
+    .hero-knot.tl { top: 12px; left: 12px; transform: scaleX(-1); }
+    .hero-knot.tr { top: 12px; right: 12px; }
+    .hero-knot.bl { bottom: 12px; left: 12px; transform: rotate(180deg); }
+    .hero-knot.br { bottom: 12px; right: 12px; transform: scaleY(-1); }
     .hero-media { position: absolute; z-index: -2; inset: 0; overflow: hidden; }
     .hero-poster, .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; filter: saturate(.87) contrast(1.02); }
     .hero-poster { transition: opacity .45s ease; }
@@ -65,7 +69,7 @@
     .hero-glint { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(108deg, transparent 35%, rgba(240,220,169,.10) 50%, transparent 65%); transform: translateX(-110%); animation: hero-glint 8s ease-in-out infinite; }
     .hero.has-video .hero-glint { animation: none; opacity: 0; }
     @keyframes hero-glint { 0%,35% { transform: translateX(-110%); } 75%,100% { transform: translateX(110%); } }
-    .hero-content { min-height: 650px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 70px clamp(28px,7vw,96px) 62px; color: #fffaf1; }
+    .hero-content { position: relative; z-index: 2; min-height: 650px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 70px clamp(28px,7vw,96px) calc(var(--hero-knot) + 26px); color: #fffaf1; }
     .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; color: var(--gold-soft); font-size: 12px; font-weight: 650; letter-spacing: .17em; text-transform: uppercase; }
     .eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--gold); }
     .hero h1 { max-width: 670px; margin: 0; font: 500 clamp(34px,5.4vw,68px)/1.26 var(--serif); letter-spacing: -.06em; text-wrap: balance; }
@@ -76,10 +80,10 @@
     .button-gold { color: #2d2515; background: linear-gradient(135deg,#f2d88f,#d5ad55); box-shadow: 0 9px 24px rgba(198,151,59,.2); }
     .button-outline { color: #fffaf1; border: 1px solid rgba(240,220,169,.58); background: rgba(13,23,45,.44); }
     .hero-foot { margin: 18px 0 0; color: rgba(255,250,241,.63); font-size: 11px; letter-spacing: .04em; }
-    .video-tools { position: absolute; right: 26px; top: 26px; z-index: 5; display: flex; gap: 8px; }
+    .video-tools { position: absolute; right: calc(var(--hero-knot) + 26px); top: 26px; z-index: 5; display: flex; gap: 8px; }
     .video-tool { border: 1px solid rgba(240,220,169,.48); border-radius: 999px; padding: 8px 12px; background: rgba(9,15,32,.52); color: #fffaf1; cursor: pointer; font-size: 11px; backdrop-filter: blur(12px); }
     .video-tool[hidden] { display: none; }
-    .hero-caption { position: absolute; right: 36px; bottom: 31px; z-index: 4; color: rgba(255,250,241,.75); font-size: 11px; letter-spacing: .08em; writing-mode: vertical-rl; }
+    .hero-caption { position: absolute; right: calc(var(--hero-knot) + 26px); bottom: 34px; z-index: 4; color: rgba(255,250,241,.75); font-size: 11px; letter-spacing: .08em; writing-mode: vertical-rl; }
 
     .section { padding: 100px 24px; }
     .container { width: min(1120px,100%); margin: 0 auto; }
@@ -90,7 +94,6 @@
     .entry-section { padding-top: 48px; padding-bottom: 108px; background: var(--paper); }
     .entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .entry-card { position: relative; min-height: 270px; padding: 30px 32px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; overflow: hidden; border: 1px solid rgba(44,39,34,.12); border-radius: 16px; box-shadow: 0 14px 34px rgba(26,25,22,.055); }
-    .entry-card::after { content: ""; position: absolute; right: -36px; top: -40px; width: 190px; height: 190px; border: 1px solid rgba(216,182,106,.42); border-radius: 50%; box-shadow: 0 0 0 15px rgba(216,182,106,.06),0 0 0 31px rgba(216,182,106,.04); pointer-events: none; }
     .entry-card.tarot { color: #fffaf1; background: linear-gradient(135deg,#71384e,#4d2842 70%); border-color: rgba(240,220,169,.4); }
     .entry-card.saju { color: #fffaf1; background: linear-gradient(135deg,#283f43,#172c36 70%); border-color: rgba(216,182,106,.4); }
     .entry-label { position: relative; z-index: 1; color: var(--gold-soft); font-size: 11px; letter-spacing: .15em; font-weight: 700; }
@@ -101,7 +104,6 @@
     .entry-link:hover span { transform: translateX(4px); }
 
     .teachers-section { position: relative; overflow: hidden; color: #fffaf1; background: var(--night); }
-    .teachers-section::before { content: ""; position: absolute; top: -180px; right: -130px; width: 500px; height: 500px; border: 1px solid rgba(216,182,106,.16); border-radius: 50%; box-shadow: 0 0 0 26px rgba(216,182,106,.035),0 0 0 54px rgba(216,182,106,.025); }
     .teachers-section .section-heading h2 { color: #fffaf1; }
     .teachers-section .section-heading p { color: rgba(255,250,241,.68); }
     .teachers-section .section-kicker { color: var(--gold-soft); }
@@ -118,6 +120,15 @@
     .teacher-index { position: absolute; top: 12px; left: 12px; padding: 5px 8px; color: #f7e5b4; background: rgba(12,19,37,.68); border: 1px solid rgba(240,220,169,.48); border-radius: 999px; font-size: 9px; letter-spacing: .12em; }
     .teacher-note { min-height: 48px; margin: 20px 0 0; padding: 14px 17px; color: rgba(255,250,241,.83); border-left: 2px solid var(--gold); background: rgba(255,255,255,.045); font-size: 13px; }
     .teacher-note strong { color: var(--gold-soft); }
+    /* 카드 전체는 소개로 이동, 첫인사 단추만 음성 재생 */
+    .teacher-hit { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+    .teacher-card .teacher-index { z-index: 0; }
+    .teacher-name em { margin-left: 5px; font: 500 11px/1 var(--sans); font-style: normal; letter-spacing: .05em; color: rgba(255,250,241,.56); }
+    .teacher-voice { position: relative; z-index: 2; display: flex; width: fit-content; align-items: center; gap: 6px; margin-top: 10px; padding: 7px 12px; border: 1px solid rgba(240,220,169,.52); border-radius: 999px; background: rgba(10,17,36,.6); color: var(--gold-soft); font-size: 11px; font-weight: 700; letter-spacing: -.01em; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+    .teacher-voice:hover { background: rgba(240,220,169,.18); border-color: var(--gold); }
+    .teacher-voice:active { transform: translateY(1px); }
+    .teacher-voice.is-playing { color: #2d2515; background: linear-gradient(135deg,#f2d88f,#d5ad55); border-color: transparent; }
+    .teacher-voice::before { content: "\266A"; font-size: 12px; line-height: 1; }
 
     .tarot-section { background: #efe6d7; }
     .tarot-panel { position: relative; display: grid; grid-template-columns: .86fr 1.14fr; overflow: hidden; border: 1px solid rgba(113,56,78,.18); border-radius: 18px; background: var(--cream); box-shadow: var(--shadow); }
@@ -141,7 +152,6 @@
     .saju-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
     .saju-tags span { padding: 7px 11px; color: #364b40; background: #e6eadd; border: 1px solid rgba(83,105,91,.16); border-radius: 999px; font-size: 11px; }
     .saju-visual { min-height: 265px; display: grid; place-items: center; position: relative; overflow: hidden; border: 1px solid rgba(216,182,106,.62); border-radius: 12px; background: radial-gradient(circle at 52% 47%,rgba(216,182,106,.2),transparent 37%),linear-gradient(135deg,#1c3041,#101a32); }
-    .saju-visual::before { content: ""; width: 174px; height: 174px; border: 1px solid rgba(240,220,169,.68); border-radius: 50%; box-shadow: 0 0 0 13px rgba(216,182,106,.07),0 0 0 27px rgba(216,182,106,.045); }
     .saju-seal { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); color: #f2d88f; font: 500 30px/1.7 var(--serif); text-align: center; letter-spacing: .12em; }
     .saju-seal small { display: block; color: rgba(255,250,241,.7); font: 10px/1.8 var(--sans); letter-spacing: .2em; }
     .button-jade { margin-top: 23px; color: #fffaf1; background: var(--jade); }
@@ -180,6 +190,7 @@
     .door-go { margin-top: 12px; color: var(--gold-soft); font-size: 13px; font-weight: 700; }
 
     @media (max-width: 760px) {
+      #siteAddr { padding-bottom: calc(80px + env(safe-area-inset-bottom)) !important; }
       html { scroll-padding-top: 73px; }
       .preview-note { font-size: 10px; }
       .header-inner { height: 64px; padding: 0 18px; gap: 12px; }
@@ -188,7 +199,7 @@
       .brand-sub { display: none; }
       .desktop-nav { display: none; }
       .header-cta { padding: 8px 12px; font-size: 11px; }
-      .hero-wrap { padding: 12px 12px 0; }
+      .hero-wrap { padding: 26px 12px 0; }
       /* 폰: 사진은 위쪽 띠로 두고 글자는 얼굴 아래로 내려 세로로 쌓는다 */
       .hero { display: flex; flex-direction: column; min-height: 0; border-radius: 21px 21px 4px 4px; }
       .hero-media { position: relative; inset: auto; z-index: auto; flex: 0 0 auto; height: 304px; }
@@ -196,7 +207,7 @@
       .hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(14,23,48,0) 0%, rgba(14,23,48,0) 62%, rgba(14,23,48,.46) 83%, #0e1730 100%); }
       .hero-poster, .hero-video { object-position: center 14%; }
       .hero-shade { background: linear-gradient(180deg, rgba(8,14,31,.52) 0%, rgba(8,14,31,.10) 11%, rgba(8,14,31,0) 42%, rgba(8,14,31,.16) 100%); }
-      .hero-content { min-height: 0; display: block; padding: 2px 20px 13px; }
+      .hero-content { min-height: 0; display: block; padding: 2px 20px calc(var(--hero-knot) + 18px); }
       .hero h1 { max-width: 100%; font-size: clamp(33px,9.2vw,38px); line-height: 1.22; }
       .hero-lead { max-width: 100%; margin-top: 9px; font-size: 13.5px; line-height: 1.7; }
       .eyebrow { margin-bottom: 7px; font-size: 10.5px; }
@@ -208,7 +219,7 @@
       .hero-actions { width: 100%; gap: 8px; margin-top: 20px; }
       .hero-actions .button { flex: 1; min-height: 47px; padding: 0 10px; font-size: 12px; }
       .hero-foot { margin-top: 8px; font-size: 10.5px; }
-      .video-tools { top: 13px; right: 13px; gap: 6px; }
+      .video-tools { top: 14px; right: calc(var(--hero-knot) + 24px); gap: 6px; }
       .video-tool { padding: 7px 9px; font-size: 10px; }
       .hero-caption { display: none; }
       .section { padding: 72px 18px; }
@@ -225,6 +236,8 @@
       .teacher-role { font-size: 10px; min-height: 30px; }
       .teacher-index { top: 9px; left: 9px; font-size: 8px; }
       .teacher-note { font-size: 12px; }
+      .teacher-name em { font-size: 10px; margin-left: 4px; }
+      .teacher-voice { margin-top: 9px; padding: 6px 10px; font-size: 10px; }
       .tarot-panel { grid-template-columns: 1fr; }
       .tarot-intro { padding: 27px 24px; }
       .tarot-intro h2 { font-size: 29px; }
@@ -237,14 +250,16 @@
       .faq-list summary { font-size: 14px; }
       .footer-inner { display: block; }
       .footer-note { margin-top: 13px; text-align: left; }
-      .site-footer { padding: 28px 20px 112px; }
-      .mobile-nav { position: fixed; z-index: 30; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(4,1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); color: rgba(255,250,241,.72); background: rgba(16,26,50,.97); border-top: 1px solid rgba(216,182,106,.36); backdrop-filter: blur(14px); }
+      .site-footer { padding: 28px 20px 26px; }
+      .mobile-nav { position: fixed; z-index: 30; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(5,1fr); padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); color: rgba(255,250,241,.72); background: rgba(16,26,50,.97); border-top: 1px solid rgba(216,182,106,.36); backdrop-filter: blur(14px); }
       .mobile-nav a { display: grid; justify-items: center; gap: 2px; padding: 3px 0; font-size: 9px; }
       .mobile-nav .nav-icon { color: var(--gold-soft); font: 19px/1 var(--serif); }
       .mobile-nav a:hover, .mobile-nav a:focus-visible { color: #fff; }
     }
     @media (max-width: 365px) {
       .hero h1 { font-size: 31px; }
+      .video-tools { right: calc(var(--hero-knot) + 18px); }
+      .video-tool { padding: 6px 8px; font-size: 9.5px; }
       .hero-content { padding-right: 18px; padding-left: 18px; }
       .door-name { font-size: 19px; }
       .door-line, .door-go { font-size: 12px; }
@@ -257,33 +272,97 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
   </style>
-<style id="brandStyle">.site-header .brand-mark,.site-header .brand .mark,header .brand-mark{width:54px!important;height:54px!important;flex:0 0 54px}.brand-mark img,.brand .mark img{width:100%;height:100%;object-fit:contain}.brand-sub{display:none!important}.brand-name{font-size:24px!important;display:flex;align-items:center}.brand{display:flex;align-items:center;gap:10px}</style>
-<style id="cardCenter">.teacher-card{text-align:center}.teacher-name .hanja{display:block;font-size:.72em;color:#e8cf8f;white-space:nowrap}.teacher-card .teacher-info{flex:1;gap:10px;padding-top:14px;padding-bottom:14px}.teacher-card .teacher-info>*{margin-top:0!important;margin-bottom:0!important}.teacher-card *:not(img){text-align:center}.teacher-card>div:not(:first-child),.teacher-card .teacher-info,.teacher-card .teacher-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:10px;padding-right:10px}.teacher-card strong,.teacher-card h3,.teacher-card p,.teacher-card .teacher-link,.teacher-card .teacher-name,.teacher-card .teacher-role{width:100%;justify-content:center;margin-left:auto;margin-right:auto}</style>
-<style id="bigRole">.teacher-card .teacher-role{font-size:17px!important;font-weight:700!important;color:#f7e5b4!important;line-height:1.55;word-break:keep-all}.teacher-card .teacher-open{font-size:15px!important;font-weight:800!important}</style>
-<style id="noRing">.brand-mark,.brand .mark,.footer .mark,.seal-ring{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;outline:0!important}.brand-mark:before,.brand-mark:after,.brand .mark:before,.brand .mark:after{display:none!important}</style>
-<style id="markLine">/* 마크는 글자보다 조금만 크게, 글자와 가운데 높이 일치 */
-.brand{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}
-.brand>span{display:flex!important;align-items:center!important;margin:0!important;transform:none!important}
-.brand .brand-mark,.brand .mark,.site-header .brand .brand-mark,header .brand .brand-mark,header .brand .mark{width:32px!important;height:32px!important;min-width:32px!important;flex:0 0 32px!important;justify-content:center!important;margin:0!important;position:static!important;font-size:32px!important;line-height:1!important}
-.brand .brand-mark img,.brand .mark img{width:32px!important;height:32px!important;object-fit:contain;display:block;margin:0!important}
-.brand .brand-name{font-size:23px!important;line-height:32px!important;margin:0!important;padding:0!important}
-</style>
+  <style id="cardCenter">
+    .teacher-card{text-align:center}
+    .teacher-name em{display:block;margin:4px 0 0;font:500 12px/1.2 var(--sans);font-style:normal;letter-spacing:.06em;color:#e8cf8f;white-space:nowrap}
+    .teacher-card .teacher-info{flex:1;gap:10px;padding-top:14px;padding-bottom:14px}
+    .teacher-card .teacher-info>*{margin-top:0!important;margin-bottom:0!important}
+    .teacher-card *:not(img){text-align:center}
+    .teacher-card>div:not(:first-child),.teacher-card .teacher-info,.teacher-card .teacher-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:10px;padding-right:10px}
+    .teacher-card strong,.teacher-card h3,.teacher-card p,.teacher-card .teacher-link,.teacher-card .teacher-name,.teacher-card .teacher-role{width:100%;justify-content:center;margin-left:auto;margin-right:auto}
+  </style>
+  <style id="bigRole">
+    .teacher-card .teacher-role{font-size:17px!important;font-weight:700!important;color:#f7e5b4!important;line-height:1.55;word-break:keep-all}
+    .teacher-card .teacher-open{font-size:15px!important;font-weight:800!important}
+  </style>
+  <style id="review-door-buttons">
+    .doors { --door-selected: #ffcf32; }
+    .doors .door {
+      cursor: pointer;
+      touch-action: manipulation;
+      border-color: #e9bb50;
+      border-top-color: #fff0a7;
+      border-bottom-color: #ac741e;
+      box-shadow: inset 0 2px 0 rgba(255,235,166,.28), 0 4px 0 #78501d, 0 7px 13px rgba(5,7,20,.55);
+      color: #fffaf1;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .doors .door-tarot { background: linear-gradient(160deg, #61447e 0%, #412b5e 100%); }
+    .doors .door-saju { background: linear-gradient(160deg, #335e67 0%, #234753 100%); }
+    .doors .door .door-line { color: #fffaf1; }
+    .doors .door .door-go { color: #ffe197; }
+    .doors .door span { transition-property: none; }
+    .doors .door:focus-visible { outline: 2px solid #fff0a7; outline-offset: 4px; }
+    @media (hover: hover) and (pointer: fine) {
+      .doors .door:hover { background: var(--door-selected); color: #111; }
+      .doors .door:hover span { color: #111 !important; }
+    }
+    .doors .door:active, .doors .door[data-touch-pressed], .doors .door:focus-visible { background: var(--door-selected); color: #111; }
+    .doors .door:active span, .doors .door[data-touch-pressed] span, .doors .door:focus-visible span { color: #111 !important; }
+    .doors .door:is(:active,[data-touch-pressed]) { transform: translateY(2px); box-shadow: inset 0 1px 0 #fff0a7, 0 2px 0 #78501d; }
+    @media (prefers-reduced-motion: reduce) { .doors .door { transition: none; } }
+    @media (min-width: 1260px) {
+      #teachers .section-heading { gap: 16px; }
+      #teachers .section-heading > p { flex: 0 0 auto; max-width: none; }
+    }
+    #teachers .section-heading > p { word-break: keep-all; text-wrap: pretty; }
+  </style>
+  <style id="octagonDividers">
+    /* 첫 페이지 섹션 사이 팔각 문양 구분선 (2026-12-18 지시)
+       히어로 큰 사각 박스 아래 ↔ 여섯 도사 섹션 사이, 그리고 첫 페이지의 모든 섹션 경계에 같은 문양을 둔다.
+       문양 모양은 assets/summary-octagon-source.png 의 가운데 팔각 문양만 잘라 만든 assets/octagon-mark.png (320×320)을
+       CSS mask 로 금색 그라디언트에 씌운다. 크기·위아래 여백은 아래 값 하나로 전 경계가 함께 바뀐다. */
+    .oct-divider { --oct-a:#f8e6b0; --oct-b:#ddba6d; --oct-c:#b98f47; --oct-op:.58; display:flex; justify-content:center; align-items:center; padding:clamp(44px,5vw,58px) 24px; line-height:0; }
+    .oct-divider .oct-mark { display:block; flex:0 0 auto; width:clamp(46px,12.8vw,52px); aspect-ratio:1/1; background:linear-gradient(135deg,var(--oct-a) 0%,var(--oct-b) 46%,var(--oct-c) 100%); -webkit-mask:url(assets/octagon-mark.png) center/contain no-repeat; mask:url(assets/octagon-mark.png) center/contain no-repeat; opacity:var(--oct-op); }
+    /* 배경별 금색: 다크 네이비 위에는 밝은 금, 밝은 종이 위에는 조금 깊은 금 */
+    .oct-divider.on-night { background:var(--night); }
+    .oct-divider.on-beige { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.62; background:#efe6d7; }
+    .oct-divider.on-sand { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.62; background:#e8deca; }
+    /* 히어로 박스 아래 여백(hero-wrap padding-bottom 28px)과 합쳐 문양 위 여백이 폰 44px·PC 58px 이 되게 한다 */
+    .hero-wrap + .oct-divider { padding-top:clamp(16px,2.6vw,30px); }
+    /* 문양 양옆 섹션의 세로 패딩은 구분선 여백으로 넘겨 위아래 44px(폰)~58px(PC)를 고르게 둔다 */
+    .oct-divider + .teachers-section,
+    .oct-divider + .tarot-section,
+    .oct-divider + .guide-section,
+    .oct-divider + .faq-section { padding-top:0; }
+    .teachers-section:has(+ .oct-divider),
+    .tarot-section:has(+ .oct-divider),
+    .guide-section:has(+ .oct-divider),
+    .faq-section:has(+ .oct-divider) { padding-bottom:0; }
+    .oct-divider + .site-footer { border-top:0; padding-top:0; }
+    @media (max-width:760px) {
+      .oct-divider { padding-left:18px; padding-right:18px; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/saju-wordmark.css">
+  <link rel="stylesheet" href="assets/saju-layout.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-  <div class="preview-note">사주도사 · 별빛 타로 미리보기</div>
+  <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 별빛 타로 미리보기</div>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="사주도사 홈">
         <span class="brand-mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span>
-        <span><span class="brand-name">사주도사</span></span>
+        <span><span class="brand-name"><b class="saju-wordmark">사주도사</b></span><span class="brand-sub">별빛 타로 · 사주 풀이</span></span>
       </a>
       <nav class="desktop-nav" aria-label="주요 메뉴">
-        <a href="tarot.html">별빛 타로</a>
-        <a href="#teachers">사주도사</a>
+        <a href="tarot/index.html">별빛 타로</a>
+        <a href="#teachers"><b class="saju-wordmark">사주도사</b></a>
+        <a href="archive.html">내 보관함</a>
         <a href="support.html">이용 안내</a>
       </nav>
-      <a class="header-cta" href="#teachers">사주도사 시작하기 <span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="#teachers"><b class="saju-wordmark">사주도사</b> 시작하기 <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
@@ -291,10 +370,16 @@
     <section class="hero-wrap" aria-labelledby="hero-title">
       <div class="hero">
         <div class="hero-media">
-          <img class="hero-poster" src="assets/teacher-video-poster-v2.jpg" alt="" aria-hidden="true" width="720" height="1280" fetchpriority="high">
-          <video class="hero-video" id="teacherVideo" autoplay muted loop playsinline preload="none" data-src="assets/teachers-intro-music-v5.mp4" poster="assets/teacher-video-poster-v2.jpg" aria-label="음소거 상태로 자동 재생되는 여섯 선생님 소개 영상"></video>
+          <img class="hero-poster" src="assets/teacher-video-poster.jpg" alt="" aria-hidden="true" width="720" height="1280" fetchpriority="high">
+          <video class="hero-video" id="teacherVideo" autoplay muted loop playsinline preload="none" data-src="assets/teachers-intro-music-v3.mp4" poster="assets/teacher-video-poster.jpg" aria-label="음소거 상태로 자동 재생되는 여섯 도사 소개 영상"></video>
           <div class="hero-shade" aria-hidden="true"></div>
           <div class="hero-glint" aria-hidden="true"></div>
+        </div>
+        <div class="hero-knots" aria-hidden="true">
+          <span class="hero-knot tl"></span>
+          <span class="hero-knot tr"></span>
+          <span class="hero-knot bl"></span>
+          <span class="hero-knot br"></span>
         </div>
         <div class="video-tools" aria-label="소개 영상 설정">
           <button class="video-tool" id="playToggle" type="button" aria-label="소개 영상 재생 또는 정지">영상 재생</button>
@@ -306,52 +391,62 @@
           <h1 id="hero-title">오늘의 나를<br>다시 바라보는 시간</h1>
           <p class="hero-lead">내 흐름을 천천히 알고 싶을 때도, 마음에 남은 질문을 꺼내고 싶을 때도. 아래 두 문 중 원하는 곳으로 들어가 시작해 보세요.</p>
           <div class="doors" id="doors">
-            <a class="door door-tarot" href="tarot.html">
+            <a class="door door-tarot" href="tarot/index.html">
               <span class="door-head"><span class="door-icon" aria-hidden="true">✦</span><span class="door-name">별빛 타로</span></span>
               <span class="door-line">카드 한 장으로 오늘의 마음 읽기</span>
               <span class="door-go">타로 문으로 →</span>
             </a>
             <a class="door door-saju" href="#teachers">
-              <span class="door-head"><span class="door-icon" aria-hidden="true">☯</span><span class="door-name">사주도사</span></span>
-              <span class="door-line">여섯 선생님 중 한 분 골라 사주 보기</span>
+              <span class="door-head"><span class="door-icon" aria-hidden="true">☯</span><span class="door-name"><b class="saju-wordmark">사주도사</b></span></span>
+              <span class="door-line">여섯 도사 중 한 분 골라 사주 보기</span>
               <span class="door-go">사주 문으로 →</span>
             </a>
           </div>
-          <p class="hero-foot">월하도사(月下道士)부터 천기도사(天機道士)까지, 여섯 분이 차례로 인사드려요.</p>
+          <p class="hero-foot">월하도사부터 천기도사까지, 여섯 분이 차례로 인사드려요. 카드의 <b>첫인사 듣기</b>를 누르면 목소리를 바로 들을 수 있습니다.</p>
         </div>
         <div class="hero-caption" aria-hidden="true">月光 · 마음 · 이야기</div>
       </div>
     </section>
 
+    <div class="oct-divider on-night" aria-hidden="true"><span class="oct-mark"></span></div>
+
     <section class="section teachers-section" id="teachers" aria-labelledby="teachers-title">
       <div class="container">
         <div class="section-heading">
-          <div><p class="section-kicker">여섯 선생님</p><h2 id="teachers-title">사주도사, 여섯 선생님 중 한 분을 고르세요</h2></div>
+          <div><p class="section-kicker">여섯 도사</p><h2 id="teachers-title"><b class="saju-wordmark">사주도사</b>, 여섯 도사 중 한 분을 고르세요</h2></div>
           <p>한 분을 고르면 그 자리에서 풀이 가격이 나오고, 결제 화면으로 바로 이어집니다.</p>
         </div>
         <div class="teacher-grid">
-          <a class="teacher-card" href="teacher.html?teacher=wolha" data-teacher-id="wolha">
-            <span class="teacher-index">01 · GUIDE</span><img src="assets/teacher-01-wolha.webp" alt="월하도사(月下道士) 선생님 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">월하도사<small class="hanja">(月下道士)</small></span><span class="teacher-role">달빛 사주 · 타로 · 궁합</span><span class="teacher-open">선생님 소개 보기 <span aria-hidden="true">↗</span></span></span>
-          </a>
-          <a class="teacher-card" href="teacher.html?teacher=cheongun" data-teacher-id="cheongun">
-            <span class="teacher-index">02 · GUIDE</span><img src="assets/teacher-02-cheongun.webp" alt="청운도사(靑雲道士) 선생님 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">청운도사<small class="hanja">(靑雲道士)</small></span><span class="teacher-role">사주 · 명리 · 진로운</span><span class="teacher-open">선생님 소개 보기 <span aria-hidden="true">↗</span></span></span>
-          </a>
-          <a class="teacher-card" href="teacher.html?teacher=wolhyang" data-teacher-id="wolhyang">
-            <span class="teacher-index">03 · GUIDE</span><img src="assets/teacher-03-wolhyang.webp" alt="월향도사(月香道士) 선생님 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">월향도사<small class="hanja">(月香道士)</small></span><span class="teacher-role">살림 · 가족 · 돈 흐름</span><span class="teacher-open">선생님 소개 보기 <span aria-hidden="true">↗</span></span></span>
-          </a>
-          <a class="teacher-card" href="teacher.html?teacher=taesan" data-teacher-id="taesan">
-            <span class="teacher-index">04 · GUIDE</span><img src="assets/teacher-04-taesan.webp" alt="태산도사(泰山道士) 선생님 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">태산도사<small class="hanja">(泰山道士)</small></span><span class="teacher-role">명리 · 재물운 · 사업운</span><span class="teacher-open">선생님 소개 보기 <span aria-hidden="true">↗</span></span></span>
-          </a>
-          <a class="teacher-card" href="teacher.html?teacher=cheonsu" data-teacher-id="cheonsu">
-            <span class="teacher-index">05 · GUIDE</span><img src="assets/teacher-05-cheonsu-v2.webp" alt="천수도사(千手道士) 선생님 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">천수도사<small class="hanja">(千手道士)</small></span><span class="teacher-role">인생 큰 흐름 · 신비감</span><span class="teacher-open">선생님 소개 보기 <span aria-hidden="true">↗</span></span></span>
-          </a>
-          <a class="teacher-card" href="teacher.html?teacher=cheongi" data-teacher-id="cheongi">
-            <span class="teacher-index">06 · GUIDE</span><img src="assets/teacher-06-cheongi.webp" alt="천기도사(天機道士) 선생님 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">천기도사<small class="hanja">(天機道士)</small></span><span class="teacher-role">하늘 기운 · 지혜</span><span class="teacher-open">선생님 소개 보기 <span aria-hidden="true">↗</span></span></span>
-          </a>
+          <article class="teacher-card" data-teacher-id="wolha">
+            <a class="teacher-hit" href="teacher.html?teacher=wolha" aria-label="월하도사(月下道士) 소개 보기"></a>
+            <span class="teacher-index">01 · GUIDE</span><img src="assets/teacher-01-wolha.webp" alt="월하도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">월하도사<em>月下道士</em></span><span class="teacher-role">달빛 사주 · 타로 · 궁합</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/wolha-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="월하도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+          </article>
+          <article class="teacher-card" data-teacher-id="cheongun">
+            <a class="teacher-hit" href="teacher.html?teacher=cheongun" aria-label="청운도사(靑雲道士) 소개 보기"></a>
+            <span class="teacher-index">02 · GUIDE</span><img src="assets/teacher-02-cheongun.webp" alt="청운도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">청운도사<em>靑雲道士</em></span><span class="teacher-role">사주 · 명리 · 진로운</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/cheongun-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="청운도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+          </article>
+          <article class="teacher-card" data-teacher-id="wolhyang">
+            <a class="teacher-hit" href="teacher.html?teacher=wolhyang" aria-label="월향도사(月香道士) 소개 보기"></a>
+            <span class="teacher-index">03 · GUIDE</span><img src="assets/teacher-03-wolhyang.webp" alt="월향도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">월향도사<em>月香道士</em></span><span class="teacher-role">살림 · 가족 · 돈 흐름</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/wolhyang-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="월향도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+          </article>
+          <article class="teacher-card" data-teacher-id="taesan">
+            <a class="teacher-hit" href="teacher.html?teacher=taesan" aria-label="태산도사(泰山道士) 소개 보기"></a>
+            <span class="teacher-index">04 · GUIDE</span><img src="assets/teacher-04-taesan.webp" alt="태산도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">태산도사<em>泰山道士</em></span><span class="teacher-role">명리 · 재물운 · 사업운</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/taesan-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="태산도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+          </article>
+          <article class="teacher-card" data-teacher-id="cheonsu">
+            <a class="teacher-hit" href="teacher.html?teacher=cheonsu" aria-label="천수도사(千手道士) 소개 보기"></a>
+            <span class="teacher-index">05 · GUIDE</span><img src="assets/teacher-05-cheonsu.webp" alt="천수도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">천수도사<em>千手道士</em></span><span class="teacher-role">인생 큰 흐름 · 신비감</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/cheonsu-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="천수도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+          </article>
+          <article class="teacher-card" data-teacher-id="cheongi">
+            <a class="teacher-hit" href="teacher.html?teacher=cheongi" aria-label="천기도사(天機道士) 소개 보기"></a>
+            <span class="teacher-index">06 · GUIDE</span><img src="assets/teacher-06-cheongi.webp" alt="천기도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">천기도사<em>天機道士</em></span><span class="teacher-role">하늘 기운 · 지혜</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/cheongi-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="천기도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+          </article>
         </div>
-        <p class="teacher-note">선생님을 누르면 소개와 함께 <strong>풀이 가격</strong>이 보이고, 결제 화면으로 이어집니다.</p>
+        <p class="teacher-note">카드를 누르면 소개와 함께 <strong>풀이 가격</strong>이 보이고, 결제 화면으로 이어집니다. <strong>첫인사 듣기</strong>를 누르면 그 자리에서 목소리를 들을 수 있어요.</p>
       </div>
     </section>
+
+    <div class="oct-divider on-night" aria-hidden="true"><span class="oct-mark"></span></div>
 
     <section class="section tarot-section" id="tarot" aria-labelledby="tarot-title">
       <div class="container">
@@ -360,7 +455,7 @@
             <p class="section-kicker">별빛 타로</p>
             <h2 id="tarot-title">질문 하나를<br>마음속에 올려두세요</h2>
             <p>무료 타로는 복잡한 준비 없이 시작할 수 있도록, 고민의 주제를 고르고 카드의 메시지를 만나는 흐름으로 안내합니다.</p>
-            <div class="tarot-actions"><a class="button button-gold" href="tarot.html">별빛 타로 시작 <span aria-hidden="true">→</span></a></div>
+            <div class="tarot-actions"><a class="button button-gold" href="tarot/index.html">별빛 타로 시작 <span aria-hidden="true">→</span></a></div>
           </div>
           <div class="tarot-steps" aria-label="무료 타로 이용 흐름 미리보기">
             <div class="tarot-step"><span class="step-no">01</span><div><span class="step-title">지금 궁금한 주제 고르기</span><span class="step-copy">마음, 관계, 일처럼 궁금한 방향을 정리합니다.</span></div></div>
@@ -371,6 +466,8 @@
       </div>
     </section>
 
+    <div class="oct-divider on-beige" aria-hidden="true"><span class="oct-mark"></span></div>
+
     <section class="section guide-section" id="guide" aria-labelledby="guide-title">
       <div class="container">
         <div class="section-heading">
@@ -379,11 +476,13 @@
         </div>
         <div class="guide-grid">
           <article class="guide-card"><span class="num">01</span><h3>궁금한 것부터 정하기</h3><p>마음에 오래 남은 질문이나 알고 싶은 주제를 편하게 떠올려요.</p></article>
-          <article class="guide-card"><span class="num">02</span><h3>맞는 길잡이 찾기</h3><p>여섯 선생님의 분위기와 풀이 분야를 살펴보고 마음이 가는 분을 골라요.</p></article>
+          <article class="guide-card"><span class="num">02</span><h3>맞는 길잡이 찾기</h3><p>여섯 도사의 분위기와 풀이 분야를 살펴보고 마음이 가는 분을 골라요.</p></article>
           <article class="guide-card"><span class="num">03</span><h3>내 속도대로 읽기</h3><p>타로와 사주 중 편한 방식으로 결과를 살펴보고 필요한 부분을 다시 확인해요.</p></article>
         </div>
       </div>
     </section>
+
+    <div class="oct-divider on-sand" aria-hidden="true"><span class="oct-mark"></span></div>
 
     <section class="section faq-section" aria-labelledby="faq-title">
       <div class="container">
@@ -393,17 +492,19 @@
         </div>
         <div class="faq-list">
           <details><summary>타로와 사주 중 무엇부터 보면 좋을까요?</summary><p>지금 떠오르는 질문에 가까운 방식부터 골라보세요. 당장의 마음이나 상황이 궁금하면 타로, 타고난 성향이나 삶의 흐름을 더 자세히 보고 싶다면 사주 풀이부터 살펴볼 수 있습니다.</p></details>
-          <details><summary>어떤 선생님을 골라야 할지 모르겠어요.</summary><p>여섯 분의 소개 카드를 눌러 분위기와 분야를 비교해 보세요. 먼저 마음이 가는 분을 선택하고, 필요하면 다른 분으로 바꿔도 괜찮습니다.</p></details>
-          <details><summary>이 페이지에서 바로 신청하거나 결제할 수 있나요?</summary><p>결제 화면까지는 이어져 있지만, 지금은 실제 카드 결제를 열기 전 단계라 결제 단추가 눌리지 않습니다. 이용 순서와 가격, 화면은 미리 보실 수 있고, 궁금한 점은 <a href="support.html" style="color:#7c2b31;font-weight:700;text-decoration:underline;text-underline-offset:3px">고객센터</a>에서 확인하실 수 있습니다.</p></details>
+          <details><summary>어떤 도사를 골라야 할지 모르겠어요.</summary><p>여섯 분의 소개 카드를 눌러 분위기와 분야를 비교해 보세요. 먼저 마음이 가는 분을 선택하고, 필요하면 다른 분으로 바꿔도 괜찮습니다.</p></details>
+          <details><summary>이 페이지에서 바로 신청하거나 결제할 수 있나요?</summary><p>도사를 고르고 사주 정보를 넣은 뒤 결제 화면으로 이어집니다. 지금은 실제 카드 결제 대신 <b>시험 모드(실제 청구 없음)</b>로 결과지까지 눌러 보실 수 있고, 최근 본 풀이는 내 보관함에 저장됩니다. 이용 순서와 가격, 화면은 미리 보실 수 있으며, 궁금한 점은 <a href="support.html" style="color:#7c2b31;font-weight:700;text-decoration:underline;text-underline-offset:3px">고객센터</a>에서 확인하실 수 있습니다.</p></details>
         </div>
       </div>
     </section>
   </main>
 
+  <div class="oct-divider on-night" aria-hidden="true"><span class="oct-mark"></span></div>
+
   <footer class="site-footer">
     <div class="footer-inner">
-      <div><div class="footer-brand">사주도사 · 별빛 타로</div><div>사주와 타로, 오늘의 나를 들여다보는 이야기</div></div>
-      <p class="footer-note">홈페이지 디자인 미리보기입니다. 실제 상담 신청·로그인·결제·보관 기능은 연결되지 않았습니다. 무료 타로 체험의 구체적인 진행 범위와 서비스별 안내는 확정된 운영 기준에 맞춰 반영할 수 있도록 구성했습니다.</p>
+      <div><div class="footer-brand"><b class="saju-wordmark saju-footer-name"><img class="saju-footer-mark" src="assets/emblem-sajudosa.png" alt="" width="20" height="20">사주도사</b> · 별빛 타로</div><div>사주와 타로, 오늘의 나를 들여다보는 이야기</div></div>
+      <p class="footer-note">사주도사 홈페이지 미리보기입니다. 사주 풀이는 시험 결제(실제 청구 없음)로 결과지까지 이어지고, 최근 본 풀이는 이 브라우저의 내 보관함에 저장됩니다. 실제 카드 결제는 아직 열지 않았습니다. 무료 타로 체험의 구체적인 진행 범위와 서비스별 안내는 확정된 운영 기준에 맞춰 반영할 수 있도록 구성했습니다.</p>
     </div>
     <div class="footer-bottom">
       <nav class="legal-links" aria-label="약관과 고객센터">
@@ -419,12 +520,14 @@
 
   <nav class="mobile-nav" aria-label="하단 바로가기">
     <a href="#top"><span class="nav-icon" aria-hidden="true">⌂</span><span>홈</span></a>
-    <a href="tarot.html"><span class="nav-icon" aria-hidden="true">✦</span><span>별빛 타로</span></a>
-    <a href="#teachers"><span class="nav-icon" aria-hidden="true">☯</span><span>사주도사</span></a>
+    <a href="tarot/index.html"><span class="nav-icon" aria-hidden="true">✦</span><span>별빛 타로</span></a>
+    <a href="#teachers"><span class="nav-icon" aria-hidden="true">☯</span><span><b class="saju-wordmark">사주도사</b></span></a>
+    <a href="archive.html"><span class="nav-icon" aria-hidden="true">▣</span><span>내 보관함</span></a>
     <a href="support.html"><span class="nav-icon" aria-hidden="true">◉</span><span>이용 안내</span></a>
   </nav>
 
   <script src="teachers.js"></script>
+  <script src="assets/voice-player.js"></script>
   <script>
     const hero = document.querySelector('.hero');
     const video = document.getElementById('teacherVideo');
@@ -438,7 +541,20 @@
 
     document.querySelectorAll('.teacher-card[data-teacher-id]').forEach(card => {
       const profile = window.SAJUBOSAL_TEACHERS?.[card.dataset.teacherId];
-      if (profile) card.querySelector('.teacher-role').textContent = profile.role;
+      if (!profile) return;
+      card.querySelector('.teacher-role').textContent = profile.role;
+      const hanja = card.querySelector('.teacher-name em');
+      if (hanja && profile.hanja) hanja.textContent = profile.hanja;
+      const voiceBtn = card.querySelector('.teacher-voice');
+      if (voiceBtn && profile.voice) voiceBtn.dataset.voiceSrc = profile.voice.hello;
+    });
+
+    document.querySelectorAll('.teacher-voice').forEach(btn => {
+      btn.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        window.SajuVoice.toggle(btn);
+      });
     });
 
     async function startHeroVideo() {
@@ -529,6 +645,21 @@
       soundToggle.setAttribute('aria-pressed','false');
     });
   </script>
-<p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:22px 12px;background:#121a33;color:#fff;font:700 24px Pretendard,sans-serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px">사주도사.com</a></p>
+  <p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:12px 12px;background:#121a33;color:#fff;font:800 15px/1.4 serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px"><b class="saju-wordmark">사주도사.com</b></a></p>
+  <script id="review-door-touch">
+    (() => {
+      const doors = document.querySelector('.doors');
+      if (!doors) return;
+      doors.addEventListener('pointerdown', (event) => {
+        const card = event.target.closest('.door');
+        if (card && event.pointerType === 'touch') card.setAttribute('data-touch-pressed', '');
+      });
+      const clearPressed = () => doors.querySelectorAll('[data-touch-pressed]')
+        .forEach(card => card.removeAttribute('data-touch-pressed'));
+      for (const event of ['pointerup', 'pointercancel', 'pagehide']) {
+        window.addEventListener(event, clearPressed, {capture: true, passive: true});
+      }
+    })();
+  </script>
 </body>
 </html>

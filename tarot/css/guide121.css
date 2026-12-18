@@ -1,0 +1,12 @@
+@layer review109 {
+#card-guide #guide-detail .guide-reading{row-gap:26px!important}
+#card-guide #guide-detail .guide-reading #guide-number,#card-guide #guide-detail .guide-reading #guide-number .sent{
+ text-align:center!important;text-indent:0!important;font:400 18px/1.55 Batang,"바탕","AppleMyungjo","Noto Serif CJK KR",serif!important;letter-spacing:.055em!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;-webkit-text-stroke:0!important;font-variant-numeric:tabular-nums}
+#card-guide #guide-detail .guide-reading #guide-card-title{margin-top:29px!important}
+#card-guide #guide-detail .guide-reading #guide-card-art,#card-guide #guide-detail .guide-reading #guide-card-art .sent{
+ font:300 16px/1.5 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif!important;color:#e4d9ea!important;-webkit-text-fill-color:#e4d9ea!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+}
+@layer review109 {#card-guide #guide-detail button#guide-back{font:900 16px/1.45 GuideSerif,Batang,serif!important}}
+
+@layer review109 {#card-guide #guide-detail .guide-reading{box-shadow:0 3px 5px #10031899,0 12px 16px -3px #10021dcc,0 0 11px #16042480!important}}
+@layer review109 {#card-guide #guide-detail #guide-neighbors button{box-shadow:0 2px 3px #13041c70,0 5px 7px -2px #11031985!important}}

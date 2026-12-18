@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6efe0">
-  <meta name="description" content="사주도사 결과지 겉틀 시범 화면입니다. 실제 풀이 문장과 계산은 아직 연결되지 않았습니다.">
-  <title>신년운세 결과지 (겉틀 시범) | 사주도사</title>
+  <meta name="description" content="생년월일시와 출생 지역으로 풀어 낸 2027 신년운세 결과지입니다. 사주 명식표와 여섯 도사의 깊은 풀이를 담았습니다.">
+  <title>2027 신년운세 결과지 | 사주도사</title>
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/legal.css">
   <style>
@@ -38,22 +38,19 @@
     .gold-frame::before{content:"";position:absolute;inset:4px;border:1px solid rgba(255,251,230,.92);border-radius:3px;pointer-events:none}
 
     /* 2) 그 안 레드 사각 테두리 — 네 면 대칭 */
-    .red-frame{position:relative;padding:28px 22px 24px;background:var(--cream);border:2.5px solid var(--red);border-radius:2px;
-      box-shadow:inset 0 0 0 1px rgba(163,38,45,.22),inset 0 2px 10px rgba(120,90,40,.06);}
-    .red-frame::before{content:"";position:absolute;inset:7px;border:1px solid rgba(163,38,45,.3);pointer-events:none}
+    .red-frame{position:relative;padding:28px 22px 24px;background:var(--cream);border:2.5px solid transparent;border-radius:2px;
+      box-shadow:inset 0 2px 10px rgba(120,90,40,.06);}
 
     /* 3) 금색 타이틀 */
     .head{position:relative;padding:20px 12px 17px;text-align:center}
     .head .brandline{margin:0;color:var(--gold-deep);font:600 15px/1.4 var(--serif);letter-spacing:.24em}
     .head h1{margin:10px 0 0;color:var(--gold-deep);font:800 31px/1.35 var(--serif);font-size:clamp(23px,7.1vw,31px);letter-spacing:-.03em;word-break:keep-all;
-      background:linear-gradient(180deg,#a8821f,#e3c168 42%,#8d6a1c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+      background:none;-webkit-text-fill-color:currentColor}
     .head .sub{margin:9px 0 0;color:#5d5340;font-size:16px;font-weight:700}
     .head .who{margin:12px 0 0;display:inline-flex;align-items:center;gap:9px;padding:7px 13px 7px 8px;border:1px solid rgba(141,106,28,.4);border-radius:999px;background:rgba(255,255,255,.6)}
     .head .who img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:center 22%;border:1.5px solid var(--gold)}
     .head .who span{color:#4b412f;font-size:14px;font-weight:750}
-    .rule{display:flex;align-items:center;gap:9px;margin:16px 10px 0;color:var(--gold)}
-    .rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-    .rule b{font:12px/1 var(--serif);letter-spacing:.3em}
+    .who-hanja{margin:9px 0 0;color:#8d6a1c;font:600 15px/1.3 var(--serif);letter-spacing:.24em}
 
     /* 4) 본문 문단 */
     .body{padding:10px 20px 30px}
@@ -66,10 +63,6 @@
     .chap .art{margin:14px 0 16px;padding:10px;border:1px solid rgba(141,106,28,.32);border-radius:4px;background:#fffdf6;text-align:center}
     .chap .art img{width:100%;max-width:300px;aspect-ratio:16/9;object-fit:cover;border-radius:2px;filter:saturate(.95)}
     .chap .art figcaption{margin-top:8px;color:#7a6c50;font-size:13px}
-    .divider{margin:26px 0 0;display:flex;align-items:center;gap:10px}
-    .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(150,118,84,.45),transparent)}
-    .divider i{width:34px;height:34px;flex:none;opacity:.4;
-      background:url(assets/knot-corner-brown.png) no-repeat center/contain;transform:scaleX(-1)}
 
     /* 5) 끝맺음 — 도사님 말씀 구역 배경에만 도깨비 워터마크 */
     .closing{position:relative;margin:34px 0 6px;padding:42px 14px 36px;text-align:center;overflow:hidden}
@@ -77,12 +70,21 @@
       width:190px;height:170px;opacity:.22;
       background:url(assets/wm-dokkaebi.png) no-repeat center/contain;filter:sepia(.15)}
     .closing > *{position:relative;z-index:1}
-    .closing h3{margin:0 0 12px;color:var(--gold-deep);font:700 17px/1.4 var(--serif);letter-spacing:.18em}
+    .closing h3{margin:0 0 23px;color:var(--gold-deep);font:800 clamp(22px,5.8vw,26px)/1.4 var(--serif);letter-spacing:.12em}
     .closing p{margin:0 auto 10px;max-width:22em;color:#3a3229;font-size:16.5px;font-weight:650;line-height:1.95;word-break:keep-all}
     .closing p:last-of-type{margin-bottom:0}
+    .closing-voice{margin:0 auto 18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .voice-btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 19px;border:1px solid rgba(141,106,28,.5);border-radius:999px;background:rgba(255,255,255,.82);color:#6a5320;font-size:15px;font-weight:750;cursor:pointer;box-shadow:0 6px 16px rgba(141,106,28,.12);transition:background .2s ease,color .2s ease,border-color .2s ease}
+    .voice-btn::before{content:"\266A";font-size:17px;line-height:1}
+    .voice-btn:hover{background:#fff}
+    .voice-btn.is-playing{color:#fffaf1;background:linear-gradient(135deg,#a8821f,#8d6a1c);border-color:transparent}
+    .voice-note{margin:0;color:#7a6c50;font-size:13px;font-weight:500;line-height:1.7}
+    .closing .voice-note{margin:0;max-width:none;color:#7a6c50;font-size:13px;font-weight:500;line-height:1.7}
+    .closing .closing-voice{margin:0 auto 16px}
     .signoff{margin:22px auto 0;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding-top:14px;border-top:1px solid rgba(141,106,28,.22)}
     .signoff span{color:#3a3229;font:700 17px/1.2 var(--serif);letter-spacing:.12em}
-    .signoff img{width:54px;height:54px;object-fit:contain;opacity:.92;transform:rotate(-2deg)}
+    .signoff .teacher-seal[hidden]{display:none}
+    .signoff .teacher-seal{width:54px;height:54px;flex:none;overflow:hidden;mix-blend-mode:multiply}
 
     /* 6) 빨간 테두리 안 네 모퉁이 매듭 문양 */
     .knot{position:absolute !important;width:48px;height:48px;z-index:2 !important;pointer-events:none;opacity:.92;
@@ -103,91 +105,202 @@
     .back{margin:16px 0 0;text-align:center;color:#6b5f45;font-size:14px}
     .back a{text-decoration:underline;text-underline-offset:4px}
   </style>
-<style id="noRing">.brand-mark,.brand .mark,.footer .mark,.seal-ring{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;outline:0!important}.brand-mark:before,.brand-mark:after,.brand .mark:before,.brand .mark:after{display:none!important}</style>
-<style id="markLine">/* 마크는 글자보다 조금만 크게, 글자와 가운데 높이 일치 */
-.brand{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}
-.brand>span{display:flex!important;align-items:center!important;margin:0!important;transform:none!important}
-.brand .brand-mark,.brand .mark,.site-header .brand .brand-mark,header .brand .brand-mark,header .brand .mark{width:32px!important;height:32px!important;min-width:32px!important;flex:0 0 32px!important;justify-content:center!important;margin:0!important;position:static!important;font-size:32px!important;line-height:1!important}
-.brand .brand-mark img,.brand .mark img{width:32px!important;height:32px!important;object-fit:contain;display:block;margin:0!important}
-.brand .brand-name{font-size:23px!important;line-height:32px!important;margin:0!important;padding:0!important}
-</style>
+  <link rel="stylesheet" href="assets/saju-wordmark.css">
+  <link rel="stylesheet" href="assets/saju-layout.css">
+  <style id="result-chapter-review">
+    .red-frame > .head{container-type:inline-size}
+    .red-frame > .head h1{color:#7d4d0b;font-weight:900;font-size:clamp(20px,calc(10.4cqi + 2px),45px);margin-inline:-10px;white-space:nowrap;text-shadow:0 2px 0 rgba(60,32,3,.44),0 4px 4px rgba(46,24,3,.29)}
+    .summary-copy{position:relative;isolation:isolate}
+    .summary-copy > p{position:relative;text-indent:1em;line-height:1.43;margin:0}
+    .summary-copy > p + p{margin-top:1.22em}
+    .chap-personality .art img{display:block;width:100%;max-width:232px;height:auto;aspect-ratio:auto;object-fit:contain;margin-inline:auto}
+  </style>
+  <style id="summary-octagon-only">
+    .chapter-octagon{display:flex;justify-content:center;margin:26px 0 27px}
+    .chapter-octagon svg{display:block;width:46px;height:46px;overflow:hidden;mix-blend-mode:multiply;opacity:.22}
+    .chapter-octagon + .chap{margin-top:0}
+  </style>
+  <style id="result-output">
+    /* ── 실제 명식표 ── */
+    .chart-card{margin:16px 0 4px;padding:14px 11px 12px;border:1px solid rgba(141,106,28,.36);border-radius:6px;background:#fffdf6}
+    .chart-card h2{margin:0 0 5px;color:var(--red-deep);font:800 19px/1.4 var(--serif);letter-spacing:-.01em}
+    .chart-birth{margin:0 0 10px;color:#5d5340;font-size:12.5px;font-weight:650;line-height:1.65;word-break:keep-all}
+    .pillar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+    .pillar{position:relative;padding:6px 2px 7px;border:1px solid rgba(141,106,28,.3);border-radius:5px;background:linear-gradient(180deg,#fffef9,#fbf3e0);text-align:center;min-width:0}
+    .pillar.is-day{border-color:rgba(163,38,45,.55);box-shadow:inset 0 0 0 1px rgba(163,38,45,.14)}
+    .p-label{color:#6a5320;font-size:11.5px;font-weight:800;letter-spacing:.02em;line-height:1.4}
+    .p-god{color:#7a6c50;font-size:10px;font-weight:700;line-height:1.3;min-height:13px}
+    .p-char{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 0 3px}
+    .p-hanja{color:#211d18;font:800 25px/1.12 var(--serif)}
+    .p-hangul{color:#5d5340;font-size:11px;font-weight:700;line-height:1.3}
+    .p-el{font-size:10px;font-weight:750;padding:0 4px;border-radius:3px;color:#fff;line-height:1.55}
+    .el-mok{background:#3f7d4e}.el-hwa{background:#b8402f}.el-to{background:#8a6a3a}.el-geum{background:#666c7c}.el-su{background:#2f5f8a}
+    .p-gz{margin-top:3px;color:#6d5320;font-size:11.5px;font-weight:800;letter-spacing:.02em;line-height:1.35}
+    .pillar.empty{display:flex;flex-direction:column;justify-content:center;gap:3px;color:#8a7e66;font-size:11px;font-weight:700;line-height:1.5;padding:10px 2px}
+    .ohaeng{margin:11px 0 0;padding:9px 2px 2px;border-top:1px dashed rgba(141,106,28,.32)}
+    .ohaeng h3{margin:0 0 5px;color:#6a5320;font-size:12.5px;font-weight:800}
+    .oh-row{display:grid;grid-template-columns:30px minmax(0,1fr) 62px;align-items:center;gap:6px;margin:4px 0;font-size:12px;font-weight:700;color:#4b412f}
+    .oh-bar{height:9px;border-radius:5px;background:#ece2cb;overflow:hidden}
+    .oh-bar i{display:block;height:100%;border-radius:5px}
+    .oh-bar i.el-mok{background:#3f7d4e}.oh-bar i.el-hwa{background:#b8402f}.oh-bar i.el-to{background:#8a6a3a}.oh-bar i.el-geum{background:#666c7c}.oh-bar i.el-su{background:#2f5f8a}
+    .oh-val{text-align:right;font-size:11.5px;white-space:nowrap}
+    .oh-val small{color:#8a7e66;font-weight:600}
+    .oh-row.is-missing .oh-name{color:#a3262d}
+    .note-box,.warn-box{margin:9px 0 0;padding:8px 10px;border-radius:5px;font-size:12px;line-height:1.7;font-weight:600;word-break:keep-all}
+    .note-box{border-left:3px solid var(--gold);background:#f8f0dc;color:#5a4c2c}
+    .warn-box{border-left:3px solid var(--red);background:#fbeceb;color:#7d1a20}
+
+    /* ── 풀이 부가 목록 ── */
+    .subhead{margin:15px 0 3px;color:#6a5320;font:800 15px/1.5 var(--serif);letter-spacing:.02em}
+    .tips{margin:6px 0 0;padding:0;list-style:none}
+    .tips li{position:relative;margin:0 0 7px;padding-left:16px;color:var(--ink-soft);font-size:15.5px;font-weight:600;line-height:1.82;word-break:keep-all}
+    .tips li::before{content:"\2726";position:absolute;left:0;top:0;color:var(--gold-deep);font-size:12px}
+
+    /* ── 2027 월별 흐름 ── */
+    .months-list{margin:4px 0 0}
+    .month-card{margin:14px 0 0;padding:12px 11px 11px;border:1px solid rgba(141,106,28,.3);border-radius:6px;background:#fffdf6}
+    .month-card.tone-good{border-left:4px solid #3f7d4e}
+    .month-card.tone-steady{border-left:4px solid var(--gold)}
+    .month-card.tone-care{border-left:4px solid var(--red)}
+    .month-head{margin:0 0 6px}
+    .month-head h3{margin:0 0 5px;color:var(--red-deep);font:800 16px/1.45 var(--serif);letter-spacing:-.01em;word-break:keep-all}
+    .tone-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.01em}
+    .tone-good .tone-badge{background:#e3f0e2;color:#2c5c36}
+    .tone-steady .tone-badge{background:#f6ebcd;color:#6a5320}
+    .tone-care .tone-badge{background:#fbe5e3;color:#8b1f25}
+    .month-card p{margin:0 0 9px;font-size:15px;line-height:1.86}
+    .month-advice{margin:7px 0 0;padding:8px 10px;border-radius:5px;background:#f7efdc;color:#4b3a17;font-size:14.5px;font-weight:700;line-height:1.75;word-break:keep-all}
+    .month-advice b{display:block;margin-bottom:2px;color:var(--gold-deep);font-size:11.5px;letter-spacing:.06em}
+
+    /* ── 입력 정보가 없을 때 ── */
+    .need-info{margin:24px 0;padding:22px 16px;border:1px dashed rgba(141,106,28,.55);border-radius:8px;background:#fdf8ea;text-align:center}
+    .need-info h2{margin:0 0 8px;color:var(--red-deep);font:800 19px/1.4 var(--serif)}
+    .need-info p{margin:0 0 15px;color:#5d5340;font-size:14px;font-weight:600;line-height:1.75;word-break:keep-all}
+    .need-info a.go{display:inline-block;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,#a8821f,#8d6a1c);color:#fffaf1;font-weight:750;font-size:14.5px}
+    .error-box{margin:16px 0;padding:14px;border:1px solid rgba(163,38,45,.4);border-radius:6px;background:#fbeceb;color:#7d1a20;font-size:14px;font-weight:650;line-height:1.75}
+  </style>
+  <style id="result-archive">
+    .archive-bar{margin:0 0 14px;padding:11px 13px;border:1px solid #d4a922;border-radius:10px;background:#fff7c2;color:#2d2515;font-size:14px;font-weight:800;line-height:1.6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+    .archive-bar[hidden]{display:none}
+    .archive-bar a{color:#7c2b31;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  </style>
 </head>
 <body>
-  <div class="topbar">사주도사 · 결과지 <strong>겉틀 시범</strong> (실제 풀이 문장·계산 미연결)</div>
+  <div class="topbar"><b class="saju-wordmark">사주도사</b> · 2027 신년운세 결과지</div>
 
   <main class="page">
+    <p class="archive-bar" id="archiveNote" hidden><span>✓ 내 보관함에 자동 저장되었습니다</span><a href="archive.html" id="archiveLinkTop">내 보관함 열기 →</a></p>
     <div class="gold-frame">
       <div class="red-frame">
         <span class="knot tl" aria-hidden="true"></span><span class="knot tr" aria-hidden="true"></span>
         <span class="knot bl" aria-hidden="true"></span><span class="knot br" aria-hidden="true"></span>
 
         <header class="head">
-          <p class="brandline">사 주 도 사</p>
+          <p class="brandline"><b class="saju-wordmark">사 주 도 사</b></p>
           <h1>2027 신년운세 결과지</h1>
           <p class="sub" id="planLine">종합 풀이</p>
-          <p class="who"><img id="teacherFace" src="assets/teacher-03-wolhyang.webp" alt=""><span id="teacherLine">월향도사(月香道士) 선생님 · ○○○ 님</span></p>
-          <div class="rule" aria-hidden="true"><b>光</b></div>
+          <p class="who"><img id="teacherFace" src="assets/teacher-03-wolhyang.webp" alt=""><span id="teacherLine">월향도사 · 손님</span></p>
+          <p class="who-hanja" id="teacherHanja">月香道士</p>
         </header>
 
         <div class="body">
-          <section class="chap">
-            <h2><span class="no">一</span>총평</h2>
-            <p>이 자리에 총평 문장이 들어갑니다. 한 해의 큰 흐름을 한두 문장으로 먼저 짚어 주고, 이어서 그 흐름이 어디서 오는지 풀어 놓습니다.</p>
-            <p>문단은 이렇게 나누어 읽습니다. 한 문단에 한 가지 이야기만 담고, 문단 사이는 넉넉히 띄워 폰에서도 빽빽해 보이지 않게 합니다.</p>
+          <section class="need-info" id="needInfo" hidden>
+            <h2>태어난 정보가 필요합니다</h2>
+            <p id="needInfoText">사주 명식과 풀이를 만들려면 이름·생년월일시·출생 지역을 먼저 입력해 주세요.</p>
+            <a class="go" id="needInfoLink" href="saju.html">사주 정보 입력하러 가기 →</a>
           </section>
 
-          <div class="divider" aria-hidden="true"><i></i></div>
+          <div id="resultContent">
+            <section class="chart-card" id="chartCard" aria-labelledby="chartTitle">
+              <h2 id="chartTitle">사주 명식표</h2>
+              <p class="chart-birth" id="chartBirth"></p>
+              <div class="pillar-grid" id="pillarGrid"></div>
+              <div class="ohaeng" id="ohaengBox">
+                <h3>오행 분포</h3>
+                <div id="ohaengList"></div>
+              </div>
+              <div id="chartNotes"></div>
+            </section>
 
-          <section class="chap">
-            <h2><span class="no">二</span>타고난 성향</h2>
-            <p>타고난 기질을 이야기하는 자리입니다. 여기에 성향 문단이 두세 개 들어가고, 그 사이에 이 사람을 닮은 그림 한 장이 들어갑니다.</p>
-            <figure class="art">
-              <img src="assets/teacher-video-poster-v2.jpg" alt="전통 문양과 함께 놓인 결과지 삽화 자리">
-              <figcaption>그림·전통 문양이 들어갈 자리 (지금은 자리만 잡아 둔 겉틀)</figcaption>
-            </figure>
-            <p>그림 아래에서 다시 문단이 이어집니다. 글자는 본문 16.5px, 줄 간격 1.9로 두어 손으로 화면을 들고 읽어도 편하게 했습니다.</p>
-          </section>
+            <section class="chap chap-summary" id="chapSummary">
+              <h2><span class="no">一</span>총평</h2>
+              <div class="summary-copy" id="summaryCopy"></div>
+            </section>
 
-          <div class="divider" aria-hidden="true"><i></i></div>
-
-          <section class="chap">
-            <h2><span class="no">三</span>일과 재물</h2>
-            <p>일과 돈의 흐름을 다루는 자리입니다. 영역을 나누어 각각 두 문단씩, 모두 네 문단이 들어갈 자리입니다.</p>
-            <p>중요한 말은 굵게 두고, 숫자나 시기는 한 줄로 따로 빼서 눈에 띄게 정리하는 방식으로 채웁니다.</p>
-          </section>
-
-          <section class="chap">
-            <h2><span class="no">四</span>관계와 인연</h2>
-            <p>사람 사이의 흐름을 다루는 자리입니다. 이 겉틀에서는 문단 길이만 확인합니다.</p>
-          </section>
-
-          <section class="chap">
-            <h2><span class="no">五</span>월별 흐름</h2>
-            <p>1월부터 12월까지 달마다 한 단락씩 들어갈 자리입니다. 달마다 다른 문장이 들어가야 하며, 두 달이 같은 문장으로 겹치면 안 됩니다.</p>
-          </section>
-
-          <div class="closing">
-            <h3>도사님 말씀</h3>
-            <p>서두르지 않을 때 가장 크게 열리는 한 해입니다.</p>
-            <p>작은 시작 하나가 여름을 지나 크게 자라니, 오늘의 한 걸음을 가볍게 보지 마세요.</p>
-            <div class="signoff">
-              <span>사주도사 올림</span>
-              <img src="assets/seal-sajudosa.png" alt="사주도사 직인">
+            <div class="chapter-octagon" aria-hidden="true">
+              <svg viewBox="64 92 86 88" focusable="false"><image href="assets/summary-octagon-source.png" width="275" height="268"/></svg>
             </div>
-          </div>
+            <section class="chap chap-personality" id="chapPersonality">
+              <h2><span class="no">二</span>타고난 성향</h2>
+              <div id="personalityTop"></div>
+              <figure class="art">
+                <img id="personalityArt" src="assets/teacher-03-wolhyang.webp" alt="도사 초상">
+                <figcaption id="personalityCaption"></figcaption>
+              </figure>
+              <div id="personalityBottom"></div>
+              <h3 class="subhead">강점</h3>
+              <ul class="tips" id="strengthsList"></ul>
+              <h3 class="subhead">주의할 점</h3>
+              <ul class="tips" id="cautionsList"></ul>
+            </section>
 
-          <p class="disclaimer"><strong>겉틀 시범 안내</strong> · 이 화면은 결과지의 겉모습(금테 → 붉은 테두리 → 금색 제목 → 문단 → 그림·문양)을 확인하기 위한 것입니다. 실제 명식 계산과 풀이 문장은 아직 연결되지 않았고, 위 문장은 모두 자리 표시용입니다.</p>
+            <div class="chapter-octagon" aria-hidden="true">
+              <svg viewBox="64 92 86 88" focusable="false"><image href="assets/summary-octagon-source.png" width="275" height="268"/></svg>
+            </div>
+
+            <section class="chap" id="chapWork">
+              <h2><span class="no">三</span>일과 재물</h2>
+              <div id="workParas"></div>
+              <h3 class="subhead">챙길 것</h3>
+              <ul class="tips" id="workTips"></ul>
+            </section>
+
+            <section class="chap" id="chapRelation">
+              <h2><span class="no">四</span>관계와 인연</h2>
+              <div id="relationParas"></div>
+              <h3 class="subhead">챙길 것</h3>
+              <ul class="tips" id="relationTips"></ul>
+            </section>
+
+            <section class="chap" id="chapHealth">
+              <h2><span class="no">五</span>건강과 생활</h2>
+              <div id="healthParas"></div>
+              <h3 class="subhead">챙길 것</h3>
+              <ul class="tips" id="healthTips"></ul>
+            </section>
+
+            <section class="chap" id="chapMonths">
+              <h2><span class="no">六</span>2027년 월별 흐름</h2>
+              <div id="monthsIntro"></div>
+              <div class="months-list" id="monthsList"></div>
+            </section>
+
+            <div class="closing" id="closing">
+              <div class="closing-voice"><button class="voice-btn" id="closingVoiceBtn" type="button" data-label-idle="도사님 마무리 인사 듣기" data-label-playing="마무리 인사 멈춤" aria-pressed="false"><span data-voice-text>도사님 마무리 인사 듣기</span></button><p class="voice-note" id="closingVoiceNote">소리가 나오지 않으면 위 단추를 눌러 주세요.</p></div>
+              <h3>도사님 말씀</h3>
+              <div id="closingParas"></div>
+              <div class="signoff">
+                <span><b class="saju-wordmark" id="signoffTeacher">월향도사</b> 올림</span>
+                <svg id="teacherSeal" class="teacher-seal" viewBox="850 113 286 286" role="img" aria-label="월향도사 직인" hidden>
+                  <image href="assets/teachers-seals-original.png" width="1248" height="832"/>
+                </svg>
+              </div>
+            </div>
+
+            <p class="disclaimer" id="disclaimer"><strong>참고 안내</strong> · 이 결과지는 명리 해석에 바탕을 둔 참고 자료입니다. 미래를 확정하거나 보장하지 않습니다. 건강 풀이는 참고용이며, 진단과 치료는 병원에서 받으세요.</p>
+          </div>
         </div>
       </div>
     </div>
 
-    <p class="cross"><a href="tarot.html">✦ 별빛 타로도 보기</a></p>
+    <p class="cross"><a href="tarot/index.html">✦ 별빛 타로도 보기</a></p>
+    <p class="back"><a href="archive.html">▣ 내 보관함에서 다시 보기</a></p>
     <p class="back"><a href="index.html">← 첫 화면 두 문으로 돌아가기</a></p>
   </main>
 
   <footer class="legal-bar">
     <div class="legal-inner">
-      <div class="legal-brand">사주도사<span>결과지 겉틀 시범 · 실제 풀이 문장·계산 미연결</span></div>
+      <div class="legal-brand"><b class="saju-wordmark saju-footer-name"><img class="saju-footer-mark" src="assets/emblem-sajudosa.png" alt="" width="20" height="20">사주도사</b><span>2027 신년운세 결과지</span></div>
       <nav class="legal-links" aria-label="약관과 고객센터">
         <a href="support.html">고객센터</a><span class="bar" aria-hidden="true">|</span>
         <a href="policy.html#terms">이용약관</a><span class="bar" aria-hidden="true">|</span>
@@ -200,26 +313,239 @@
   </footer>
 
   <script src="teachers.js"></script>
+  <script src="assets/saju-flow.js"></script>
+  <script src="assets/saju-data.js"></script>
+  <script src="assets/saju-engine.js"></script>
+  <script src="assets/saju-places.js"></script>
+  <script src="assets/saju-reading.js"></script>
+  <script src="assets/saju-voice-wolha.js"></script>
+  <script src="assets/saju-voice-cheongun.js"></script>
+  <script src="assets/saju-voice-wolhyang.js"></script>
+  <script src="assets/saju-voice-taesan.js"></script>
+  <script src="assets/saju-voice-cheonsu.js"></script>
+  <script src="assets/saju-voice-cheongi.js"></script>
+  <script src="assets/voice-player.js"></script>
   <script>
-    const params = new URLSearchParams(location.search);
-    const teacherId = params.get('teacher') || 'wolhyang';
-    const plan = params.get('plan') === 'premium' ? 'premium' : 'basic';
-    const teacher = (window.SAJUBOSAL_TEACHERS || {})[teacherId];
-    if (teacher) {
-      document.getElementById('teacherFace').src = teacher.portrait;
-      document.getElementById('teacherLine').textContent = `${teacher.name} 선생님 · ○○○ 님`;
+  (function () {
+    'use strict';
+    var params = new URLSearchParams(location.search);
+    var teachers = window.SAJUBOSAL_TEACHERS || {};
+    var flow = window.SajuFlow ? window.SajuFlow.resolve(params) : { teacherId: params.get('teacher'), plan: params.get('plan') === 'basic' ? 'basic' : 'premium' };
+    var teacherId = params.get('teacher');
+    if (!teachers[teacherId]) teacherId = flow.teacherId || 'wolhyang';
+    var teacher = teachers[teacherId];
+    var plan = flow.plan || (params.get('plan') === 'basic' ? 'basic' : 'premium');
+    var SEAL_CROP = { wolha: '111 113 286 286', cheongun: '480 113 286 286', wolhyang: '850 113 286 286', taesan: '111 489 286 286', cheonsu: '480 489 286 286', cheongi: '850 489 286 286' };
+    var EL_CLASS = { '목': 'el-mok', '화': 'el-hwa', '토': 'el-to', '금': 'el-geum', '수': 'el-su' };
+    var PILLAR_ORDER = ['year', 'month', 'day', 'hour'];
+
+    function $(id) { return document.getElementById(id); }
+    function h(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined && text !== null) e.textContent = String(text);
+      return e;
     }
-    document.getElementById('planLine').textContent = plan === 'premium' ? '종합 풀이' : '기본 풀이';
-    document.title = `${teacher ? teacher.name + ' · ' : ''}신년운세 결과지 (겉틀 시범) | 사주도사`;
+    function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+    function appendParas(container, list) {
+      clear(container);
+      (list || []).forEach(function (t) { container.appendChild(h('p', '', t)); });
+    }
+    function appendTips(container, list) {
+      clear(container);
+      (list || []).forEach(function (t) { container.appendChild(h('li', '', t)); });
+    }
+
+    /* 도사 관련 화면 먼저 채우기 */
+    var teacherName = teacher.name.replace(/\s*\([^)]*\)\s*$/, '').trim();
+    $('planLine').textContent = plan === 'premium' ? '종합 풀이' : '기본 풀이';
+    $('teacherFace').src = teacher.portrait;
+    $('teacherFace').alt = teacherName + ' 초상';
+    $('teacherHanja').textContent = teacher.hanja || '';
+    $('teacherHanja').setAttribute('lang', 'zh-Hant');
+    $('signoffTeacher').textContent = teacherName;
+    $('personalityArt').src = teacher.portrait;
+    $('personalityArt').alt = teacherName + ' 초상';
+    $('personalityCaption').textContent = teacherName + ' — ' + teacher.role;
+    var seal = $('teacherSeal');
+    if (SEAL_CROP[teacherId]) {
+      seal.setAttribute('viewBox', SEAL_CROP[teacherId]);
+      seal.setAttribute('aria-label', teacherName + ' 직인');
+      seal.removeAttribute('hidden');
+    }
+    var closingBtn = $('closingVoiceBtn');
+    if (teacher.voice && teacher.voice.closing) {
+      closingBtn.dataset.voiceSrc = teacher.voice.closing;
+      closingBtn.setAttribute('aria-label', teacherName + ' 마무리 인사 듣기');
+      closingBtn.addEventListener('click', function () { window.SajuVoice.toggle(closingBtn); });
+      window.addEventListener('load', function () {
+        window.SajuVoice.autoplay(teacher.voice.closing, closingBtn, function () {
+          $('closingVoiceNote').textContent = '브라우저가 자동 재생을 막았습니다. 위 단추를 눌러 주세요.';
+        });
+      });
+    } else {
+      closingBtn.disabled = true;
+      $('closingVoiceNote').textContent = '이 도사의 음성은 아직 연결되지 않았습니다.';
+    }
+
+    /* 입력값 확인 */
+    var inp = {
+      name: params.get('name') || '',
+      cal: params.get('cal') === 'lunar' ? 'lunar' : 'solar',
+      y: params.get('y') || '', m: params.get('m') || '', d: params.get('d') || '',
+      time: params.get('time') || '',
+      sex: params.get('sex') || '',
+      place: params.get('place') || '',
+      lon: params.get('lon') || ''
+    };
+    var hasBirth = /^\d{4}$/.test(inp.y) && /^\d{1,2}$/.test(inp.m) && /^\d{1,2}$/.test(inp.d);
+    if (!hasBirth) {
+      $('resultContent').hidden = true;
+      $('needInfo').hidden = false;
+      $('needInfoLink').href = 'saju.html?teacher=' + encodeURIComponent(teacherId) + '&plan=' + plan;
+      document.title = teacherName + ' · 2027 신년운세 결과지 | 사주도사';
+      return;
+    }
+
+    var facts, reading;
+    try {
+      facts = window.SajuReading.buildFacts(inp);
+      reading = window.SajuReading.buildReading(facts, teacherId);
+    } catch (err) {
+      $('resultContent').hidden = true;
+      var box = h('div', 'error-box', '명식을 계산하지 못했습니다: ' + (err && err.message ? err.message : '입력값을 다시 확인해 주세요.'));
+      $('needInfo').hidden = false;
+      $('needInfo').insertBefore(box, $('needInfoText'));
+      $('needInfoText').textContent = '입력한 생년월일시를 다시 확인해 주세요.';
+      $('needInfoLink').href = 'saju.html?teacher=' + encodeURIComponent(teacherId) + '&plan=' + plan;
+      return;
+    }
+
+    var who = facts.name ? facts.name + ' 님' : '손님';
+    $('teacherLine').textContent = teacher.name + ' · ' + who;
+    document.title = teacher.name + ' · ' + (facts.name ? facts.name + ' 님 ' : '') + '2027 신년운세 결과지 | 사주도사';
+    if (window.SajuFlow) {
+      window.SajuFlow.saveFlow(teacherId, plan);
+      window.SajuFlow.saveArchive({
+        teacher: teacherId, plan: plan, name: facts.name || '', cal: inp.cal,
+        y: inp.y, m: inp.m, d: inp.d, time: inp.time, sex: inp.sex,
+        place: inp.place, lon: inp.lon
+      });
+      $('archiveNote').hidden = false;
+      $('archiveLinkTop').href = 'archive.html';
+    }
+
+    /* ── 명식표 ── */
+    var birthLine = (facts.name ? facts.name + ' 님 · ' : '') + facts.calInput;
+    if (facts.cal === '음력') birthLine += ' (' + facts.solarLabel + ')';
+    birthLine += ' · ' + (facts.timeUnknown ? '태어난 시각 모름' : facts.rawTimeLabel + '생');
+    if (facts.sex) birthLine += ' · ' + facts.sex;
+    if (facts.placeName) birthLine += ' · ' + facts.placeName;
+    if (facts.adj) birthLine += ' → 평균태양시 ' + facts.adjTime;
+    $('chartBirth').textContent = birthLine;
+
+    var grid = $('pillarGrid');
+    clear(grid);
+    PILLAR_ORDER.forEach(function (key) {
+      var row = null;
+      facts.pillarRows.forEach(function (r) { if (r.key === key) row = r; });
+      if (!row) return;
+      if (row.empty) {
+        var emp = h('div', 'pillar empty');
+        emp.appendChild(h('div', 'p-label', row.label));
+        emp.appendChild(h('div', '', '시각 모름'));
+        emp.appendChild(h('div', '', '시주 없음'));
+        grid.appendChild(emp);
+        return;
+      }
+      var col = h('div', 'pillar' + (key === 'day' ? ' is-day' : ''));
+      col.appendChild(h('div', 'p-label', row.label));
+      col.appendChild(h('div', 'p-god', row.stemGod));
+      var sc = h('div', 'p-char');
+      sc.appendChild(h('span', 'p-hanja', row.stemHanja));
+      sc.appendChild(h('span', 'p-hangul', row.stem));
+      sc.appendChild(h('span', 'p-el ' + EL_CLASS[row.stemEl], window.SajuReading.EL_WORD[row.stemEl]));
+      col.appendChild(sc);
+      col.appendChild(h('div', 'p-god', row.branchGod));
+      var bc = h('div', 'p-char');
+      bc.appendChild(h('span', 'p-hanja', row.branchHanja));
+      bc.appendChild(h('span', 'p-hangul', row.branch));
+      bc.appendChild(h('span', 'p-el ' + EL_CLASS[row.branchEl], window.SajuReading.EL_WORD[row.branchEl]));
+      col.appendChild(bc);
+      col.appendChild(h('div', 'p-gz', row.gz));
+      col.setAttribute('aria-label', row.label + ' ' + row.gz + '(' + row.stemHanja + row.branchHanja + ')');
+      grid.appendChild(col);
+    });
+
+    var ohList = $('ohaengList');
+    clear(ohList);
+    window.SajuReading.EL_ORDER.forEach(function (e) {
+      var cnt = facts.counts[e];
+      var pct = facts.pct[e];
+      var line = h('div', 'oh-row' + (cnt === 0 ? ' is-missing' : ''));
+      line.appendChild(h('span', 'oh-name', window.SajuReading.EL_WORD[e]));
+      var bar = h('div', 'oh-bar');
+      var fill = h('i', 'el-fill-title');
+      fill.className = '';
+      fill.style.background = { '목': '#3f7d4e', '화': '#b8402f', '토': '#8a6a3a', '금': '#666c7c', '수': '#2f5f8a' }[e];
+      fill.style.display = 'block';
+      fill.style.height = '100%';
+      fill.style.borderRadius = '5px';
+      fill.style.width = (cnt === 0 ? 0 : Math.max(pct, 4)) + '%';
+      bar.appendChild(fill);
+      line.appendChild(bar);
+      var val = h('span', 'oh-val');
+      val.appendChild(document.createTextNode(cnt + '개 '));
+      var sm = h('small', '', '(' + pct + '%)');
+      val.appendChild(sm);
+      line.appendChild(val);
+      ohList.appendChild(line);
+    });
+
+    var notes = $('chartNotes');
+    clear(notes);
+    if (facts.corrNote) notes.appendChild(h('p', 'note-box', facts.corrNote));
+    if (facts.termLabel) notes.appendChild(h('p', 'note-box', facts.termLabel));
+    if (facts.boundaryNote) notes.appendChild(h('p', 'warn-box', facts.boundaryNote));
+    if (facts.unknownNote) notes.appendChild(h('p', 'note-box', facts.unknownNote));
+    (facts.engineNotes || []).forEach(function (n) { notes.appendChild(h('p', 'note-box', n)); });
+
+    /* ── 풀이 7장 ── */
+    appendParas($('summaryCopy'), reading.summary);
+    appendParas($('personalityTop'), reading.personality.top);
+    appendParas($('personalityBottom'), reading.personality.bottom);
+    appendTips($('strengthsList'), reading.personality.strengths);
+    appendTips($('cautionsList'), reading.personality.cautions);
+    appendParas($('workParas'), reading.work.paras);
+    appendTips($('workTips'), reading.work.tips);
+    appendParas($('relationParas'), reading.relation.paras);
+    appendTips($('relationTips'), reading.relation.tips);
+    appendParas($('healthParas'), reading.health.paras);
+    appendTips($('healthTips'), reading.health.tips);
+    appendParas($('monthsIntro'), reading.monthsIntro);
+
+    var monthsList = $('monthsList');
+    clear(monthsList);
+    (reading.months || []).forEach(function (mo) {
+      var card = h('article', 'month-card tone-' + mo.tone);
+      card.dataset.month = String(mo.m);
+      var head = h('div', 'month-head');
+      head.appendChild(h('h3', '', mo.title));
+      head.appendChild(h('span', 'tone-badge', mo.badge || mo.toneLabel || ''));
+      card.appendChild(head);
+      (mo.paras || []).forEach(function (t) { card.appendChild(h('p', '', t)); });
+      if (mo.advice) {
+        var adv = h('p', 'month-advice');
+        adv.appendChild(h('b', '', mo.m + '월 한 줄 조언'));
+        adv.appendChild(document.createTextNode(mo.advice));
+        card.appendChild(adv);
+      }
+      monthsList.appendChild(card);
+    });
+
+    appendParas($('closingParas'), reading.closing);
+  })();
   </script>
-  <script>/* 결과지: 고른 선생님의 마무리 인사 (눌러서 듣기) */
-  (function(){var id=new URLSearchParams(location.search).get('teacher')||'wolhyang';if(!/^(wolha|cheongun|wolhyang|taesan|cheonsu|cheongi)$/.test(id))return;
-  var a=new Audio('assets/voice/bye-'+id+'.mp3?v=2'),b=document.createElement('button');b.type='button';b.id='byeBtn';
-  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;font:700 20px Pretendard,sans-serif;background:#FFD400;color:#1b1b1b;border:0;border-radius:999px;padding:16px 28px;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap';
-  function label(){b.textContent=a.paused?'▶ 마무리 인사 듣기':'■ 멈추기';}
-  b.onclick=function(){if(a.paused){a.currentTime=0;a.play();}else a.pause();};
-  a.onplay=a.onpause=a.onended=label;label();document.body.appendChild(b);})();
-  </script>
-<p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:22px 12px;background:#121a33;color:#fff;font:700 24px Pretendard,sans-serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px">사주도사.com</a></p>
+  <p id="siteAddr" style="display:flex;justify-content:center;align-items:center;margin:0;padding:12px 12px;background:#121a33;color:#fff;font:800 15px/1.4 serif;text-align:center"><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 18px"><b class="saju-wordmark">사주도사.com</b></a></p>
 </body>
 </html>

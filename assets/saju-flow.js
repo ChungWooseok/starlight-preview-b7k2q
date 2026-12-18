@@ -1,0 +1,214 @@
+/* 사주도사 흐름 저장 도우미 (2026-12-18)
+   teacher.html → saju.html → pay.html → result.html 사이에서
+   선택한 도사·풀이(plan)와 입력한 생년월일시를 잇고,
+   결과지를 이 브라우저의 내 보관함(localStorage 'sajudosa_archive_v1')에 저장한다. */
+(function () {
+  'use strict';
+
+  var FLOW_KEY = 'sajudosa_flow_v1';
+  var BIRTH_KEY = 'sajudosa_birth_v1';
+  var ARCHIVE_KEY = 'sajudosa_archive_v1';
+  var PAYMENT_KEY = 'sajudosa_test_payment_v1';
+  var MAX_ARCHIVE = 30;
+
+  var PLANS = {
+    basic: { key: 'basic', name: '기본 풀이', price: 9900, priceText: '9,900원', detail: '총평 · 성향과 기질 · 일과 재물 · 관계와 인연' },
+    premium: { key: 'premium', name: '종합 풀이', price: 25900, priceText: '25,900원', detail: '기본 풀이 전부 + 월별 흐름 · 신년운세 · 질문 답장' }
+  };
+
+  function teacherExists(id) {
+    return !!(id && window.SAJUBOSAL_TEACHERS && Object.prototype.hasOwnProperty.call(window.SAJUBOSAL_TEACHERS, id));
+  }
+  function normTeacher(v) { return teacherExists(v) ? v : null; }
+  function normPlan(v) { return v === 'premium' ? 'premium' : (v === 'basic' ? 'basic' : null); }
+  function planInfo(plan) { return PLANS[normPlan(plan) || 'basic']; }
+
+  function parse(raw) {
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+  function readPair(key) {
+    var local = null, session = null;
+    try { local = parse(localStorage.getItem(key)); } catch (e) {}
+    try { session = parse(sessionStorage.getItem(key)); } catch (e) {}
+    if (local && session) return ((session.updatedAt || 0) > (local.updatedAt || 0)) ? session : local;
+    return local || session || null;
+  }
+  function writePair(key, value) {
+    value.updatedAt = Date.now();
+    var raw = JSON.stringify(value);
+    try { localStorage.setItem(key, raw); } catch (e) {}
+    try { sessionStorage.setItem(key, raw); } catch (e) {}
+    return value;
+  }
+
+  /* 선택한 도사·풀이를 저장한다. URL 쿼리를 우선으로 읽고, 없으면 이 저장값을 쓴다. */
+  function saveFlow(teacherId, plan) {
+    var cur = readPair(FLOW_KEY) || {};
+    var t = normTeacher(teacherId) || normTeacher(cur.teacher) || null;
+    var p = normPlan(plan) || normPlan(cur.plan) || null;
+    return writePair(FLOW_KEY, { teacher: t, plan: p });
+  }
+
+  function resolve(params) {
+    params = params || new URLSearchParams(location.search);
+    var saved = readPair(FLOW_KEY) || {};
+    var urlTeacher = normTeacher(params.get('teacher')) || normTeacher(params.get('id'));
+    var urlPlan = normPlan(params.get('plan'));
+    var teacherId = urlTeacher || normTeacher(saved.teacher) || null;
+    var plan = urlPlan || normPlan(saved.plan) || 'basic';
+    if (urlTeacher || urlPlan) saveFlow(teacherId, plan);
+    return { teacherId: teacherId, plan: plan, urlTeacher: urlTeacher, urlPlan: urlPlan };
+  }
+
+  /* 생년월일시 입력값 — saju.html에서 저장하고 pay.html·result.html이 이어받는다. */
+  function saveBirth(info) {
+    info = info || {};
+    return writePair(BIRTH_KEY, {
+      teacher: normTeacher(info.teacher) || null,
+      name: typeof info.name === 'string' ? info.name : '',
+      cal: info.cal === 'lunar' ? 'lunar' : 'solar',
+      y: String(info.y || ''), m: String(info.m || ''), d: String(info.d || ''),
+      time: info.time ? String(info.time) : '',
+      sex: info.sex === 'female' ? 'female' : (info.sex === 'male' ? 'male' : ''),
+      place: info.place ? String(info.place) : '',
+      lon: (info.lon === null || info.lon === undefined) ? '' : String(info.lon)
+    });
+  }
+  function isBirthValid(b) {
+    return !!(b && /^\d{4}$/.test(String(b.y || '')) && /^\d{1,2}$/.test(String(b.m || '')) && /^\d{1,2}$/.test(String(b.d || '')));
+  }
+  function getBirth() {
+    var b = readPair(BIRTH_KEY);
+    if (!isBirthValid(b)) return null;
+    return {
+      teacher: normTeacher(b.teacher), name: b.name || '',
+      cal: b.cal === 'lunar' ? 'lunar' : 'solar',
+      y: String(b.y), m: String(b.m), d: String(b.d),
+      time: b.time || '',
+      sex: b.sex === 'female' ? 'female' : (b.sex === 'male' ? 'male' : ''),
+      place: b.place || '',
+      lon: (b.lon === null || b.lon === undefined) ? '' : String(b.lon)
+    };
+  }
+  function clearBirth() {
+    try { localStorage.removeItem(BIRTH_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(BIRTH_KEY); } catch (e) {}
+  }
+
+  function birthQuery(teacherId, plan, birth, extra) {
+    var q = new URLSearchParams();
+    var t = normTeacher(teacherId) || normTeacher(birth && birth.teacher) || 'wolhyang';
+    q.set('teacher', t);
+    q.set('plan', normPlan(plan) || 'basic');
+    if (birth) {
+      if (birth.name) q.set('name', birth.name);
+      q.set('cal', birth.cal === 'lunar' ? 'lunar' : 'solar');
+      q.set('y', String(birth.y));
+      q.set('m', String(birth.m));
+      q.set('d', String(birth.d));
+      if (birth.time) q.set('time', birth.time);
+      if (birth.sex) q.set('sex', birth.sex);
+      if (birth.place) q.set('place', birth.place);
+      if (birth.lon !== '' && birth.lon !== null && birth.lon !== undefined) q.set('lon', String(birth.lon));
+    }
+    if (extra) {
+      Object.keys(extra).forEach(function (k) {
+        if (extra[k] !== '' && extra[k] !== null && extra[k] !== undefined) q.set(k, String(extra[k]));
+      });
+    }
+    return q;
+  }
+
+  /* 내 보관함 — localStorage 'sajudosa_archive_v1' */
+  function readArchive() {
+    try {
+      var raw = localStorage.getItem(ARCHIVE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(function (x) { return x && isBirthValid(x); }) : [];
+    } catch (e) { return []; }
+  }
+  function writeArchive(arr) {
+    try { localStorage.setItem(ARCHIVE_KEY, JSON.stringify(arr.slice(0, MAX_ARCHIVE))); return true; } catch (e) { return false; }
+  }
+  function archiveId(item) {
+    return ['teacher', 'plan', 'name', 'cal', 'y', 'm', 'd', 'time', 'sex', 'place', 'lon']
+      .map(function (k) { return String(item[k] || ''); }).join('|');
+  }
+  function saveArchive(item) {
+    if (!isBirthValid(item)) return null;
+    var entry = {
+      id: archiveId(item),
+      teacher: normTeacher(item.teacher) || 'wolhyang',
+      plan: normPlan(item.plan) || 'basic',
+      name: item.name ? String(item.name).slice(0, 40) : '',
+      cal: item.cal === 'lunar' ? 'lunar' : 'solar',
+      y: String(item.y), m: String(item.m), d: String(item.d),
+      time: item.time ? String(item.time) : '',
+      sex: item.sex === 'female' ? 'female' : (item.sex === 'male' ? 'male' : ''),
+      place: item.place ? String(item.place).slice(0, 60) : '',
+      lon: (item.lon === null || item.lon === undefined) ? '' : String(item.lon),
+      savedAt: Date.now()
+    };
+    var arr = readArchive().filter(function (x) { return x.id !== entry.id; });
+    arr.unshift(entry);
+    writeArchive(arr);
+    return entry;
+  }
+  function removeArchive(id) {
+    writeArchive(readArchive().filter(function (x) { return x.id !== id; }));
+  }
+  function clearArchive() {
+    try { localStorage.removeItem(ARCHIVE_KEY); } catch (e) {}
+  }
+  function itemQuery(item) {
+    return birthQuery(item.teacher, item.plan, item);
+  }
+
+  function formatWhen(ts) {
+    var d = new Date(ts || Date.now());
+    function p(n) { return n < 10 ? '0' + n : '' + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function birthLabel(item) {
+    var s = (item.cal === 'lunar' ? '음력' : '양력') + ' ' + item.y + '.' + item.m + '.' + item.d;
+    s += item.time ? ' · ' + item.time + '생' : ' · 태어난 시각 모름';
+    if (item.sex) s += ' · ' + (item.sex === 'female' ? '여자' : '남자');
+    if (item.place) s += ' · ' + item.place;
+    return s;
+  }
+
+  function recordTestPayment(info) {
+    info = info || {};
+    var rec = {
+      teacher: normTeacher(info.teacher) || 'wolhyang',
+      plan: normPlan(info.plan) || 'basic',
+      amount: planInfo(info.plan).price,
+      createdAt: Date.now()
+    };
+    return writePair(PAYMENT_KEY, rec);
+  }
+  function getLastTestPayment() { return readPair(PAYMENT_KEY); }
+
+  window.SajuFlow = {
+    PLANS: PLANS,
+    normTeacher: normTeacher,
+    normPlan: normPlan,
+    planInfo: planInfo,
+    saveFlow: saveFlow,
+    resolve: resolve,
+    saveBirth: saveBirth,
+    getBirth: getBirth,
+    clearBirth: clearBirth,
+    birthQuery: birthQuery,
+    getArchive: readArchive,
+    saveArchive: saveArchive,
+    removeArchive: removeArchive,
+    clearArchive: clearArchive,
+    itemQuery: itemQuery,
+    formatWhen: formatWhen,
+    birthLabel: birthLabel,
+    recordTestPayment: recordTestPayment,
+    getLastTestPayment: getLastTestPayment
+  };
+})();

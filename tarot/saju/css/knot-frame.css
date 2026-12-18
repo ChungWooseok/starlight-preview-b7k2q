@@ -1,0 +1,23 @@
+@layer knotFrame {
+ @media screen {
+ :is(.u-gold,.hero .wrap>div:not([class]),.product-intro,.bs-hello,.bs-glance,.bs-why,#body>section.card,#requestDetails,#outro):not(.u-gold .u-gold){
+  position:relative!important;isolation:isolate;outline:none!important;
+ }
+ :is(.u-gold,.hero .wrap>div:not([class]),.product-intro,.bs-hello,.bs-glance,.bs-why,#body>section.card,#requestDetails,#outro):not(.u-gold .u-gold)::before{
+  position:absolute!important;content:""!important;display:block!important;
+  inset:7px!important;width:auto!important;height:auto!important;box-sizing:border-box!important;
+  outline:none!important;box-shadow:none!important;background:none!important;mask:none!important;
+  border:clamp(48px,14vw,64px) solid transparent!important;
+  border-image:url('../img/knot-frame.svg?v=102') 80 stretch!important;
+  pointer-events:none!important;z-index:-1!important;mix-blend-mode:multiply;
+ }
+ #body>section.card>.unified-corner,#body>section.card>.letter-corner,#requestDetails>.unified-corner,#outro>.unified-corner{display:none!important}
+ .apply-layout .page-hd{padding-bottom:42px!important}
+ .apply-layout main.page>.wrap{display:grid!important;grid-template-columns:minmax(0,1fr)!important;row-gap:0!important}
+ .apply-layout .page-hd{order:-3!important}
+ .apply-layout #stepper{order:-2!important}
+ .apply-layout #hd .wrap{display:flex!important;justify-content:center!important;position:relative}
+ .apply-layout #hd .nav{flex:none!important;margin:0!important}
+ .apply-layout #menuBtn{position:absolute!important;right:16px}
+ }
+}

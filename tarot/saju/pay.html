@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html data-saju lang="ko">
+<head><link rel="stylesheet" href="../css/review109.css?v=111"><link rel="stylesheet" href="css/knot-frame.css?v=102">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사주보기 값 고르기 | 사주보살</title>
+<link rel="stylesheet" href="css/common.css">
+<style>
+.nw{white-space:nowrap}
+/* v29: 첫 화면을 압축해 두 상품이 360×680 첫 화면에 나란히 보이게 */
+.page{padding:12px 0 118px}
+.page .wrap{max-width:620px}
+.crumbline{font-size:13px;color:var(--ink-soft);margin-bottom:6px}
+.page-hd h1{font-family:var(--serif);font-size:26px;line-height:1.25;letter-spacing:-.3px}
+.page-hd .sub{color:var(--ink-soft);font-size:14.5px;margin-top:4px;line-height:1.5}
+
+.steps{list-style:none;display:flex;align-items:center;gap:4px;margin:10px 0 10px;font-size:12px;font-weight:700;color:#9a917f;white-space:nowrap;overflow:hidden}
+.steps li{display:flex;align-items:center;gap:4px;height:26px;padding:0 7px;border-radius:999px;background:#EFE7D9;font-size:12px}
+.steps li i{font-style:normal;font-size:11px;font-weight:800;width:15px;height:15px;border-radius:50%;border:1.3px solid currentColor;display:flex;align-items:center;justify-content:center}
+.steps li.cur{background:var(--brown);color:#fff}
+.steps li.cur i{border-color:#fff}
+
+/* 상품 고르기 상자 */
+.pickbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 12px 12px;margin:0 0 12px}
+.pickbox h2{font-family:var(--serif);font-size:21px;line-height:1.3;color:#1B1512}
+.pickbox .picksub{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opt{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt .box{position:relative;display:flex;flex-direction:column;height:100%;border:3px solid var(--line);border-radius:16px;background:#fff;padding:14px 11px 12px;transition:background .15s,border-color .15s,box-shadow .15s}
+.opt .badge{display:none;position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:3px 12px;border-radius:999px;background:#B45309;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.3px;white-space:nowrap;box-shadow:0 3px 8px rgba(120,70,0,.3)}
+.opt .oname{font-family:var(--serif);font-size:17px;font-weight:700;color:#1B1512;line-height:1.25}
+.opt .oprice{display:block;font-size:21px;font-weight:800;color:#1B1512;line-height:1.2;margin-top:3px;white-space:nowrap}
+.opt .otag{display:inline-block;align-self:flex-start;margin-top:6px;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:var(--brown-dark);font-size:12px;font-weight:700}
+.opt .odesc{margin-top:7px;font-size:13px;line-height:1.45;color:var(--ink-soft);font-weight:600}
+.opt .omark{margin-top:auto;padding-top:9px;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#9a917f}
+.opt .omark .dot{width:17px;height:17px;border-radius:50%;border:2px solid #c9bda8;display:inline-block;flex:0 0 auto}
+/* 선택됨 — 선명한 노란색 + 굵은 강조 테두리 + 배지 */
+.opt input:checked + .box{background:#FFD400;border-color:#D99B00;box-shadow:0 8px 20px rgba(217,155,0,.32)}
+.opt input:checked + .box .badge{display:inline-flex}
+.opt input:checked + .box .oprice{color:#7A3B00}
+.opt input:checked + .box .otag{background:#fff;color:#8A4A00}
+.opt input:checked + .box .odesc{color:#5A3A00}
+.opt input:checked + .box .omark{color:#7A3B00}
+.opt input:checked + .box .omark .dot{border-color:#8A4A00;background:radial-gradient(circle,#8A4A00 0 42%,transparent 45%)}
+.opt input:focus-visible + .box{outline:3px solid #B45309;outline-offset:3px}
+
+.tline{margin-top:10px;padding:9px 11px;border:1.5px solid var(--gold);border-radius:11px;background:#FBF3E2;font-size:13.5px;line-height:1.5}
+.tline b{color:var(--brown-dark)}
+
+/* 자세히 보기 */
+.more{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.more summary{padding:12px 14px;font-size:14.5px;font-weight:700;color:var(--brown-dark);cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"▾";float:right;color:var(--gold)}
+.more[open] summary::after{content:"▴"}
+.more .inner{padding:0 14px 14px}
+.more h3{font-size:15px;font-weight:800;color:#1B1512;margin:12px 0 6px}
+.more ul{list-style:none;display:grid;gap:5px}
+.more li{position:relative;padding-left:19px;font-size:14px;line-height:1.55;color:var(--ink-soft)}
+.more li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brown);font-weight:800}
+.more .no li::before{content:"·";color:#a99c88}
+
+.notice{padding:11px 13px;border-radius:10px;background:#F4EFE5;border:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+.notice b{color:var(--brown-dark)}
+.note2{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+.err{margin-top:10px;color:#B3261E;font-weight:700;font-size:14.5px;line-height:1.5}
+.err:empty{display:none}
+
+/* 아래 고정 바 */
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 22px rgba(0,0,0,.08);padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+.buybar .in{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.buybar .sum{flex:1;min-width:0;font-size:12.5px;color:var(--ink-soft);line-height:1.3}
+.buybar .sum b{display:block;font-size:16px;color:#1B1512;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buybar .btn{flex:0 0 auto;height:52px;min-width:158px;font-size:17px;background:var(--brown);color:#fff;border-radius:12px;font-weight:800;padding:0 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;touch-action:manipulation}
+.buybar .btn[disabled]{opacity:.7;cursor:progress}
+.buybar .btn small{display:block;font-size:12px;font-weight:700;opacity:.9}
+
+/* 결제 확인 — 화면 전체를 덮는 층 (v29) */
+.confirm{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;height:100%;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(20,14,8,.74);overflow-y:auto;overscroll-behavior:contain}
+.confirm.on{display:flex}
+.confirm .sheet{width:100%;max-width:400px;margin:auto;background:#FFFDF9;border-radius:20px;padding:22px 18px 16px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:2px solid #E3D9C6}
+.confirm h2{font-family:var(--serif);font-size:25px;line-height:1.32;text-align:center;color:#1B1512;letter-spacing:-.3px}
+.confirm .cprod{margin:14px 0 0;padding:12px;border-radius:12px;background:#FFD400;border:2px solid #E9C64A;text-align:center}
+.confirm .cprod span{display:block;font-size:15px;font-weight:700;color:#5C4231}
+.confirm .cprod b{display:block;font-family:var(--serif);font-size:24px;font-weight:800;color:#1B1512;margin-top:2px}
+.confirm .cnote{margin-top:11px;font-size:13px;line-height:1.6;color:var(--ink-soft);text-align:center}
+.confirm .cnote b{color:var(--brown-dark)}
+.confirm .cyes{display:block;width:100%;height:60px;margin-top:16px;border-radius:14px;background:#FFD400;color:#3A2600;font-size:19px;font-weight:800;border:2px solid #D99B00;box-shadow:0 6px 16px rgba(217,155,0,.35);touch-action:manipulation}
+.confirm .cyes:active{background:#FFD400}
+.confirm .cyes[disabled]{opacity:.75}
+.confirm .cno{display:block;width:100%;height:50px;margin-top:9px;border-radius:12px;background:#EFE7D9;color:#5C4231;font-size:16px;font-weight:700;touch-action:manipulation}
+.confirm .csafe{margin-top:11px;font-size:12px;line-height:1.5;color:#8b8172;text-align:center}
+.confirm .proc{text-align:center;padding:16px 0 10px}
+.confirm .proc .spin{display:inline-block;width:30px;height:30px;border:3.5px solid #e2d6c2;border-top-color:var(--brown);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-8px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+body.asking{overflow:hidden}
+
+.safe{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;color:var(--ink-soft)}
+.safe li{padding-left:18px;position:relative;line-height:1.55}
+.safe li::before{content:"·";position:absolute;left:5px;top:0;font-weight:800;color:var(--gold)}
+
+@media (max-width:420px){
+  .page{padding:10px 0 112px}
+  .page .wrap{padding:0 14px}
+  .page-hd h1{font-size:24px}
+  .pickbox{padding:12px 10px 11px}
+  .pickbox h2{font-size:19.5px}
+  .opt .box{padding:13px 9px 11px}
+  .opt .oname{font-size:16px}
+  .opt .oprice{font-size:20px}
+  .opt .odesc{font-size:12.5px}
+  .steps li{padding:0 5px;font-size:11px;gap:3px}
+  .buybar .btn{min-width:146px;font-size:16px}
+}
+</style>
+<script src="site-config.js?v=35"></script>
+<link rel="stylesheet" href="css/v33.css?v=35">
+<link rel="stylesheet" href="css/v34.css?v=35">
+  <link rel="stylesheet" href="css/quick-nav.css?v=1">
+<link rel="stylesheet" href="../css/customer-feedback.css?v=1">
+<link rel="stylesheet" href="css/ui-unified.css?v=25">
+<link rel="stylesheet" href="../css/star-home.css?v=above17">
+<script defer src="../js/star-home-bank.js"></script><script defer src="../js/star-home.js?v=hover18"></script><link rel="stylesheet" href="../css/reading-theme.css?v=25"><link rel="stylesheet" href="css/benchmark-saju.css?v=96"></head>
+<body id="top">
+<a class="star-home saju-home" href="index.html" aria-label="사주보살 첫 화면" title="사주보살"><img src="img/saju-mark.png" alt="">사주보살</a>
+
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a href="index.html" class="logo">사주보살<small>SAJU BOSAL</small></a>
+    <nav class="nav" aria-label="주메뉴">
+      <a href="index.html#guide">이용 안내</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <div class="page-hd">
+      <div class="crumbline"><a href="index.html">처음</a> › <a href="product.html#saju">사주 풀이</a> › 값 고르기</div>
+      <h1>어느 것으로 볼까요?</h1>
+      <p class="sub">값을 고르고 결제하면 바로 사주 보는 화면이 나와요.</p>
+    </div>
+
+    <ol class="steps" aria-label="신청 단계">
+      <li class="cur"><i>1</i>값 고르기</li>
+      <li><i>2</i>정보 넣기</li>
+      <li><i>3</i>확인</li>
+      <li><i>4</i>결과</li>
+    </ol>
+
+    <section class="pickbox">
+      <h2>두 가지 중에 골라 주세요</h2>
+      <p class="picksub">같은 사주를 보되, 풀어 드리는 항목 수가 달라요</p>
+
+      <div class="opts" id="plans" role="radiogroup" aria-label="상품 고르기"></div>
+
+      <p class="tline" id="fromTarot" hidden></p>
+    </section>
+
+    <details class="more">
+      <summary>두 상품, 무엇이 다른지 자세히 보기</summary>
+      <div class="inner" id="moreBox"></div>
+    </details>
+
+    <p class="notice"><b>지금은 시험 결제입니다.</b> 실제로 돈이 나가지 않고, 카드번호도 받지 않아요. 결제 기록은 이 기기(브라우저) 안에만 남습니다.</p>
+    <p class="err" id="err" role="alert"></p>
+
+    <ul class="safe">
+      <li>카드번호·계좌번호를 받지 않아요 (시험 결제).</li>
+      <li>태어난 정보는 이 브라우저 안에서만 계산하고, 서버로 보내지 않아요.</li>
+      <li>결과를 열기 전에 <a href="policy.html#refund" style="text-decoration:underline">환불 규정</a>을 한 번 봐 주세요. 결과를 연 뒤에는 환불이 어려울 수 있어요.</li>
+    </ul>
+
+    <div class="kf-div tight" aria-hidden="true"></div>
+    <section class="kf-end">
+      <span class="kf-cn" aria-hidden="true"></span>
+      <span class="kf-end-k">다른 길도 있어요</span>
+      <h2>상품을 비교하거나 다른 화면으로 가기</h2>
+      <p>상품이 어떻게 다른지 먼저 보고 정하셔도 좋아요. 지금은 시험 결제라 돈이 나가지 않아요.</p>
+      <p class="quick-nav-hint">가고 싶은 항목을 누르면 체크가 표시되고 해당 화면으로 이동해요.</p>
+      <div class="kf-grid" data-quick-nav>
+        <a class="kf-btn gold span2" href="product.html#saju">사주 풀이 안내 보기</a>
+        <a class="kf-btn dark" href="../index.html?v=34" data-tarot>오늘의 타로 보기</a>
+        <a class="kf-btn" href="index.html#guide">이용 안내</a>
+        <a class="kf-btn" href="index.html">처음 화면</a>
+        <a class="kf-btn" href="policy.html#help">고객센터</a>
+        <a class="kf-btn small" href="policy.html#terms">이용약관</a>
+        <a class="kf-btn small" href="policy.html#privacy">개인정보처리방침</a>
+        <a class="kf-btn small" href="policy.html#refund">환불 규정</a>
+        <a class="kf-btn small" href="tel:01027256121">고객센터 010-2725-6121</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-links">
+      <a href="#top">맨 위로</a>
+      <a href="policy.html#terms">이용 약관</a>
+      <a href="policy.html#refund">환불 규정</a>
+      <a href="policy.html#privacy">개인정보처리방침</a>
+      <a href="policy.html#help">고객센터</a>
+    </div>
+    <address class="biz">
+      <span class="nw">상호 알랑가</span> · <span class="nw">대표 정우석</span> · <span class="nw">사업자등록번호 712-45-01141</span><br>
+      <span class="nw">통신판매업 신고 제2024-용담2동-056호</span> · <span class="nw">제주특별자치도 제주시</span> <span class="nw">용연길 2-2, 303호 (용담2동)</span><br>
+      <span class="nw">고객센터 010-2725-6121</span> · <span class="nw">이메일 <a href="mailto:tonghapbiz@gmail.com">tonghapbiz@gmail.com</a></span>
+    </address>
+    <p class="copy">© 사주보살. 풀이 내용은 참고용이며, 중요한 결정은 스스로 판단해 주세요.</p>
+  </div>
+</footer>
+
+<div class="buybar">
+  <div class="in">
+    <div class="sum"><span>고르신 것</span><b id="sumName">-</b></div>
+    <button class="btn" type="button" id="buyBtn">결제하기<small id="sumPrice">-</small></button>
+  </div>
+</div>
+
+<!-- 결제 확인 층: 화면 전체를 덮고(z-index 99999) 항상 화면 가운데에 뜬다 -->
+<div class="confirm" id="askModal" role="dialog" aria-modal="true" aria-labelledby="askTitle" aria-hidden="true">
+  <div class="sheet">
+<a class="star-home saju-home" href="index.html" aria-label="사주보살 첫 화면" title="사주보살"><img src="img/saju-mark.png" alt="">사주보살</a>
+    
+    <div id="askBody">
+      <h2 id="askTitle">카드로 결제하시겠습니까?</h2>
+      <div class="cprod"><span id="askName">-</span><b id="askPrice">-</b></div>
+      <p class="cnote">지금은 <b>시험 결제</b>예요. 실제로 돈이 나가지 않고, 카드번호도 받지 않습니다.</p>
+      <button class="cyes" type="button" id="askYes">예, 결제하겠습니다</button>
+      <button class="cno" type="button" id="askNo">아니오</button>
+      <p class="csafe">누르면 사주보살 사주 풀이 화면으로 넘어가요.</p>
+    </div>
+    <div class="proc" id="procBox" hidden>
+      <p style="font-size:17px;font-weight:800;color:#1B1512"><span class="spin" aria-hidden="true"></span>결제를 마무리하고 있어요</p>
+      <p class="cnote">잠깐만 기다려 주세요. 끝나면 사주 넣는 화면으로 넘어가요.</p>
+    </div>
+    
+  </div>
+</div>
+
+<script src="js/sound.js?v=35"></script><script src="js/benchmark-flow.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var ORDER_KEY = 'sb_order';
+  var APPLY_URL = 'apply.html?v=35';
+
+  // 1) 상품 정보 — site-config.js(SB_PRODUCTS)가 있으면 그것을, 없으면 이 안의 기본값을 쓴다.
+  //    (설정 파일을 못 받아도 결제 화면이 멈추지 않게 하는 안전장치)
+  var FALLBACK = {
+    order: ['basic', 'full'],
+    basic: {
+      name: '기본 사주', price: 9900, priceText: '9,900원', tag: '핵심 항목',
+      short: '여덟 글자와 올해 흐름까지',
+      features: ['내 사주 여덟 글자(네 기둥)와 다섯 기운의 비율', '지금 10년 흐름과 올해의 흐름', '타고난 바탕·성격 핵심 풀이', '고르신 고민에 맞춘 조언'],
+      notIncluded: ['재물·직업·연애·건강 항목별 긴 풀이', '앞으로 3년 자세히, 생활 조언 전체', 'PDF 결과지 저장']
+    },
+    full: {
+      name: '종합 감정서', price: 25900, priceText: '25,900원', tag: '전 항목',
+      short: '전 항목 + 앞으로 3년 + PDF',
+      features: ['기본 사주의 모든 내용', '재물·돈 / 직업·일 / 연애·관계 / 건강 항목별 긴 풀이', '앞으로 3년 흐름과 10년 큰 흐름 자세히', '생활 조언과 마무리 인사', 'PDF 결과지로 저장'],
+      notIncluded: []
+    }
+  };
+  var C = (window.SB_PRODUCTS && window.SB_PRODUCTS.order && window.SB_PRODUCTS.order.length) ? window.SB_PRODUCTS : FALLBACK;
+  var keys = C.order.slice();
+  function prod(k) {
+    var p = C[k] || FALLBACK[k] || {};
+    var f = FALLBACK[k] || {};
+    return {
+      name: p.name || f.name || k,
+      price: (typeof p.price === 'number') ? p.price : (f.price || 0),
+      priceText: p.priceText || f.priceText || '',
+      tag: p.tag || f.tag || '',
+      short: p.short || f.short || '',
+      features: p.features || f.features || [],
+      notIncluded: p.notIncluded || f.notIncluded || []
+    };
+  }
+
+  // 2) 고른 상품 (주소 ?opt=, 없으면 종합 감정서)
+  var q = new URLSearchParams(location.search);
+  var bench=q.get('bench')==='1';
+  if(bench&&(!window.SBBench||!SBBench.draft())){location.replace('apply.html?v=35&bench=1&expired=1'+(q.get('from')==='tarot'?'&from=tarot':''));return;}
+  if(bench){
+    var back=document.createElement('a');back.href='apply.html?v=35&bench=1'+(q.get('from')==='tarot'?'&from=tarot':'');
+    back.textContent='입력한 정보로 돌아가기';back.style.cssText='display:inline-block;margin:1em 0;text-decoration:underline';
+    var n=document.querySelector('.crumbline');if(n)n.after(back);
+  }
+  var pick = q.get('opt') && C[q.get('opt')] ? q.get('opt') : null;
+  if (!pick) pick = (window.SB_DEFAULT && C[window.SB_DEFAULT]) ? window.SB_DEFAULT : keys[0];
+  var cat = q.get('cat') || '';
+
+  // 3) 화면 그리기
+  function planHTML(k) {
+    var p = prod(k);
+    return '<label class="opt" data-k="' + k + '">'
+      + '<input type="radio" name="opt" value="' + k + '"' + (k === pick ? ' checked' : '') + '>'
+      + '<span class="box">'
+      + '<span class="badge">선택됨 ✓</span>'
+      + '<span class="oname">' + p.name + '</span>'
+      + '<span class="oprice">' + p.priceText + '</span>'
+      + '<span class="otag">' + p.tag + '</span>'
+      + '<span class="odesc">' + p.short + '</span>'
+      + '<span class="omark"><span class="dot" aria-hidden="true"></span><span>이것으로 볼게요</span></span>'
+      + '</span></label>';
+  }
+  function moreHTML() {
+    return keys.map(function (k) {
+      var p = prod(k);
+      var f = p.features.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+      var n = p.notIncluded.length ? '<ul class="no">' + p.notIncluded.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '';
+      return '<h3>' + p.name + ' · ' + p.priceText + '</h3><ul>' + f + '</ul>' + n;
+    }).join('');
+  }
+  try { $('plans').innerHTML = keys.map(planHTML).join(''); } catch (e) {}
+  try { $('moreBox').innerHTML = moreHTML(); } catch (e) {}
+
+  function paintSum() {
+    var p = prod(pick);
+    $('sumName').textContent = p.name;
+    $('sumPrice').textContent = p.priceText;
+  }
+  try { paintSum(); } catch (e) {}
+
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.name === 'opt') { pick = e.target.value; paintSum(); }
+  });
+  // 카드를 누르면 라디오가 곧바로 바뀌도록 (일부 폰 브라우저 대비)
+  try {
+    $('plans').addEventListener('click', function (e) {
+      var lab = e.target.closest ? e.target.closest('.opt') : null;
+      if (!lab) return;
+      var k = lab.getAttribute('data-k');
+      if (k && C[k]) { pick = k; var r = lab.querySelector('input'); if (r) r.checked = true; paintSum(); }
+    });
+  } catch (e) {}
+
+  // 4) 어디서 왔는지 (타로에서 이어졌는지) — 접히는 안내라 첫 화면을 밀지 않는다
+  var CATNAME = { all: '종합 사주', money: '금전·재물운', work: '직장·진로운', love: '연애·결혼운', family: '가족·인간관계', health: '건강·노후·한 해' };
+  if (q.get('from') === 'tarot') {
+    var t = $('fromTarot');
+    t.hidden = false;
+    t.innerHTML = '🔮 <b>타로에서 이어져 왔어요.</b> ' + (cat && CATNAME[cat] ? '고르신 고민은 <b>' + CATNAME[cat] + '</b>이에요. ' : '') + '결제하면 바로 사주 보는 화면이 나와요.';
+  }
+
+  // 헤더 메뉴
+  try {
+    var hd = $('hd'), mb = $('menuBtn');
+    mb.addEventListener('click', function () { var o = hd.classList.toggle('open'); mb.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  } catch (e) {}
+
+  // 5) 결제 확인 열기/닫기
+  function openAsk() {
+    var p = prod(pick);
+    $('askName').textContent = p.name;
+    $('askPrice').textContent = p.priceText;
+    $('askBody').hidden = false;
+    $('procBox').hidden = true;
+    $('askYes').disabled = false;
+    $('askYes').textContent = '예, 결제하겠습니다';
+    $('err').textContent = '';
+    var m = $('askModal');
+    m.hidden = false;
+    m.classList.add('on');
+    m.setAttribute('aria-hidden', 'false');
+    m.style.display = 'flex';           // 어떤 스타일 충돌이 있어도 확실히 보이게
+    m.style.zIndex = '99999';
+    document.body.classList.add('asking');
+    try { $('askYes').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeAsk() {
+    var m = $('askModal');
+    m.classList.remove('on');
+    m.setAttribute('aria-hidden', 'true');
+    m.style.display = 'none';
+    m.hidden = true;
+    document.body.classList.remove('asking');
+    try { $('buyBtn').focus({ preventScroll: true }); } catch (e) {}
+  }
+  window.SB_OPEN_ASK = openAsk;
+  window.SB_CLOSE_ASK = closeAsk;
+
+  $('buyBtn').addEventListener('click', function () { openAsk(); });
+  $('askNo').addEventListener('click', function () { closeAsk(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('askModal').classList.contains('on')) closeAsk(); });
+
+  // 6) 예, 결제하겠습니다 → 결제 기록(시험 결제) → 사주보살 프로그램(apply.html?v=35)
+  function fail(msg) {
+    $('procBox').hidden = true;
+    $('askBody').hidden = false;
+    $('askYes').disabled = false;
+    $('askYes').textContent = '예, 결제하겠습니다';
+    $('err').textContent = msg;
+    closeAsk();
+  }
+  $('askYes').addEventListener('click', function () {
+    // v35 우석님: 결제 '예'를 누르면 부드러운 종소리
+    try { if (window.SBSound) SBSound.play('bell'); } catch (e) {}
+    var p = prod(pick);
+    try {
+      $('askYes').disabled = true;
+      $('askYes').textContent = '결제하는 중…';
+      $('askBody').hidden = true;
+      $('procBox').hidden = false;
+    } catch (e) {}
+
+    setTimeout(function () {
+      var prev = {};
+      try { prev = JSON.parse(localStorage.getItem(ORDER_KEY)) || {}; } catch (e) {}
+      var d = new Date(), pad = function (n) { return String(n).padStart(2, '0'); };
+      var id = (!bench&&prev.id) || ('SJ-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + String(Math.floor(Math.random() * 1e6)).padStart(6, '0'));
+      var order = {
+        id: id,
+        product: 'saju',
+        option: pick,
+        optionName: p.name,
+        price: p.price,
+        priceText: p.priceText,
+        status: 'paid',
+        paidAt: Date.now(),
+        testPay: !!window.SB_TESTPAY,
+        payment: { method: 'test', label: '시험 결제 (실제 청구 없음)', amount: p.price },
+        fromTarot: q.get('from') === 'tarot' ? (cat || true) : (prev.fromTarot || null),
+        createdAt: prev.createdAt || Date.now()
+      };
+      if(bench){
+        if(window.SB_TESTPAY!==true||!SBBench.saveReceipt(order)){
+          $('askYes').disabled=false;$('askYes').textContent='예, 시험 결제';
+          $('askBody').hidden=false;$('procBox').hidden=true;
+          window.alert('시험 기록을 저장할 수 없어요. 이 탭에서 무료 풀이로 돌아가 다시 확인해 주세요. 청구되지 않았습니다.');
+          return;
+        }
+        location.assign(APPLY_URL+'&bench=1&receipted=1');return;
+      }
+      var stored = true;
+      try {
+        localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+        var back = JSON.parse(localStorage.getItem(ORDER_KEY));
+        if (!back || back.status !== 'paid') stored = false;
+      } catch (e) {
+        stored = false;
+      }
+      // v31: 앱 안 브라우저처럼 저장이 막힌 곳에서도 결제가 멈추지 않게,
+      // 결제 표시를 주소에 실어 그대로 넘어간다(신청·결과 화면이 주소만으로 이어진다).
+      var to = APPLY_URL + '&opt=' + encodeURIComponent(pick) + '&pay=' + encodeURIComponent(id) + '&pk=1' + '&pr=' + encodeURIComponent(p.price);
+      if (cat) to += '&cat=' + encodeURIComponent(cat);
+      if (!stored) to += '&nostore=1';
+      location.href = to;
+    }, 700);
+  });
+})();
+</script>
+<script src="js/quick-nav.js?v=2" defer></script>
+<script src="../js/customer-feedback.js?v=2" defer></script>
+<script src="js/ui-unified.js?v=25"></script>
+<script src="../js/chunk-text.js?v=3"></script><script src="js/benchmark-saju.js?v=109"></script></body>
+</html>
