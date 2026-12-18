@@ -87,8 +87,8 @@
     .signoff .teacher-seal{width:54px;height:54px;flex:none;overflow:hidden;mix-blend-mode:multiply}
 
     /* 6) 빨간 테두리 안 네 모퉁이 매듭 문양 */
-    .knot{position:absolute !important;width:48px;height:48px;z-index:2 !important;pointer-events:none;opacity:.92;
-      background:url(assets/knot-corner.png) no-repeat center/contain;
+    .knot{position:absolute !important;width:58px;height:58px;z-index:2 !important;pointer-events:none;opacity:.92;
+      background:url(assets/knot-corner-long.png) no-repeat center/contain;
       filter:drop-shadow(0 1px 1px rgba(120,85,20,.28))}
     .knot.tl{top:10px;left:10px;transform:scaleX(-1)}
     .knot.tr{top:10px;right:10px}
@@ -104,7 +104,16 @@
     .cross a{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border:1px solid rgba(141,106,28,.5);border-radius:999px;background:rgba(255,255,255,.72);color:#6a5320;font-size:15px;font-weight:750}
     .back{margin:16px 0 0;text-align:center;color:#6b5f45;font-size:14px}
     .back a{text-decoration:underline;text-underline-offset:4px}
-  </style>
+  /* 도사 얼굴 크게(가장자리는 서서히 흰 바탕으로) + 오른쪽에 도사 이름·손님 이름 칸 */
+.head .who-row{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,26px);margin:14px 0 0;flex-wrap:wrap}
+.head .who-face{flex:0 0 auto;width:clamp(170px,42%,260px);aspect-ratio:4/5}
+.head .who-face img{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block;-webkit-mask-image:radial-gradient(ellipse 60% 64% at 50% 46%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%);mask-image:radial-gradient(ellipse 60% 64% at 50% 46%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%)}
+.head .who-info{flex:1 1 200px;min-width:190px;text-align:center}
+.head .who-name{margin:0;color:#4b2f08;font:900 clamp(26px,6vw,34px)/1.2 var(--serif)}
+.head .who-hanja{margin:6px 0 16px}
+.head .guest-line{display:inline-flex;align-items:center;gap:10px;font:800 clamp(20px,5vw,24px)/1.2 var(--serif);color:#4b2f08}
+.head .guest-line input{width:min(11em,52vw);min-height:46px;padding:6px 10px;text-align:center;font:800 clamp(19px,4.8vw,22px)/1.2 var(--sans);color:#2d2515;background:#fffdf6;border:0;border-bottom:2px solid #b8923a;border-radius:0;outline:0}
+.head .guest-line input:focus{background:#fff7c2}</style>
   <link rel="stylesheet" href="assets/saju-wordmark.css">
   <link rel="stylesheet" href="assets/saju-layout.css">
   <style id="result-chapter-review">
@@ -114,12 +123,30 @@
     .summary-copy > p{position:relative;text-indent:1em;line-height:1.43;margin:0}
     .summary-copy > p + p{margin-top:1.22em}
     .chap-personality .art img{display:block;width:100%;max-width:232px;height:auto;aspect-ratio:auto;object-fit:contain;margin-inline:auto}
-  </style>
+  /* 도사 얼굴 크게(가장자리는 서서히 흰 바탕으로) + 오른쪽에 도사 이름·손님 이름 칸 */
+.head .who-row{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,26px);margin:14px 0 0;flex-wrap:wrap}
+.head .who-face{flex:0 0 auto;width:clamp(170px,42%,260px);aspect-ratio:4/5}
+.head .who-face img{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block;-webkit-mask-image:radial-gradient(ellipse 60% 64% at 50% 46%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%);mask-image:radial-gradient(ellipse 60% 64% at 50% 46%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%)}
+.head .who-info{flex:1 1 200px;min-width:190px;text-align:center}
+.head .who-name{margin:0;color:#4b2f08;font:900 clamp(26px,6vw,34px)/1.2 var(--serif)}
+.head .who-hanja{margin:6px 0 16px}
+.head .guest-line{display:inline-flex;align-items:center;gap:10px;font:800 clamp(20px,5vw,24px)/1.2 var(--serif);color:#4b2f08}
+.head .guest-line input{width:min(11em,52vw);min-height:46px;padding:6px 10px;text-align:center;font:800 clamp(19px,4.8vw,22px)/1.2 var(--sans);color:#2d2515;background:#fffdf6;border:0;border-bottom:2px solid #b8923a;border-radius:0;outline:0}
+.head .guest-line input:focus{background:#fff7c2}</style>
   <style id="summary-octagon-only">
     .chapter-octagon{display:flex;justify-content:center;margin:26px 0 27px}
     .chapter-octagon svg{display:block;width:46px;height:46px;overflow:hidden;mix-blend-mode:multiply;opacity:.22}
     .chapter-octagon + .chap{margin-top:0}
-  </style>
+  /* 도사 얼굴 크게(가장자리는 서서히 흰 바탕으로) + 오른쪽에 도사 이름·손님 이름 칸 */
+.head .who-row{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,26px);margin:14px 0 0;flex-wrap:wrap}
+.head .who-face{flex:0 0 auto;width:clamp(170px,42%,260px);aspect-ratio:4/5}
+.head .who-face img{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block;-webkit-mask-image:radial-gradient(ellipse 60% 64% at 50% 46%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%);mask-image:radial-gradient(ellipse 60% 64% at 50% 46%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%)}
+.head .who-info{flex:1 1 200px;min-width:190px;text-align:center}
+.head .who-name{margin:0;color:#4b2f08;font:900 clamp(26px,6vw,34px)/1.2 var(--serif)}
+.head .who-hanja{margin:6px 0 16px}
+.head .guest-line{display:inline-flex;align-items:center;gap:10px;font:800 clamp(20px,5vw,24px)/1.2 var(--serif);color:#4b2f08}
+.head .guest-line input{width:min(11em,52vw);min-height:46px;padding:6px 10px;text-align:center;font:800 clamp(19px,4.8vw,22px)/1.2 var(--sans);color:#2d2515;background:#fffdf6;border:0;border-bottom:2px solid #b8923a;border-radius:0;outline:0}
+.head .guest-line input:focus{background:#fff7c2}</style>
   <style id="result-output">
     /* ── 실제 명식표 ── */
     .chart-card{margin:16px 0 4px;padding:14px 11px 12px;border:1px solid rgba(141,106,28,.36);border-radius:6px;background:#fffdf6}
@@ -178,12 +205,30 @@
     .need-info p{margin:0 0 15px;color:#5d5340;font-size:14px;font-weight:600;line-height:1.75;word-break:keep-all}
     .need-info a.go{display:inline-block;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,#a8821f,#8d6a1c);color:#fffaf1;font-weight:750;font-size:14.5px}
     .error-box{margin:16px 0;padding:14px;border:1px solid rgba(163,38,45,.4);border-radius:6px;background:#fbeceb;color:#7d1a20;font-size:14px;font-weight:650;line-height:1.75}
-  </style>
+  /* 도사 얼굴 크게(가장자리는 서서히 흰 바탕으로) + 오른쪽에 도사 이름·손님 이름 칸 */
+.head .who-row{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,26px);margin:14px 0 0;flex-wrap:wrap}
+.head .who-face{flex:0 0 auto;width:clamp(170px,42%,260px);aspect-ratio:4/5}
+.head .who-face img{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block;-webkit-mask-image:radial-gradient(ellipse 60% 64% at 50% 46%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%);mask-image:radial-gradient(ellipse 60% 64% at 50% 46%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%)}
+.head .who-info{flex:1 1 200px;min-width:190px;text-align:center}
+.head .who-name{margin:0;color:#4b2f08;font:900 clamp(26px,6vw,34px)/1.2 var(--serif)}
+.head .who-hanja{margin:6px 0 16px}
+.head .guest-line{display:inline-flex;align-items:center;gap:10px;font:800 clamp(20px,5vw,24px)/1.2 var(--serif);color:#4b2f08}
+.head .guest-line input{width:min(11em,52vw);min-height:46px;padding:6px 10px;text-align:center;font:800 clamp(19px,4.8vw,22px)/1.2 var(--sans);color:#2d2515;background:#fffdf6;border:0;border-bottom:2px solid #b8923a;border-radius:0;outline:0}
+.head .guest-line input:focus{background:#fff7c2}</style>
   <style id="result-archive">
     .archive-bar{margin:0 0 14px;padding:11px 13px;border:1px solid #d4a922;border-radius:10px;background:#fff7c2;color:#2d2515;font-size:14px;font-weight:800;line-height:1.6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
     .archive-bar[hidden]{display:none}
     .archive-bar a{color:#7c2b31;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-  </style>
+  /* 도사 얼굴 크게(가장자리는 서서히 흰 바탕으로) + 오른쪽에 도사 이름·손님 이름 칸 */
+.head .who-row{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,26px);margin:14px 0 0;flex-wrap:wrap}
+.head .who-face{flex:0 0 auto;width:clamp(170px,42%,260px);aspect-ratio:4/5}
+.head .who-face img{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block;-webkit-mask-image:radial-gradient(ellipse 60% 64% at 50% 46%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%);mask-image:radial-gradient(ellipse 60% 64% at 50% 46%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%)}
+.head .who-info{flex:1 1 200px;min-width:190px;text-align:center}
+.head .who-name{margin:0;color:#4b2f08;font:900 clamp(26px,6vw,34px)/1.2 var(--serif)}
+.head .who-hanja{margin:6px 0 16px}
+.head .guest-line{display:inline-flex;align-items:center;gap:10px;font:800 clamp(20px,5vw,24px)/1.2 var(--serif);color:#4b2f08}
+.head .guest-line input{width:min(11em,52vw);min-height:46px;padding:6px 10px;text-align:center;font:800 clamp(19px,4.8vw,22px)/1.2 var(--sans);color:#2d2515;background:#fffdf6;border:0;border-bottom:2px solid #b8923a;border-radius:0;outline:0}
+.head .guest-line input:focus{background:#fff7c2}</style>
 </head>
 <body>
   <div class="topbar"><b class="saju-wordmark">사주도사</b> · 2027 신년운세 결과지</div>
@@ -199,8 +244,7 @@
           <p class="brandline"><b class="saju-wordmark">사 주 도 사</b></p>
           <h1>2027 신년운세 결과지</h1>
           <p class="sub" id="planLine">종합 풀이</p>
-          <p class="who"><img id="teacherFace" src="assets/teacher-03-wolhyang.webp" alt=""><span id="teacherLine">월향도사 · 손님</span></p>
-          <p class="who-hanja" id="teacherHanja">月香道士</p>
+          <div class="who-row"><div class="who-face"><img id="teacherFace" src="assets/teacher-01-wolha.webp" alt=""></div><div class="who-info"><p class="who-name" id="teacherLine">월하도사</p><p class="who-hanja" id="teacherHanja"></p><label class="guest-line" for="guestName"><input id="guestName" type="text" maxlength="20" placeholder="손님 이름" autocomplete="off"><b>손님</b></label></div></div>
         </header>
 
         <div class="body">
@@ -361,6 +405,7 @@
     $('planLine').textContent = plan === 'premium' ? '종합 풀이' : '기본 풀이';
     $('teacherFace').src = teacher.portrait;
     $('teacherFace').alt = teacherName + ' 초상';
+    $('teacherLine').textContent = teacherName;
     $('teacherHanja').textContent = teacher.hanja || '';
     $('teacherHanja').setAttribute('lang', 'zh-Hant');
     $('signoffTeacher').textContent = teacherName;
@@ -421,8 +466,7 @@
       return;
     }
 
-    var who = facts.name ? facts.name + ' 님' : '손님';
-    $('teacherLine').textContent = teacher.name + ' · ' + who;
+    if (facts.name && $('guestName')) { $('guestName').value = facts.name; }
     document.title = teacher.name + ' · ' + (facts.name ? facts.name + ' 님 ' : '') + '2027 신년운세 결과지 | 사주도사';
     if (window.SajuFlow) {
       window.SajuFlow.saveFlow(teacherId, plan);
