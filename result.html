@@ -629,7 +629,7 @@
 .head #guestName:not([hidden]){display:block;margin:26px auto 16px;text-align:center;font:900 clamp(23px,8.3cqi,38px)/1.35 var(--serif);word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .head #teacherHanja{font:600 clamp(19px,5cqi,24px)/1.35 var(--serif);margin:10px 0 0}
 .head #planLine + .who-row{margin-top:32px}
-.chapter-gold-divider.personality-mark{width:clamp(54px,15vw,66px);height:auto;aspect-ratio:1}
+.personality-mark + .chap{margin-top:0}
 .chapter-gold-divider.summary-knot{background:#8e693a;mask:url(assets/octagon-mark.png) center/contain no-repeat}
 </style>
 </head>
@@ -1057,8 +1057,8 @@
       divider.id = id === 'chapGlance' ? 'glanceDragon' : id + 'Mark';
       $(id).before(divider);
     });
-    var personalityMark = paragraphOrnament(true);
-    personalityMark.classList.add('chapter-gold-divider','personality-mark');
+    var personalityMark = paragraphOrnament();
+    personalityMark.classList.add('personality-mark');
     $('chapPersonality').before(personalityMark);
     ['chapPersonality','chapWork','chapRelation','chapHealth'].forEach(function(id){
       $(id).querySelectorAll('h3.subhead').forEach(function(heading){
