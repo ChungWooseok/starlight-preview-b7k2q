@@ -254,7 +254,6 @@ main > .hero > .profile,
 main > .hero > .profile[data-plan="basic"] {padding-bottom:clamp(58px,7.3vw,90px)}
 .profile .copy .actions {
   box-sizing:border-box;
-  width:min(90%, 27rem);
   margin:clamp(18px,2.4vw,22px) auto 0;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:clamp(8px,2vw,14px);
@@ -274,6 +273,15 @@ main > .wrap.section .price.is-selected .amount {
   border-radius:5px;
   background:#493831;
   color:#fff;
+}
+</style>
+<style id="teacher-shared-box-rail-1219">
+/* Voice, prices, selection and both actions all meet the same left/right edges. */
+.profile .copy {--teacher-box-rail:min(90%, 27rem)}
+.profile .copy :is(.voice-box,.quick-price,.selected-plan,.actions) {
+  box-sizing:border-box;
+  width:var(--teacher-box-rail);
+  margin-inline:auto;
 }
 </style>
 </head>
