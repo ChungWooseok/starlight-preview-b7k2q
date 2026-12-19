@@ -704,7 +704,7 @@
               <ul class="tips" id="cautionsList"></ul>
             </section>
 
-            <div class="chapter-gold-divider summary-knot" id="workWave" aria-hidden="true"></div>
+
 
             <section class="chap" id="chapWork">
               <h2><span class="no no-arabic">3.</span> 일과 재물</h2>
@@ -1058,9 +1058,11 @@
       divider.id = id === 'chapGlance' ? 'glanceDragon' : id + 'Mark';
       $(id).before(divider);
     });
-    var personalityMark = paragraphOrnament();
-    personalityMark.classList.add('personality-mark');
-    $('chapPersonality').before(personalityMark);
+    ['chapPersonality','chapWork'].forEach(function(id){
+      var marker = paragraphOrnament();
+      marker.classList.add('personality-mark');
+      $(id).before(marker);
+    });
     ['chapPersonality','chapWork','chapRelation','chapHealth'].forEach(function(id){
       $(id).querySelectorAll('h3.subhead').forEach(function(heading){
         var small = paragraphOrnament();
