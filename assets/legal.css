@@ -60,5 +60,5 @@ html body #sajuForm .consent input:indeterminate::after{content:""!important;dis
 html body #sajuForm .birth-choice-row,html body #sajuForm .birth-choice-row > label{overflow:visible!important}
 html body #agreeBox .agree-row > .agree-copy{margin-left:34px!important}
 html body :is(#sajuForm .consent input:checked,#sajuForm #unknownTime:checked,#sajuForm .birth-choice-row input:checked,#agreeBox .agree-row > input:checked,.price.is-selected .plan-check)::after{display:none!important;content:none!important}
-html body :is(#sajuForm .consent input:checked,#sajuForm #unknownTime:checked,#sajuForm .birth-choice-row input:checked,#agreeBox .agree-row > input:checked,.price.is-selected .plan-check){background:#765442!important;border-color:#765442!important}
+html body :is(#sajuForm .consent input:checked,#sajuForm #unknownTime:checked,#sajuForm .birth-choice-row input:checked,#agreeBox .agree-row > input:checked,.price.is-selected .plan-check){background:#765442!important;border-color:#d8b66a!important;box-shadow:0 0 0 2px rgba(216,182,106,.45)!important}
 html body #agreeBox .agree-row > .agree-copy{margin-left:10px!important}
