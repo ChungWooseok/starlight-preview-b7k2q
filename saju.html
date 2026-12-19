@@ -593,6 +593,25 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
   line-height:1.3;
 }
 </style>
+<style id="saju-1219-readability">
+#sajuForm .name-entry > label,#sajuForm .birth-place-group > label,#sajuForm .birth-essential .birth-date-box > legend {
+  font-family:var(--font-title);
+  font-size:clamp(24px,6.2vw,29px) !important;
+  font-weight:850;
+}
+#sajuForm .name-entry #nameField,#sajuForm #birthPlace {
+  font:750 clamp(18px,4.7vw,23px)/1.35 var(--font-title);
+  min-height:52px;
+}
+#sajuForm .birth-essential .birth-date-box .birth-parts :is(#birthYear,#birthMonth,#birthDay) {
+  font-size:clamp(23px,5.8vw,28px) !important;
+}
+#sajuForm :is(.birth-choice-row,.birth-unknown,.consent) input:checked::after {
+  width:30px;height:26px;border:0;border-radius:0;
+  transform:translate(2px,-2px);background:var(--check-red);
+  clip-path:polygon(0 49%,14% 39%,34% 65%,84% 0,100% 10%,34% 95%);
+}
+</style>
 </head>
 <body><p style="margin:0;padding:10px 14px;text-align:center;background:#393239;color:white;font-weight:700">입력 화면 검토용 · 실제 개인정보는 입력하지 마세요.</p>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 사주 입력</div>
@@ -653,7 +672,7 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
       <fieldset class="consent" id="sajuConsent">
         <legend>약관과 개인정보 동의</legend>
         <div class="consent-rows">
-        <label class="row consent-all"><input type="checkbox" id="agreeRequiredAll" aria-labelledby="consentAllTitle" aria-describedby="consentAllHelp"><span class="copy"><span class="consent-all-title" id="consentAllTitle"><span>약관 전체 동의</span></span><small id="consentAllHelp">아래 필수 항목 두 가지에 모두 동의합니다. 광고 수신 동의는 포함하지 않습니다.</small></span></label>
+        <label class="row consent-all"><input type="checkbox" id="agreeRequiredAll" aria-labelledby="consentAllTitle" aria-describedby="consentAllHelp"><span class="copy"><span class="consent-all-title" id="consentAllTitle"><span>약관 전체 동의</span></span><small id="consentAllHelp">필수 약관과 선택 항목인 운세·할인 메일 수신에 모두 동의합니다. 메일 수신은 따로 끌 수 있어요.</small></span></label>
         <label class="row"><input type="checkbox" id="agreePrivacy" name="agreePrivacy" required><span class="copy"><b>개인정보 수집·이용에 동의합니다.</b> (필수) <a href="policy.html#privacy" target="_blank" rel="noopener">내용 보기</a><small>풀이를 만들고 결과지를 보내는 데 필요한 정보만 받습니다.</small></span></label>
         <label class="row"><input type="checkbox" id="agreeTerms" name="agreeTerms" required><span class="copy"><b>이용약관 및 환불 규정에 동의합니다.</b> (필수) <a href="policy.html#terms" target="_blank" rel="noopener">내용 보기</a><small>보낸 뒤에는 단순 변심으로 환불되지 않는다는 안내를 포함합니다.</small></span></label>
         <label class="row"><input type="checkbox" id="agreeAd" name="agreeAd"><span class="copy"><b>매달 운세와 할인 소식을 메일로 받겠습니다.</b> (선택) <a href="policy.html#privacy-2" target="_blank" rel="noopener">내용 보기</a><small>동의하지 않으셔도 구매와 이용에 제한이 없습니다.</small></span></label>
@@ -757,19 +776,47 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
       if (submitBtn) submitBtn.disabled = false;
     });
     const agreeRequiredAll = document.getElementById('agreeRequiredAll');
-    const requiredConsents = ['agreePrivacy', 'agreeTerms'].map(id => document.getElementById(id));
-    function syncRequiredConsents() {
-      const count = requiredConsents.filter(field => field.checked).length;
-      agreeRequiredAll.checked = count === requiredConsents.length;
-      agreeRequiredAll.indeterminate = count > 0 && count < requiredConsents.length;
+    const allConsents = ['agreePrivacy', 'agreeTerms', 'agreeAd'].map(id => document.getElementById(id));
+    function syncAllConsents() {
+      const count = allConsents.filter(field => field.checked).length;
+      agreeRequiredAll.checked = count === allConsents.length;
+      agreeRequiredAll.indeterminate = count > 0 && count < allConsents.length;
     }
     agreeRequiredAll.addEventListener('change', () => {
-      for (const field of requiredConsents) field.checked = agreeRequiredAll.checked;
-      syncRequiredConsents();
+      for (const field of allConsents) field.checked = agreeRequiredAll.checked;
+      syncAllConsents();
     });
-    requiredConsents.forEach(field => field.addEventListener('change', syncRequiredConsents));
-    syncRequiredConsents();
+    allConsents.forEach(field => field.addEventListener('change', syncAllConsents));
+    syncAllConsents();
     const birthFields = [yearField, monthField, dayField, ...timeParts];
+    // Advance as soon as the number is complete; a possible two-digit prefix waits.
+    const birthTyping = [[yearField, 4, 0], [monthField, 2, 1], [dayField, 2, 3], [hour, 2, 1], [minute, 2, 5]];
+    birthTyping.forEach(([field, width, maxPrefix], index) => {
+      field.addEventListener('input', event => {
+        if (event.isComposing) return;
+        const digits = field.value.replace(/[０-９]/g, c => String(c.charCodeAt(0) - 0xFF10)).replace(/[^0-9]/g, '').slice(0, width);
+        if (field.value !== digits) field.value = digits;
+        const next = birthTyping[index + 1]?.[0];
+        if (event.inputType !== 'insertText' || !next || next.disabled || document.activeElement !== field) return;
+        const complete = digits.length === width || (width === 2 && digits.length === 1 && Number(digits) > maxPrefix);
+        if (complete && field.selectionStart === digits.length) {
+          next.focus();
+          try { next.select(); } catch (_) {}
+        }
+      });
+    });
+    yearField.addEventListener('paste', event => {
+      const raw = (event.clipboardData?.getData('text') || '').trim();
+      const separated = raw.match(/^(\d{4})\s*[.\/-]\s*(\d{1,2})\s*[.\/-]\s*(\d{1,2})$/);
+      const compact = raw.match(/^(\d{4})(?:(\d{2})(\d{2})|(\d)(\d))$/);
+      const date = separated?.slice(1) ?? (compact && [compact[1], compact[2] ?? compact[4], compact[3] ?? compact[5]]);
+      if (!date) return;
+      event.preventDefault();
+      [yearField, monthField, dayField].forEach((field, i) => { field.value = date[i]; });
+      dayField.dispatchEvent(new Event('input', { bubbles: true }));
+      if (!hour.disabled) { hour.focus(); hour.select(); }
+    });
+
     form.addEventListener('input', () => {
       birthFields.forEach(field => field.setCustomValidity(''));
       document.getElementById('formStatus').hidden = true;
@@ -798,6 +845,8 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
       if (!invalid && !document.getElementById('agreePrivacy').checked) invalid = [document.getElementById('agreePrivacy'), '개인정보 수집·이용에 동의해 주세요.'];
       if (!invalid && !document.getElementById('agreeTerms').checked) invalid = [document.getElementById('agreeTerms'), '이용약관 및 환불 규정에 동의해 주세요.'];
       if (invalid) {
+        status.hidden = false;
+        status.textContent = invalid[1];
         invalid[0].setCustomValidity(invalid[1]);
         invalid[0].reportValidity();
         return;
@@ -854,7 +903,8 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
       document.getElementById('resultStep').href = resultHref;
       payWrap.hidden = false;
       document.getElementById('payStep').href = 'pay.html?' + query.toString();
-      if (paidFlow) {
+      // Tarot’s basic preview uses the same draft and result already offered below, with no charge.
+      if (paidFlow || (params.get('from') === 'tarot' && plan === 'basic')) {
         submittingResult = true;
         if (submitBtn) submitBtn.disabled = true;
         setTimeout(() => { location.assign(resultHref); }, 450);
