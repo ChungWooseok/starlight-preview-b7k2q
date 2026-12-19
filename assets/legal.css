@@ -58,3 +58,4 @@ html body :is(#sajuForm .consent input:checked,#sajuForm #unknownTime:checked,#s
 html body :is(#sajuForm .consent input:checked,#sajuForm #unknownTime:checked,#sajuForm .birth-choice-row input:checked,#agreeBox .agree-row > input:checked,.price.is-selected .plan-check)::after{content:""!important;display:block!important;width:42px!important;height:23px!important;box-sizing:border-box!important;border:solid #c4111f!important;border-width:0 0 7px 7px!important;border-radius:1px!important;transform:translate(9px,-13px) rotate(-46deg)!important;background:none!important}
 html body #sajuForm .consent input:indeterminate::after{content:""!important;display:block!important;width:12px!important;height:4px!important;background:#c4111f!important;border:0!important;transform:none!important}
 html body #sajuForm .birth-choice-row,html body #sajuForm .birth-choice-row > label{overflow:visible!important}
+html body #agreeBox .agree-row > .agree-copy{margin-left:34px!important}
