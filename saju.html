@@ -557,7 +557,7 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
 #sajuForm .name-entry #nameField {border-width:5px;border-color:#765442}
 </style>
 <style>
-#sajuForm :is(#sajuConsent,#sajuSubmit,p.note) {
+#sajuForm :is(#sajuConsent,#sajuSubmit,#paidNotice,p.note) {
   box-sizing:border-box;
   width:var(--field-rail-width);
   max-width:100%;
@@ -682,7 +682,7 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
         <label class="row"><input type="checkbox" id="agreeAd" name="agreeAd"><span class="copy"><b>매달 운세와 할인 소식을 메일로 받겠습니다.</b> (선택) <a href="policy.html#privacy-2" target="_blank" rel="noopener">내용 보기</a><small>동의하지 않으셔도 구매와 이용에 제한이 없습니다.</small></span></label>
         </div>
       </fieldset>
-      <p class="status" id="paidNotice" style="margin:0 0 14px" hidden></p>
+      <p class="status" id="paidNotice" style="margin-block:0 14px;line-height:1.2" hidden></p>
       <button class="submit" id="sajuSubmit" type="submit">사주 풀이 결과 보기 <span aria-hidden="true">→</span></button><p class="status" id="formStatus" role="status" hidden></p><p class="next-step" id="nextStep" hidden><a id="resultStep" href="result.html">2027 신년운세 결과지 보기 →</a></p><p class="next-step" id="payStepWrap" hidden><a id="payStep" href="pay.html">결제 화면으로 가기 →</a></p><p class="note">입력한 정보는 서버에 저장하지 않으며, 이 브라우저에서 명식을 계산해 결과지로 넘깁니다. 결제는 시험 모드(실제 청구 없음)로만 진행됩니다.</p>
     </form></section>
   </main>
