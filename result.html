@@ -134,7 +134,7 @@
   <link rel="stylesheet" href="assets/saju-layout.css?v=20261219-approved">
   <style id="result-chapter-review">
     .red-frame > .head{container-type:inline-size}
-    .red-frame > .head h1{color:#7d4d0b;font-weight:900;font-size:clamp(20px,calc(10.4cqi + 2px),45px);margin-inline:-10px;white-space:nowrap;text-shadow:0 2px 0 rgba(60,32,3,.44),0 4px 4px rgba(46,24,3,.29)}
+    .red-frame > .head h1{color:#7d4d0b;font-weight:900;font-size:clamp(20px,calc(10.4cqi + 2px),45px);margin-inline:-10px;white-space:nowrap;text-shadow:0 .025em 0 #f1cc83,0 .05em 0 #a56b21,0 .075em .035em rgba(69,37,5,.22)}
     .summary-copy{position:relative;isolation:isolate}
     .summary-copy > p{position:relative;text-indent:1em;line-height:1.43;margin:0}
     .summary-copy > p + p{margin-top:1.22em}
@@ -624,6 +624,12 @@
   margin-right:.28em;vertical-align:baseline;opacity:1;
 }
 </style>
+<style>
+.head #guestName[hidden]{display:none}
+.head #guestName:not([hidden]){display:block;margin:26px auto 16px;text-align:center;font:900 clamp(23px,8.3cqi,38px)/1.35 var(--serif);word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.head #teacherHanja{font:600 clamp(19px,5cqi,24px)/1.35 var(--serif);margin:10px 0 0}
+.head #planLine + .who-row{margin-top:32px}
+</style>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -656,8 +662,9 @@
         <header class="head">
           <p class="brandline"><b class="saju-wordmark">사 주 도 사</b></p>
           <h1>2027 신년운세 결과지</h1>
+          <p class="guest-line" id="guestName" hidden></p>
           <p class="sub" id="planLine">종합 풀이</p>
-          <div class="who-row"><div class="who-face"><img id="teacherFace" src="assets/teacher-01-wolha.webp" alt=""></div><div class="who-info"><p class="who-name" id="teacherLine">월하도사</p><p class="who-hanja" id="teacherHanja"></p><p class="guest-line" id="guestName" hidden></p></div></div>
+          <div class="who-row"><div class="who-face"><img id="teacherFace" src="assets/teacher-01-wolha.webp" alt=""></div><div class="who-info"><p class="who-name" id="teacherLine">월하도사</p><p class="who-hanja" id="teacherHanja"></p></div></div>
         </header>
 
         <div class="body">
@@ -933,7 +940,7 @@
       return;
     }
 
-    if (facts.name && $('guestName')) { $('guestName').textContent = facts.name; $('guestName').hidden = false; }
+    if (facts.name && $('guestName')) { $('guestName').textContent = facts.name + ' 님의 사주풀이'; $('guestName').hidden = false; }
     document.title = teacher.name + ' · ' + (facts.name ? facts.name + ' 님 ' : '') + '2027 신년운세 결과지 | 사주도사';
     var issuedAt = archive ? (archive.issuedAt || archive.savedAt) : Date.now();
     if (window.SajuFlow && !archive) {
