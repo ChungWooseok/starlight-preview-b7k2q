@@ -171,10 +171,10 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
 .sj-k{position:absolute;width:clamp(46px,11vw,64px);height:clamp(46px,11vw,64px);background:#d8b66a;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;pointer-events:none;z-index:3}
 .sj-k1{left:5px;top:5px;transform:scaleX(-1)}.sj-k2{right:5px;top:5px}.sj-k3{left:5px;bottom:5px;transform:scale(-1,-1)}.sj-k4{right:5px;bottom:5px;transform:scaleY(-1)}</style>
 <style id="unified-gold-frame">/* 기준 액자(우석님 그림 2026-12-18): 얇고 매끈한 금 띠 + 안쪽 가는 선 + 아래 깊은 그림자 — 전 페이지 통일, 둥글게 */
-.hero-card{border:0!important;border-radius:3px!important;box-shadow:inset 0 0 0 22px #393239,inset 0 0 0 24.2px rgb(179,153,112),0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
-.form-card{border:0!important;border-radius:3px!important;box-shadow:inset 0 0 0 20px #fffaf1,inset 0 0 0 21.5px #2f3340,0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
+.hero-card{border:0!important;border-radius:3px!important;box-shadow:0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
+.form-card{border:0!important;border-radius:3px!important;box-shadow:0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
 .sj-k{display:none!important}
-.sj-k{display:block!important;width:48px!important;height:48px!important;background:#c9ab7a!important;opacity:.85;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;z-index:3}.sj-k1{left:22px!important;top:22px!important}.sj-k2{right:22px!important;top:22px!important}.sj-k3{left:22px!important;bottom:22px!important}.sj-k4{right:22px!important;bottom:22px!important}.form-card .sj-k{background:#7a6a4a!important}</style>
+.sj-k{display:block!important;width:48px!important;height:48px!important;background:#c9ab7a!important;opacity:.85;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;z-index:3}.sj-k1{left:22px!important;top:22px!important}.sj-k2{right:22px!important;top:22px!important}.sj-k3{left:22px!important;bottom:22px!important}.sj-k4{right:22px!important;bottom:22px!important}</style>
 <style>
     .legal-brand.legal-brand--lockup {
       display: grid;
@@ -594,9 +594,9 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
 }
 </style>
 <style id="saju-1219-readability">
-#sajuForm .name-entry > label,#sajuForm .birth-place-group > label,#sajuForm .birth-essential .birth-date-box > legend {
+#sajuForm .field.name-entry > label,#sajuForm .field.birth-place-group > label,#sajuForm .birth-choices .birth-group > legend,#sajuForm .birth-essential :is(.birth-date-box,.birth-time-box) > legend {
   font-family:var(--font-title);
-  font-size:clamp(24px,6.2vw,29px) !important;
+  font-size:clamp(26px,7.2vw,34px) !important;
   font-weight:850;
 }
 #sajuForm .name-entry #nameField,#sajuForm #birthPlace {
@@ -607,7 +607,18 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
   text-align:center;
 }
 #sajuForm .name-entry #nameHelp,#sajuForm #birthPlace {text-align:center}
-#sajuForm .birth-essential .birth-date-box .birth-parts :is(#birthYear,#birthMonth,#birthDay) {
+#sajuForm .birth-essential :is(.birth-date-box,.birth-time-box) .birth-parts :is(#birthYear,#birthMonth,#birthDay,#birthHour,#birthMinute) {
+  font-family:var(--font-title)!important;
+  font-weight:600!important;
+  font-variant-numeric:tabular-nums;
+}
+#sajuForm #nameField::placeholder {color:var(--form-brown)!important;opacity:.33!important;font-weight:400!important}
+#sajuForm :is(#birthYear,#birthMonth,#birthDay,#birthHour,#birthMinute)::placeholder {
+  color:#fffaf1!important;
+  opacity:.42!important;
+  font-weight:400!important;
+}
+#sajuForm .birth-essential :is(.birth-date-box,.birth-time-box) .birth-parts :is(#birthYear,#birthMonth,#birthDay,#birthHour,#birthMinute) {
   font-size:clamp(23px,5.8vw,28px) !important;
 }
 #sajuForm :is(.birth-choice-row,.birth-unknown,.consent) input:checked::after {
@@ -616,12 +627,26 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
   clip-path:polygon(0 49%,14% 39%,34% 65%,84% 0,100% 10%,34% 95%);
 }
 </style>
-</head>
+<style id="saju-frame-alignment">main > section.hero:has(> .hero-card.wrap){padding-inline:0!important;padding-top:56px!important}
+main > section.hero > .hero-card.wrap {padding-block:90px!important}
+@media(max-width:350px){#sajuForm #paidNotice{padding-inline:4px;font-size:10px}}
+/* The 704px knot ends in 32px strokes. 44px renders these at exactly 2px. */
+:is(.hero-card,#sajuForm) {--knot-ink:#b39970}
+:is(.hero-card,#sajuForm) .sj-k {width:44px!important;height:44px!important;background:var(--knot-ink)!important;opacity:1}
+.sj-lines {
+  position:absolute;inset:22px;pointer-events:none;z-index:3;
+  --stroke:linear-gradient(var(--knot-ink),var(--knot-ink));
+  background:var(--stroke) center top / calc(100% - 88px) 2px no-repeat,
+             var(--stroke) center bottom / calc(100% - 88px) 2px no-repeat,
+             var(--stroke) left center / 2px calc(100% - 88px) no-repeat,
+             var(--stroke) right center / 2px calc(100% - 88px) no-repeat;
+}
+</style></head>
 <body><p style="margin:0;padding:10px 14px;text-align:center;background:#393239;color:white;font-weight:700">입력 화면 검토용 · 실제 개인정보는 입력하지 마세요.</p>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 사주 입력</div>
   <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="사주도사 홈"><span class="mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span><span class="brand-copy"><span class="brand-name"><b class="saju-wordmark">사주도사</b></span><span class="brand-domain" aria-hidden="true"><span aria-hidden="true">사</span><span aria-hidden="true">주</span><span aria-hidden="true">도</span><span aria-hidden="true">사</span><span aria-hidden="true">.com</span></span></span></a><a class="return-link" id="returnLink" href="index.html#teachers">도사 소개로 돌아가기</a></div></header>
   <main>
-    <section class="hero"><div class="hero-card"><p class="kicker">SAJU READING · BEGIN WITH YOUR BIRTH INFO</p><h1 id="pageTitle">태어난 때의 흐름을 살펴볼 준비</h1><p class="hero-copy">이름과 생년월일시, 출생 지역을 넣으면 명식표와 여섯 도사의 2027년 풀이가 담긴 결과지로 이어집니다.</p><span class="teacher-chip" id="teacherChip" hidden></span><a class="teacher-chip" id="planChip" href="#" hidden></a></div></section>
+    <section class="hero"><div class="hero-card wrap"><p class="kicker">SAJU READING · BEGIN WITH YOUR BIRTH INFO</p><h1 id="pageTitle">태어난 때의 흐름을 살펴볼 준비</h1><p class="hero-copy">이름과 생년월일시, 출생 지역을 넣으면 명식표와 여섯 도사의 2027년 풀이가 담긴 결과지로 이어집니다.</p><span class="teacher-chip" id="teacherChip" hidden></span><a class="teacher-chip" id="planChip" href="#" hidden></a></div></section>
     <section class="wrap form-wrap"><form class="form-card" id="sajuForm" novalidate aria-labelledby="sajuFormTitle">
       <h2 class="saju-form-title" id="sajuFormTitle">사주 입력</h2>
       <div class="field name-entry"><label for="nameField">이름</label><input id="nameField" name="name" type="text" maxlength="20" autocomplete="name" aria-label="이름 (선택)" aria-describedby="nameHelp" placeholder="예: 홍길동"><p class="field-hint" id="nameHelp">비워 두면 결과지에 ‘손님’으로 표시됩니다.</p></div>
@@ -915,6 +940,6 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
       }
     });
   </script>
-<script>(function(){document.querySelectorAll('.hero-card,.form-card').forEach(function(e){for(var i=1;i<=4;i++){var k=document.createElement('i');k.className='sj-k sj-k'+i;e.appendChild(k)}});})()</script>
+<script>(function(){document.querySelectorAll('.hero-card,.form-card').forEach(function(e){var lines=document.createElement('i');lines.className='sj-lines';lines.setAttribute('aria-hidden','true');e.appendChild(lines);for(var i=1;i<=4;i++){var k=document.createElement('i');k.className='sj-k sj-k'+i;e.appendChild(k)}});})()</script>
 </body>
 </html>
