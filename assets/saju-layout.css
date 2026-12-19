@@ -170,31 +170,53 @@ section.form-wrap {
     display: none;
   }
 }
-/* 브랜드 묶음: 왼쪽 휘장, 오른쪽 상호 + 같은 색의 작은 도메인. */
-.site-header .brand > .brand-copy {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 5px;
-  min-width: 0;
+/* 마크 규칙: 상호만 묶음의 폭을 정하고 주소는 해당 폭 안에 정렬한다. */
+.site-header .brand > span.brand-copy:not(.mark):not(.brand-mark){
+  display:inline-grid;
+  grid-template-columns:max-content;
+  justify-items:start;
+  align-items:center;
+  gap:4px;
+  min-width:0;
 }
-.site-header .brand .brand-domain {
-  display: block;
-  margin: 0;
-  color: inherit;
-  font: 650 11.5px/1.15 var(--font-title, "Noto Serif KR", serif);
-  white-space: nowrap;
+.site-header .brand .brand-copy > .brand-name{
+  width:max-content;
+  margin:0;
+  padding:0;
+  white-space:nowrap;
 }
-.site-header .brand-copy > :is(.brand-name,.brand-domain) {
-  margin-inline-start: 0 !important;
-  padding-inline-start: 0 !important;
-  align-self: flex-start;
+.site-header .brand .brand-copy > .brand-domain{
+  contain:inline-size;
+  box-sizing:border-box;
+  display:flex;
+  justify-content:space-between;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  font:400 calc(var(--saju-brand-size) * .52)/1.15 var(--font-title,serif);
+  letter-spacing:0;
+  color:inherit;
+  white-space:nowrap;
 }
-
-/* 영문 주소 줄을 늘리되, 위 상호의 글자 크기와 위치는 그대로 유지. */
-.site-header .brand > .brand-copy {display:inline-grid;grid-template-columns:auto}
-.site-header .brand .brand-domain {
-  display:flex;justify-content:space-between;width:100%;min-width:0;
-  font-weight:400;
+/* 마크 규칙: 두 브랜드는 동일한 한 줄, 주소 없이 표시 */
+.footer-brand.paired-brand{
+  display:flex;align-items:center;gap:clamp(14px,5vw,24px);
+  flex-wrap:nowrap;white-space:nowrap;color:#f0dca9;
+  padding:9px 3px;overflow:visible;box-sizing:border-box;
 }
+.footer-brand.paired-brand > .saju-wordmark.saju-footer-name{
+  /* Saju Wordmark Serif = NotoSerifKR-Variable.woff2 */
+  font:650 19px/1.25 "Saju Wordmark Serif","Noto Serif KR",serif;
+  letter-spacing:1px;font-kerning:none;font-synthesis:none;
+  color:#f0dca9;opacity:1;gap:8px;transform:none;
+}
+.footer-brand.paired-brand .saju-footer-mark{
+  transform:none;
+}
+.paired-brand img[src$="moon-tarot.png"]{scale:1.104;transform-origin:center}
+.legal-brand.legal-brand--lockup .saju-footer-domain{
+  contain:inline-size;width:100%;min-width:0;box-sizing:border-box;
+  font-size:calc(var(--saju-footer-brand-size) * .52);letter-spacing:0;
+}
+.legal-brand.legal-brand--lockup .saju-footer-domain>span{font:inherit;letter-spacing:inherit;margin:0;padding:0}
