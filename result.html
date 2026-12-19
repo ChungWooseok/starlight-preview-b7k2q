@@ -396,7 +396,7 @@
   background:var(--report-motif-gold);opacity:1;
   mask:var(--report-mark) center/contain no-repeat;
 }
-.chapter-gold-divider--goblin {--report-mark:url(assets/wm-dokkaebi.png)}
+
 .chapter-gold-divider--wave {--report-mark:url(assets/result-wave.png)}
 .chapter-hexagon svg path {stroke:var(--report-motif-gold)}
 #chapPersonality .strength-mark {margin:25px auto 15px}
@@ -629,6 +629,8 @@
 .head #guestName:not([hidden]){display:block;margin:26px auto 16px;text-align:center;font:900 clamp(23px,8.3cqi,38px)/1.35 var(--serif);word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .head #teacherHanja{font:600 clamp(19px,5cqi,24px)/1.35 var(--serif);margin:10px 0 0}
 .head #planLine + .who-row{margin-top:32px}
+.chapter-gold-divider.personality-mark{width:clamp(54px,15vw,66px);height:auto;aspect-ratio:1}
+.chapter-gold-divider.summary-knot{background:#8e693a;mask:url(assets/octagon-mark.png) center/contain no-repeat}
 </style>
 </head>
 <body>
@@ -691,13 +693,6 @@
               <div class="summary-copy" id="summaryCopy"></div>
             </section>
 
-            <div class="chapter-octagon chapter-hexagon chapter-hexagon--personality" aria-hidden="true">
-              <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true" fill="none">
-                <path d="M24 3 42 13.5 42 34.5 24 45 6 34.5 6 13.5Z" stroke="#8e693a" stroke-width="1.8"/>
-                <path d="M24 8 38 16 38 32 24 40 10 32 10 16Z" stroke="#aa8650" stroke-width="1"/>
-                <path d="M24 15c0 5 4 9 9 9-5 0-9 4-9 9 0-5-4-9-9-9 5 0 9-4 9-9Z" stroke="#8e693a" stroke-width="1.5"/>
-              </svg>
-            </div>
             <section class="chap chap-personality" id="chapPersonality">
               <h2><span class="no no-arabic">2.</span> 타고난 성향</h2>
               <div id="personalityTop"></div>
@@ -708,7 +703,7 @@
               <ul class="tips" id="cautionsList"></ul>
             </section>
 
-            <div class="chapter-gold-divider chapter-gold-divider--goblin" id="workWave" aria-hidden="true"><span></span></div>
+            <div class="chapter-gold-divider summary-knot" id="workWave" aria-hidden="true"></div>
 
             <section class="chap" id="chapWork">
               <h2><span class="no no-arabic">3.</span> 일과 재물</h2>
@@ -1053,17 +1048,25 @@
     appendParas($('healthParas'), reading.health.paras);
     appendTips($('healthTips'), reading.health.tips);
     var hasPremium = plan === 'premium';
-    ['chapSummary','chapRelation','chapHealth'].concat(hasPremium ? ['chapGlance'] : []).forEach(function (id) {
+    var summaryKnot = h('div','chapter-gold-divider summary-knot');
+    summaryKnot.setAttribute('aria-hidden','true');
+    $('chapSummary').before(summaryKnot);
+    ['chapRelation','chapHealth'].concat(hasPremium ? ['chapGlance'] : []).forEach(function (id) {
       var divider = paragraphOrnament(true);
       divider.classList.add('chapter-gold-divider');
       divider.id = id === 'chapGlance' ? 'glanceDragon' : id + 'Mark';
       $(id).before(divider);
     });
-    var strengthMark = paragraphOrnament();
-    strengthMark.classList.add('strength-mark');
-    $('chapPersonality').querySelector('h3.subhead').before(strengthMark);
-
-
+    var personalityMark = paragraphOrnament(true);
+    personalityMark.classList.add('chapter-gold-divider','personality-mark');
+    $('chapPersonality').before(personalityMark);
+    ['chapPersonality','chapWork','chapRelation','chapHealth'].forEach(function(id){
+      $(id).querySelectorAll('h3.subhead').forEach(function(heading){
+        var small = paragraphOrnament();
+        small.classList.add('strength-mark');
+        heading.before(small);
+      });
+    });
     appendParas($('closingParas'), reading.closing);
     if (!hasPremium) return;
 
