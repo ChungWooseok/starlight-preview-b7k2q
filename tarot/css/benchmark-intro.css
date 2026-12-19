@@ -321,3 +321,17 @@ main.tarot-page .bm-menu > h2 {
     margin-inline: auto !important;
   }
 }
+
+/* 별빛타로 첫 인사: 한 문단, 한 쌍의 따옴표, 본명조 1.25 */
+@font-face{font-family:"Tarot Greeting Serif";src:url("../../assets/fonts/NotoSerifKR-Variable.woff2") format("woff2");font-weight:200 900;font-display:swap}
+main.tarot-page .bm-hello .bm-guide p.bm-bubble[data-no-chunk]{
+  container-type:inline-size;padding:16px!important;margin-block:0!important;
+  font-family:"Tarot Greeting Serif","Noto Serif KR",serif!important;
+  font-weight:700!important;line-height:1.25!important;
+  text-align:left!important;text-indent:0!important;
+}
+main.tarot-page .bm-hello .bm-guide p.bm-bubble[data-no-chunk]>span{
+  display:block;margin:0;padding:0;text-indent:0;
+  font:inherit;font-size:min(18px,6.25cqi);line-height:1.25;
+  text-align:left;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere;
+}

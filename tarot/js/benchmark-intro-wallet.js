@@ -28,7 +28,7 @@
   hello.setAttribute('aria-label', '이용 안내');
   hello.innerHTML =
     '<div class="bm-guide"><span class="bm-guide-name">별빛타로</span>' +
-    '<p class="bm-bubble">어서 오세요. 마음에 둔 일 하나만 떠올려 보세요. 카드는 제가 섞어 드릴게요.</p></div>' +
+    '<p class="bm-bubble" data-no-chunk><span>“어서 오세요.</span> <span>마음에 둔 일 하나만 떠올려 보세요.</span> <span>카드는 제가 섞어 드릴게요.”</span></p></div>' +
     '<ol class="bm-steps" aria-label="진행 순서">' +
     '<li><b>1</b><span>마음에 둔 일 떠올리기</span></li>' +
     '<li><b>2</b><span>카드 한 장 고르기</span></li>' +
