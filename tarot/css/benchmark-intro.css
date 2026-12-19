@@ -280,3 +280,44 @@ main.tarot-page .bm-menu > h2 {
     -webkit-text-fill-color: #000000 !important;
   }
 }
+
+/* 2026-12-19 desktop width: preserve phone/tablet layout, art and reading order. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  body:has(#starlight-main) > .tarot-shell {
+    width: min(calc(100% - 44px), 900px) !important;
+    max-width: 900px !important;
+    margin-inline: auto !important;
+  }
+  body:has(#starlight-main) > .tarot-shell > #starlight-main {
+    width: 100% !important;
+    max-width: 900px !important;
+  }
+  #starlight-main.entry-view #tarot-entry,
+  #starlight-main.entry-view .bm-menu,
+  #starlight-main.entry-view .bm-hello,
+  #starlight-main #starlight-route {
+    width: min(100%, 650px) !important;
+    max-width: 650px !important;
+    margin-inline: auto !important;
+  }
+  #starlight-main.daily-design:not(.result-view) #chooser {
+    max-width: 650px !important;
+    margin-inline: auto;
+  }
+  #starlight-main.daily-design.result-view .result {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  #starlight-main.daily-design.result-view #reading {
+    width: 100% !important;
+    max-width: 750px !important;
+  }
+  #lumina.paid-entry-view,
+  #card-guide,
+  #reading-topics {
+    width: min(calc(100% - 44px), 900px) !important;
+    max-width: 900px !important;
+    margin-inline: auto !important;
+  }
+}
