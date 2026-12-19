@@ -597,9 +597,10 @@
 #closing .letter-frame {position:absolute;inset:0;pointer-events:none}
 #closing #closingLetter {padding-inline:max(40px,9cqw)}
 .page > #closing {width:100%;margin:44px auto 0;padding:0;max-width:none}
-.page > #closing .certificate-gold-frame {aspect-ratio:auto}
-.page > #closing #closingLetter {padding:72px 42px 76px;min-height:0;aspect-ratio:auto}
-.page > #closing #closingParas p {font-size:clamp(14px,3.2cqw,17px);text-align:left;word-break:normal;overflow-wrap:anywhere}
+.page > #closing .certificate-gold-frame {aspect-ratio:210 / 297;grid-template-rows:minmax(min-content,1fr)}
+.page > #closing #closingLetter {padding:clamp(84px,18cqw,106px) clamp(50px,12cqw,72px) clamp(70px,15cqw,92px);min-height:min-content;aspect-ratio:auto}
+.page > #closing #closingTitle{margin-bottom:clamp(30px,7cqw,44px)}
+.page > #closing #closingParas p {font-size:clamp(14px,3cqw,17px);text-align:left;word-break:normal;overflow-wrap:anywhere}
 .page > #disclaimer {margin:28px auto;padding:0 18px}</style>
 
 <style>
@@ -1069,6 +1070,15 @@
     });
     appendParas($('closingParas'), reading.closing);
     document.querySelector('main.page > .gold-frame').after($('closing'), $('disclaimer'));
+    // Keep the same portrait sheet at narrow widths without squeezing the text column.
+    var sheet = document.querySelector('#closing .certificate-gold-frame');
+    function fitSheet() {
+      var width = sheet.parentElement.getBoundingClientRect().width;
+      if (width) sheet.style.zoom = String(Math.min(1, width / 500));
+    }
+    fitSheet();
+    if (window.ResizeObserver) new ResizeObserver(fitSheet).observe(sheet.parentElement);
+    else window.addEventListener('resize',fitSheet);
     if (!hasPremium) return;
 
     $('monthsWave').hidden = false;
