@@ -629,7 +629,7 @@
 .head #guestName:not([hidden]){display:block;margin:26px auto 16px;text-align:center;font:900 clamp(23px,8.3cqi,38px)/1.35 var(--serif);word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .head #teacherHanja{font:600 clamp(19px,5cqi,24px)/1.35 var(--serif);margin:10px 0 0}
 .head #planLine + .who-row{margin-top:32px}
-.personality-mark + .chap{margin-top:0}
+
 .chap :is(#personalityTop,#personalityBottom,#workParas,#relationParas,#healthParas,#monthsIntro) > p {text-indent:1em}
 .chapter-gold-divider.summary-knot{background:#8e693a;mask:url(assets/octagon-mark.png) center/contain no-repeat}
 </style>
@@ -1052,18 +1052,14 @@
     var summaryKnot = h('div','chapter-gold-divider summary-knot');
     summaryKnot.setAttribute('aria-hidden','true');
     $('chapSummary').before(summaryKnot);
-    ['chapRelation','chapHealth'].concat(hasPremium ? ['chapGlance'] : []).forEach(function (id) {
+    if (hasPremium) {
       var divider = paragraphOrnament(true);
       divider.classList.add('chapter-gold-divider');
-      divider.id = id === 'chapGlance' ? 'glanceDragon' : id + 'Mark';
-      $(id).before(divider);
-    });
-    ['chapPersonality','chapWork'].forEach(function(id){
-      var marker = paragraphOrnament();
-      marker.classList.add('personality-mark');
-      $(id).before(marker);
-    });
+      divider.id = 'glanceDragon';
+      $('chapGlance').before(divider);
+    }
     ['chapPersonality','chapWork','chapRelation','chapHealth'].forEach(function(id){
+      $(id).before(summaryKnot.cloneNode(false));
       $(id).querySelectorAll('h3.subhead').forEach(function(heading){
         var small = paragraphOrnament();
         small.classList.add('strength-mark');
