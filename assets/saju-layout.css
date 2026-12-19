@@ -220,3 +220,18 @@ section.form-wrap {
   font-size:calc(var(--saju-footer-brand-size) * .52);letter-spacing:0;
 }
 .legal-brand.legal-brand--lockup .saju-footer-domain>span{font:inherit;letter-spacing:inherit;margin:0;padding:0}
+
+/* logo-align-fix v2 2026-12-19: 글자 덩어리를 마크(36px)보다 작게(31px) 만들어 마크 안쪽 한가운데에 고정 */
+html body .site-header .brand{align-items:center!important}
+html body .site-header .brand > .mark{height:36px!important;width:36px!important;align-self:center!important}
+html body .site-header .brand > span.brand-copy:not(.mark):not(.brand-mark){display:grid!important;grid-template-rows:17px 11px!important;row-gap:3px!important;height:31px!important;align-content:center!important;align-self:center!important;margin:0!important;padding:0!important;top:0!important;transform:translateY(1px)!important}
+html body .site-header .brand .brand-copy > .brand-name{display:block!important;height:17px!important;line-height:17px!important;font-size:17px!important;margin:0!important;padding:0!important;position:static!important;transform:none!important}
+html body .site-header .brand .brand-copy > .brand-name .saju-wordmark{display:block!important;font-size:17px!important;line-height:17px!important;margin:0!important;padding:0!important;position:static!important;transform:none!important}
+html body .site-header .brand .brand-copy > .brand-domain{height:11px!important;line-height:11px!important;font-size:9.5px!important;align-items:center!important;font-family:"Saju Wordmark Serif","Noto Serif KR","Noto Serif CJK KR",serif!important;margin:0!important;padding:0!important;position:static!important;transform:none!important}
+html body .site-header .brand .brand-copy > .brand-domain > span{line-height:11px!important;display:block!important}
+/* domain-tight v1: 사주도사.com 붙여쓰기 */
+html body .site-header .brand .brand-copy > .brand-domain{justify-content:flex-start!important;gap:0!important;letter-spacing:0!important;width:auto!important}
+html body .site-header .brand .brand-copy > .brand-domain > span{font-size:inherit!important;letter-spacing:0!important;margin:0!important;padding:0!important}
+
+/* domain-width-match: 아래줄 오른쪽 끝을 윗줄 사주도사 오른쪽 끝에 맞춤 */
+html body .site-header .brand .brand-copy > .brand-domain{font-size:9.88px!important}
