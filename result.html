@@ -1070,15 +1070,6 @@
     });
     appendParas($('closingParas'), reading.closing);
     document.querySelector('main.page > .gold-frame').after($('closing'), $('disclaimer'));
-    // Keep the same portrait sheet at narrow widths without squeezing the text column.
-    var sheet = document.querySelector('#closing .certificate-gold-frame');
-    function fitSheet() {
-      var width = sheet.parentElement.getBoundingClientRect().width;
-      if (width) sheet.style.zoom = String(Math.min(1, width / 500));
-    }
-    fitSheet();
-    if (window.ResizeObserver) new ResizeObserver(fitSheet).observe(sheet.parentElement);
-    else window.addEventListener('resize',fitSheet);
     if (!hasPremium) return;
 
     $('monthsWave').hidden = false;
