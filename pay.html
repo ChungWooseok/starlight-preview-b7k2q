@@ -199,7 +199,7 @@ main.body{padding-top:8px!important}
 </head>
 <body>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 결제 화면 (시험 모드 · 실제 청구 없음)</div>
-  <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="사주도사 홈"><span class="mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span><span class="brand-copy"><span class="brand-name"><b class="saju-wordmark">사주도사</b></span><span class="brand-domain" aria-hidden="true"><span>사</span><span>주</span><span>도</span><span>사</span><span>.com</span></span></span></a><a class="home-link" href="archive.html">내 보관함</a></div></header>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="사주도사 홈"><span class="mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span><span class="brand-copy"><span class="brand-name"><b class="saju-wordmark">사주도사</b></span><span class="brand-domain" aria-hidden="true"><span>사</span><span>주</span><span>도</span><span>사</span><span>.com</span></span></span></a><a class="home-link" href="archive.html?v=order1219b">내 보관함</a></div></header>
 
   <section class="head"><div class="wrap"><div class="head-card">
     <p class="kicker">결제 안내 · 시험 모드</p>
@@ -233,7 +233,7 @@ main.body{padding-top:8px!important}
     <div class="next">
       <a href="saju.html" id="inputLink">사주 정보 먼저 입력하기 <span>이름·생년월일·태어난 때 →</span></a>
       <a class="demo" href="saju.html" id="resultLink">사주 정보 입력하고 결과지 미리 보기 <span>이름·생년월일시 입력 →</span></a>
-      <a href="archive.html">내 보관함 보기 <span>저장된 결과지 다시 열기 →</span></a>
+      <a href="archive.html?v=order1219b">내 보관함 보기 <span>저장된 결과지 다시 열기 →</span></a>
     </div>
 
     <div class="precheck">
@@ -309,8 +309,8 @@ main.body{padding-top:8px!important}
     document.getElementById('paySub').textContent = teacher
       ? `${teacher.role} — 아래 약관에 동의하고 시험 결제를 확인하면 결과지로 이어집니다.`
       : '도사를 고르면 이 자리에 도사 이름과 가격이 함께 나옵니다.';
-    document.getElementById('inputLink').href = `saju.html?teacher=${encodeURIComponent(teacherId)}&plan=${plan}`;
-    document.getElementById('resultLink').href = `saju.html?teacher=${encodeURIComponent(teacherId)}&plan=${plan}`;
+    document.getElementById('inputLink').href = `saju.html?teacher=${encodeURIComponent(teacherId)}&plan=${plan}&v=order1219b`;
+    document.getElementById('resultLink').href = `saju.html?teacher=${encodeURIComponent(teacherId)}&plan=${plan}&v=order1219b`;
     document.title = `${teacher ? teacher.name + ' · ' : ''}${chosen.name} 결제 안내(시험 모드) | 사주도사`;
 
     const agreeIds = ['agreeTerms', 'agreePrivacy', 'agreeTest'];
@@ -359,7 +359,7 @@ main.body{padding-top:8px!important}
       confirming = true;
       confirmOk.disabled = true;
       if (!window.SajuFlow) {
-        location.assign(`saju.html?teacher=${encodeURIComponent(teacherId)}&plan=${plan}&paid=test`);
+        location.assign(`saju.html?teacher=${encodeURIComponent(teacherId)}&plan=${plan}&paid=test&v=order1219b`);
         return;
       }
       window.SajuFlow.recordTestPayment({ teacher: teacherId, plan: plan });
@@ -367,9 +367,9 @@ main.body{padding-top:8px!important}
       birth = orderBirth();
       if (birth) {
         const q = window.SajuFlow.birthQuery(teacherId, plan, null, { paid: 'test', draft: draft });
-        location.assign('result.html?' + q.toString());
+        location.assign('result.html?v=order1219b&' + q.toString());
       } else {
-        location.assign(`saju.html?teacher=${encodeURIComponent(teacherId)}&plan=${plan}&paid=test`);
+        location.assign(`saju.html?teacher=${encodeURIComponent(teacherId)}&plan=${plan}&paid=test&v=order1219b`);
       }
     });
   </script>

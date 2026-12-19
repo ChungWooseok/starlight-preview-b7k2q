@@ -647,7 +647,7 @@
   <div class="topbar"><b class="saju-wordmark">사주도사</b> · 2027 신년운세 결과지</div>
 
   <main class="page">
-    <p class="archive-bar" id="archiveNote" hidden><span>✓ 내 보관함에 자동 저장되었습니다</span><a href="archive.html" id="archiveLinkTop">내 보관함 열기 →</a></p>
+    <p class="archive-bar" id="archiveNote" hidden><span>✓ 내 보관함에 자동 저장되었습니다</span><a href="archive.html?v=order1219b" id="archiveLinkTop">내 보관함 열기 →</a></p>
     <div class="gold-frame">
       <div class="red-frame">
         <span class="knot tl" aria-hidden="true"></span><span class="knot tr" aria-hidden="true"></span>
@@ -786,7 +786,7 @@
     </div>
 
     <p class="cross"><a href="tarot/index.html">✦ 별빛 타로도 보기</a></p>
-    <p class="back"><a href="archive.html">▣ 내 보관함에서 다시 보기</a></p>
+    <p class="back"><a href="archive.html?v=order1219b">▣ 내 보관함에서 다시 보기</a></p>
     <p class="back"><a href="index.html">← 첫 화면 두 문으로 돌아가기</a></p>
   </main>
 
@@ -825,7 +825,7 @@
       $('resultContent').hidden = true;
       $('needInfo').hidden = false;
       $('needInfoText').textContent = '이 링크의 보관 기록을 이 브라우저에서 찾을 수 없습니다. 내 보관함에서 결과지를 다시 열어 주세요.';
-      $('needInfoLink').href = 'archive.html';
+      $('needInfoLink').href = 'archive.html?v=order1219b';
       $('needInfoLink').textContent = '내 보관함으로 가기';
       return;
     }
@@ -914,7 +914,7 @@
     if (!hasBirth) {
       $('resultContent').hidden = true;
       $('needInfo').hidden = false;
-      $('needInfoLink').href = 'saju.html?teacher=' + encodeURIComponent(teacherId) + '&plan=' + plan;
+      $('needInfoLink').href = 'saju.html?teacher=' + encodeURIComponent(teacherId) + '&plan=' + plan + '&v=order1219b';
       document.title = teacherName + ' · 2027 신년운세 결과지 | 사주도사';
       return;
     }
@@ -929,7 +929,7 @@
       $('needInfo').hidden = false;
       $('needInfo').insertBefore(box, $('needInfoText'));
       $('needInfoText').textContent = '입력한 생년월일시를 다시 확인해 주세요.';
-      $('needInfoLink').href = 'saju.html?teacher=' + encodeURIComponent(teacherId) + '&plan=' + plan;
+      $('needInfoLink').href = 'saju.html?teacher=' + encodeURIComponent(teacherId) + '&plan=' + plan + '&v=order1219b';
       return;
     }
 
@@ -946,9 +946,9 @@
       if (storedReport) {
         issuedAt = storedReport.issuedAt || storedReport.savedAt || issuedAt;
         $('archiveNote').hidden = false;
-        $('archiveLinkTop').href = 'archive.html';
+        $('archiveLinkTop').href = 'archive.html?v=order1219b';
         // 새로고침에서 다른 입력을 다시 고르거나 같은 결과지를 또 저장하지 않는다.
-        try { history.replaceState(null, '', 'result.html?' + window.SajuFlow.itemQuery(storedReport).toString()); } catch (e) {}
+        try { history.replaceState(null, '', 'result.html?v=order1219b&' + window.SajuFlow.itemQuery(storedReport).toString()); } catch (e) {}
       }
     }
 

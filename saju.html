@@ -698,14 +698,14 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
       chip.hidden = false;
       chip.textContent = `${teacher.name}(${teacher.hanja}) · ${teacher.role}`;
       const back = document.getElementById('returnLink');
-      back.href = `teacher.html?teacher=${encodeURIComponent(teacherId)}`;
+      back.href = `teacher.html?teacher=${encodeURIComponent(teacherId)}&v=order1219b`;
       back.textContent = `${teacher.name} 소개로 돌아가기`;
     }
     const planChip = document.getElementById('planChip');
     if (planChip) {
       planChip.hidden = false;
       planChip.textContent = `선택한 풀이: ${planInfo.name} · ${planInfo.priceText}${teacherId ? ' · 바꾸기' : ''}`;
-      planChip.href = teacherId ? `teacher.html?teacher=${encodeURIComponent(teacherId)}` : 'index.html#teachers';
+      planChip.href = teacherId ? `teacher.html?teacher=${encodeURIComponent(teacherId)}&v=order1219b` : 'index.html#teachers';
       planChip.setAttribute('aria-label', `선택한 풀이 ${planInfo.name} ${planInfo.priceText}. 풀이 바꾸기`);
     }
     const paidNotice = document.getElementById('paidNotice');
@@ -818,6 +818,7 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
       const placeHit = lookupPlace();
 
       const query = new URLSearchParams();
+      query.set('v', 'order1219b');
       query.set('teacher', teacherId || 'wolhyang');
       query.set('plan', plan);
 

@@ -149,7 +149,7 @@
 
         var actions = el('div', 'item-actions');
         var link = el('a', 'reopen', '결과지 다시 보기 →');
-        link.href = 'result.html?' + window.SajuFlow.itemQuery(item).toString();
+        link.href = 'result.html?v=order1219b&' + window.SajuFlow.itemQuery(item).toString();
         link.setAttribute('aria-label', teacherName + ' ' + planName + ' ' + who + ' 결과지 다시 보기');
         var remove = el('button', 'remove', '삭제');
         remove.type = 'button';

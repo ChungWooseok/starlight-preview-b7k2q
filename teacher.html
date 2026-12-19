@@ -222,10 +222,10 @@ main > .wrap.section{border:0!important;border-radius:3px!important;box-shadow:i
             const label = card.querySelector('.plan-pick-label');
             if (label) label.textContent = (card.dataset.plan === 'premium' ? '종합' : '기본') + (on ? ' 풀이 선택됨' : ' 풀이 선택');
           });
-          sajuLink.href = `saju.html?teacher=${encodeURIComponent(id)}&plan=${currentPlan}`;
-          payLink.href = `pay.html?teacher=${encodeURIComponent(id)}&plan=${currentPlan}`;
+          sajuLink.href = `saju.html?teacher=${encodeURIComponent(id)}&plan=${currentPlan}&v=order1219b`;
+          payLink.href = `pay.html?teacher=${encodeURIComponent(id)}&plan=${currentPlan}&v=order1219b`;
           document.querySelectorAll('.price-go').forEach(a => {
-            a.href = `pay.html?teacher=${encodeURIComponent(id)}&plan=${a.dataset.plan}`;
+            a.href = `pay.html?teacher=${encodeURIComponent(id)}&plan=${a.dataset.plan}&v=order1219b`;
             a.onclick = () => window.SajuFlow.saveFlow(id, a.dataset.plan);
           });
           selectedPlanName.textContent = `${info.name} ${info.priceText}`;
@@ -238,8 +238,8 @@ main > .wrap.section{border:0!important;border-radius:3px!important;box-shadow:i
         });
         applyPlan(currentPlan, false);
       } else {
-        document.getElementById('sajuLink').href = `saju.html?teacher=${encodeURIComponent(id)}`;
-        document.getElementById('payLink').href = `pay.html?teacher=${encodeURIComponent(id)}&plan=basic`;
+        document.getElementById('sajuLink').href = `saju.html?teacher=${encodeURIComponent(id)}&v=order1219b`;
+        document.getElementById('payLink').href = `pay.html?teacher=${encodeURIComponent(id)}&plan=basic&v=order1219b`;
       }
 
       const helloBtn = document.getElementById('helloBtn');
