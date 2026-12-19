@@ -247,6 +247,24 @@ body > .site-header,body > .legal-bar,body > .preview-note {
 body > .preview-note {color:#f2dda8}
 main > .hero > .profile,main > .wrap.section {background:var(--teacher-dark-brown)!important}
 </style>
+<style id="teacher-actions-breathing-room-1219">
+/* Only the inner action buttons and vertical gaps change; the frame widths are untouched. */
+main > .hero {padding-bottom:clamp(60px,7vw,86px)!important}
+main > .hero > .profile,
+main > .hero > .profile[data-plan="basic"] {padding-bottom:clamp(58px,7.3vw,90px)}
+.profile .copy .actions {
+  box-sizing:border-box;
+  width:min(90%, 27rem);
+  margin:clamp(18px,2.4vw,22px) auto 0;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(8px,2vw,14px);
+  justify-content:center;
+}
+.profile .copy .actions :is(#payLink,#sajuLink) {min-width:0}
+@media(max-width:350px){
+  .profile .copy .actions :is(#payLink,#sajuLink){padding-inline:6px;font-size:14px}
+}
+</style>
 </head>
 <body>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 도사 소개</div>
