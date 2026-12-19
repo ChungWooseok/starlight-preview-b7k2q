@@ -380,9 +380,35 @@
   <link rel="stylesheet" href="assets/saju-layout.css?v=20261219-approved"><link rel="stylesheet" href="assets/footer-approved1219.css">
 <style id="unified-gold-frame">/* 기준 액자(우석님 그림 2026-12-18): 얇고 매끈한 금 띠 + 안쪽 가는 선 + 아래 깊은 그림자 — 전 페이지 통일, 둥글게 */
 .hero{border:0!important;border-radius:3px!important;box-shadow:0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
-.teachers-frame{border:0!important;border-radius:3px!important;box-shadow:inset 0 0 0 20px #393239,inset 0 0 0 21.5px rgba(201,171,122,.65),0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
+.teachers-frame{border:0!important;border-radius:3px!important;box-shadow:0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
 .hero-knot,.hero-knots{display:none!important}
-.teachers-frame .hero-knots{display:block!important}.teachers-frame .hero-knot{display:block!important;background:#c9ab7a!important;opacity:.85!important}.hero .hero-knots,.hero .hero-knot{display:none!important}.teachers-frame .hero-knot{width:52px!important;height:52px!important}</style>
+/* Teacher frame only. Corner artwork ends in a 32/704 width stroke. */
+.teachers-frame{
+  --corner:52px;--inset:12px;--join:calc(var(--inset) + var(--corner));
+  --stroke:calc(var(--corner) * 32 / 704);
+  padding:calc(var(--join) + 16px) max(32px,4%);
+}
+.teachers-frame .hero-knots{display:block!important;opacity:.85}
+.teachers-frame .hero-knot{
+  display:block!important;background:#c9ab7a!important;opacity:1!important;
+  width:var(--corner);height:var(--corner);filter:none;
+}
+.teachers-frame .hero-knots::before,.teachers-frame .hero-knots::after{
+  content:"";position:absolute;--line:linear-gradient(#c9ab7a,#c9ab7a);
+}
+.teachers-frame .hero-knots::before{
+  inset:var(--inset) var(--join);
+  background:var(--line) top/100% var(--stroke) no-repeat,var(--line) bottom/100% var(--stroke) no-repeat;
+}
+.teachers-frame .hero-knots::after{
+  inset:var(--join) var(--inset);
+  background:var(--line) left/var(--stroke) 100% no-repeat,var(--line) right/var(--stroke) 100% no-repeat;
+}
+#teachers .section-heading>*{min-width:0}
+#teachers .section-heading>p{flex:0 1 40%;max-width:100%}
+#teachers .section-heading h2{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+@media(max-width:440px){#teachers .section-heading h2{font-size:clamp(21px,6.2vw,27px)}}
+@media(max-width:900px){#teachers .section-heading{display:block}#teachers .section-heading>p{margin-top:12px}}</style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -451,7 +477,7 @@
       <div class="container">
 <div class="teachers-frame"><div class="hero-knots" aria-hidden="true"><span class="hero-knot tl"></span><span class="hero-knot tr"></span><span class="hero-knot bl"></span><span class="hero-knot br"></span></div>
         <div class="section-heading">
-          <div><p class="section-kicker">여섯 도사</p><h2 id="teachers-title"><b class="saju-wordmark">사주도사</b>, 여섯 도사 중 한 분을 고르세요</h2></div>
+          <div><p class="section-kicker">여섯 도사</p><h2 id="teachers-title"><b class="saju-wordmark">사주도사</b>, 여섯 도사&nbsp;중 한&nbsp;분을 고르세요</h2></div>
           <p>한 분을 고르면 그 자리에서 풀이 가격이 나오고, 결제 화면으로 바로 이어집니다.</p>
         </div>
         <div class="teacher-grid">
