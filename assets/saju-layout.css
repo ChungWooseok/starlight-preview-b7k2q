@@ -235,3 +235,6 @@ html body .site-header .brand .brand-copy > .brand-domain > span{font-size:inher
 
 /* domain-width-match: 아래줄 오른쪽 끝을 윗줄 사주도사 오른쪽 끝에 맞춤 */
 html body .site-header .brand .brand-copy > .brand-domain{font-size:9.88px!important}
+
+/* header-solid: 머리글 배경을 불투명 #393239 로 통일(밑 배경과 미세한 색 차이 제거, 전 페이지 공통) */
+html body .site-header{background:#393239!important;background-image:none!important}
