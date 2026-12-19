@@ -39,3 +39,10 @@
 .legal-brand>span{display:block;margin-left:calc(var(--saju-footer-mark-size,20px) + .42em)}
 .legal-copy{margin-left:0}
 .legal-bar{background:#393239!important}
+
+/* biz-hang: 알랑가 뒤 대표, 아래 줄은 대표의 '대' 밑에 맞춤 */
+.biz-line{padding-left:3.6em!important;text-indent:-3.6em!important}
+.biz-line b{display:inline-block!important;width:3.6em!important;text-indent:0!important;white-space:nowrap}
+
+/* legal-copy-align: 하단 안내문도 '대표'의 '대' 라인에 맞춤 */
+.legal-copy{padding-left:41.4px!important}
