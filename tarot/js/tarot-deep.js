@@ -56,8 +56,22 @@
     box.replaceChildren();
     const id = topic?.id && TOPIC[topic.id] ? topic.id : 'love';
     const T = TOPIC[id], word = TOPIC_WORD[id];
+    function addCrest(parent, id) {
+      const mark = el('div','month-crest');
+      mark.setAttribute('aria-hidden','true');
+      const img = el('img');
+      img.alt = '';
+      img.src = 'marks/' + id + '.png';
+      mark.append(img);
+      parent.append(mark);
+    }
     // 1. 주제 자세히
     const sec1 = el('div', 'lum-deep-card');
+    addCrest(box,'205543');
+    box.lastElementChild.classList.add('topic-shield');
+    const heading = el('h2','topic-ornament','주제별 풀이');
+    sec1.append(heading);
+    sec1.classList.add('topic-panel');
     sec1.append(el('h3', 'lum-deep-title', T.title));
     T.parts.forEach(([title, lead], i) => {
       const c = picked[i % picked.length], r = readingOf(cards, c);
@@ -66,6 +80,7 @@
       part.append(el('p', null, lead + ' 「' + c.name + '」 카드는 ' + word + '에서 ‘' + firstKey(c.key) + '’의 기운을 보여 줘요. ' + r.symbol));
       part.append(el('p', null, r.detail));
       part.append(el('p', null, i === 4 ? r.action : (topic?.notes?.[i] || r.action)));
+      if (i) addCrest(sec1, ['205543','205624','205842','205713'][(i-1)%4]);
       sec1.append(part);
     });
     box.append(sec1);
@@ -77,7 +92,10 @@
     const sec2 = el('div', 'lum-deep-card');
     sec2.append(el('h3', 'lum-deep-title', Y + '년 ' + (topic?.name || '오늘의') + ' 흐름 · 1월~12월'));
     sec2.append(el('p', 'lum-deep-lead', '고른 카드 다음으로 열두 장을 한 장씩 더 펼쳐, 달마다 ' + word + '의 흐름을 읽었어요. 상반기는 「' + months[0].name + '」에서 「' + months[5].name + '」까지, 하반기는 「' + months[6].name + '」에서 「' + months[11].name + '」까지 이어집니다.'));
+    // 1→2월부터 11→12월까지. 원본은 문양보관함1219에 보존.
+    const monthMarks = ['205624','205738','205842','205543','205713','210010','205927','205659','210042','205957','205644'];
     months.forEach((c, i) => {
+      if (i) addCrest(sec2, monthMarks[i-1]);
       const r = readingOf(cards, c);
       const part = el('section', 'lum-deep-part lum-month');
       part.append(el('h4', null, (i + 1) + '월 · ' + c.name + ' · ' + firstKey(c.key)));
