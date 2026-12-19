@@ -163,12 +163,18 @@ main > .wrap.section{background:#393239!important;padding:78px clamp(26px,5vw,52
 main > .wrap.section{border:0!important;border-radius:3px!important;box-shadow:inset 0 0 0 20px #393239,inset 0 0 0 21.5px rgba(201,171,122,.65),0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
 .sj-k{display:none!important}
 .sj-k{display:block!important;width:48px!important;height:48px!important;background:#c9ab7a!important;opacity:.85;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;z-index:3}.sj-k1{left:22px!important;top:22px!important}.sj-k2{right:22px!important;top:22px!important}.sj-k3{left:22px!important;bottom:22px!important}.sj-k4{right:22px!important;bottom:22px!important}.form-card .sj-k{background:#7a6a4a!important}</style>
+<style id="teacher-video-restored">
+.portrait {position:relative;min-width:0}
+#teacherClip {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+#teacherClipToggle {position:absolute;right:12px;bottom:12px;z-index:2;min-height:38px;padding:5px 11px;background:#393239e8;border:1px solid #d8b66a;color:#fffaf1;font-size:14px;font-weight:700;cursor:pointer}
+#teacherClip[hidden],#teacherClipToggle[hidden],#teacherPortrait[hidden] {display:none}
+</style>
 </head>
 <body>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 도사 소개</div>
   <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="사주도사 홈"><span class="mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span><span class="brand-name"><b class="saju-wordmark">사주도사</b></span></a><a class="home-link" href="index.html#teachers">도사 목록</a></div></header>
   <main>
-    <section class="hero"><div class="profile"><div class="portrait"><img id="teacherPortrait" src="assets/teacher-01-wolha.webp" alt="도사 초상"></div><div class="copy"><p class="kicker">도사 소개</p><h1 id="teacherName">도사 소개</h1><p class="hanja-line" id="teacherHanja"></p><p class="role" id="teacherRole"></p><p class="description" id="teacherDescription"></p><div class="voice-box"><p class="voice-title">도사님 목소리</p><div class="voice-btns"><button class="voice-btn" id="helloBtn" type="button" data-label-idle="첫인사 듣기" data-label-playing="첫인사 멈춤" aria-pressed="false"><span data-voice-text>첫인사 듣기</span></button><button class="voice-btn voice-soft" id="closingBtn" type="button" data-label-idle="마무리 인사 듣기" data-label-playing="마무리 멈춤" aria-pressed="false"><span data-voice-text>마무리 인사 듣기</span></button></div><p class="voice-note" id="voiceNote">소리가 나오지 않으면 위 단추를 눌러 주세요. 첫인사와 마무리 인사를 각각 들으실 수 있습니다.</p></div><p class="quick-price">기본 <b>9,900원</b> · 종합 <b>24,900원</b> <span>고르신 자리에서 바로 나오는 가격입니다</span></p><p class="selected-plan" id="selectedPlanNote" aria-live="polite">선택한 풀이: <b id="selectedPlanName">기본 풀이 9,900원</b></p><div class="actions"><a id="payLink" class="button button-gold" href="pay.html">이 도사로 결제하기 <span aria-hidden="true">→</span></a><a id="sajuLink" class="button button-outline" href="saju.html">사주 정보 먼저 입력 <span aria-hidden="true">↗</span></a></div></div></div></section>
+    <section class="hero"><div class="profile"><div class="portrait"><img id="teacherPortrait" src="assets/teacher-01-wolha.webp" alt="도사 초상"><video id="teacherClip" muted loop playsinline preload="auto" hidden></video><button id="teacherClipToggle" type="button" aria-controls="teacherClip" hidden>영상 재생</button></div><div class="copy"><p class="kicker">도사 소개</p><h1 id="teacherName">도사 소개</h1><p class="hanja-line" id="teacherHanja"></p><p class="role" id="teacherRole"></p><p class="description" id="teacherDescription"></p><div class="voice-box"><p class="voice-title">도사님 목소리</p><div class="voice-btns"><button class="voice-btn" id="helloBtn" type="button" data-label-idle="첫인사 듣기" data-label-playing="첫인사 멈춤" aria-pressed="false"><span data-voice-text>첫인사 듣기</span></button><button class="voice-btn voice-soft" id="closingBtn" type="button" data-label-idle="마무리 인사 듣기" data-label-playing="마무리 멈춤" aria-pressed="false"><span data-voice-text>마무리 인사 듣기</span></button></div><p class="voice-note" id="voiceNote">소리가 나오지 않으면 위 단추를 눌러 주세요. 첫인사와 마무리 인사를 각각 들으실 수 있습니다.</p></div><p class="quick-price">기본 <b>9,900원</b> · 종합 <b>24,900원</b> <span>고르신 자리에서 바로 나오는 가격입니다</span></p><p class="selected-plan" id="selectedPlanNote" aria-live="polite">선택한 풀이: <b id="selectedPlanName">기본 풀이 9,900원</b></p><div class="actions"><a id="payLink" class="button button-gold" href="pay.html">이 도사로 결제하기 <span aria-hidden="true">→</span></a><a id="sajuLink" class="button button-outline" href="saju.html">사주 정보 먼저 입력 <span aria-hidden="true">↗</span></a></div></div></div></section>
     <section class="wrap section"><div class="section-head"><p>가격 안내</p><h2>고르신 도사의 풀이 가격입니다</h2></div><div class="price-grid"><article class="price" data-plan="basic"><button type="button" class="plan-pick" data-plan="basic" aria-pressed="false"><span class="plan-check" aria-hidden="true"></span><span class="plan-pick-label">기본 풀이 선택</span></button><h3>기본 풀이</h3><p class="amount">9,900원</p><p class="price-list">총평 · 성향과 기질 · 일과 재물 · 관계와 인연</p><a class="price-go" href="pay.html?teacher=wolhyang&amp;plan=basic" data-plan="basic">이 가격으로 결제하기 →</a></article><article class="price" data-plan="premium"><button type="button" class="plan-pick" data-plan="premium" aria-pressed="false"><span class="plan-check" aria-hidden="true"></span><span class="plan-pick-label">종합 풀이 선택</span></button><h3>종합 풀이</h3><p class="amount">24,900원</p><p class="price-list">기본 풀이 전부 + 월별 흐름 · 신년운세 · 질문 답장</p><a class="price-go" href="pay.html?teacher=wolhyang&amp;plan=premium" data-plan="premium">이 가격으로 결제하기 →</a></article></div><p class="prototype-note"><strong>가격 안내</strong> · 지금 공개된 사이트의 가격(기본 9,900원 · 종합 24,900원)을 그대로 올린 것입니다. 최종 가격은 확정 전이며, 시험 화면이라 실제 카드 결제는 아직 열지 않았습니다. 결제 전 환불 기준은 <a href="policy.html#refund" style="color:#7c2b31;font-weight:750;text-decoration:underline;text-underline-offset:3px">환불 및 청약철회 규정</a>에서 보실 수 있습니다.</p><a class="more" href="index.html#teachers">← 다른 도사 보기</a></section>
   </main>
   <footer class="legal-bar">
@@ -204,6 +210,29 @@ main > .wrap.section{border:0!important;border-radius:3px!important;box-shadow:i
       const portrait = document.getElementById('teacherPortrait');
       portrait.src = teacher.portrait;
       portrait.alt = `${teacher.name} 초상`;
+      // Restore the original selected-teacher clip, keeping the current prices and layout.
+      if (Object.hasOwn(profiles, id) && /^[a-z]+$/.test(id)) {
+        const clip = document.getElementById('teacherClip');
+        const toggle = document.getElementById('teacherClipToggle');
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        clip.poster = 'assets/teacher-' + id + '-poster-v2.jpg';
+        clip.src = 'assets/teacher-' + id + '-v2.mp4';
+        clip.setAttribute('aria-label', teacher.name + ' 소개 영상');
+        function showClip() { portrait.hidden = true; clip.hidden = false; toggle.hidden = false; }
+        function playClip() { clip.play().catch(() => {}); }
+        function syncClipButton() {
+          toggle.textContent = clip.paused ? '영상 재생' : '영상 멈춤';
+        }
+        clip.addEventListener('loadeddata', showClip, {once:true});
+        clip.addEventListener('playing', showClip);
+        clip.addEventListener('play', syncClipButton);
+        clip.addEventListener('pause', syncClipButton);
+        clip.addEventListener('error', () => {
+          portrait.hidden = false; clip.hidden = true; toggle.hidden = true;
+        });
+        toggle.addEventListener('click', () => clip.paused ? playClip() : clip.pause());
+        if (!reduceMotion) playClip();
+      }
       if (window.SajuFlow) {
         const sajuLink = document.getElementById('sajuLink');
         const payLink = document.getElementById('payLink');
