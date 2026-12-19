@@ -304,8 +304,10 @@
 .gold-frame{padding:15px!important;border:0!important;border-radius:1px!important;background:linear-gradient(135deg,#d9ae43 0%,#f7dd8a 22%,#c8972f 45%,#f3d77d 68%,#bd8a28 100%)!important;box-shadow:inset 0 0 0 1px #7d5a12,inset 0 0 0 3px #f1d273,inset 0 0 0 4px #a67a22,inset 0 0 0 6px #e7c566,inset 0 0 0 7px #8c6518,inset 0 0 0 9px #f6e19a,inset 0 0 0 10px #b58a2b,inset 0 0 0 11.5px #fff4cf,10px 26px 26px -6px rgba(25,16,4,.7),4px 10px 12px rgba(25,16,4,.45),0 2px 3px rgba(25,16,4,.5)!important}
 .gold-frame::before{display:none!important}/* 둥글둥글한 입체 금테(기준 그림) + 안쪽 매듭 모서리 살림 */
 .gold-frame{padding:15px!important;border:0!important;border-radius:7px!important;background:linear-gradient(135deg,#d6a93c 0%,#f5d878 25%,#c8972f 50%,#f2d572 75%,#c08f2b 100%)!important;box-shadow:inset 0 3px 3px -1px #fff6cf,inset 0 -3px 4px -1px #6b4b0e,inset 3px 0 4px -1px rgba(255,244,190,.9),inset -3px 0 4px -1px rgba(100,68,10,.7),inset 0 0 0 4px #d7ad45,inset 0 0 6px 5px rgba(255,238,160,.6),inset 0 0 3px 8px rgba(150,106,24,.55),10px 26px 26px -6px rgba(25,16,4,.7),4px 10px 12px rgba(25,16,4,.45)!important}
-.red-frame{box-shadow:inset 0 0 0 24px #fff,inset 0 0 0 25.5px #2f3340!important;border-radius:3px!important}
-.red-frame>.knot{display:block!important;width:46px!important;height:46px!important;background:#7a6a4a!important;opacity:.8!important;z-index:2}
+.letter-frame,.red-frame{--knot-gold:#c69326;box-shadow:none!important;border-radius:3px!important;background-color:#fff;background-image:linear-gradient(var(--knot-gold),var(--knot-gold)),linear-gradient(var(--knot-gold),var(--knot-gold)),linear-gradient(var(--knot-gold),var(--knot-gold)),linear-gradient(var(--knot-gold),var(--knot-gold))!important;background-position:center top 25px,center bottom 25px,left 25px center,right 25px center!important;background-size:calc(100% - 138px) 2px,calc(100% - 138px) 2px,2px calc(100% - 138px),2px calc(100% - 138px)!important;background-repeat:no-repeat!important}
+#closing .letter-frame{background-color:transparent}
+
+.letter-frame>.knot,.red-frame>.knot{display:block!important;width:44px!important;height:44px!important;background:var(--knot-gold)!important;opacity:1!important;z-index:2}
 .knot.tl{top:25px!important;left:25px!important}.knot.tr{top:25px!important;right:25px!important}.knot.bl{bottom:25px!important;left:25px!important}.knot.br{bottom:25px!important;right:25px!important}/* 기준 그림 근접 확인 반영: 얇고 매끈한 금 띠(바깥 진한 호박색 → 밝은 금 → 가운데 하이라이트 → 안쪽 진한 선), 흰 안쪽, 아래로 짙은 그림자 */
 .gold-frame{padding:11px!important;border-radius:3px!important;background:#e2b448!important;box-shadow:inset 0 0 1px 2px #a8721c,inset 0 0 1px 4px #e8bd52,inset 0 0 2px 6px #fde58f,inset 0 0 1px 8px #dca93e,inset 0 0 1px 10px #b17a20,inset 0 0 0 11px #fff6d4,7px 16px 14px -4px rgba(10,8,4,.62),3px 7px 8px rgba(10,8,4,.4)!important}
 .gold-frame::before{display:none!important}</style>
@@ -590,8 +592,15 @@
   text-align:justify;
   text-align-last:left;
 }
-#closing .certificate-goblin {width:min(78%,280px);opacity:.20}
-</style>
+#closing .certificate-goblin {width:clamp(92px,34vw,232px);opacity:.20}
+#closing #closingTitle,#closing #closingParas > p {color:#000!important}
+#closing .letter-frame {position:absolute;inset:0;pointer-events:none}
+#closing #closingLetter {padding-inline:max(40px,9cqw)}
+.page > #closing {width:100%;margin:44px auto 0;padding:0;max-width:none}
+.page > #closing .certificate-gold-frame {aspect-ratio:auto}
+.page > #closing #closingLetter {padding:72px 42px 76px;min-height:0;aspect-ratio:auto}
+.page > #closing #closingParas p {font-size:clamp(14px,3.2cqw,17px);text-align:left;word-break:normal;overflow-wrap:anywhere}
+.page > #disclaimer {margin:28px auto;padding:0 18px}</style>
 
 <style>
 /* 본문을 제목과 발행 표기 사이의 가운데에 놓고, 두 앵커는 고정한다. */
@@ -752,18 +761,10 @@
               <div class="closing-voice"><button class="voice-btn" id="closingVoiceBtn" type="button" data-label-idle="도사님 마무리 인사 듣기" data-label-playing="마무리 인사 멈춤" aria-pressed="false"><span data-voice-text>도사님 마무리 인사 듣기</span></button><p class="voice-note" id="closingVoiceNote">소리가 나오지 않으면 위 단추를 눌러 주세요.</p></div>
               <div class="gold-frame certificate-gold-frame">
               <section class="closing-letter" id="closingLetter" aria-labelledby="closingTitle">
-                <svg class="certificate-knot-frame" viewBox="7 0 406 594" preserveAspectRatio="none" aria-hidden="true">
-                  <defs>
-                    <path id="letter-knot-symbol" vector-effect="non-scaling-stroke" d="M41 17V29H29V41H17 M17 17H25V25H17Z M29 17H37V25H29Z M17 29H25V37H17Z"/>
-                  </defs>
-                  <g fill="none" stroke="#352c25" stroke-width="1.25" stroke-linejoin="miter">
-                    <path vector-effect="non-scaling-stroke" d="M41 17H379 M403 41V553 M379 577H41 M17 553V41"/>
-                    <use href="#letter-knot-symbol"/>
-                    <use href="#letter-knot-symbol" transform="translate(420 0) scale(-1 1)"/>
-                    <use href="#letter-knot-symbol" transform="translate(0 594) scale(1 -1)"/>
-                    <use href="#letter-knot-symbol" transform="translate(420 594) scale(-1 -1)"/>
-                  </g>
-                </svg>
+                <span class="letter-frame" aria-hidden="true">
+                  <span class="knot tl"></span><span class="knot tr"></span>
+                  <span class="knot bl"></span><span class="knot br"></span>
+                </span>
                 <h3 id="closingTitle">도사님 말씀</h3>
               <div class="certificate-copy">
                 <svg class="certificate-goblin" viewBox="0 0 474 414" aria-hidden="true" focusable="false"><image href="assets/wm-dokkaebi.png" width="474" height="414" filter="url(#reportGoblinWatermark)"/></svg>
@@ -1067,6 +1068,7 @@
       });
     });
     appendParas($('closingParas'), reading.closing);
+    document.querySelector('main.page > .gold-frame').after($('closing'), $('disclaimer'));
     if (!hasPremium) return;
 
     $('monthsWave').hidden = false;
