@@ -309,7 +309,7 @@
 .knot.tl{top:25px!important;left:25px!important}.knot.tr{top:25px!important;right:25px!important}.knot.bl{bottom:25px!important;left:25px!important}.knot.br{bottom:25px!important;right:25px!important}/* 기준 그림 근접 확인 반영: 얇고 매끈한 금 띠(바깥 진한 호박색 → 밝은 금 → 가운데 하이라이트 → 안쪽 진한 선), 흰 안쪽, 아래로 짙은 그림자 */
 .gold-frame{padding:11px!important;border-radius:3px!important;background:#e2b448!important;box-shadow:inset 0 0 1px 2px #a8721c,inset 0 0 1px 4px #e8bd52,inset 0 0 2px 6px #fde58f,inset 0 0 1px 8px #dca93e,inset 0 0 1px 10px #b17a20,inset 0 0 0 11px #fff6d4,7px 16px 14px -4px rgba(10,8,4,.62),3px 7px 8px rgba(10,8,4,.4)!important}
 .gold-frame::before{display:none!important}</style>
-<style id="glance-css">#chapGlance .glance-note{font-size:15px;opacity:.75;margin:0 0 10px}#chapGlance .glance-list{margin:0;padding:0}#chapGlance .glance-list dt{font-weight:800;margin:14px 0 4px;font-size:18px}#chapGlance .glance-list dd{margin:0;line-height:1.6;font-size:17px}#chapGlance .glance-list+.subhead,#chapGlance #glanceFlow+.subhead{margin-top:26px}#chapGlance p{line-height:1.6;margin:.4em 0}</style><style>
+<style id="glance-css">#chapMonths[hidden],#chapGlance[hidden],#monthsWave[hidden]{display:none!important}#chapGlance .glance-note{font-size:15px;opacity:.75;margin:0 0 10px}#chapGlance .glance-list{margin:0;padding:0}#chapGlance .glance-list dt{font-weight:800;margin:14px 0 4px;font-size:18px}#chapGlance .glance-list dd{margin:0;line-height:1.6;font-size:17px}#chapGlance .glance-list+.subhead,#chapGlance #glanceFlow+.subhead{margin-top:26px}#chapGlance p{line-height:1.6;margin:.4em 0}</style><style>
 .chapter-octagon.chapter-hexagon svg {
   display:block;width:46px;height:46px;opacity:1;mix-blend-mode:normal;
 }
@@ -724,16 +724,16 @@
               <ul class="tips" id="healthTips"></ul>
             </section>
 
-            <div class="chapter-gold-divider chapter-gold-divider--wave" id="monthsWave" aria-hidden="true">
+            <div class="chapter-gold-divider chapter-gold-divider--wave" id="monthsWave" aria-hidden="true" hidden>
               <svg viewBox="0 0 351 354" focusable="false"><image href="assets/result-wave.png" width="351" height="354" filter="url(#reportWaveContrast)"/></svg>
             </div>
-            <section class="chap" id="chapMonths">
+            <section class="chap" id="chapMonths" hidden>
               <h2><span class="no no-arabic">6.</span> 2027년 월별 흐름</h2>
               <div id="monthsIntro"></div>
               <div class="months-list" id="monthsList"></div>
             </section>
 
-            <section class="chap" id="chapGlance">
+            <section class="chap" id="chapGlance" hidden>
               <h2><span class="no no-arabic">7.</span> 2027년 한눈에 보기</h2>
               <p class="glance-note">아래는 이 사주의 월별 흐름과 십성·강약을 계산해서 뽑은 요약입니다.</p>
               <h3 class="subhead">상반기 · 하반기</h3>
@@ -801,7 +801,7 @@
   </footer>
 
   <script src="teachers.js"></script>
-  <script src="assets/saju-flow.js?v=20261219-24900-approved"></script>
+  <script src="assets/saju-flow.js?v=20261219-order-isolated"></script>
 <script src="assets/saju-extra.js?v=2"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
@@ -908,7 +908,7 @@
     }
 
     /* 보관 링크는 그 기록만, 새 풀이는 현재 브라우저 입력만 사용한다. */
-    var stored = archive || (window.SajuFlow && window.SajuFlow.getBirth());
+    var stored = archive || (window.SajuFlow && window.SajuFlow.getOrderBirth(params.get('draft'), teacherId, plan));
     var inp = stored ? { name: stored.name || '', cal: stored.cal === 'lunar' ? 'lunar' : 'solar', y: stored.y || '', m: stored.m || '', d: stored.d || '', time: stored.time || '', sex: stored.sex || '', place: stored.place || '', lon: stored.lon === undefined || stored.lon === null ? '' : String(stored.lon) } : {};
     var hasBirth = /^\d{4}$/.test(inp.y) && /^\d{1,2}$/.test(inp.m) && /^\d{1,2}$/.test(inp.d);
     if (!hasBirth) {
@@ -943,9 +943,13 @@
         y: inp.y, m: inp.m, d: inp.d, time: inp.time, sex: inp.sex,
         place: inp.place, lon: inp.lon
       });
-      if (storedReport) issuedAt = storedReport.issuedAt || storedReport.savedAt || issuedAt;
-      $('archiveNote').hidden = false;
-      $('archiveLinkTop').href = 'archive.html';
+      if (storedReport) {
+        issuedAt = storedReport.issuedAt || storedReport.savedAt || issuedAt;
+        $('archiveNote').hidden = false;
+        $('archiveLinkTop').href = 'archive.html';
+        // 새로고침에서 다른 입력을 다시 고르거나 같은 결과지를 또 저장하지 않는다.
+        try { history.replaceState(null, '', 'result.html?' + window.SajuFlow.itemQuery(storedReport).toString()); } catch (e) {}
+      }
     }
 
     var issuedParts = new Intl.DateTimeFormat('ko-KR', {timeZone:'Asia/Seoul',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(issuedAt);
@@ -1041,8 +1045,8 @@
     appendTips($('relationTips'), reading.relation.tips);
     appendParas($('healthParas'), reading.health.paras);
     appendTips($('healthTips'), reading.health.tips);
-    appendParas($('monthsIntro'), reading.monthsIntro);
-    ['chapSummary','chapRelation','chapHealth','chapGlance'].forEach(function (id) {
+    var hasPremium = plan === 'premium';
+    ['chapSummary','chapRelation','chapHealth'].concat(hasPremium ? ['chapGlance'] : []).forEach(function (id) {
       var divider = paragraphOrnament(true);
       divider.classList.add('chapter-gold-divider');
       divider.id = id === 'chapGlance' ? 'glanceDragon' : id + 'Mark';
@@ -1053,6 +1057,13 @@
     $('chapPersonality').querySelector('h3.subhead').before(strengthMark);
 
 
+    appendParas($('closingParas'), reading.closing);
+    if (!hasPremium) return;
+
+    $('monthsWave').hidden = false;
+    $('chapMonths').hidden = false;
+    $('chapGlance').hidden = false;
+    appendParas($('monthsIntro'), reading.monthsIntro);
     var monthsList = $('monthsList');
     clear(monthsList);
     (reading.months || []).forEach(function (mo) {
@@ -1077,7 +1088,6 @@
       monthsList.appendChild(panel);
     });
 
-    appendParas($('closingParas'), reading.closing);
     /* ── 2027 한눈에 보기 ── */
     try {
       if (window.SajuExtra) {
@@ -1097,6 +1107,7 @@
         } else { $('chapGlance').querySelectorAll('h3')[3].hidden = true; }
       } else { $('chapGlance').hidden = true; }
     } catch (e) { $('chapGlance').hidden = true; }
+    if ($('chapGlance').hidden && $('glanceDragon')) $('glanceDragon').remove();
   })();
   </script>
 </body>

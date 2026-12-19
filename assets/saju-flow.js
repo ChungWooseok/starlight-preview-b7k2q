@@ -6,10 +6,11 @@
   'use strict';
 
   var FLOW_KEY = 'sajudosa_flow_v1';
-  var BIRTH_KEY = 'sajudosa_birth_v1';
   var ARCHIVE_KEY = 'sajudosa_archive_v1';
   var PAYMENT_KEY = 'sajudosa_test_payment_v1';
   var MAX_ARCHIVE = 30;
+  var DRAFT_KEY = 'sajudosa_order_drafts_v1';
+  var DRAFT_TTL = 2 * 60 * 60 * 1000;
 
   var PLANS = {
     basic: { key: 'basic', name: '기본 풀이', price: 9900, priceText: '9,900원', detail: '총평 · 성향과 기질 · 일과 재물 · 관계와 인연' },
@@ -61,41 +62,45 @@
     return { teacherId: teacherId, plan: plan, urlTeacher: urlTeacher, urlPlan: urlPlan };
   }
 
-  /* 생년월일시 입력값 — saju.html에서 저장하고 pay.html·result.html이 이어받는다. */
-  function saveBirth(info) {
-    info = info || {};
-    return writePair(BIRTH_KEY, {
-      teacher: normTeacher(info.teacher) || null,
-      name: typeof info.name === 'string' ? info.name : '',
-      cal: info.cal === 'lunar' ? 'lunar' : 'solar',
-      y: String(info.y || ''), m: String(info.m || ''), d: String(info.d || ''),
-      time: info.time ? String(info.time) : '',
-      sex: info.sex === 'female' ? 'female' : (info.sex === 'male' ? 'male' : ''),
-      place: info.place ? String(info.place) : '',
-      lon: (info.lon === null || info.lon === undefined) ? '' : String(info.lon)
-    });
+  function readOrderDrafts() {
+    try {
+      var drafts = parse(sessionStorage.getItem(DRAFT_KEY));
+      return (Array.isArray(drafts) ? drafts : []).filter(function (x) {
+        return x && x.ref && x.expiresAt > Date.now() && isBirthValid(x.birth);
+      });
+    } catch (e) { return []; }
   }
+
+  /* 새 주문은 이전 주문과 같은 도사·상품이어도 이전 입력을 가져오지 않는다.
+     입력 화면에서 만든 이번 주문의 링크만 같은 탭에서 이어진다. */
+  function saveOrderBirth(info, plan) {
+    var teacher = normTeacher(info && info.teacher);
+    plan = normPlan(plan);
+    if (!teacher || !plan || !isBirthValid(info)) return null;
+    try {
+      var ref = newArchiveRef();
+      var draft = { ref: ref, teacher: teacher, plan: plan, expiresAt: Date.now() + DRAFT_TTL, birth: {
+        name: String(info.name || '').slice(0, 40), cal: info.cal === 'lunar' ? 'lunar' : 'solar',
+        y: String(info.y), m: String(info.m), d: String(info.d), time: String(info.time || ''),
+        sex: info.sex === 'female' ? 'female' : (info.sex === 'male' ? 'male' : ''),
+        place: String(info.place || '').slice(0, 60),
+        lon: info.lon == null ? '' : String(info.lon)
+      }};
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify([draft].concat(readOrderDrafts()).slice(0, 16)));
+      return ref;
+    } catch (e) { return null; }
+  }
+  function getOrderBirth(ref, teacher, plan) {
+    if (!ref || !teacher || !plan) return null;
+    var draft = readOrderDrafts().find(function (x) {
+      return x.ref === ref && x.teacher === teacher && x.plan === plan;
+    });
+    return draft ? draft.birth : null;
+  }
+
   function isBirthValid(b) {
     return !!(b && /^\d{4}$/.test(String(b.y || '')) && /^\d{1,2}$/.test(String(b.m || '')) && /^\d{1,2}$/.test(String(b.d || '')));
   }
-  function getBirth() {
-    var b = readPair(BIRTH_KEY);
-    if (!isBirthValid(b)) return null;
-    return {
-      teacher: normTeacher(b.teacher), name: b.name || '',
-      cal: b.cal === 'lunar' ? 'lunar' : 'solar',
-      y: String(b.y), m: String(b.m), d: String(b.d),
-      time: b.time || '',
-      sex: b.sex === 'female' ? 'female' : (b.sex === 'male' ? 'male' : ''),
-      place: b.place || '',
-      lon: (b.lon === null || b.lon === undefined) ? '' : String(b.lon)
-    };
-  }
-  function clearBirth() {
-    try { localStorage.removeItem(BIRTH_KEY); } catch (e) {}
-    try { sessionStorage.removeItem(BIRTH_KEY); } catch (e) {}
-  }
-
   function birthQuery(teacherId, plan, birth, extra) {
     var q = new URLSearchParams();
     var t = normTeacher(teacherId) || normTeacher(birth && birth.teacher) || 'wolhyang';
@@ -148,8 +153,7 @@
     entry.issuedAt = Number.isFinite(priorIssue) && priorIssue > 0 && priorIssue <= entry.savedAt ? priorIssue : entry.savedAt;
     var arr = existing.filter(function (x) { return x.id !== entry.id; });
     arr.unshift(entry);
-    writeArchive(arr);
-    return entry;
+    return writeArchive(arr) ? entry : null;
   }
   function removeArchive(id) {
     writeArchive(readArchive().filter(function (x) { return x.id !== id; }));
@@ -208,9 +212,8 @@
     planInfo: planInfo,
     saveFlow: saveFlow,
     resolve: resolve,
-    saveBirth: saveBirth,
-    getBirth: getBirth,
-    clearBirth: clearBirth,
+    saveOrderBirth: saveOrderBirth,
+    getOrderBirth: getOrderBirth,
     birthQuery: birthQuery,
     getArchive: readArchive,
     findArchive: findArchive,

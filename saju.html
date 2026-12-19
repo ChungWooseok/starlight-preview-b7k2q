@@ -677,7 +677,7 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
     </div>
   </footer>
   <script src="teachers.js"></script>
-  <script src="assets/saju-flow.js?v=20261219-24900-approved"></script>
+  <script src="assets/saju-flow.js?v=20261219-order-isolated"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
@@ -751,6 +751,11 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
     });
     const [yearField, monthField, dayField] = ['birthYear', 'birthMonth', 'birthDay'].map(id => document.getElementById(id));
     const form = document.getElementById('sajuForm');
+    let submittingResult = false;
+    window.addEventListener('pageshow', () => {
+      submittingResult = false;
+      if (submitBtn) submitBtn.disabled = false;
+    });
     const agreeRequiredAll = document.getElementById('agreeRequiredAll');
     const requiredConsents = ['agreePrivacy', 'agreeTerms'].map(id => document.getElementById(id));
     function syncRequiredConsents() {
@@ -773,6 +778,7 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
     });
     form.addEventListener('submit', event => {
       event.preventDefault();
+      if (submittingResult) return;
       const status = document.getElementById('formStatus');
       const nextStep = document.getElementById('nextStep');
       const payWrap = document.getElementById('payStepWrap');
@@ -832,16 +838,24 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
         (facts.adj ? ` · 평균태양시 ${facts.adjTime}` : '') +
         (facts.boundaryNote ? ` · ${facts.boundaryNote}` : '');
       const chosenTeacher = teacherId || 'wolhyang';
+      const birthInfo = { teacher: chosenTeacher, name, cal: calValue, y: year, m: month, d: day, time: time24, sex: gender, place, lon: placeHit ? placeHit.lon : '' };
+      const draft = window.SajuFlow && window.SajuFlow.saveOrderBirth(birthInfo, plan);
+      if (!draft) {
+        status.textContent = '이 브라우저에서 이번 입력을 임시로 저장하지 못했습니다. 브라우저 저장 설정을 확인한 뒤 다시 시도해 주세요.';
+        nextStep.hidden = true;
+        payWrap.hidden = true;
+        return;
+      }
+      window.SajuFlow.saveFlow(chosenTeacher, plan);
+      query.set('draft', draft);
       const resultHref = 'result.html?' + query.toString();
       nextStep.hidden = false;
       document.getElementById('resultStep').href = resultHref;
       payWrap.hidden = false;
-      document.getElementById('payStep').href = `pay.html?teacher=${encodeURIComponent(chosenTeacher)}&plan=${plan}`;
-      if (window.SajuFlow) {
-        window.SajuFlow.saveFlow(chosenTeacher, plan);
-        window.SajuFlow.saveBirth({ teacher: chosenTeacher, name, cal: calValue, y: year, m: month, d: day, time: time24, sex: gender, place, lon: placeHit ? placeHit.lon : '' });
-      }
+      document.getElementById('payStep').href = 'pay.html?' + query.toString();
       if (paidFlow) {
+        submittingResult = true;
+        if (submitBtn) submitBtn.disabled = true;
         setTimeout(() => { location.assign(resultHref); }, 450);
       }
     });

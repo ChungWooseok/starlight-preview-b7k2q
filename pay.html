@@ -281,7 +281,7 @@ main.body{padding-top:8px!important}
   </footer>
 
   <script src="teachers.js"></script>
-  <script src="assets/saju-flow.js?v=20261219-24900-approved"></script>
+  <script src="assets/saju-flow.js?v=20261219-order-isolated"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const flowState = window.SajuFlow
@@ -292,7 +292,11 @@ main.body{padding-top:8px!important}
     const teacher = (window.SAJUBOSAL_TEACHERS || {})[teacherId];
     const PLANS = window.SajuFlow ? window.SajuFlow.PLANS : { basic: { name: '기본 풀이', priceText: '9,900원' }, premium: { name: '종합 풀이', priceText: '24,900원' } };
     const chosen = PLANS[plan];
-    let birth = window.SajuFlow ? window.SajuFlow.getBirth() : null;
+    const draft = params.get('draft');
+    const orderBirth = () => window.SajuFlow ? window.SajuFlow.getOrderBirth(draft, teacherId, plan) : null;
+    let birth = orderBirth();
+    const confirmOk = document.getElementById('confirmOk');
+    let confirming = false;
 
     document.getElementById('rowTeacher').textContent = teacher ? `${teacher.name}(${teacher.hanja})` : '도사 미선택';
     document.getElementById('rowPlan').textContent = chosen.name;
@@ -330,7 +334,7 @@ main.body{padding-top:8px!important}
       document.getElementById('confirmTeacher').textContent = teacher ? `${teacher.name}(${teacher.hanja})` : '도사 미선택';
       document.getElementById('confirmPlan').textContent = chosen.name;
       document.getElementById('confirmAmount').textContent = chosen.priceText;
-      birth = window.SajuFlow ? window.SajuFlow.getBirth() : null;
+      birth = orderBirth();
       document.getElementById('confirmNext').textContent = birth
         ? '입력해 둔 사주 정보가 있어 시험 결제 확인 뒤 바로 결과지가 열립니다.'
         : '아직 사주 정보를 입력하지 않아 시험 결제 확인 뒤 사주 정보 입력 화면으로 이어집니다. 정보를 넣으면 결과지가 바로 열립니다.';
@@ -345,16 +349,24 @@ main.body{padding-top:8px!important}
     document.getElementById('confirmCancel').addEventListener('click', closeConfirm);
     layer.addEventListener('click', event => { if (event.target === layer) closeConfirm(); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && !layer.hidden) closeConfirm(); });
-    document.getElementById('confirmOk').addEventListener('click', () => {
+    window.addEventListener('pageshow', () => {
+      confirming = false;
+      confirmOk.disabled = false;
+      layer.hidden = true;
+    });
+    confirmOk.addEventListener('click', () => {
+      if (confirming || layer.hidden || !agreeIds.every(i => document.getElementById(i).checked)) return;
+      confirming = true;
+      confirmOk.disabled = true;
       if (!window.SajuFlow) {
         location.assign(`saju.html?teacher=${encodeURIComponent(teacherId)}&plan=${plan}&paid=test`);
         return;
       }
       window.SajuFlow.recordTestPayment({ teacher: teacherId, plan: plan });
       window.SajuFlow.saveFlow(teacherId, plan);
-      birth = window.SajuFlow.getBirth();
+      birth = orderBirth();
       if (birth) {
-        const q = window.SajuFlow.birthQuery(teacherId, plan, birth, { paid: 'test' });
+        const q = window.SajuFlow.birthQuery(teacherId, plan, null, { paid: 'test', draft: draft });
         location.assign('result.html?' + q.toString());
       } else {
         location.assign(`saju.html?teacher=${encodeURIComponent(teacherId)}&plan=${plan}&paid=test`);
