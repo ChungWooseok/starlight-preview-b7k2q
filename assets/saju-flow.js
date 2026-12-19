@@ -13,7 +13,7 @@
 
   var PLANS = {
     basic: { key: 'basic', name: '기본 풀이', price: 9900, priceText: '9,900원', detail: '총평 · 성향과 기질 · 일과 재물 · 관계와 인연' },
-    premium: { key: 'premium', name: '종합 풀이', price: 25900, priceText: '25,900원', detail: '기본 풀이 전부 + 월별 흐름 · 신년운세 · 질문 답장' }
+    premium: { key: 'premium', name: '종합 풀이', price: 24900, priceText: '24,900원', detail: '기본 풀이 전부 + 월별 흐름 · 신년운세 · 질문 답장' }
   };
 
   function teacherExists(id) {
@@ -141,7 +141,12 @@
       lon: (item.lon === null || item.lon === undefined) ? '' : String(item.lon),
       savedAt: Date.now()
     };
-    var arr = readArchive().filter(function (x) { return x.id !== entry.id; });
+    var existing = readArchive();
+    var earlier = existing.find(function (x) { return x.id === entry.id; });
+    entry.ref = archiveRef(earlier) || newArchiveRef();
+    var priorIssue = earlier && Number(earlier.issuedAt || earlier.savedAt);
+    entry.issuedAt = Number.isFinite(priorIssue) && priorIssue > 0 && priorIssue <= entry.savedAt ? priorIssue : entry.savedAt;
+    var arr = existing.filter(function (x) { return x.id !== entry.id; });
     arr.unshift(entry);
     writeArchive(arr);
     return entry;
@@ -152,8 +157,23 @@
   function clearArchive() {
     try { localStorage.removeItem(ARCHIVE_KEY); } catch (e) {}
   }
+  function archiveRef(item) {
+    return item && (item.ref || (item.savedAt ? String(item.savedAt) : ''));
+  }
+  function newArchiveRef() {
+    var bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    return Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+  function findArchive(ref, teacher, plan, sampleRecords) {
+    if (!ref || !teacher || !plan) return null;
+    var matches = (Array.isArray(sampleRecords) ? sampleRecords : readArchive()).filter(function (item) {
+      return archiveRef(item) === ref && item.teacher === teacher && item.plan === plan;
+    });
+    return matches.length === 1 ? matches[0] : null;
+  }
   function itemQuery(item) {
-    return birthQuery(item.teacher, item.plan, item);
+    return birthQuery(item.teacher, item.plan, null, { ref: archiveRef(item) });
   }
 
   function formatWhen(ts) {
@@ -193,6 +213,7 @@
     clearBirth: clearBirth,
     birthQuery: birthQuery,
     getArchive: readArchive,
+    findArchive: findArchive,
     saveArchive: saveArchive,
     removeArchive: removeArchive,
     clearArchive: clearArchive,

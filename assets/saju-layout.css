@@ -170,3 +170,31 @@ section.form-wrap {
     display: none;
   }
 }
+/* 브랜드 묶음: 왼쪽 휘장, 오른쪽 상호 + 같은 색의 작은 도메인. */
+.site-header .brand > .brand-copy {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+.site-header .brand .brand-domain {
+  display: block;
+  margin: 0;
+  color: inherit;
+  font: 650 11.5px/1.15 var(--font-title, "Noto Serif KR", serif);
+  white-space: nowrap;
+}
+.site-header .brand-copy > :is(.brand-name,.brand-domain) {
+  margin-inline-start: 0 !important;
+  padding-inline-start: 0 !important;
+  align-self: flex-start;
+}
+
+/* 영문 주소 줄을 늘리되, 위 상호의 글자 크기와 위치는 그대로 유지. */
+.site-header .brand > .brand-copy {display:inline-grid;grid-template-columns:auto}
+.site-header .brand .brand-domain {
+  display:flex;justify-content:space-between;width:100%;min-width:0;
+  font-weight:400;
+}

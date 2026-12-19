@@ -200,3 +200,83 @@ main.tarot-page a.bm-saju .bm-saju-name{font-size:25px!important;letter-spacing:
 /* 2026-12-18: 풀이 종류 버튼(사랑·직업·금전…)에 마우스를 올리면 노란 바탕이 되는데 글자도 노란색이라 사라지던 것 -> 올리거나 누르면 까만 글씨로 또렷하게 */
 main.tarot-page .bm-kinds button:hover b,main.tarot-page .bm-kinds button:focus-visible b,main.tarot-page .bm-kinds button:active b{color:#17101f!important;-webkit-text-fill-color:#17101f!important}
 main.tarot-page .bm-kinds button:hover span,main.tarot-page .bm-kinds button:focus-visible span,main.tarot-page .bm-kinds button:active span{color:#17101f!important;-webkit-text-fill-color:#17101f!important}
+/* 2026-12-18: 안내 제목은 흰색·가운데. 노란 선택 버튼은 검은 글씨. */
+main.tarot-page .bm-menu > h2 {
+  text-align: center !important;
+  font-size: clamp(26px, 7.2vw, 34px) !important;
+  line-height: 1.25;
+}
+@layer review109 {
+  html body #lum-pick-go:enabled {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+}
+
+/* 결과지: 문단 안 줄간격은 유지하고, 서로 다른 정보 묶음 사이만 띄웁니다. */
+#lumina.paid-entry-view #lum-spread article .lum-result-keys {
+  margin-bottom: 0 !important;
+}
+#lumina.paid-entry-view #lum-spread article > div > section {
+  margin-block: 28px 0 !important;
+}
+#lumina.paid-entry-view #lum-spread article > div > section h4 {
+  margin-block: 0 11px !important;
+}
+#lumina.paid-entry-view #lum-spread article .lum-why {
+  margin-top: 26px !important;
+}
+#lumina #lum-outcome .bm-track:not([hidden]) {
+  align-items: stretch;
+  gap: clamp(6px, 2vw, 12px);
+  margin-block: 28px 18px;
+}
+#lumina #lum-outcome .bm-track > li {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 82px;
+  padding: 9px 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#lumina #lum-outcome .bm-track > li > :is(span,em) {
+  font-size: clamp(11px, 3.1vw, 15px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+#lumina #lum-card-pager:not([hidden]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(8px, 2.4vw, 14px);
+  margin-block: 18px 32px;
+}
+#lumina #lum-card-pager > :is(button,span) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border-radius: 9px;
+  padding: 6px 2px;
+  font-size: clamp(11px, 3.2vw, 15px);
+  white-space: nowrap;
+}
+#lumina #lum-card-pager > span {
+  background: #321644;
+  border: 1px solid #af83ba;
+}
+@layer review109 {
+  html body :is(#lum-primary,#checkout-approve,#credit-success-read):enabled,
+  html body #lumina #lum-outcome .bm-track .on,
+  html body #lumina #lum-outcome .bm-track .on *,
+  html body #lum-pick .lum-pick-card.on em,
+  html body #lumina #lum-card-pager > button:enabled:is(:hover,:focus-visible,:active) {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+}

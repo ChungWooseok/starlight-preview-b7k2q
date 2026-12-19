@@ -250,7 +250,7 @@
   function run(){pending=false;
     var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,seen=new Set();
     while((n=w.nextNode())){var e=n.parentElement;if(!e||seen.has(e)||!n.textContent.trim())continue;seen.add(e);
-      if(e.closest('svg,script,style'))continue;
+      if(e.closest('svg,script,style,#lum-pick-go,#lum-primary,#checkout-approve,#credit-success-read,.bm-track,.lum-pick-card em,#lum-card-pager button'))continue;
       var cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;
       if(pale(cs.color)||pale(cs.webkitTextFillColor)||/^\s*시험판/.test(n.textContent)){e.style.setProperty('color','#fff','important');e.style.setProperty('-webkit-text-fill-color','#fff','important');}}
   }

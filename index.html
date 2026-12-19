@@ -54,7 +54,7 @@
     .hero { --hero-knot: clamp(58px,18vw,116px); position: relative; isolation: isolate; max-width: 1320px; min-height: 650px; margin: 0 auto; overflow: hidden; border: 1px solid rgba(216,182,106,.72); border-radius: 0; background: #393239; box-shadow: 0 0 0 6px rgba(216,182,106,.07), inset 0 0 0 1px rgba(255,255,255,.08); }
     /* 큰 사각 테두리 안 네 귀퉁이 전통 매듭 (knot-corner.png = 오른쪽 위 귀퉁이 모양) */
     .hero-knots { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-    .hero-knot { position: absolute; width: var(--hero-knot); height: var(--hero-knot); background: linear-gradient(135deg,#f8e6b0 0%,#ddba6d 46%,#b98f47 100%); -webkit-mask: url(assets/knot-corner-long.png) center/contain no-repeat; mask: url(assets/knot-corner-long.png) center/contain no-repeat; opacity: .96; filter: drop-shadow(0 1px 2px rgba(0,0,0,.42)); }
+    .hero-knot { position: absolute; width: var(--hero-knot); height: var(--hero-knot); background: linear-gradient(135deg,#f8e6b0 0%,#ddba6d 46%,#b98f47 100%); -webkit-mask: url(https://xn--hq1bt8vba426f.com/assets/knot-corner-long.png) center/contain no-repeat; mask: url(https://xn--hq1bt8vba426f.com/assets/knot-corner-long.png) center/contain no-repeat; opacity: .96; filter: drop-shadow(0 1px 2px rgba(0,0,0,.42)); }
     .hero-knot.tl { top: 12px; left: 12px; transform: scaleX(-1); }
     .hero-knot.tr { top: 12px; right: 12px; }
     .hero-knot.bl { bottom: 12px; left: 12px; transform: rotate(180deg); }
@@ -323,7 +323,7 @@
        문양 모양은 assets/summary-octagon-source.png 의 가운데 팔각 문양만 잘라 만든 assets/octagon-mark.png (320×320)을
        CSS mask 로 금색 그라디언트에 씌운다. 크기·위아래 여백은 아래 값 하나로 전 경계가 함께 바뀐다. */
     .oct-divider { --oct-a:#f8e6b0; --oct-b:#ddba6d; --oct-c:#b98f47; --oct-op:.58; display:flex; justify-content:center; align-items:center; padding:clamp(44px,5vw,58px) 24px; line-height:0; }
-    .oct-divider .oct-mark { display:block; flex:0 0 auto; width:clamp(46px,12.8vw,52px); aspect-ratio:1/1; background:linear-gradient(135deg,var(--oct-a) 0%,var(--oct-b) 46%,var(--oct-c) 100%); -webkit-mask:url(assets/octagon-mark.png) center/contain no-repeat; mask:url(assets/octagon-mark.png) center/contain no-repeat; opacity:var(--oct-op); }
+    .oct-divider .oct-mark { display:block; flex:0 0 auto; width:clamp(46px,12.8vw,52px); aspect-ratio:1/1; background:linear-gradient(135deg,var(--oct-a) 0%,var(--oct-b) 46%,var(--oct-c) 100%); -webkit-mask:url(https://xn--hq1bt8vba426f.com/assets/octagon-mark.png) center/contain no-repeat; mask:url(https://xn--hq1bt8vba426f.com/assets/octagon-mark.png) center/contain no-repeat; opacity:var(--oct-op); }
     /* 배경별 금색: 다크 네이비 위에는 밝은 금, 밝은 종이 위에는 조금 깊은 금 */
     .oct-divider.on-night { background:var(--night); }
     .oct-divider.on-beige { --oct-a:#d8b262; --oct-b:#b88d43; --oct-c:#8e6828; --oct-op:.62; background:#efe6d7; }
@@ -377,7 +377,7 @@
       .footer-note { margin-left:calc(var(--saju-footer-mark-size,38px) + .42em); }
     }  </style>
   <link rel="stylesheet" href="assets/saju-wordmark.css">
-  <link rel="stylesheet" href="assets/saju-layout.css">
+  <link rel="stylesheet" href="assets/saju-layout.css?v=20261219-approved">
 <style id="unified-gold-frame">/* 기준 액자(우석님 그림 2026-12-18): 얇고 매끈한 금 띠 + 안쪽 가는 선 + 아래 깊은 그림자 — 전 페이지 통일, 둥글게 */
 .hero{border:0!important;border-radius:3px!important;box-shadow:0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
 .teachers-frame{border:0!important;border-radius:3px!important;box-shadow:inset 0 0 0 20px #393239,inset 0 0 0 21.5px rgba(201,171,122,.65),0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
@@ -390,8 +390,8 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="사주도사 홈">
-        <span class="brand-mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span>
-        <span><span class="brand-name"><b class="saju-wordmark">사주도사</b></span><span class="brand-sub">별빛 타로 · 사주 풀이</span></span>
+        <span class="brand-mark"><img src="https://xn--hq1bt8vba426f.com/assets/emblem-sajudosa.png" alt="사주도사"></span>
+        <span class="brand-copy"><span class="brand-name"><b class="saju-wordmark">사주도사</b></span><span class="brand-domain" aria-hidden="true"><span aria-hidden="true">사</span><span aria-hidden="true">주</span><span aria-hidden="true">도</span><span aria-hidden="true">사</span><span aria-hidden="true">.com</span></span></span>
       </a>
       <nav class="desktop-nav" aria-label="주요 메뉴">
         <a href="tarot/index.html">별빛 타로</a>
@@ -407,8 +407,8 @@
     <section class="hero-wrap" aria-labelledby="hero-title">
       <div class="hero">
         <div class="hero-media">
-          <img class="hero-poster" src="assets/teacher-video-poster.jpg" alt="" aria-hidden="true" width="720" height="1280" fetchpriority="high">
-          <video class="hero-video" id="teacherVideo" autoplay muted loop playsinline preload="none" data-src="assets/teachers-intro-music-v3.mp4" poster="assets/teacher-video-poster.jpg" aria-label="음소거 상태로 자동 재생되는 여섯 도사 소개 영상"></video>
+          <img class="hero-poster" src="https://xn--hq1bt8vba426f.com/assets/teacher-video-poster.jpg" alt="" aria-hidden="true" width="720" height="1280" fetchpriority="high">
+          <video class="hero-video" id="teacherVideo" autoplay muted loop playsinline preload="none" data-src="https://xn--hq1bt8vba426f.com/assets/teachers-intro-music-v3.mp4" poster="https://xn--hq1bt8vba426f.com/assets/teacher-video-poster.jpg" aria-label="음소거 상태로 자동 재생되는 여섯 도사 소개 영상"></video>
           <div class="hero-shade" aria-hidden="true"></div>
           <div class="hero-glint" aria-hidden="true"></div>
         </div>
@@ -422,7 +422,7 @@
           <button class="video-tool" id="playToggle" type="button" aria-label="소개 영상 재생 또는 정지">영상 재생</button>
           <button class="video-tool" id="soundToggle" type="button" aria-label="배경음 켜기. 영상과 독립적으로 재생됩니다." aria-pressed="false" title="배경음은 눌러서 켜며 영상이 멈춰도 계속 재생됩니다">배경음 켜기</button>
         </div>
-        <audio id="pageMusic" loop preload="none" data-src="assets/teachers-page-ambience-v3.mp3" aria-label="소개 영상과 독립적으로 재생되는 페이지 배경음"></audio>
+        <audio id="pageMusic" loop preload="none" data-src="https://xn--hq1bt8vba426f.com/assets/teachers-page-ambience-v3.mp3" aria-label="소개 영상과 독립적으로 재생되는 페이지 배경음"></audio>
         <div class="hero-content">
           <p class="eyebrow">사주와 타로, 마음을 비추는 여섯 분</p>
           <h1 id="hero-title">오늘의 나를<br>다시 바라보는 시간</h1>
@@ -457,27 +457,27 @@
         <div class="teacher-grid">
           <article class="teacher-card" data-teacher-id="wolha">
             <a class="teacher-hit" href="teacher.html?teacher=wolha" aria-label="월하도사(月下道士) 소개 보기"></a>
-            <span class="teacher-index">01 · GUIDE</span><img src="assets/teacher-01-wolha.webp" alt="월하도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">월하도사<em>月下道士</em></span><span class="teacher-role">달빛 사주 · 타로 · 궁합</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/wolha-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="월하도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+            <span class="teacher-index">01 · GUIDE</span><img src="https://xn--hq1bt8vba426f.com/assets/teacher-01-wolha.webp" alt="월하도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">월하도사<em>月下道士</em></span><span class="teacher-role">달빛 사주 · 타로 · 궁합</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="https://xn--hq1bt8vba426f.com/assets/voice/wolha-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="월하도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
           </article>
           <article class="teacher-card" data-teacher-id="cheongun">
             <a class="teacher-hit" href="teacher.html?teacher=cheongun" aria-label="청운도사(靑雲道士) 소개 보기"></a>
-            <span class="teacher-index">02 · GUIDE</span><img src="assets/teacher-02-cheongun.webp" alt="청운도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">청운도사<em>靑雲道士</em></span><span class="teacher-role">사주 · 명리 · 진로운</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/cheongun-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="청운도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+            <span class="teacher-index">02 · GUIDE</span><img src="https://xn--hq1bt8vba426f.com/assets/teacher-02-cheongun.webp" alt="청운도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">청운도사<em>靑雲道士</em></span><span class="teacher-role">사주 · 명리 · 진로운</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="https://xn--hq1bt8vba426f.com/assets/voice/cheongun-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="청운도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
           </article>
           <article class="teacher-card" data-teacher-id="wolhyang">
             <a class="teacher-hit" href="teacher.html?teacher=wolhyang" aria-label="월향도사(月香道士) 소개 보기"></a>
-            <span class="teacher-index">03 · GUIDE</span><img src="assets/teacher-03-wolhyang.webp" alt="월향도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">월향도사<em>月香道士</em></span><span class="teacher-role">살림 · 가족 · 돈 흐름</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/wolhyang-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="월향도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+            <span class="teacher-index">03 · GUIDE</span><img src="https://xn--hq1bt8vba426f.com/assets/teacher-03-wolhyang.webp" alt="월향도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">월향도사<em>月香道士</em></span><span class="teacher-role">살림 · 가족 · 돈 흐름</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="https://xn--hq1bt8vba426f.com/assets/voice/wolhyang-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="월향도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
           </article>
           <article class="teacher-card" data-teacher-id="taesan">
             <a class="teacher-hit" href="teacher.html?teacher=taesan" aria-label="태산도사(泰山道士) 소개 보기"></a>
-            <span class="teacher-index">04 · GUIDE</span><img src="assets/teacher-04-taesan.webp" alt="태산도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">태산도사<em>泰山道士</em></span><span class="teacher-role">명리 · 재물운 · 사업운</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/taesan-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="태산도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+            <span class="teacher-index">04 · GUIDE</span><img src="https://xn--hq1bt8vba426f.com/assets/teacher-04-taesan.webp" alt="태산도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">태산도사<em>泰山道士</em></span><span class="teacher-role">명리 · 재물운 · 사업운</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="https://xn--hq1bt8vba426f.com/assets/voice/taesan-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="태산도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
           </article>
           <article class="teacher-card" data-teacher-id="cheonsu">
             <a class="teacher-hit" href="teacher.html?teacher=cheonsu" aria-label="천수도사(千手道士) 소개 보기"></a>
-            <span class="teacher-index">05 · GUIDE</span><img src="assets/teacher-05-cheonsu.webp" alt="천수도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">천수도사<em>千手道士</em></span><span class="teacher-role">인생 큰 흐름 · 신비감</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/cheonsu-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="천수도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+            <span class="teacher-index">05 · GUIDE</span><img src="https://xn--hq1bt8vba426f.com/assets/teacher-05-cheonsu.webp" alt="천수도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">천수도사<em>千手道士</em></span><span class="teacher-role">인생 큰 흐름 · 신비감</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="https://xn--hq1bt8vba426f.com/assets/voice/cheonsu-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="천수도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
           </article>
           <article class="teacher-card" data-teacher-id="cheongi">
             <a class="teacher-hit" href="teacher.html?teacher=cheongi" aria-label="천기도사(天機道士) 소개 보기"></a>
-            <span class="teacher-index">06 · GUIDE</span><img src="assets/teacher-06-cheongi.webp" alt="천기도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">천기도사<em>天機道士</em></span><span class="teacher-role">하늘 기운 · 지혜</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/cheongi-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="천기도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+            <span class="teacher-index">06 · GUIDE</span><img src="https://xn--hq1bt8vba426f.com/assets/teacher-06-cheongi.webp" alt="천기도사 초상" loading="lazy"><span class="teacher-info"><span class="teacher-name">천기도사<em>天機道士</em></span><span class="teacher-role">하늘 기운 · 지혜</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="https://xn--hq1bt8vba426f.com/assets/voice/cheongi-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="천기도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
           </article>
         </div>
         <p class="teacher-note">카드를 누르면 소개와 함께 <strong>풀이 가격</strong>이 보이고, 결제 화면으로 이어집니다. <strong>첫인사 듣기</strong>를 누르면 그 자리에서 목소리를 들을 수 있어요.</p>
@@ -541,7 +541,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div><div class="footer-brand"><b class="saju-wordmark saju-footer-name"><img class="saju-footer-mark" src="assets/emblem-sajudosa.png" alt="" width="20" height="20">사주도사</b> · 별빛 타로</div><div class="footer-tagline">사주와 타로, 오늘의 나를 들여다보는 이야기</div></div>
+      <div><div class="footer-brand"><b class="saju-wordmark saju-footer-name"><img class="saju-footer-mark" src="https://xn--hq1bt8vba426f.com/assets/emblem-sajudosa.png" alt="" width="20" height="20">사주도사</b> · 별빛 타로</div><div class="footer-tagline">사주와 타로, 오늘의 나를 들여다보는 이야기</div></div>
       <p class="footer-note">사주도사 홈페이지 미리보기입니다. 사주 풀이는 시험 결제(실제 청구 없음)로 결과지까지 이어지고, 최근 본 풀이는 이 브라우저의 내 보관함에 저장됩니다. 실제 카드 결제는 아직 열지 않았습니다. 무료 타로 체험의 구체적인 진행 범위와 서비스별 안내는 확정된 운영 기준에 맞춰 반영할 수 있도록 구성했습니다.</p>
     </div>
     <div class="footer-bottom">
