@@ -603,6 +603,10 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
   font:750 clamp(18px,4.7vw,23px)/1.35 var(--font-title);
   min-height:52px;
 }
+#sajuForm .name-entry #nameField {
+  display:block;width:min(100%, 11.5rem);margin-inline:auto;text-align:center;
+}
+#sajuForm .name-entry #nameHelp,#sajuForm #birthPlace {text-align:center}
 #sajuForm .birth-essential .birth-date-box .birth-parts :is(#birthYear,#birthMonth,#birthDay) {
   font-size:clamp(23px,5.8vw,28px) !important;
 }
@@ -620,7 +624,7 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
     <section class="hero"><div class="hero-card"><p class="kicker">SAJU READING · BEGIN WITH YOUR BIRTH INFO</p><h1 id="pageTitle">태어난 때의 흐름을 살펴볼 준비</h1><p class="hero-copy">이름과 생년월일시, 출생 지역을 넣으면 명식표와 여섯 도사의 2027년 풀이가 담긴 결과지로 이어집니다.</p><span class="teacher-chip" id="teacherChip" hidden></span><a class="teacher-chip" id="planChip" href="#" hidden></a></div></section>
     <section class="wrap form-wrap"><form class="form-card" id="sajuForm" novalidate aria-labelledby="sajuFormTitle">
       <h2 class="saju-form-title" id="sajuFormTitle">사주 입력</h2>
-      <div class="field name-entry"><label for="nameField">이름</label><input id="nameField" name="name" type="text" maxlength="20" autocomplete="name" aria-label="이름 (선택)" aria-describedby="nameHelp" placeholder="이름(선택), 결과지에 표시됨"><p class="field-hint" id="nameHelp">비워 두면 결과지에 ‘손님’으로 표시됩니다.</p></div>
+      <div class="field name-entry"><label for="nameField">이름</label><input id="nameField" name="name" type="text" maxlength="20" autocomplete="name" aria-label="이름 (선택)" aria-describedby="nameHelp" placeholder="예: 홍길동"><p class="field-hint" id="nameHelp">비워 두면 결과지에 ‘손님’으로 표시됩니다.</p></div>
       <div class="birth-essential">
       <fieldset class="field birth-group birth-date-box">
         <legend>생년월일</legend>
