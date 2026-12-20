@@ -261,11 +261,43 @@
 /* bm-stars: 액자 바깥은 밤하늘. 별 모양이 아닌 작고 동그란 점들이 빽빽이 박혀 깜빡깜빡 */
 (function(){
  if(document.getElementById('bm-stars'))return;
- function dots(n,seed){var s=seed,out=[];function r(){s=(s*9301+49297)%233280;return s/233280}
-  for(var i=0;i<n;i++){var x=(r()*100).toFixed(2)+'vw',y=(r()*100).toFixed(2)+'vh',a=(.55+r()*.45).toFixed(2),q=r(),b=q<.12?'1.4px':q<.45?'.8px':'.3px';out.push(x+' '+y+' 0 '+b+' rgba(255,246,214,'+a+')')}return out.join(',')}
- var box=document.createElement('div');box.id='bm-stars';box.setAttribute('aria-hidden','true');
- [[90,11,'bm-s1'],[80,23,'bm-s2'],[70,37,'bm-s3'],[60,53,'bm-s4']].forEach(function(c){var d=document.createElement('i');d.className=c[2];d.style.boxShadow=dots(c[0],c[1]);box.appendChild(d)});
- document.body.insertBefore(box,document.body.firstChild);
+ const box=document.createElement('div'), canvas=document.createElement('canvas');
+ box.id='bm-stars';box.setAttribute('aria-hidden','true');
+ box.append(canvas);document.body.prepend(box);
+ const ctx=canvas.getContext('2d'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const stars=Array.from({length:900},()=>{
+   const size=Math.random()**2;
+   return {x:Math.random(),y:Math.random(),r:.55+size*1.22,
+     speed:10+size*16+Math.random()*5,phase:Math.random()*Math.PI*2,rate:1.1+Math.random()*1.6};
+ });
+ let w,h,frame,last=0,time=0;
+ function resize(){
+   w=box.clientWidth;h=box.clientHeight;
+   const d=Math.min(2,devicePixelRatio||1);
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+   ctx.setTransform(d,0,0,d,0,0);
+   paint(0);
+ }
+ function paint(dt){
+   time+=dt;ctx.clearRect(0,0,w,h);ctx.fillStyle='#fff';
+   for(const p of stars){
+     p.x=(p.x+dt*p.speed/(w+4))%1;
+     ctx.globalAlpha=.65+.35*Math.sin(p.phase+time*p.rate);
+     ctx.beginPath();ctx.arc(p.x*(w+4)-2,p.y*h,p.r,0,Math.PI*2);ctx.fill();
+   }
+ }
+ function tick(now){
+   if(!last||now-last>=30){paint(last?Math.min(.08,(now-last)/1000):0);last=now}
+   frame=requestAnimationFrame(tick);
+ }
+ function run(){
+   cancelAnimationFrame(frame);last=0;
+   if(!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);
+ }
+ resize();run();
+ new ResizeObserver(resize).observe(box);
+ document.addEventListener('visibilitychange',run);
+ reduced.addEventListener('change',run);
  function clear(){['body','body>.tarot-shell'].forEach(function(q){var e=document.querySelector(q);if(e)e.style.setProperty('background-color','transparent','important')})}
  clear();window.addEventListener('load',clear);
 })();

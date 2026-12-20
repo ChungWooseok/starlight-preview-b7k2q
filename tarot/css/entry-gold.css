@@ -1,0 +1,61 @@
+#starlight-main.tarot-page.entry-view{border:0!important;border-radius:3px!important;box-shadow:0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;}
+#starlight-main.tarot-page.entry-view::before,#starlight-main.tarot-page.entry-view::after{content:none!important}
+#starlight-main.tarot-page.entry-view .entry-ornaments{inset:10px;--scroll:clamp(72px,23vw,112px)}
+#starlight-main.tarot-page.entry-view .entry-ornaments i{
+  width:var(--scroll);height:auto;aspect-ratio:243/326;background:url('../marks/M019.png') 1.77% 3.61% / 379.01% auto no-repeat!important;mask:none!important;opacity:1;filter:url("#m019gold")!important;clip-path:polygon(0 10%,13% 10%,13% 0,100% 0,100% 17%,64% 17%,64% 27%,46% 27%,46% 39%,33% 39%,33% 100%,0 100%)
+}
+#starlight-main.entry-view .entry-ornaments i:nth-child(2){transform:scaleX(-1)}
+#starlight-main.entry-view .entry-ornaments i:nth-child(3){transform:scaleY(-1)}
+#starlight-main.entry-view .entry-ornaments i:nth-child(4){transform:scale(-1)}
+#starlight-main.entry-view .entry-ornaments .edge-motif{display:none!important}
+#starlight-main.entry-view .entry-ornaments .vp-entry-band{width:min(190px,calc(100% - 2 * var(--scroll) - 10px));height:auto;aspect-ratio:370/70;background:url("../marks/M019.png") 49% 2.44% / 248.92% auto no-repeat;filter:url("#m019gold");opacity:1}
+#starlight-main.entry-view .entry-ornaments .vp-entry-band-top{top:calc(var(--scroll) * .19 - 15px)}
+#starlight-main.entry-view .entry-ornaments .vp-entry-band-bottom{bottom:calc(var(--scroll) * .19 - 15px);transform:translateX(-50%) scaleY(-1)}
+#starlight-main.entry-view .entry-ornaments .vp-entry-vband{top:calc(var(--scroll) * 1.342 + 12px);bottom:calc(var(--scroll) * 1.342 + 12px);width:7px;background-size:7px auto}
+#starlight-main.entry-view .entry-ornaments .vp-entry-vband-left{left:calc(var(--scroll) * .18 - 3.5px)}
+#starlight-main.entry-view .entry-ornaments .vp-entry-vband-right{right:calc(var(--scroll) * .18 - 3.5px)}
+/* Keep the outer 11px gold edge clear of the return link. */
+body:has(#starlight-main.entry-view) .saju-home-back{margin-bottom:28px!important}
+#starlight-main.tarot-page.entry-view{padding-bottom:clamp(120px,34vw,158px)!important}
+.m019-title{display:none}
+#starlight-main.tarot-page.entry-view header :is(.vp-entry-crown,.vp-entry-title-orn,.brand-rule){display:none!important}
+#starlight-main.tarot-page.entry-view header #starlight-title{position:absolute!important;clip-path:inset(50%);width:1px!important;height:1px!important;overflow:hidden;margin:0!important}
+#starlight-main.tarot-page.entry-view header .m019-title{
+  display:flex;position:relative;flex-direction:column;justify-content:center;align-items:center;
+  width:100%;max-width:480px;aspect-ratio:auto;--title-space:clamp(18px,5.2vw,30px);row-gap:var(--title-space);padding-block:3.8%;margin:12px auto 36px;
+  color:#ffd66b;container-type:inline-size;text-shadow:0 2px 3px #150717;
+}
+/* Move each pair with the lettering, preserving the original artwork scale. */
+.m019-title::before,.m019-title::after,
+.m019-title strong::before,.m019-title strong::after{
+  content:"";position:absolute;width:36%;aspect-ratio:187.2/165;
+  background:url("../marks/M019.png") 26.85% 44.4% / 492% auto no-repeat;
+  pointer-events:none;filter:url("#m019gold");
+}
+.m019-title::before,.m019-title::after{top:0;clip-path:polygon(0 0,97% 0,97% 32%,46% 32%,46% 50%,0 50%)}
+.m019-title strong::before,.m019-title strong::after{bottom:0;clip-path:polygon(0 50%,46% 50%,46% 68%,100% 68%,100% 100%,0 100%)}
+.m019-title::before,.m019-title strong::before{left:0}
+.m019-title::after,.m019-title strong::after{right:0;transform:scaleX(-1)}
+#starlight-main .m019-title span{font:700 3.8cqi/1.2 Georgia,serif!important;letter-spacing:.1em!important;text-indent:.1em;color:#ffd15c!important;-webkit-text-fill-color:#ffd15c!important}
+#starlight-main .m019-title strong{font:800 12cqi/1.25 "Tarot Greeting Serif",serif;letter-spacing:0!important;color:#ffd15c;background:linear-gradient(#ffefb0,#ffcd49 55%,#eeaa35);background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+/* M019: the three scrolls between the gold frame and title */
+.m019-inlay{display:none}
+#starlight-main.entry-view .entry-ornaments .m019-inlay{
+ display:flex;position:absolute;left:50%;transform:translateX(-50%);
+ top:calc(var(--scroll) * .39);width:min(80%,440px);height:auto;
+ align-items:center;justify-content:space-between;pointer-events:none;
+}
+.m019-inlay::before,.m019-inlay::after,.m019-inlay>b{
+ display:block;content:"";filter:url("#m019gold");
+ background:url("../marks/M019.png") no-repeat;
+}
+.m019-inlay::before,.m019-inlay::after{
+ width:22%;aspect-ratio:171/148;background-size:538.6% auto;background-position:13.3333% 14.567%;
+ clip-path:polygon(0 47%,32% 43%,48% 8%,70% 0,100% 0,100% 74%,51% 82%,29% 100%,0 100%);
+}
+.m019-inlay::after{transform:scaleX(-1)}
+.m019-inlay>b{width:51%;aspect-ratio:363/73;background-size:253.72% auto;background-position:49.28% 19.73%}
+
+#bm-stars canvas {display:block;width:100%;height:100%;pointer-events:none}
+#starlight-main.entry-view .bm-emb1:has(+ .bm-menu) {filter:url("#compass-rich-gold") brightness(1.06) drop-shadow(0 4px 6px #0008)!important}
+body:has(#starlight-main.entry-view) > :is(a.star-home,.saju-home-back){position:relative!important;z-index:2!important}
