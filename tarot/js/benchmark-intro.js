@@ -53,9 +53,9 @@
       for (let i = 0; i < 9; i++) cards += '<i style="--i:' + i + '"></i>';
       o.innerHTML =
         '<div class="bm-fan" aria-hidden="true">' + cards + '</div>' +
-        '<p class="bm-say"><span class="bm-guide-name">별빛타로</span>제가 카드를 섞을게요.<br>아무것도 안 하셔도 돼요. 마음에 둔 일만 계속 떠올려 주세요.</p>' +
+        '<p class="bm-say"><span class="bm-guide-name">별빛타로</span>제가 카드를 섞을게요.<br>편안하게 숨을 한 번 내쉬고, 마음에 둔 일을 천천히 떠올려 보세요.</p>' +
         '<button type="button" class="bm-skip">바로 고르기</button>';
-      o.insertBefore(voiceBtn('voice/tarot-shuffle.wav'), o.querySelector('.bm-skip'));
+      o.insertBefore(voiceBtn('voice/shuffle-jiyoung.mp3'), o.querySelector('.bm-skip'));
       o.querySelector('.bm-skip').addEventListener('click', close);
       o.onclick = close;
       setTimeout(close, reduce ? 900 : 2300);

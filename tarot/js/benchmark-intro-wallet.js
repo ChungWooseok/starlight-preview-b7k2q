@@ -21,7 +21,21 @@
   if (!main || !intro) return;
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function voiceBtn(src){const b=document.createElement('button');b.type='button';b.className='bm-voice';b.textContent='🔊 목소리 듣기';let a=null;b.addEventListener('click',e=>{e.stopPropagation();try{if(!a){a=new Audio(src);a.addEventListener('error',()=>{b.hidden=true;});}a.currentTime=0;a.play().catch(()=>{b.hidden=true;});}catch(x){b.hidden=true;}});return b;}
+  function voiceBtn(src,onStart,onEnd){
+    const b=document.createElement('button'),a=new Audio();
+    b.type='button';b.className='bm-voice';b.textContent='🔊 목소리 듣기';
+    a.addEventListener('ended',onEnd);
+    a.addEventListener('error',onEnd);
+    b.addEventListener('click',e=>{
+      e.stopPropagation();
+      if(!a.paused){onEnd();return;}
+      onStart();
+      b.textContent='목소리 멈추기';
+      if(!a.src)a.src=src;
+      a.play().catch(onEnd);
+    });
+    return {button:b,stop:()=>a.pause()};
+  }
   /* 1. 첫 화면: 안내인 인사 + 3단계 + 믿음 한 줄 */
   const hello = document.createElement('section');
   hello.className = 'bm-hello';
@@ -47,18 +61,18 @@
     o.setAttribute('role', 'dialog');
     o.setAttribute('aria-label', '카드를 뽑기 전');
     document.body.appendChild(o);
-    const close = () => { o.classList.add('bm-out'); setTimeout(() => o.remove(), 350); };
+    let timer,voice,closed=false; const close = () => { if(closed)return;closed=true;clearTimeout(timer);voice?.stop();o.classList.add('bm-out'); setTimeout(() => o.remove(), 350); };
     const shuffle = () => {
       let cards = '';
       for (let i = 0; i < 9; i++) cards += '<i style="--i:' + i + '"></i>';
       o.innerHTML =
         '<div class="bm-fan" aria-hidden="true">' + cards + '</div>' +
-        '<p class="bm-say"><span class="bm-guide-name">별빛타로</span>제가 카드를 섞을게요.<br>아무것도 안 하셔도 돼요. 마음에 둔 일만 계속 떠올려 주세요.</p>' +
+        '<p class="bm-say"><span class="bm-guide-name">별빛타로</span>제가 카드를 섞을게요.<br>편안하게 숨을 한 번 내쉬고, 마음에 둔 일을 천천히 떠올려 보세요.</p>' +
         '<button type="button" class="bm-skip">바로 고르기</button>';
-      o.insertBefore(voiceBtn('voice/tarot-shuffle.wav'), o.querySelector('.bm-skip'));
+      voice=voiceBtn('voice/shuffle-jiyoung.mp3',()=>clearTimeout(timer),close); o.insertBefore(voice.button, o.querySelector('.bm-skip'));
       o.querySelector('.bm-skip').addEventListener('click', close);
       o.onclick = close;
-      setTimeout(close, reduce ? 900 : 2300);
+      timer=setTimeout(close, reduce ? 900 : 2300);
     };
     o.style.cursor = 'default';
     if (skipAsk) { shuffle(); return; }
