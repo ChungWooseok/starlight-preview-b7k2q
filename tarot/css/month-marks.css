@@ -3,17 +3,8 @@
 #lum-deep .lum-deep-lead + .lum-month{margin-top:32px}
 #lum-deep .month-crest{display:grid;place-items:center;padding:32px 0;filter:drop-shadow(0 5px 4px #16091bc9)}
 #lum-deep .month-crest img{display:block;height:76px;width:auto;max-width:100%;object-fit:contain}
-.month-crest img[src$="205543.png"]{clip-path:polygon(11% 11%,25% 10%,38% 6%,48% 1%,62% 7%,76% 10%,86% 10%,86% 34%,84% 53%,79% 68%,70% 81%,59% 91%,48% 99%,36% 91%,25% 80%,17% 65%,12% 46%)}
-.month-crest img[src$="205624.png"]{clip-path:polygon(20% 18%,37% 14%,54% 4%,69% 14%,88% 18%,85% 56%,80% 69%,54% 95%,29% 73%,24% 62%)}
-.month-crest img[src$="205644.png"]{clip-path:polygon(1% 12%,28% 8%,49% 1%,74% 8%,98% 12%,97% 48%,89% 65%,70% 86%,48% 99%,23% 80%,9% 60%,2% 39%)}
-.month-crest img[src$="205659.png"]{clip-path:polygon(2% 12%,26% 10%,50% 1%,74% 10%,98% 12%,99% 41%,92% 62%,79% 78%,50% 99%,21% 78%,8% 62%,1% 41%)}
-.month-crest img[src$="205713.png"]{clip-path:polygon(1% 9%,49% 1%,98% 6%,98% 42%,90% 57%,51% 99%,10% 57%,1% 42%)}
-.month-crest img[src$="205738.png"]{clip-path:polygon(11% 13%,34% 10%,50% 3%,66% 10%,88% 13%,87% 61%,83% 73%,70% 86%,50% 99%,30% 86%,15% 72%,11% 58%)}
-.month-crest img[src$="205842.png"]{clip-path:polygon(20% 18%,36% 14%,54% 3%,72% 14%,89% 18%,88% 54%,82% 68%,70% 84%,54% 99%,38% 86%,25% 68%,20% 49%)}
-.month-crest img[src$="205927.png"]{clip-path:polygon(11% 16%,38% 11%,54% 2%,69% 12%,97% 16%,96% 48%,84% 74%,54% 99%,23% 74%,12% 50%)}
-.month-crest img[src$="205957.png"]{clip-path:polygon(16% 10%,51% 5%,87% 10%,89% 42%,85% 65%,74% 83%,51% 98%,29% 83%,18% 65%,14% 42%)}
-.month-crest img[src$="210010.png"]{clip-path:polygon(11% 15%,47% 3%,85% 15%,86% 51%,79% 72%,49% 96%,21% 73%,13% 57%)}
-.month-crest img[src$="210042.png"]{clip-path:polygon(14% 19%,36% 16%,46% 10%,49% 4%,55% 4%,61% 13%,74% 18%,90% 19%,88% 52%,80% 70%,53% 96%,25% 72%,16% 53%)}
+
+
 #lum-deep .topic-panel{container-type:inline-size;padding-top:36px}
 #lum-deep .topic-panel .topic-ornament{
   position:relative;display:grid;place-items:center;box-sizing:border-box;
@@ -22,15 +13,6 @@
   color:#ffdf92;letter-spacing:.035em;text-indent:0;text-align:center;
   background:none;border:none;white-space:nowrap;isolation:auto;
 }
-#lum-deep .topic-ornament::before,#lum-deep .topic-ornament::after{
-  content:"";display:block;position:absolute;left:50%;top:0;
-  width:150px;height:55px;
-  background:url("../marks/M016.png") -251px -351px / 666px 656px no-repeat;
-  filter:grayscale(1) invert(1) brightness(3.7) contrast(2) sepia(1) saturate(2.8);
-  mix-blend-mode:screen;transform:translateX(-50%) scaleX(1.32) scaleY(.83);
-  transform-origin:center top;
-}
-#lum-deep .topic-ornament::after{top:auto;bottom:0;transform:translateX(-50%) scaleX(1.32) scaleY(-.83);transform-origin:center center}
 #lum-deep .topic-panel .lum-deep-title{margin:0 0 26px}
 #lum-deep .topic-shield{margin:0 auto}
 
@@ -59,4 +41,47 @@
 #lumina #lum-outcome #lum-deep .topic-panel + .lum-deep-card{margin-top:48px!important}
 #lumina #lum-outcome #lum-deep .topic-panel + .lum-deep-card>.lum-deep-title{margin:0 0 24px!important;line-height:1.45!important}
 #lumina #lum-outcome #lum-deep .topic-ornament::before,
-#lumina #lum-outcome #lum-deep .topic-ornament::after{mix-blend-mode:multiply;filter:brightness(1.08) contrast(1.35)}
+#lumina #lum-outcome #lum-deep .topic-ornament::after{mix-blend-mode:multiply;filter:grayscale(1) brightness(.58) contrast(7) contrast(.5) brightness(1.6)}
+
+/* 원본마다 외곽 곡선을 맞추고 그림자는 마스크 바깥에 적용 */
+#lumina #lum-outcome #lum-deep .month-crest{
+ filter:drop-shadow(0 1px 0 #ffe8ac) drop-shadow(0 2px 0 #70451c) drop-shadow(0 5px 3px #301a0b55);
+}
+#lum-deep .month-crest img{
+ clip-path:none;filter:none;
+ -webkit-mask:var(--shield-shape) center/100% 100% no-repeat;
+ mask:var(--shield-shape) center/100% 100% no-repeat;
+}
+.month-crest img[src$="205543.png"]{--shield-shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20347%20351%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M37%2034%20Q92%2034%20169%204%20Q240%2034%20301%2034%20L301%20141%20C301%20235%20246%20303%20169%20348%20C87%20301%2037%20227%2037%20143Z%22%2F%3E%3C%2Fsvg%3E")}
+.month-crest img[src$="205624.png"]{--shield-shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20310%20361%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M60%2064%20Q126%2054%20167%2015%20Q215%2057%20273%2065%20Q267%20123%20267%20198%20Q265%20272%20166%20345%20Q64%20272%2067%20195%20Q68%20126%2060%2064Z%22%2F%3E%3C%2Fsvg%3E")}
+.month-crest img[src$="205644.png"]{--shield-shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20314%20444%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M2%2051%20Q86%2041%20155%204%20Q223%2042%20310%2049%20L310%20164%20C310%20288%20226%20394%20155%20442%20C78%20393%202%20279%202%20164Z%22%2F%3E%3C%2Fsvg%3E")}
+.month-crest img[src$="205659.png"]{--shield-shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20349%20472%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M5%2053%20Q122%2050%20172%202%20Q224%2050%20343%2052%20Q347%20136%20346%20193%20C345%20304%20280%20404%20173%20470%20C65%20405%201%20304%201%20193Z%22%2F%3E%3C%2Fsvg%3E")}
+.month-crest img[src$="205713.png"]{--shield-shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20262%20476%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%2040%20Q57%2012%20131%201%20Q207%2012%20260%2039%20Q259%20271%20132%20473%20Q6%20281%201%2040Z%22%2F%3E%3C%2Fsvg%3E")}
+.month-crest img[src$="205738.png"]{--shield-shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20265%20310%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M28%2040%20Q94%2040%20130%207%20Q165%2040%20237%2041%20L237%20192%20Q237%20259%20132%20306%20Q27%20259%2027%20192Z%22%2F%3E%3C%2Fsvg%3E")}
+.month-crest img[src$="205842.png"]{--shield-shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20322%20356%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M63%2063%20Q132%2053%20174%2010%20Q215%2053%20285%2063%20L285%20174%20C284%20244%20242%20312%20174%20349%20C109%20312%2063%20239%2063%20174Z%22%2F%3E%3C%2Fsvg%3E")}
+.month-crest img[src$="205927.png"]{--shield-shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20319%20337%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M32%2054%20Q32%2048%2047%2052%20Q135%2047%20167%204%20Q200%2048%20287%2052%20Q303%2047%20302%2055%20Q304%20153%20264%20219%20Q230%20285%20167%20336%20Q96%20275%2065%20216%20Q31%20151%2032%2054Z%22%2F%3E%3C%2Fsvg%3E")}
+.month-crest img[src$="205957.png"]{--shield-shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20291%20334%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M48%2036%20Q103%2031%20156%2015%20Q212%2032%20266%2036%20L275%20156%20Q271%20261%20157%20329%20Q42%20252%2040%20156Z%22%2F%3E%3C%2Fsvg%3E")}
+.month-crest img[src$="210010.png"]{--shield-shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20282%20294%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M46%2040%20Q101%2033%20150%207%20Q206%2034%20254%2040%20L258%20141%20Q251%20230%20150%20285%20Q45%20228%2043%20141Z%22%2F%3E%3C%2Fsvg%3E")}
+.month-crest img[src$="210042.png"]{--shield-shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20312%20354%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M41%2067%20Q98%2073%20130%2046%20Q132%2028%20154%2014%20Q178%2029%20180%2046%20Q218%2072%20270%2067%20L270%20198%20C266%20257%20214%20313%20155%20346%20C91%20306%2042%20257%2041%20198Z%22%2F%3E%3C%2Fsvg%3E")}
+
+#lumina #lum-outcome #lum-deep .topic-panel .topic-ornament{
+ background:transparent url("../marks/classic-title.svg") center/100% 100% no-repeat!important;
+ width:106%;margin-inline:-3%;height:clamp(80px,31cqi,156px);
+ font-size:clamp(18px,10.6cqi,46px)!important;line-height:1.15!important;
+ letter-spacing:0!important;padding-top:1.4cqi;white-space:nowrap;word-break:keep-all;
+}
+
+#lumina #lum-outcome #lum-spread article details.lum-why {
+ border:1px solid #ba9261!important;background:#fff!important;padding:0!important;overflow:hidden;border-radius:10px;
+}
+#lumina #lum-outcome #lum-spread article details.lum-why > summary {
+ display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;
+ width:100%;box-sizing:border-box;padding:8px 3px!important;min-height:46px;margin:0!important;
+ background:#fff1d6!important;color:#743c17!important;font:900 clamp(16px,4.6vw,20px)/1.4 "Noto Serif KR",serif!important;
+ letter-spacing:0!important;list-style:none;text-indent:0!important;word-break:keep-all;
+}
+#lumina #lum-outcome #lum-spread article details.lum-why > summary::-webkit-details-marker{display:none}
+#lumina #lum-outcome #lum-spread article details.lum-why > summary:hover{background:#ffd400!important}
+#lumina #lum-outcome #lum-spread article details.lum-why > summary:focus-visible{outline:2px solid #743c17;outline-offset:-3px}
+#lumina #lum-outcome #lum-spread article details.lum-why > p{text-align:left!important;margin:16px!important}
+#lumina #lum-outcome #lum-spread article details.lum-why > summary:not(:hover){box-shadow:inset 0 0 0 100px #fff1d6!important}
