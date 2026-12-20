@@ -1,0 +1,12 @@
+:root{--tick-width:36px;--tick-height:32px;--tick-red:#c4111f}
+/* 체크박스 공통 규칙. 실제 선택 상태에만 빨간 체크를 표시한다. */
+html body :is(#sajuForm .consent input[type=checkbox],#sajuForm #unknownTime,#sajuForm .birth-choice-row input,#agreeBox .agree-row > input[type=checkbox],.price .plan-check,#step1 .check > input[type=checkbox]){
+ appearance:none!important;-webkit-appearance:none!important;display:inline-grid!important;place-content:center!important;overflow:visible!important;box-sizing:border-box!important;flex:0 0 22px!important;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;margin:0!important;padding:0!important;border:2px solid #191919!important;border-radius:3px!important;background:#fff!important;
+}
+html body :is(#sajuForm .consent input:checked,#sajuForm #unknownTime:checked,#sajuForm .birth-choice-row input:checked,#agreeBox .agree-row > input:checked,.price.is-selected .plan-check,#step1 .check > input[type=checkbox]:checked)::after{
+ content:""!important;display:block!important;width:var(--tick-width)!important;height:var(--tick-height)!important;box-sizing:border-box!important;background:var(--tick-red)!important;border:0!important;transform:translate(-1px,-6px)!important;clip-path:polygon(0 51%,14% 36%,35% 61%,86% 0,100% 14%,35% 98%)!important;
+}
+html body #sajuForm .consent input:indeterminate::after{content:""!important;display:block!important;width:12px!important;height:4px!important;background:var(--tick-red)!important;border:0!important;transform:none!important;clip-path:none!important}
+html body #sajuForm .birth-choice-row,html body #sajuForm .birth-choice-row > label{overflow:visible!important}
+html body #agreeBox .agree-row > .agree-copy{margin-left:10px!important}
+#step1 .check{overflow:visible;gap:12px}
