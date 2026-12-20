@@ -217,3 +217,4 @@ html body #lumina #lum-pick .pick-intro button.bm-voice:active,html body .bm-shu
 }
 }
 
+html body #starlight-main.entry-view a.bm-saju:is(:hover,:focus-visible) .bm-saju-name{color:#000!important;-webkit-text-fill-color:#000!important}
