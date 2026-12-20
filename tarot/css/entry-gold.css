@@ -218,3 +218,68 @@ html body #lumina #lum-pick .pick-intro button.bm-voice:active,html body .bm-shu
 }
 
 html body #starlight-main.entry-view a.bm-saju:is(:hover,:focus-visible) .bm-saju-name{color:#000!important;-webkit-text-fill-color:#000!important}
+@layer review109 {
+ html body :is(#credit-checkout,#credit-success) button:is(#checkout-approve,#checkout-cancel,#checkout-decline,#credit-success-read,#credit-success-later):enabled:not(:hover){
+  background:#30183f!important;color:#fff!important;-webkit-text-fill-color:#fff!important
+ }
+ html body :is(#credit-checkout,#credit-success) button:is(#checkout-approve,#checkout-cancel,#checkout-decline,#credit-success-read,#credit-success-later):enabled:hover{
+  background:#ffd400!important;color:#000!important;-webkit-text-fill-color:#000!important
+ }
+}
+
+#lum-pick .lum-pick-grid button.pick-hint:not(.on){outline:3px solid #ffd400!important;outline-offset:2px}
+/* Sapphire silk, retain the original gilt artwork and card shadows */
+body {
+ --sapphire-back:repeating-linear-gradient(116deg,#99e0ff15 0 1px,transparent 1px 3px),repeating-linear-gradient(24deg,#01194524 0 1px,transparent 1px 4px),radial-gradient(ellipse at 18% 12%,#2889cf88,transparent 52%),linear-gradient(125deg,#063780,#1064b2 35%,#072c72 68%,#105fa7);
+}
+html body .bm-fan i{background:var(--sapphire-back)!important}
+html body #lumina #lum-pick .lum-pick-card img[src$="card-back.webp"],
+html body #starlight-main img[src$="card-back.webp"]{
+ filter:url("#sapphire-ink")!important
+}@layer review109 {
+html body :is(#lumina,#starlight-main,#reading-topics,#card-guide,#credit-checkout,#credit-success,#daily-join-dialog,.bm-shuffle):is(#lumina,#starlight-main,#reading-topics,#card-guide,#credit-checkout,#credit-success,#daily-join-dialog,.bm-shuffle)
+ :is(button:enabled,a[href]):not(.lum-pick-card,.card,.tile,.tarot-card,#guide-grid button,[aria-pressed="true"],.on,[data-topic],.bm-saju):not(:hover,:focus-visible){
+ background:linear-gradient(#9061c5,#603392)!important;color:white!important;-webkit-text-fill-color:white!important;
+ border-color:#f6d18b!important;text-shadow:0 1px 2px #2c1044!important
+}
+html body :is(#lumina,#starlight-main,#reading-topics,#card-guide,#credit-checkout,#credit-success,#daily-join-dialog,.bm-shuffle):is(#lumina,#starlight-main,#reading-topics,#card-guide,#credit-checkout,#credit-success,#daily-join-dialog,.bm-shuffle)
+ :is(button:enabled,a[href]):not(.lum-pick-card,.card,.tile,.tarot-card,#guide-grid button,[data-topic]):is(:hover,:focus-visible),
+html body :is(#lumina,#starlight-main,#reading-topics,#card-guide,#credit-checkout,#credit-success,#daily-join-dialog,.bm-shuffle):is(#lumina,#starlight-main,#reading-topics,#card-guide,#credit-checkout,#credit-success,#daily-join-dialog,.bm-shuffle)
+ :is(button:enabled,a[href]):not(.lum-pick-card,.card,.tile,.tarot-card,#guide-grid button,[data-topic]):is(:hover,:focus-visible) :is(b,span,strong,em){
+ background-color:#ffd400!important;background-image:none!important;color:#000!important;-webkit-text-fill-color:#000!important;text-shadow:none!important
+}
+}
+
+/* Original gilt card art, recolor only violet pixels, including the fan. */
+html body .bm-fan i{
+ background:url("../img/card-back.webp") center/100% 100% no-repeat!important;
+ filter:url("#sapphire-ink")!important;border:none!important
+}
+html body .bm-fan i::after{content:none!important}
+@layer review109 {
+body{
+ --jewel-glass:radial-gradient(ellipse 21% 7% at 29% 5%,#ffffffdf,transparent 100%),
+ radial-gradient(ellipse 55% 25% at 50% 102%,#57e0ffad,transparent 98%),
+ linear-gradient(115deg,transparent 7%,#c4eeff20 15%,transparent 25%),
+ radial-gradient(ellipse 105% 69% at 50% -28%,#efffffad 0%,#95d7ff47 96%,transparent 100%),
+ linear-gradient(180deg,#3283c6,#144c99 25%,#081e59 58%,#0e387d 85%,#216ab4);
+}
+html body :is(#lumina,#starlight-main,#reading-topics,#card-guide,#credit-checkout,#credit-success,#daily-join-dialog,.bm-shuffle):is(#lumina,#starlight-main,#reading-topics,#card-guide,#credit-checkout,#credit-success,#daily-join-dialog,.bm-shuffle)
+
+ :is(button:enabled,a[href],#lum-primary,#lum-join,#lum-pick-go,#checkout-approve,#credit-success-later):not(:disabled,.lum-pick-card,.card,.tile,.tarot-card,#guide-grid button,[aria-pressed="true"],.on,[data-topic]):not(:hover,:focus-visible,:active){
+ background:var(--jewel-glass)!important;
+ border:1px solid #f5ce80!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:0 1px 2px #020f39,0 0 4px #011744!important;
+ box-shadow:inset 0 1px 1px #ffffffd9,inset 1px 0 3px #9ddcff9c,inset -1px -2px 3px #021540,0 3px 0 #122453,0 4px 0 #ad8345,0 9px 12px #07061999!important
+}
+}
+
+@layer review109 {
+ html body > a:is(.star-home,.saju-home-back):not(:hover,:focus-visible,:active){
+  background:var(--jewel-glass)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#f5ce80!important;
+  box-shadow:inset 0 1px 1px #ffffffd9,0 3px 0 #122453,0 4px 0 #ad8345,0 9px 12px #07061999!important
+ }
+ html body > a:is(.star-home,.saju-home-back):hover,html body > a:is(.star-home,.saju-home-back):hover span{
+ color:#000!important;-webkit-text-fill-color:#000!important
+ }
+}

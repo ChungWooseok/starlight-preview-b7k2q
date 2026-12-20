@@ -208,7 +208,7 @@
     const where=document.createElement('p');where.className='lum-pick-where';
     const go=document.createElement('button');go.type='button';go.id='lum-pick-go';go.className='lum-pick-go';
     const chosen=[];
-    const update=()=>{count.textContent=chosen.length+' / '+need+'장 골랐어요';go.disabled=chosen.length<need;go.textContent=chosen.length<need?'카드 '+(need-chosen.length)+'장 더 고르기':'오늘의 풀이 보기';
+    const update=()=>{count.textContent=chosen.length+' / '+need+'장 골랐어요';go.disabled=false;go.textContent=chosen.length<need?'카드 '+(need-chosen.length)+'장 더 고르기':'오늘의 풀이 보기';
       grid.querySelectorAll('button').forEach(b=>{const n=chosen.indexOf(b);b.classList.toggle('on',n>=0);b.querySelector('em').textContent=n>=0?String(n+1):'';b.setAttribute('aria-pressed',n>=0?'true':'false');});};
     // 카드 사이의 실제 간격을 이용해 소수 픽셀의 누적 오차를 피한다.
     const stride=()=>grid.children[1].getBoundingClientRect().left-grid.children[0].getBoundingClientRect().left;
@@ -263,8 +263,23 @@
     prev.addEventListener('click',()=>page(-1));next.addEventListener('click',()=>page(1));
     grid.addEventListener('scroll',()=>requestAnimationFrame(showWhere),{passive:true});
     wrap.append(prev,grid,next);
-    go.addEventListener('click',()=>{if(chosen.length<need)return;try{Chime.play();}catch{}pick.hidden=true;openResult(flow,chosen.map(b=>b._card));});
-    pick.append(h,count,wrap,where,go);update();requestAnimationFrame(showWhere);setTimeout(showWhere,120);h.focus();
+    go.addEventListener('click',()=>{if(chosen.length<need){
+      if(moving)stopSlide();
+      const buttons=Array.from(grid.children), first=current();
+      const available=buttons.slice(first,first+per).find(b=>!chosen.includes(b))
+        ||buttons.slice(first+per).find(b=>!chosen.includes(b))
+        ||buttons.find(b=>!chosen.includes(b));
+      if(available){
+        const index=buttons.indexOf(available);
+        if(index<first||index>=first+per)grid.scrollLeft=Math.min(index,last)*stride();
+        available.focus({preventScroll:true});
+        wrap.scrollIntoView({block:'nearest',behavior:'instant'});
+        available.classList.add('pick-hint');
+        setTimeout(()=>available.classList.remove('pick-hint'),1300);
+      }
+      return;
+    }try{Chime.play();}catch{}pick.hidden=true;openResult(flow,chosen.map(b=>b._card));});
+    pick.append(h,count,wrap,where,go);update();grid.scrollLeft=34*stride();showWhere();requestAnimationFrame(showWhere);setTimeout(showWhere,120);h.focus();
   }
   function openResult(flow,chosenCards){
     const picked=reveal(flow,chosenCards);
@@ -278,4 +293,5 @@
   window.StarlightDemoCredits=Object.freeze({isJoined:()=>state.joined,join,setReadingTopic:value=>{topic=value;}});
   paint();
 })();
+
 

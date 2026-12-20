@@ -525,7 +525,13 @@ body > a.saju-home-back:active{background:#C8102E;color:#fff}
 #starlight-main.entry-view #starlight-route::after{content:"";flex:0 0 auto;width:clamp(26px,8vw,42px);aspect-ratio:246/148;height:auto;background:url(img/ornaments/orn-swirl.png) center/contain no-repeat;opacity:.88;pointer-events:none}
 #starlight-main.entry-view #starlight-route::after{transform:scaleX(-1)}
 #starlight-main.entry-view .bm-menu::after{content:"";display:block;width:201px;height:16px;margin:30px auto 0;background:url(img/ornaments/orn-band-h.png) center/contain no-repeat;opacity:.82;pointer-events:none}
-</style></head><body>
+</style></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
+<filter id="sapphire-ink" color-interpolation-filters="sRGB">
+ <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -9 9 0 0" result="violet"/>
+ <feColorMatrix in="SourceGraphic" type="matrix" values=".18 0 0 0 0  0 .25 .72 0 0  0 0 2.05 0 0  0 0 0 1 0" result="blue"/>
+ <feComposite in="blue" in2="violet" operator="in"/>
+ <feComposite in2="SourceGraphic" operator="over"/>
+</filter></defs></svg>
 <a class="star-home" href="index.html" aria-label="별빛타로 첫 화면으로 돌아가기" title="별빛타로"><img src="img/starlight-mark-review.png" alt="">별빛타로</a>
 <a class="saju-home-back" href="../index.html" aria-label="사주도사 홈으로 돌아가기">← 사주도사로 돌아가기</a>
 
@@ -1158,8 +1164,8 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <button id="topic-change" type="button">주제 다시 고르기</button>
   </section>
 </section>
-<script src="js/moon-credit.js?v=counter89"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20"></script><script src="js/benchmark-intro-wallet.js?v=manual93"></script>
-<link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=uniform100">
+<script src="js/moon-credit.js?v=counter103"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20"></script><script src="js/benchmark-intro-wallet.js?v=manual93"></script>
+<link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=uniform108">
 <script src="js/tarot-deep.js?v=topic94"></script><script src="js/chunk-text.js?v=4"></script>
 
 
@@ -1175,6 +1181,12 @@ addEventListener('load',()=>{
  for(const prop of ['background','background-blend-mode'])guide.style.setProperty(prop,front.getPropertyValue(prop),'important');
 });
 </script></body></html>
+
+
+
+
+
+
 
 
 
