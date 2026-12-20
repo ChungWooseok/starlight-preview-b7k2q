@@ -33,3 +33,30 @@
 #lum-deep .topic-ornament::after{top:auto;bottom:0;transform:translateX(-50%) scaleX(1.32) scaleY(-.83);transform-origin:center center}
 #lum-deep .topic-panel .lum-deep-title{margin:0 0 26px}
 #lum-deep .topic-shield{margin:0 auto}
+
+/* 세 장·다섯 장 결과의 독서 영역 */
+@font-face{font-family:"Noto Serif KR";src:url("../../assets/fonts/NotoSerifKR-Variable.woff2") format("woff2");font-weight:200 900;font-display:swap}
+#lumina #lum-outcome :is(#lum-summary,#lum-spread article,#lum-deep .lum-deep-card){
+ background:#fff!important;color:#404040!important;border:1px solid #b48b4b!important;
+ box-shadow:0 4px 12px #351c421a!important;padding:clamp(18px,5vw,36px)!important;
+ box-sizing:border-box;min-width:0;
+}
+#lumina #lum-outcome :is(#lum-summary,#lum-spread article,#lum-deep .lum-deep-card),
+#lumina #lum-outcome :is(#lum-summary,#lum-spread article,#lum-deep .lum-deep-card) :is(p,li,ul,ol,h2,h3,h4,b,strong,span,section,div,details,summary):not(button *,a *){
+ font-family:"Noto Serif KR",Batang,serif!important;font-weight:800!important;color:#404040!important;text-shadow:none!important;opacity:1!important;
+}
+#lumina #lum-outcome :is(#lum-summary,#lum-spread article,#lum-deep .lum-deep-card) :is(p,li,details,summary,section,.lum-result-keys){
+ background:transparent!important;
+}
+#lumina #lum-outcome :is(#lum-summary,#lum-spread article,#lum-deep .lum-deep-card) :is(h2,h3,h4,b,strong,.lum-deep-title){
+ color:#171717!important;font-weight:900!important;text-wrap:balance;word-break:keep-all;
+}
+#lumina #lum-outcome :is(#lum-summary,#lum-spread article,#lum-deep .lum-deep-card) p{
+ font-size:clamp(16px,3.9vw,18px)!important;line-height:1.8!important;font-weight:800!important;overflow-wrap:anywhere;
+}
+#lumina #lum-outcome #lum-deep .lum-deep-card{padding-block:clamp(36px,7vw,52px)!important}
+#lumina #lum-outcome #lum-deep .topic-panel{margin-bottom:0!important}
+#lumina #lum-outcome #lum-deep .topic-panel + .lum-deep-card{margin-top:48px!important}
+#lumina #lum-outcome #lum-deep .topic-panel + .lum-deep-card>.lum-deep-title{margin:0 0 24px!important;line-height:1.45!important}
+#lumina #lum-outcome #lum-deep .topic-ornament::before,
+#lumina #lum-outcome #lum-deep .topic-ornament::after{mix-blend-mode:multiply;filter:brightness(1.08) contrast(1.35)}
