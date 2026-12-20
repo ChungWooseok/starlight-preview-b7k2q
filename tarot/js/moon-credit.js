@@ -74,12 +74,13 @@
         String(copy||'').split(/(?<=[.!?。])\s+/).filter(Boolean).forEach(s=>{const line=document.createElement('p');line.className='lum-chunk';line.textContent=s;part.append(line);});
         return part;
       }
-      const adapted=paragraph('의미 · '+(topic?.name||'오늘')+' · '+label,(detail?.[2]||c.a1)+' '+(topic?.notes[flow.positions.length===3&&i===2?2:i]||guidance[flow.positions.length===3&&i===2?4:i]));
+      const slot=flow.positions.length===3&&i===2?4:i;
+      const adapted=paragraph('의미 · '+(topic?.name||'오늘')+' · '+label,(detail?.[2]||c.a1)+' '+(topic?.notes?.[slot]||guidance[slot]));
       const action=paragraph('오늘 할 일',detail?.[3]||c.a2);
       const why=document.createElement('details');why.className='lum-why';
       const whyHead=document.createElement('summary');whyHead.textContent='이렇게 읽은 이유';
       const whyBase=document.createElement('p');whyBase.textContent='카드의 기본 뜻: '+(detail?.[1]||c.a1);
-      const whyKey=document.createElement('p');whyKey.textContent='이 카드의 열쇠말 「'+c.key+'」을 '+label+' 자리에 맞춰 읽었어요.';
+      const whyKey=document.createElement('p');whyKey.textContent=window.StarlightDeep?.question(cardIndex)||c.key;
       why.append(whyHead,whyBase,whyKey);
       info.push({label,action:detail?.[3]||c.a2});
       const ref=document.createElement('button');ref.type='button';ref.className='guide-inline';ref.dataset.guideCard=String(cards.indexOf(c)+1);ref.textContent='카드 뜻을 도감에서 보기';
@@ -88,7 +89,7 @@
     const firstKey=s=>String(s||'').split(/[,，·、]/)[0].trim(), first=picked[0], last=picked[picked.length-1];
     const ro=w=>{const ch=String(w).replace(/[^가-힣]+$/,'').slice(-1).charCodeAt(0)-0xAC00;if(isNaN(ch)||ch<0||ch>11171)return '으로';const j=ch%28;return (j===0||j===8)?'로':'으로';};
     $('lum-summary-lead').textContent='이번 '+picked.length+'장은 「'+first.name+'」에서 시작해 「'+last.name+'」'+ro(last.name)+' 이어집니다.';
-    $('lum-summary-flow').textContent=firstKey(first.key)+'에서 '+firstKey(last.key)+ro(firstKey(last.key))+' 옮겨가는 흐름입니다.';
+    $('lum-summary-flow').textContent=window.StarlightDeep?.together(cards,picked)||firstKey(first.key)+'에서 '+firstKey(last.key)+ro(firstKey(last.key))+' 옮겨가는 흐름입니다.';
     const core=String(info[info.length-1].action||'').split(/(?<=[.!?。])\s/)[0];
     $('lum-summary-core').textContent=core;
     const list=$('lum-summary-positions');list.replaceChildren();
