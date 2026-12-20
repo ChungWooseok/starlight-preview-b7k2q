@@ -1,19 +1,19 @@
-#starlight-main.tarot-page.entry-view{border:0!important;border-radius:3px!important;box-shadow:0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;}
-#starlight-main.tarot-page.entry-view::before,#starlight-main.tarot-page.entry-view::after{content:none!important}
-#starlight-main.tarot-page.entry-view .entry-ornaments{inset:10px;--scroll:clamp(72px,23vw,112px)}
-#starlight-main.tarot-page.entry-view .entry-ornaments i{
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide){border:0!important;border-radius:3px!important;box-shadow:0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide)::before,:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide)::after{content:none!important}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments{inset:10px;--scroll:clamp(72px,23vw,112px)}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments i{
   width:var(--scroll);height:auto;aspect-ratio:243/326;background:url('../marks/M019.png') 1.77% 3.61% / 379.01% auto no-repeat!important;mask:none!important;opacity:1;filter:url("#m019gold")!important;clip-path:polygon(0 10%,13% 10%,13% 0,100% 0,100% 17%,64% 17%,64% 27%,46% 27%,46% 39%,33% 39%,33% 100%,0 100%)
 }
-#starlight-main.entry-view .entry-ornaments i:nth-child(2){transform:scaleX(-1)}
-#starlight-main.entry-view .entry-ornaments i:nth-child(3){transform:scaleY(-1)}
-#starlight-main.entry-view .entry-ornaments i:nth-child(4){transform:scale(-1)}
-#starlight-main.entry-view .entry-ornaments .edge-motif{display:none!important}
-#starlight-main.entry-view .entry-ornaments .vp-entry-band{width:min(190px,calc(100% - 2 * var(--scroll) - 10px));height:auto;aspect-ratio:370/70;background:url("../marks/M019.png") 49% 2.44% / 248.92% auto no-repeat;filter:url("#m019gold");opacity:1}
-#starlight-main.entry-view .entry-ornaments .vp-entry-band-top{top:calc(var(--scroll) * .19 - 15px)}
-#starlight-main.entry-view .entry-ornaments .vp-entry-band-bottom{bottom:calc(var(--scroll) * .19 - 15px);transform:translateX(-50%) scaleY(-1)}
-#starlight-main.entry-view .entry-ornaments .vp-entry-vband{top:calc(var(--scroll) * 1.342 + 12px);bottom:calc(var(--scroll) * 1.342 + 12px);width:7px;background-size:7px auto}
-#starlight-main.entry-view .entry-ornaments .vp-entry-vband-left{left:calc(var(--scroll) * .18 - 3.5px)}
-#starlight-main.entry-view .entry-ornaments .vp-entry-vband-right{right:calc(var(--scroll) * .18 - 3.5px)}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments i:nth-child(2){transform:scaleX(-1)}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments i:nth-child(3){transform:scaleY(-1)}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments i:nth-child(4){transform:scale(-1)}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments .edge-motif{display:none!important}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments .vp-entry-band{width:min(190px,calc(100% - 2 * var(--scroll) - 10px));height:auto;aspect-ratio:370/70;background:url("../marks/M019.png") 49% 2.44% / 248.92% auto no-repeat;filter:url("#m019gold");opacity:1}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments .vp-entry-band-top{top:calc(var(--scroll) * .19 - 15px)}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments .vp-entry-band-bottom{bottom:calc(var(--scroll) * .19 - 15px);transform:translateX(-50%) scaleY(-1)}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments .vp-entry-vband{top:calc(var(--scroll) * 1.342 + 12px);bottom:calc(var(--scroll) * 1.342 + 12px);width:7px;background-size:7px auto}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments .vp-entry-vband-left{left:calc(var(--scroll) * .18 - 3.5px)}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments .vp-entry-vband-right{right:calc(var(--scroll) * .18 - 3.5px)}
 /* Keep the outer 11px gold edge clear of the return link. */
 body:has(#starlight-main.entry-view) .saju-home-back{margin-bottom:28px!important}
 #starlight-main.tarot-page.entry-view{padding-bottom:clamp(120px,34vw,158px)!important}
@@ -39,23 +39,181 @@ body:has(#starlight-main.entry-view) .saju-home-back{margin-bottom:28px!importan
 #starlight-main .m019-title span{font:700 3.8cqi/1.2 Georgia,serif!important;letter-spacing:.1em!important;text-indent:.1em;color:#ffd15c!important;-webkit-text-fill-color:#ffd15c!important}
 #starlight-main .m019-title strong{font:800 12cqi/1.25 "Tarot Greeting Serif",serif;letter-spacing:0!important;color:#ffd15c;background:linear-gradient(#ffefb0,#ffcd49 55%,#eeaa35);background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
 /* M019: the three scrolls between the gold frame and title */
-.m019-inlay{display:none}
-#starlight-main.entry-view .entry-ornaments .m019-inlay{
- display:flex;position:absolute;left:50%;transform:translateX(-50%);
- top:calc(var(--scroll) * .39);width:min(80%,440px);height:auto;
- align-items:center;justify-content:space-between;pointer-events:none;
-}
-.m019-inlay::before,.m019-inlay::after,.m019-inlay>b{
- display:block;content:"";filter:url("#m019gold");
- background:url("../marks/M019.png") no-repeat;
-}
-.m019-inlay::before,.m019-inlay::after{
- width:22%;aspect-ratio:171/148;background-size:538.6% auto;background-position:13.3333% 14.567%;
- clip-path:polygon(0 47%,32% 43%,48% 8%,70% 0,100% 0,100% 74%,51% 82%,29% 100%,0 100%);
-}
-.m019-inlay::after{transform:scaleX(-1)}
-.m019-inlay>b{width:51%;aspect-ratio:363/73;background-size:253.72% auto;background-position:49.28% 19.73%}
-
 #bm-stars canvas {display:block;width:100%;height:100%;pointer-events:none}
 #starlight-main.entry-view .bm-emb1:has(+ .bm-menu) {filter:url("#compass-rich-gold") brightness(1.06) drop-shadow(0 4px 6px #0008)!important}
 body:has(#starlight-main.entry-view) > :is(a.star-home,.saju-home-back){position:relative!important;z-index:2!important}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) > .entry-ornaments{display:block!important;position:absolute!important;inset:10px!important;z-index:1;pointer-events:none!important}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) > .entry-ornaments i{position:absolute!important;display:block!important}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) > .entry-ornaments .vp-entry-band{position:absolute;left:50%}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) > .entry-ornaments .vp-entry-band-top{transform:translateX(-50%)}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) > .entry-ornaments .vp-entry-vband{position:absolute}
+body :is(#reading-topics,#lumina.paid-entry-view,#card-guide,#starlight-main.daily-design){
+ position:relative!important;isolation:isolate;box-sizing:border-box;
+ max-width:calc(100% - 44px)!important;margin:30px auto!important;
+ padding-block:clamp(108px,30vw,154px)!important;padding-inline:clamp(28px,7.7vw,44px)!important;
+}
+#starlight-main.daily-design > .tarot-frame{display:none!important}
+
+#lumina.paid-entry-view > .vp-decor{display:none!important}
+#lumina.paid-entry-view>.entry-ornaments{display:block!important}
+#starlight-main.tarot-page:is(.entry-view,.daily-design) .entry-ornaments i{filter:url("#m019gold")!important}
+html body :is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide):is(#starlight-main,#reading-topics,#lumina,#card-guide){
+ padding-top:clamp(56px,16vw,82px)!important;
+ background-color:#2b112f!important;
+}
+#starlight-main.tarot-page.entry-view header .m019-title{margin-top:0!important;max-width:min(94%,480px)}
+#reading-topics #topic-back{margin-top:0!important}
+/* 타로 선택 상자와 주요 행동 버튼 */
+html body :is(#starlight-main,#lumina,#reading-topics,#daily-join-dialog,#credit-checkout,.bm-shuffle,.bm-next,#card-guide) :is(.bm-next>a,.bm-next>button,.bm-saju,.lum-saju,#lum-join,#lum-primary,.lum-pick-go,#checkout-approve,#daily-join-go,.bm-ask-skip,.entry-free,[data-open-tier],#again):not(:hover){
+ background:#30183f!important;color:#ffda67!important;-webkit-text-fill-color:#ffda67!important;
+ border:1px solid #d6af5f!important;box-shadow:0 3px 0 #180a23,0 6px 10px #14091c55!important;text-shadow:none!important
+}
+html body :is(#lumina,#starlight-main,.bm-next) .bm-next{width:100%!important;box-sizing:border-box;max-width:520px!important;padding:clamp(10px,3vw,16px)!important}
+html body :is(#lumina,#starlight-main,.bm-next) :is(.bm-n1,.bm-n2,.bm-n3){
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ text-align:center!important;gap:5px!important;width:100%!important;box-sizing:border-box;min-height:88px!important;padding:12px 8px!important;word-break:keep-all;
+}
+html body :is(#lumina,#starlight-main,.bm-next) :is(.bm-n1,.bm-n2,.bm-n3):not(:hover) b{color:#ffda67!important;-webkit-text-fill-color:#ffda67!important;font-size:clamp(15px,4.4vw,19px)!important}
+html body :is(#lumina,#starlight-main,.bm-next) :is(.bm-n1,.bm-n2,.bm-n3):not(:hover) span{color:white!important;-webkit-text-fill-color:white!important;font-size:clamp(13px,3.7vw,16px)!important}
+html body :is(#lumina,#starlight-main,.bm-next) :is(.bm-n1,.bm-n2,.bm-n3):hover{background:#ffd400!important}
+html body :is(#lumina,#starlight-main,.bm-next) :is(.bm-n1,.bm-n2,.bm-n3):hover :is(b,span){color:#24132d!important;-webkit-text-fill-color:#24132d!important}
+html body #reading-topics [data-open-tier]{min-width:0!important;padding-inline:4px!important}
+html body #reading-topics [data-open-tier] b{font-size:clamp(12px,3.8vw,18px)!important;white-space:normal!important;word-break:keep-all}
+html body :is(#lumina,#starlight-main) .bm-next{grid-auto-rows:auto;grid-template-rows:auto repeat(3,1fr)}
+html body :is(#lumina,#starlight-main) .bm-next :is(.bm-n1,.bm-n2,.bm-n3){height:100%!important;border-radius:12px!important}
+html body #lumina.paid-entry-view:has(#lum-outcome:not([hidden])) > small.bm-note{
+ box-sizing:border-box!important;width:calc(100% - 2 * (clamp(12px,4vw,20px) + 1px))!important;max-width:520px!important;
+ margin:20px auto 0!important;padding:0!important;font-size:clamp(12px,3.3vw,14px)!important;line-height:1.65!important;overflow-wrap:anywhere;
+}
+html body #reading-topics #topic-choice-title ~ * [data-open-tier],
+html body #reading-topics #topic-choice [data-open-tier]{padding-inline:4px!important;min-width:0!important}
+html body #reading-topics #topic-choice [data-open-tier] b,
+html body #reading-topics :is([data-open-tier],#topic-choice-title)[data-open-tier] b{
+ font-size:clamp(12px,3.55vw,17px)!important;max-width:100%!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:anywhere
+}
+#starlight-main.daily-design .entry-ornaments::before{content:none!important}
+#starlight-main.daily-design .bm-emb1:has(+ .bm-next){display:none!important}
+#starlight-main.daily-design .bm-emb.bm-emb1:has(+ .bm-menu){display:none!important}
+html body #starlight-main.entry-view header .entry-compass{display:none!important}
+
+html body #reading-topics#reading-topics#reading-topics > .entry-ornaments{top:3px!important}
+html body #reading-topics#reading-topics#reading-topics{padding-top:clamp(37px,10vw,58px)!important;margin-top:12px!important}
+
+html body #card-guide.card-guide#card-guide#card-guide{
+ background:radial-gradient(ellipse at 50% 32%,#72355b3b 0%,transparent 65%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='150' height='150' opacity='.23' filter='url(%23n)'/%3E%3C/svg%3E"), #2b112f!important;background-blend-mode:screen,soft-light,normal!important;
+ padding-top:clamp(42px,12vw,65px)!important;color:#fff!important}
+html body #card-guide.card-guide::before{content:none!important}
+html body #card-guide#card-guide :is(.guide-head,#guide-list,#guide-list button,#guide-search){font-family:'Noto Serif KR',Batang,serif!important;word-break:keep-all;letter-spacing:0;line-height:1.45}
+html body #card-guide#card-guide .guide-head{border:0;margin:0 0 14px;padding:0}
+html body #card-guide#card-guide #guide-title{color:#ffd400!important;font-size:clamp(21px,6vw,32px)!important;line-height:1.4;margin:8px auto 14px}
+html body #card-guide#card-guide .guide-head p{font-size:clamp(14px,3.8vw,17px)!important;line-height:1.55!important;text-align:center;text-wrap:balance}
+html body #card-guide#card-guide #guide-filters{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html body #card-guide#card-guide #guide-filters button{width:100%;min-width:0;padding:4px 0!important;min-height:44px;font-size:15px!important}
+html body #card-guide#card-guide #guide-grid{grid-template-columns:repeat(auto-fit,minmax(min(135px,45%),1fr));gap:16px 10px}
+html body #card-guide#card-guide #guide-grid button{overflow-wrap:anywhere}
+@layer review109 {
+ html body #card-guide.card-guide#card-guide{background:radial-gradient(ellipse at 50% 28%,#63336146,transparent 65%) center top/100% 940px repeat-y,#290e2e var(--tarot-velvet) center top/100% auto repeat-y!important}
+ html body #card-guide #guide-title{color:#ffd400!important}
+ body:has(#card-guide:not([hidden])) #bm-stars{display:block!important}
+}
+html body #card-guide.card-guide #guide-title{width:fit-content!important;max-width:calc(100% - 32px)!important;padding:3px 12px!important;margin-inline:auto!important;border-radius:6px;outline-offset:2px;font-size:clamp(19px,5.7vw,32px)!important}
+
+/* Let the frame texture continue through the card catalogue. */
+@layer review109 {
+ html body #card-guide #guide-grid li button:not(:hover,:focus-visible){
+ background:transparent!important;box-shadow:none!important
+ }
+}
+html body #card-guide :is(#guide-list,#guide-grid,#guide-grid li,.guide-foot,#guide-count){background:transparent!important}
+html body #lumina.paid-entry-view .paid-brand{padding-top:0!important;row-gap:12px}
+html body #lumina.paid-entry-view .paid-brand #paid-back{
+ position:static!important;justify-self:center;margin:0 auto!important;min-height:44px;width:fit-content!important;
+ border:1px solid #dfb651!important;border-radius:999px!important;padding:8px 20px!important;font-size:14px!important}
+html body #lumina.paid-entry-view .paid-brand #paid-back:not(:hover){
+ background:#30183f!important;color:white!important}
+html body #lumina.paid-entry-view .lum-wallet #lum-join{
+ color:white!important;-webkit-text-fill-color:white!important}
+html body #lumina.paid-entry-view .lum-wallet #lum-join:hover{text-shadow:0 1px 2px #26112f,0 0 4px #26112f;-webkit-text-stroke:2px #30183f;paint-order:stroke fill}
+html body #lumina.paid-entry-view #lum-order{padding-bottom:90px!important}
+html body #lumina.paid-entry-view #lum-order button#lum-primary,
+html body #lumina.paid-entry-view #lum-order button#lum-primary *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #lumina.paid-entry-view #lum-order button#lum-primary:hover{text-shadow:0 1px 2px #26112f,0 0 4px #26112f;-webkit-text-stroke:2px #30183f;paint-order:stroke fill}
+@layer review109 {
+html body #lumina.paid-entry-view #lum-order button#lum-primary,
+html body #lumina.paid-entry-view #lum-order button#lum-primary *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #lumina.paid-entry-view #lum-balance #lum-balance-value{color:#ffd400!important;-webkit-text-fill-color:#ffd400!important}
+}
+html body .bm-shuffle > button:is(.bm-voice,.bm-skip:not(.bm-ask-skip)){
+ box-sizing:border-box!important;width:min(232px,100%)!important;height:52px!important;flex:0 0 52px!important;min-height:52px!important;padding:0 12px!important;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:18px!important;font-weight:700!important
+}
+
+html body .bm-shuffle > button:is(.bm-voice,.bm-skip:not(.bm-ask-skip)){
+ border:2px solid #d4ae3a!important;border-radius:999px!important;outline:3px solid #ffdc56!important;outline-offset:3px!important;box-shadow:none!important
+}
+html body .bm-shuffle > button:is(.bm-voice,.bm-skip:not(.bm-ask-skip)):not(:hover,:focus-visible){
+ background:#2a1738!important;color:#ffd400!important;-webkit-text-fill-color:#ffd400!important
+}
+#lum-pick{scroll-margin-top:12px}
+#lum-pick .pick-intro{display:grid;justify-items:center;gap:14px;margin:0 auto 26px}
+#lum-pick .pick-intro .bm-fan{height:124px;width:100%;transform:scale(.88);transform-origin:center}
+#lum-pick .pick-intro p{color:white;font-size:18px;margin:0;text-align:center;word-break:keep-all}
+#lum-pick .pick-intro button.bm-voice{width:min(232px,94%);height:52px;padding:0 6px;border-radius:999px!important;border:2px solid #d4ae3a!important;outline:3px solid #ffdc56!important;outline-offset:3px!important}
+#lum-pick .pick-intro button.bm-voice:not(:hover,:focus-visible){background:#2a1738!important;color:#ffd400!important}
+#lumina #lum-outcome #lum-deep .topic-panel h2.topic-m019{
+ position:relative!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+ width:100%!important;max-width:480px;box-sizing:border-box;container-type:inline-size;
+ margin:0 auto 38px!important;padding:7% 3%!important;gap:clamp(12px,3.8vw,24px);
+ background:#2b112f var(--tarot-velvet) center/cover!important;border-radius:12px;text-align:center!important
+}
+#lumina #lum-outcome #lum-deep .topic-m019 :is(span,strong){
+ position:static!important;color:#ffd15c!important;-webkit-text-fill-color:#ffd15c!important;
+ font:700 3.8cqi/1.2 Georgia,serif!important;letter-spacing:.1em!important;white-space:nowrap;text-indent:0!important
+}
+#lumina #lum-outcome #lum-deep .topic-m019 strong{font:800 10.5cqi/1.25 "Tarot Greeting Serif",serif!important;letter-spacing:0!important}
+#lumina #lum-outcome #lum-deep .topic-m019::before,#lumina #lum-outcome #lum-deep .topic-m019::after{top:5%}
+#lumina #lum-outcome #lum-deep .topic-m019 strong::before,#lumina #lum-outcome #lum-deep .topic-m019 strong::after{bottom:5%}
+#lumina #lum-outcome #lum-deep .topic-m019::before,#lumina #lum-outcome #lum-deep .topic-m019 strong::before{left:3%}
+#lumina #lum-outcome #lum-deep .topic-m019::after,#lumina #lum-outcome #lum-deep .topic-m019 strong::after{right:3%}
+html body #lumina #lum-outcome #lum-result-ledger{background:none!important;border:0!important;box-shadow:none!important}
+html body #lumina #lum-outcome :is(#lum-result-ledger,#lum-result-tag,#lum-out-title):empty{display:none!important}
+html body #lumina #lum-outcome:has(#lum-out-title:empty):has(#lum-result-ledger:empty):has(#lum-summary[hidden]){padding-top:0!important}
+html body #lumina #lum-outcome #lum-deep:has(> .topic-shield:first-child){margin-top:0!important}
+html body #lumina #lum-outcome #lum-deep > .topic-shield{display:grid;place-items:center;margin:0 auto!important;padding-block:32px!important}
+html body #starlight-main.entry-view a.bm-saju .bm-saju-name{color:#fff!important;-webkit-text-fill-color:#fff!important}
+@layer review109 {
+html body #lumina.paid-entry-view :is(#lum-order button#lum-primary,.lum-wallet button#lum-join,#lum-pick button#lum-pick-go:enabled){
+ background:linear-gradient(#9061c5,#603392)!important;border:2px solid #f6d18b!important;
+ box-shadow:inset 0 2px 1px #ffffff55,0 6px 0 #39175d,0 10px 14px #13091b99!important;
+ border-radius:14px!important;cursor:pointer;transition:transform .1s,box-shadow .1s;line-height:1.35!important;
+ color:white!important;-webkit-text-fill-color:white!important;text-shadow:0 1px 2px #2c1044!important;
+}
+html body #lumina.paid-entry-view :is(#lum-order button#lum-primary,.lum-wallet button#lum-join,#lum-pick button#lum-pick-go:enabled):is(:hover,:focus-visible){
+ background:#ffd400!important;color:#271334!important;-webkit-text-fill-color:#271334!important;text-shadow:none!important;-webkit-text-stroke:0!important
+}
+html body #lumina.paid-entry-view :is(#lum-order button#lum-primary,.lum-wallet button#lum-join,#lum-pick button#lum-pick-go:enabled):active{
+ transform:translateY(4px)!important;box-shadow:0 2px 0 #39175d,0 4px 6px #13091b88!important
+}
+}
+
+
+/* 타로 공통 조작 버튼. 카드 자체의 선택 표시와 그림자는 별도 유지 */
+@layer review109 {
+html body :is(button:enabled,a[href],[role="button"]):not(.lum-pick-card,.card,.tile,.tarot-card,#guide-grid button,.lum-wallet #lum-join,#lum-primary,#lum-pick-go,[aria-disabled="true"]){
+ box-shadow:inset 0 2px 1px #ffffff40,0 5px 0 #391752,0 9px 12px #10051f99!important;
+ cursor:pointer
+}
+html body :is(button:enabled,a[href],[role="button"]):not(.lum-pick-card,.card,.tile,.tarot-card,#guide-grid button,.lum-wallet #lum-join,#lum-primary,#lum-pick-go,[aria-disabled="true"]):active{
+ translate:0 4px!important;box-shadow:inset 0 1px 3px #180c3680,0 1px 0 #391752,0 3px 5px #10051f88!important
+}
+html body #lumina.paid-entry-view #lum-pick button#lum-pick-go:enabled:is(:hover,:focus-visible,:active){
+ background:#ffd400!important;color:#000!important;-webkit-text-fill-color:#000!important;text-shadow:none!important
+}
+html body #lumina #lum-pick button#lum-pick-go:disabled{box-shadow:none!important;cursor:default}
+html body #lumina #lum-pick .pick-intro button.bm-voice:enabled,html body .bm-shuffle button.bm-voice:enabled{
+ box-shadow:inset 0 2px 2px #ffffff45,0 6px 0 #54276e,0 11px 13px #10051faa!important
+}
+html body #lumina #lum-pick .pick-intro button.bm-voice:active,html body .bm-shuffle button.bm-voice:active{
+ box-shadow:0 2px 0 #54276e,0 4px 5px #10051faa!important
+}
+}
+

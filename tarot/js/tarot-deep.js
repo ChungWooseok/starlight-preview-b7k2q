@@ -201,7 +201,9 @@
     const sec1 = el('div', 'lum-deep-card');
     addCrest(box,'205543');
     box.lastElementChild.classList.add('topic-shield');
-    const heading = el('h2','topic-ornament','주제별 풀이');
+    const heading = el('h2','m019-title topic-m019');
+    heading.setAttribute('aria-label','주제별 풀이');
+    heading.append(el('span',null,'STARLIGHT'),el('strong',null,'주제별 풀이'),el('span',null,'TAROT'));
     sec1.append(heading);
     sec1.classList.add('topic-panel');
     sec1.append(el('h3', 'lum-deep-title', T.title));
@@ -245,3 +247,4 @@
   }
   window.StarlightDeep = Object.freeze({ render, question, together });
 })();
+

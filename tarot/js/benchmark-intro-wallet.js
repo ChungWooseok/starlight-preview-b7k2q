@@ -19,7 +19,7 @@
   const main = document.querySelector('.tarot-page');
   const intro = $('intro');
   if (!main || !intro) return;
-  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 
   function voiceBtn(src,onStart,onEnd){
     const b=document.createElement('button'),a=new Audio();
@@ -54,25 +54,28 @@
   /* 2. 카드 섞기 장면 (카드를 고르기 직전에 한 번) */
   /* 질문 고르기(선택) → 카드 섞기: 닷이 제안한 '시작 전 질문 예시' 흐름. 이름·연락처 같은 개인정보는 받지 않는다. */
   const ASKS = ['사랑·관계', '일·진로', '돈·지출', '건강·휴식', '그냥 오늘의 흐름'];
-  function shuffleScene(skipAsk) {
+  function shuffleScene(skipAsk, count = 1) {
     if (document.querySelector('.bm-shuffle')) return;
     const o = document.createElement('div');
     o.className = 'bm-shuffle';
     o.setAttribute('role', 'dialog');
     o.setAttribute('aria-label', '카드를 뽑기 전');
     document.body.appendChild(o);
-    let timer,voice,closed=false; const close = () => { if(closed)return;closed=true;clearTimeout(timer);voice?.stop();o.classList.add('bm-out'); setTimeout(() => o.remove(), 350); };
+    let voice,closed=false; const close = () => { if(closed)return;closed=true;voice?.stop();o.classList.add('bm-out'); setTimeout(() => o.remove(), 350); };
     const shuffle = () => {
       let cards = '';
       for (let i = 0; i < 9; i++) cards += '<i style="--i:' + i + '"></i>';
       o.innerHTML =
         '<div class="bm-fan" aria-hidden="true">' + cards + '</div>' +
         '<p class="bm-say"><span class="bm-guide-name">별빛타로</span>제가 카드를 섞을게요.<br>편안하게 숨을 한 번 내쉬고, 마음에 둔 일을 천천히 떠올려 보세요.</p>' +
-        '<button type="button" class="bm-skip">바로 고르기</button>';
-      voice=voiceBtn('voice/shuffle-jiyoung.mp3',()=>clearTimeout(timer),close); o.insertBefore(voice.button, o.querySelector('.bm-skip'));
+        '<button type="button" class="bm-skip">카드 '+count+'장 고르기</button>';
+      voice=voiceBtn('voice/shuffle-jiyoung.mp3',()=>{},()=>{
+        voice.stop();
+        voice.button.textContent='🔊 목소리 듣기';
+      }); o.insertBefore(voice.button, o.querySelector('.bm-skip'));
       o.querySelector('.bm-skip').addEventListener('click', close);
-      o.onclick = close;
-      timer=setTimeout(close, reduce ? 900 : 2300);
+      o.tabIndex=-1; o.style.outline='none'; o.focus({preventScroll:true});
+
     };
     o.style.cursor = 'default';
     if (skipAsk) { shuffle(); return; }
@@ -233,12 +236,25 @@
   /* 9. 유료 3장·5장: 카드 고르기 직전 섞기 장면 + 결과 다음 단계 (주제는 이미 골랐으므로 질문 단계는 건너뜀) */
   const lumEl = $('lumina');
   if (lumEl) {
-    let seen = false;
+    let intro, narration;
     new MutationObserver(() => {
       const pk = $('lum-pick');
-      if (pk && !pk.hidden && !seen) { seen = true; shuffleScene(true); }
-      if (!pk || pk.hidden) seen = false;
-    }).observe(lumEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+      if (intro && (!intro.isConnected || pk?.hidden || lumEl.hidden)) {
+        narration.stop(); intro.remove(); intro = null;
+      }
+      if (!pk || pk.hidden || lumEl.hidden || intro || !pk.querySelector('.lum-pick-grid')) return;
+      intro = document.createElement('div');
+      intro.className='pick-intro';
+      intro.setAttribute('data-no-chunk','');
+      intro.innerHTML='<div class="bm-fan" aria-hidden="true">'+Array.from({length:9},(_,i)=>'<i style="--i:'+i+'"></i>').join('')+'</div><p>제가 카드를 섞을게요.</p>';
+      const voice=voiceBtn('voice/shuffle-jiyoung.mp3',()=>{},()=>{
+        voice.stop(); voice.button.textContent='🔊 목소리 듣기';
+      });
+      narration=voice;
+      intro.append(voice.button);
+      pk.prepend(intro);
+      requestAnimationFrame(()=>{if(pk.isConnected&&!pk.hidden)pk.scrollIntoView({block:'start',behavior:'instant'})});
+    }).observe(lumEl, {childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
     const out = $('lum-outcome');
     if (out) {
       const nx = document.createElement('section');
@@ -324,3 +340,6 @@
    if(k&&pr)pr.insertAdjacentElement('beforebegin',mk(2));if(sj)sj.insertAdjacentElement('beforebegin',mk(3));}
   var nx=document.querySelector('.bm-next');if(nx&&!nx.dataset.emb){nx.dataset.emb='1';nx.insertAdjacentElement('beforebegin',mk(1));}}
  window.addEventListener('load',function(){run();setTimeout(run,500)});document.addEventListener('DOMContentLoaded',run);new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});})();
+
+
+

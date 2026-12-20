@@ -13,6 +13,31 @@
   const cards=JSON.parse($('deck').textContent);
   let state={joined:false,balance:0}, pending=null, origin=null, topic=null;
   try{const s=JSON.parse(sessionStorage.getItem(stateKey));if(s?.joined===true&&Number.isSafeInteger(s.balance)&&s.balance>=0)state=s;}catch{}
+  let motorContext, motorBuffer, motorSource, motorPlayer;
+  function playCounter(){
+    const uri=JSON.parse(document.getElementById('sound-bank').textContent)[0].turn;
+    function fallback(){
+      motorPlayer ||= new Audio(uri);
+      motorPlayer.currentTime=0;
+      motorPlayer.play().catch(()=>console.warn('Card audio blocked'));
+    }
+    try{
+      const ctx=motorContext ||= new (window.AudioContext||window.webkitAudioContext)();
+      if(ctx.state!=='running')ctx.resume().catch(fallback);
+      if(!motorBuffer){
+        const bytes=Uint8Array.from(atob(uri.split(',')[1]),c=>c.charCodeAt(0));
+        const view=new DataView(bytes.buffer);
+        motorBuffer=ctx.createBuffer(1,view.getUint32(40,true)/2,view.getUint32(24,true));
+        const samples=motorBuffer.getChannelData(0);
+        for(let i=0;i<samples.length;i++)samples[i]=view.getInt16(44+i*2,true)/32768;
+      }
+      motorSource?.stop();
+      motorSource=ctx.createBufferSource();
+      motorSource.buffer=motorBuffer;
+      motorSource.connect(ctx.destination);
+      motorSource.start();
+    }catch{fallback()}
+  }
   function save(){try{sessionStorage.setItem(stateKey,JSON.stringify(state));}catch{}}
   function paint(){
     $('lum-balance-label').textContent=state.joined?'잔액':'첫 가입 혜택';
@@ -221,7 +246,7 @@
       const to=Math.min(target*stride(),grid.scrollWidth-grid.clientWidth);
       showWhere();
       // 기존 7연타 넘김음의 길이와 카드 이동 시간을 맞춘다.
-      try{Chime.turn();}catch{}
+      playCounter();
       const start=performance.now();
       function slide(now){
         if(!grid.isConnected||pick.hidden){stopSlide();return;}
@@ -253,3 +278,4 @@
   window.StarlightDemoCredits=Object.freeze({isJoined:()=>state.joined,join,setReadingTopic:value=>{topic=value;}});
   paint();
 })();
+
