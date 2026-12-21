@@ -124,7 +124,7 @@
     return picked;
   }
   $('lum-join').addEventListener('click',()=>{join();if(pending)show(true);else $('lumina').querySelector('[data-tier]').focus();});
-  $('lumina').querySelectorAll('[data-tier]').forEach(b=>b.addEventListener('click',()=>{origin=b;pending=b.dataset.tier;show(true);}));
+  $('lumina').querySelectorAll('[data-tier]').forEach(b=>b.addEventListener('click',()=>{origin=b;pending=null;$('lum-order').hidden=true;startPick(catalog[b.dataset.tier]);}));
   $('lum-cancel').addEventListener('click',()=>{pending=null;$('lum-order').hidden=true;origin?.focus();});
   const checkout=$('credit-checkout');
   const success=$('credit-success');
@@ -188,7 +188,7 @@
     }
     state.balance-=flow.cost;save();paint();pending=null;
     $('lum-order').hidden=true;$('lum-outcome').hidden=true;
-    $('lum-status').textContent=flow.cost+'별빛 사용 · 잔액 '+state.balance+'별빛';
+    $('lum-status').textContent='무료 리딩';
     startPick(flow);
   });
   /* 우석님 지시: 결제 후 바로 결과가 아니라, 엎어 둔 카드에서 직접 n장을 고르게 한다. */
@@ -286,11 +286,11 @@
     try{window.StarlightDeep?.render({picked,topic,cards});}catch(e){}
     $('lum-outcome').hidden=false;$('lum-out-title').textContent=(topic?.name?topic.name+' 리딩':flow.title)+' 결과';
     $('lum-result-tag').textContent='별빛 타로 · 카드 '+flow.positions.length+'장';
-    $('lum-result-ledger').textContent=flow.cost+'별빛 사용 · 남은 별빛 '+state.balance;
-    $('lum-status').textContent=flow.cost+'별빛 사용 · 잔액 '+state.balance+'별빛';
+    $('lum-result-ledger').textContent='무료 리딩';
+    $('lum-status').textContent='무료 리딩';
     $('lum-out-title').focus();
   }
-  window.StarlightDemoCredits=Object.freeze({isJoined:()=>state.joined,join,setReadingTopic:value=>{topic=value;}});
+  window.StarlightDemoCredits=Object.freeze({isJoined:()=>true,join,setReadingTopic:value=>{topic=value;}});
   paint();
 })();
 

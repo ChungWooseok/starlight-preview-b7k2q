@@ -750,7 +750,7 @@ html body main #sajuForm input[type="text"][name]:is(#nameField,#birthPlace,#bir
         </div>
       </fieldset>
       <p class="status" id="paidNotice" style="margin-block:0 14px;line-height:1.2" hidden></p>
-      <button class="submit" id="sajuSubmit" type="submit">사주 풀이 결과 보기 <span aria-hidden="true">→</span></button><p class="status" id="formStatus" role="status" hidden></p><p class="next-step" id="nextStep" hidden><a id="resultStep" href="result.html">2027 신년운세 결과지 보기 →</a></p><p class="next-step" id="payStepWrap" hidden><a id="payStep" href="pay.html">결제 화면으로 가기 →</a></p><p class="note">입력한 정보는 서버에 저장하지 않으며, 이 브라우저에서 명식을 계산해 결과지로 넘깁니다. 결제는 시험 모드(실제 청구 없음)로만 진행됩니다.</p>
+      <button class="submit" id="sajuSubmit" type="submit">사주 풀이 결과 보기 <span aria-hidden="true">→</span></button><p class="status" id="formStatus" role="status" hidden></p><p class="next-step" id="nextStep" hidden><a id="resultStep" href="result.html">2027 신년운세 결과지 보기 →</a></p><p class="next-step" id="payStepWrap" hidden><a id="payStep" href="pay.html">결제 화면으로 가기 →</a></p><p class="note">입력한 정보는 서버에 저장하지 않으며, 이 브라우저에서 명식을 계산해 결과지로 넘깁니다. 무료 공개 기간에는 청구가 없습니다.</p>
     </form></section>
   </main>
   <footer class="legal-bar">
@@ -767,7 +767,7 @@ html body main #sajuForm input[type="text"][name]:is(#nameField,#birthPlace,#bir
     </div>
   </footer>
   <script src="teachers.js"></script>
-  <script src="assets/saju-flow.js?v=20261219-order-isolated"></script>
+  <script src="assets/saju-flow.js?v=free112"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
@@ -779,7 +779,7 @@ html body main #sajuForm input[type="text"][name]:is(#nameField,#birthPlace,#bir
     const teacherId = flowState.teacherId;
     const plan = flowState.plan === 'premium' ? 'premium' : 'basic';
     const planInfo = window.SajuFlow ? window.SajuFlow.planInfo(plan) : { key: plan, name: plan === 'premium' ? '종합 풀이' : '기본 풀이', priceText: plan === 'premium' ? '24,900원' : '9,900원' };
-    const paidFlow = params.get('paid') === 'test';
+    const paidFlow = false;
     const teacher = profiles[teacherId];
     if (teacher) {
       document.title = `${teacher.name}와 사주 시작 | 사주도사`;
@@ -795,14 +795,14 @@ html body main #sajuForm input[type="text"][name]:is(#nameField,#birthPlace,#bir
       chip.hidden = false;
       chip.textContent = `${teacher.name}(${teacher.hanja}) · ${teacher.role}`;
       const back = document.getElementById('returnLink');
-      back.href = `teacher.html?teacher=${encodeURIComponent(teacherId)}&v=order1219b`;
+      back.href = `index.html?teacher=${encodeURIComponent(teacherId)}&v=order1219b`;
       back.textContent = `${teacher.name} 소개로 돌아가기`;
     }
     const planChip = document.getElementById('planChip');
     if (planChip) {
       planChip.hidden = false;
       planChip.textContent = `선택한 풀이: ${planInfo.name} · ${planInfo.priceText}${teacherId ? ' · 바꾸기' : ''}`;
-      planChip.href = teacherId ? `teacher.html?teacher=${encodeURIComponent(teacherId)}&v=order1219b` : 'index.html#teachers';
+      planChip.href = teacherId ? `index.html?teacher=${encodeURIComponent(teacherId)}&v=order1219b` : 'index.html#teachers';
       planChip.setAttribute('aria-label', `선택한 풀이 ${planInfo.name} ${planInfo.priceText}. 풀이 바꾸기`);
     }
     const paidNotice = document.getElementById('paidNotice');
@@ -1015,10 +1015,10 @@ html body main #sajuForm input[type="text"][name]:is(#nameField,#birthPlace,#bir
       const resultHref = 'result.html?' + query.toString();
       nextStep.hidden = false;
       document.getElementById('resultStep').href = resultHref;
-      payWrap.hidden = false;
+      payWrap.hidden = true;
       document.getElementById('payStep').href = 'pay.html?' + query.toString();
       // Tarot’s basic preview uses the same draft and result already offered below, with no charge.
-      if (paidFlow || (params.get('from') === 'tarot' && plan === 'basic')) {
+      if (true || (params.get('from') === 'tarot' && plan === 'basic')) {
         submittingResult = true;
         if (submitBtn) submitBtn.disabled = true;
         setTimeout(() => { location.assign(resultHref); }, 450);

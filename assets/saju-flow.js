@@ -13,8 +13,8 @@
   var DRAFT_TTL = 2 * 60 * 60 * 1000;
 
   var PLANS = {
-    basic: { key: 'basic', name: '기본 풀이', price: 9900, priceText: '9,900원', detail: '총평 · 성향과 기질 · 일과 재물 · 관계와 인연' },
-    premium: { key: 'premium', name: '종합 풀이', price: 24900, priceText: '24,900원', detail: '기본 풀이 전부 + 월별 흐름 · 신년운세 · 질문 답장' }
+    basic: { key: 'basic', name: '기본 풀이', price: 9900, priceText: '무료', detail: '총평 · 성향과 기질 · 일과 재물 · 관계와 인연' },
+    premium: { key: 'premium', name: '종합 풀이', price: 24900, priceText: '무료', detail: '기본 풀이 전부 + 월별 흐름 · 신년운세 · 질문 답장' }
   };
 
   function teacherExists(id) {

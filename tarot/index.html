@@ -525,7 +525,7 @@ body > a.saju-home-back:active{background:#C8102E;color:#fff}
 #starlight-main.entry-view #starlight-route::after{content:"";flex:0 0 auto;width:clamp(26px,8vw,42px);aspect-ratio:246/148;height:auto;background:url(img/ornaments/orn-swirl.png) center/contain no-repeat;opacity:.88;pointer-events:none}
 #starlight-main.entry-view #starlight-route::after{transform:scaleX(-1)}
 #starlight-main.entry-view .bm-menu::after{content:"";display:block;width:201px;height:16px;margin:30px auto 0;background:url(img/ornaments/orn-band-h.png) center/contain no-repeat;opacity:.82;pointer-events:none}
-</style></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
+</style><style>html body #lumina :is(.lum-wallet,#lum-order,#lum-join,.wallet-ornament,#lum-balance){display:none!important}</style></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
 <filter id="sapphire-ink" color-interpolation-filters="sRGB">
  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -9 9 0 0" result="violet"/>
  <feColorMatrix in="SourceGraphic" type="matrix" values=".18 0 0 0 0  0 .25 .72 0 0  0 0 2.05 0 0  0 0 0 1 0" result="blue"/>
@@ -1065,8 +1065,8 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
   </aside>
   <div class="wallet-ornament" aria-hidden="true"><img src="img/user-gold-shield-2026-12-18.png" alt="" width="347" height="351"></div>
   <div class="lum-grid">
-    <article><div class="lum-tag">카드 3장</div><h3>타로 보기</h3><p>지금 상황, 막히는 이유, 다음에 할 일을 짚어요.</p><button type="button" data-tier="normal">150별빛 · 해설 보기</button></article>
-    <article><div class="lum-tag">카드 5장</div><h3>스페셜 타로</h3><p>사랑 고민처럼 한 질문을 더 깊게 살펴봐요. 놓친 관점과 다른 선택까지 짚어요.</p><button type="button" data-tier="special">250별빛 · 해설 보기</button></article>
+    <article><div class="lum-tag">카드 3장</div><h3>타로 보기</h3><p>지금 상황, 막히는 이유, 다음에 할 일을 짚어요.</p><button type="button" data-tier="normal">무료 · 해설 보기</button></article>
+    <article><div class="lum-tag">카드 5장</div><h3>스페셜 타로</h3><p>사랑 고민처럼 한 질문을 더 깊게 살펴봐요. 놓친 관점과 다른 선택까지 짚어요.</p><button type="button" data-tier="special">무료 · 해설 보기</button></article>
   </div>
   <section id="lum-order" hidden aria-labelledby="lum-next"><i class="vp-box-corner vp-bc-tl" aria-hidden="true"></i><i class="vp-box-corner vp-bc-tr" aria-hidden="true"></i><i class="vp-box-corner vp-bc-bl" aria-hidden="true"></i><i class="vp-box-corner vp-bc-br" aria-hidden="true"></i>
     <svg aria-hidden="true" class="gold-sample-motif gold-sample-edge gold-sample-edge-left" viewBox="16 16 116 116"><g filter="url(#gold-source-matte)" clip-path="url(#gold-source-edge-crop)"><use href="#gold-source-original"/></g></svg><svg aria-hidden="true" class="gold-sample-motif gold-sample-edge gold-sample-edge-right" viewBox="16 16 116 116"><g filter="url(#gold-source-matte)" clip-path="url(#gold-source-edge-crop)"><use href="#gold-source-original"/></g></svg><svg aria-hidden="true" class="gold-sample-motif gold-sample-subtitle" viewBox="178 76 268 81"><g filter="url(#gold-source-matte)"><use href="#gold-source-original"/></g></svg><h3 id="lum-next" tabindex="-1"></h3><div class="wallet-copy-divider" aria-hidden="true"><img src="img/user-silver-gold-divider-2026-12-18.png" alt="" width="262" height="476"></div><p id="lum-detail"></p><svg aria-hidden="true" class="gold-sample-motif gold-sample-paragraph" viewBox="170 410 308 36"><g filter="url(#gold-source-matte)"><use href="#gold-source-original"/></g></svg><p id="lum-fiat" hidden></p>
@@ -1084,7 +1084,7 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <a class="lum-saju" href="../saju.html?from=tarot">사주도사에서 사주 보기 →</a>
   </section>
   <p id="lum-status" role="status"></p>
-  <small>검토용입니다. 카카오 계정 생성이나 실제 결제가 없고, 차감과 충전은 이 탭에서만 체험합니다. 충전 기준: 100별빛 = 10,000원. 가입 혜택은 현금이 아닙니다.</small>
+  <small>무료 공개 기간에는 별빛 차감이 없습니다.</small>
 </section>
 <dialog id="credit-checkout" aria-labelledby="credit-checkout-title">
 <a class="star-home" href="index.html" aria-label="별빛타로 첫 화면으로 돌아가기" title="별빛타로"><img src="img/starlight-mark-review.png" alt="">별빛타로</a>
@@ -1158,13 +1158,13 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <h3 id="topic-choice-title" tabindex="-1"></h3>
     <p id="topic-choice-summary"></p>
     <div class="topic-options">
-      <button type="button" data-open-tier="normal"><b>세 장 풀이</b><span>150 별빛</span></button>
-      <button type="button" data-open-tier="special"><b>스페셜 · 다섯 장</b><span>250 별빛</span></button>
+      <button type="button" data-open-tier="normal"><b>세 장 풀이</b><span>무료</span></button>
+      <button type="button" data-open-tier="special"><b>스페셜 · 다섯 장</b><span>무료</span></button>
     </div>
     <button id="topic-change" type="button">주제 다시 고르기</button>
   </section>
 </section>
-<script src="js/moon-credit.js?v=counter103"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20"></script><script src="js/benchmark-intro-wallet.js?v=manual93"></script>
+<script src="js/moon-credit.js?free111&v=counter103"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20"></script><script src="js/benchmark-intro-wallet.js?v=manual93"></script>
 <link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=uniform108">
 <script src="js/tarot-deep.js?v=topic94"></script><script src="js/chunk-text.js?v=4"></script>
 
@@ -1181,6 +1181,26 @@ addEventListener('load',()=>{
  for(const prop of ['background','background-blend-mode'])guide.style.setProperty(prop,front.getPropertyValue(prop),'important');
 });
 </script></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
