@@ -212,7 +212,7 @@
       grid.querySelectorAll('button').forEach(b=>{const n=chosen.indexOf(b);b.classList.toggle('on',n>=0);b.querySelector('em').textContent=n>=0?String(n+1):'';b.setAttribute('aria-pressed',n>=0?'true':'false');});};
     // 카드 사이의 실제 간격을 이용해 소수 픽셀의 누적 오차를 피한다.
     const stride=()=>grid.children[1].getBoundingClientRect().left-grid.children[0].getBoundingClientRect().left;
-    const per=3, last=deck.length-per;
+    const per=4, last=deck.length-per;
     let moving=false, target=0, frame=0;
     const current=()=>Math.min(last,Math.max(0,Math.round(grid.scrollLeft/(stride()||1))));
     function showWhere(){
@@ -224,7 +224,7 @@
     }
     deck.forEach((card,i)=>{
       const b=document.createElement('button');b.type='button';b.className='lum-pick-card';b.setAttribute('aria-label',(i+1)+'번째 엎어 둔 카드');
-      const img=document.createElement('img');img.src='img/card-back.webp';img.alt='';img.loading='lazy';const em=document.createElement('em');
+      const img=document.createElement('img');img.src='img/card-back.webp';img.alt='';img.draggable=false;img.loading='eager';const em=document.createElement('em');
       b.append(img,em);b._card=card;
       b.addEventListener('click',()=>{const n=chosen.indexOf(b);if(n>=0)chosen.splice(n,1);else if(chosen.length<need)chosen.push(b);try{Chime.play();}catch{}update();});
       grid.append(b);

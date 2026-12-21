@@ -525,7 +525,32 @@ body > a.saju-home-back:active{background:#C8102E;color:#fff}
 #starlight-main.entry-view #starlight-route::after{content:"";flex:0 0 auto;width:clamp(26px,8vw,42px);aspect-ratio:246/148;height:auto;background:url(img/ornaments/orn-swirl.png) center/contain no-repeat;opacity:.88;pointer-events:none}
 #starlight-main.entry-view #starlight-route::after{transform:scaleX(-1)}
 #starlight-main.entry-view .bm-menu::after{content:"";display:block;width:201px;height:16px;margin:30px auto 0;background:url(img/ornaments/orn-band-h.png) center/contain no-repeat;opacity:.82;pointer-events:none}
-</style><style>html body #lumina :is(.lum-wallet,#lum-order,#lum-join,.wallet-ornament,#lum-balance){display:none!important}</style></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
+</style><style>html body #lumina :is(.lum-wallet,#lum-order,#lum-join,.wallet-ornament,#lum-balance){display:none!important}</style><style id="four-card-picker">
+html body #lumina:has(#lum-pick:not([hidden])) .entry-ornaments{z-index:0!important}
+html body #lumina #lum-pick{position:relative;z-index:3}
+
+html body #lumina #lum-pick .lum-pick-wrap{
+ display:grid!important;grid-template-columns:1fr 1fr;gap:0 32px;position:relative;left:50%;transform:translateX(-50%);
+ width:min(calc(100vw - 36px),540px)!important;max-width:none!important;margin:0 0 8px!important
+}
+html body #lumina #lum-pick .lum-pick-grid{
+ grid-column:1/-1;grid-row:1;box-sizing:border-box;width:100%;max-width:none;margin:0;gap:8px!important;
+ padding:16px 6px 25px!important;scroll-padding-inline:6px;align-items:center
+}
+html body #lumina #lum-pick .lum-pick-grid .lum-pick-card{
+ flex:0 0 calc((100% - 24px)/4)!important;min-width:0!important;min-height:0!important;box-sizing:border-box;
+ height:auto!important;aspect-ratio:2/3;padding:0!important;border:0!important;touch-action:manipulation;background:#064598!important
+}
+html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img{
+ position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none
+}
+html body #lumina #lum-pick .lum-pick-wrap .lum-pick-arrow{
+ grid-row:2;width:46px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+ padding:0!important;margin:0!important;font-size:26px!important;line-height:1!important;display:grid;place-items:center
+}
+#lum-pick-prev{justify-self:end}#lum-pick-next{justify-self:start}
+html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img[src$="card-back.webp"],html body #starlight-main img[src$="card-back.webp"],html body .bm-shuffle .bm-fan i{filter:url(#sapphire-ink)!important}
+</style></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
 <filter id="sapphire-ink" color-interpolation-filters="sRGB">
  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -9 9 0 0" result="violet"/>
  <feColorMatrix in="SourceGraphic" type="matrix" values=".18 0 0 0 0  0 .25 .72 0 0  0 0 2.05 0 0  0 0 0 1 0" result="blue"/>
@@ -1164,7 +1189,7 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <button id="topic-change" type="button">주제 다시 고르기</button>
   </section>
 </section>
-<script src="js/moon-credit.js?free111&v=counter103"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20"></script><script src="js/benchmark-intro-wallet.js?v=manual93"></script>
+<script src="js/moon-credit.js?free116&v=counter116"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20"></script><script src="js/benchmark-intro-wallet.js?v=manual93"></script>
 <link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=uniform108">
 <script src="js/tarot-deep.js?v=topic94"></script><script src="js/chunk-text.js?v=4"></script>
 
