@@ -694,6 +694,43 @@ html body main > section.hero > .hero-card.wrap:has(> .teacher-portrait) > :is(#
 html body #planChip{background:#fff6d9;color:#241732;border:none;cursor:default}
 html body #changeTeacher{background:#ffd400;color:#171717;border:1px solid #d4a922;box-shadow:0 4px 0 #916008}
 html body #changeTeacher:active{transform:translateY(3px)}
+</style><style id="birth-clock-units">
+html body form#sajuForm .birth-time-row > :is(.birth-period,.birth-clock){
+ margin:0!important;padding:0!important;align-self:start!important;height:48px!important;align-items:start!important
+}
+html body form#sajuForm .birth-time-row .birth-period > label{
+ margin:0!important;box-sizing:border-box!important;height:48px!important
+}
+
+html body form#sajuForm #sajuConsent .consent-rows{gap:6px!important}
+html body form#sajuForm #sajuConsent .consent-rows > label.row{
+ margin-block:0!important;padding-block:4px!important;height:auto!important;min-height:44px!important
+}
+
+html body form#sajuForm .birth-choices{background:transparent!important}
+html body form#sajuForm :is(.birth-time-row,.birth-choices) .birth-choice-row > label:has(input[type=radio]){
+ background:#fff6c5!important;color:#1b1b1b!important
+}
+html body form#sajuForm .birth-time-row{align-items:center!important}
+html body form#sajuForm .birth-time-row .birth-clock label[for] input:is(#birthHour,#birthMinute){display:block!important}
+
+html body form#sajuForm .birth-time-row > .birth-clock{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:8px!important;width:100%!important;min-width:0!important;max-width:none!important
+}
+html body form#sajuForm .birth-time-row .birth-clock label[for]{
+ display:block!important;position:relative!important;width:100%!important;min-width:0!important;
+ max-width:none!important;padding:0!important;margin:0!important;height:48px!important
+}
+html body form#sajuForm .birth-time-row .birth-clock label[for] input:is(#birthHour,#birthMinute){
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;
+ height:48px!important;margin:0!important;padding:0 24px 0 2px!important;text-align:center!important
+}
+html body form#sajuForm .birth-time-row .birth-clock label[for] > span{
+ position:absolute!important;inset:50% 9px auto auto!important;transform:translateY(-50%)!important;
+ margin:0!important;padding:0!important;font-size:16px!important;line-height:1!important;
+ color:#5c3a14!important;pointer-events:none
+}
 </style></head>
 <body><p style="margin:0;padding:10px 14px;text-align:center;background:#393239;color:white;font-weight:700">입력 화면 검토용 · 실제 개인정보는 입력하지 마세요.</p>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 사주 입력</div>
