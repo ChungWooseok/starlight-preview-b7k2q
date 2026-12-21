@@ -212,7 +212,7 @@
       grid.querySelectorAll('button').forEach(b=>{const n=chosen.indexOf(b);b.classList.toggle('on',n>=0);b.querySelector('em').textContent=n>=0?String(n+1):'';b.setAttribute('aria-pressed',n>=0?'true':'false');});};
     // 카드 사이의 실제 간격을 이용해 소수 픽셀의 누적 오차를 피한다.
     const stride=()=>grid.children[1].getBoundingClientRect().left-grid.children[0].getBoundingClientRect().left;
-    const per=4, last=deck.length-per;
+    const per=3, last=deck.length-per;
     let moving=false, target=0, frame=0;
     const current=()=>Math.min(last,Math.max(0,Math.round(grid.scrollLeft/(stride()||1))));
     function showWhere(){
@@ -220,7 +220,7 @@
       const first=current();
       for(let i=0;i<grid.children.length;i++){
         const card=grid.children[i],outside=i<first||i>=first+per;
-        card.classList.toggle('outside-four',outside);
+        card.classList.toggle('outside-three',outside);
         card.tabIndex=outside?-1:0;
       }
       where.textContent=deck.length+'장 중 '+(first+1)+'~'+(first+per)+'번째 카드';
