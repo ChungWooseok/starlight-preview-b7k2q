@@ -732,10 +732,10 @@ html body form#sajuForm .birth-time-row .birth-clock label[for]{
 }
 html body form#sajuForm .birth-time-row .birth-clock label[for] input:is(#birthHour,#birthMinute){
  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;
- height:48px!important;margin:0!important;padding:0 27px 0 1px!important;text-align:center!important
+ height:48px!important;margin:0!important;padding:0 calc(clamp(18px,5vw,21px) + 5px) 0 0!important;text-align:center!important
 }
 html body form#sajuForm .birth-time-row .birth-clock label[for] > span{
- position:absolute!important;inset:50% 7px auto auto!important;transform:translateY(-50%)!important;
+ position:absolute!important;inset:50% auto auto calc(50% + clamp(4px,1vw,6px))!important;transform:translateY(-50%)!important;
  margin:0!important;padding:0!important;line-height:1!important;
  color:#5c3a14!important;pointer-events:none
 }
