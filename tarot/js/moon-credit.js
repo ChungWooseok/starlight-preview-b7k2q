@@ -218,6 +218,11 @@
     function showWhere(){
       if(!grid.isConnected||pick.hidden)return;
       const first=current();
+      for(let i=0;i<grid.children.length;i++){
+        const card=grid.children[i],outside=i<first||i>=first+per;
+        card.classList.toggle('outside-four',outside);
+        card.tabIndex=outside?-1:0;
+      }
       where.textContent=deck.length+'장 중 '+(first+1)+'~'+(first+per)+'번째 카드';
       prev.disabled=(moving?target:first)===0;
       next.disabled=(moving?target:first)===last;

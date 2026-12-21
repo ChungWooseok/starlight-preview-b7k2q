@@ -534,11 +534,11 @@ html body #lumina #lum-pick .lum-pick-wrap{
  width:min(calc(100vw - 36px),540px)!important;max-width:none!important;margin:0 0 8px!important
 }
 html body #lumina #lum-pick .lum-pick-grid{
- grid-column:1/-1;grid-row:1;box-sizing:border-box;width:100%;max-width:none;margin:0;gap:8px!important;
+ grid-column:1/-1;grid-row:1;box-sizing:border-box;width:100%;max-width:none;margin:0;gap:0!important;
  padding:16px 6px 25px!important;scroll-padding-inline:6px;align-items:center
 }
 html body #lumina #lum-pick .lum-pick-grid .lum-pick-card{
- flex:0 0 calc((100% - 24px)/4)!important;min-width:0!important;min-height:0!important;box-sizing:border-box;
+ flex:0 0 31%!important;isolation:isolate;min-width:0!important;min-height:0!important;box-sizing:border-box;
  height:auto!important;aspect-ratio:2/3;padding:0!important;border:0!important;touch-action:manipulation;background:#064598!important
 }
 html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img{
@@ -548,6 +548,10 @@ html body #lumina #lum-pick .lum-pick-wrap .lum-pick-arrow{
  grid-row:2;width:46px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
  padding:0!important;margin:0!important;font-size:26px!important;line-height:1!important;display:grid;place-items:center
 }
+html body #lumina #lum-pick .lum-pick-grid .lum-pick-card + .lum-pick-card{margin-inline-start:-8%!important}
+html body #lumina #lum-pick .lum-pick-grid .lum-pick-card{z-index:0!important}
+html body #lumina #lum-pick .lum-pick-grid .lum-pick-card em{left:5px!important;right:auto!important}
+html body #lumina #lum-pick .lum-pick-grid .lum-pick-card.outside-four{opacity:0!important;pointer-events:none!important}
 #lum-pick-prev{justify-self:end}#lum-pick-next{justify-self:start}
 html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img[src$="card-back.webp"],html body #starlight-main img[src$="card-back.webp"],html body .bm-shuffle .bm-fan i{filter:url(#sapphire-ink)!important}
 </style></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
@@ -1189,7 +1193,7 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <button id="topic-change" type="button">주제 다시 고르기</button>
   </section>
 </section>
-<script src="js/moon-credit.js?free116&v=counter116"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20"></script><script src="js/benchmark-intro-wallet.js?v=manual93"></script>
+<script src="js/moon-credit.js?free117&v=counter117"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20"></script><script src="js/benchmark-intro-wallet.js?v=manual93"></script>
 <link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=uniform108">
 <script src="js/tarot-deep.js?v=topic94"></script><script src="js/chunk-text.js?v=4"></script>
 
