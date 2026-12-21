@@ -257,7 +257,26 @@ select,button{-webkit-appearance:none;appearance:none}
   .type-name{font-size:27px}
 }
 </style>
-<link rel="stylesheet" href="assets/book.css?v=133"><style>#intro #hook{height:auto;max-height:none;overflow:visible;word-break:keep-all;overflow-wrap:anywhere;line-height:1.7}#intro #animals button{min-height:44px}#intro .lead{word-break:keep-all;overflow-wrap:anywhere}</style></head>
+<link rel="stylesheet" href="assets/book.css?v=133"><style>#intro #hook{height:auto;max-height:none;overflow:visible;word-break:keep-all;overflow-wrap:anywhere;line-height:1.7}#intro #animals button{min-height:44px}#intro .lead{word-break:keep-all;overflow-wrap:anywhere}</style><style>
+#result .dosa-home{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 18px;width:fit-content;min-height:56px;padding:6px 4px;color:#392044;background:none;border:0;box-shadow:none;text-decoration:none}
+#result .dosa-home img{height:44px;width:auto;display:block}
+.dosa-logo-type{display:grid;gap:4px;font-family:var(--serif);text-align:center}
+.dosa-logo-type b{font:900 22px/1.1 var(--serif);letter-spacing:0}
+.dosa-logo-type>span{display:flex;justify-content:space-between;font:700 12px/1.15 var(--serif);letter-spacing:0}
+#result .dosa-home:focus-visible{outline:2px solid #694279;outline-offset:4px}
+#result-body .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px auto}
+#result-body .reader{margin:0 auto 14px;padding:12px 0;gap:12px}
+#result-body .tools button,#result-body .reader select,#btn-print{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:52px;padding:12px 6px;border-radius:14px;font:800 clamp(15px,4.2vw,18px)/1.4 var(--sans);word-break:keep-all}
+#result-body .tools button{box-shadow:0 4px 0 #91672f}
+#result-body .reader select{grid-area:2/1/3/3;padding-inline:14px;min-height:46px}
+#result-body .leaf{scroll-margin-top:150px}
+#result-body .leaf .letter-sign{margin:34px auto 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:5px 16px;text-indent:0;text-align:center;color:#492650;font:900 clamp(21px,5.7vw,27px)/1.5 var(--serif);letter-spacing:0}
+.letter-sign span{white-space:nowrap}
+#result .report-end{margin:28px auto 0;text-align:center}
+#btn-print{background:#ffd400;color:#24152c;border:none;box-shadow:0 5px 0 #ae761c;font-size:19px;min-height:60px}
+#result .report-end p{margin:22px auto 26px;color:#4b3857;font:600 16px/1.55 var(--sans)}
+@media print{#result .dosa-home,#result .report-end,#result-body .tools{display:none!important}#result-body .leaf .letter-sign{font-size:16pt;break-inside:avoid}}
+</style></head>
 <body data-screen="intro"><a class="moneyhome" href="../tarot/index.html"><img src="../assets/moon-tarot.png" alt="">별빛타로</a>
 
 <!-- ===================== 01 인트로 ===================== -->
@@ -366,9 +385,9 @@ select,button{-webkit-appearance:none;appearance:none}
 
 <!-- ===================== 03 결과지 ===================== -->
 <section id="result" class="screen result" aria-label="투자 체질 사주 결과" hidden>
-  <div class="paper" id="paper">
+  <a class="dosa-home" href="../index.html" aria-label="사주도사 첫 화면으로 돌아가기"><img src="../assets/emblem-sajudosa.png" alt=""><span class="dosa-logo-type"><b>사주도사</b><span aria-hidden="true"><span>사</span><span>주</span><span>도</span><span>사</span><span>.com</span></span></span></a><div class="paper" id="paper">
     <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
-    <header class="r-head r-head2">
+    <header hidden style="display:none!important">
       <img src="assets/emblem.png" alt="사주도사 휘장">
       <div class="r-brand2"><b>사주도사</b><span>금전·투자 전문 도사</span></div>
     </header>
@@ -376,7 +395,7 @@ select,button{-webkit-appearance:none;appearance:none}
     <footer class="r-foot">
       <p class="disclaimer dark">재미와 자기 이해를 위한 풀이이며, 투자 권유가 아닙니다.</p>
     </footer>
-  </div>
+  </div><footer class="report-end"><button type="button" id="btn-print">프린트하기 · PDF 저장</button><p>인쇄 화면에서 PDF로 저장한 뒤<br>휴대폰에 보관하거나 출력하세요.</p><a class="dosa-home" href="../index.html" aria-label="사주도사 첫 화면으로 돌아가기"><img src="../assets/emblem-sajudosa.png" alt=""><span class="dosa-logo-type"><b>사주도사</b><span aria-hidden="true"><span>사</span><span>주</span><span>도</span><span>사</span><span>.com</span></span></span></a></footer>
 </section>
 
 <script src="assets/saju-data.js"></script>
@@ -758,6 +777,7 @@ const mountainMonths=[
 '연말이 다가온다는 이유로 스스로 정한 회복 기한에 쫓기고 있다면, 그 날짜를 누가 정했는지 적어 보세요. 달력의 끝이 내 삶의 마감일은 아닙니다.',
 '올해 마지막 기록에는 수익률 옆에 지켜 낸 일상을 한 가지 남겨 주세요. 가족에게 솔직히 말한 날이나 잠들기 전 화면을 내려놓은 날도 좋습니다.'
 ];
+$('btn-print').onclick=()=>window.print();
 function renderResult(rec,sample=false){
 const {engine:r,monthly:mon,g,typeKey:key,teacher}=rec,t=TYPES[key],tc=TEACHERS[teacher],p=r.pillars,c=r.elements.counts,idx=['wood','fire','earth','metal','water','balance'].indexOf(key),scene=scenes[idx],z=branches.indexOf(p.year[1]),animal=zodiac[z]+'띠',hook=hooks[z],stem=root[stems.indexOf(r.dayStem)],voice=voices[TEACHER_ORDER.indexOf(teacher)],n=r.elements.total;
 const pages=[],para=s=>'<p>'+s+'</p>',box=(a,b)=>'<section class="note"><h3>'+a+'</h3>'+para(b)+'</section>',bar=(a,v,l)=>'<div class="meter"><b>'+a+'</b><span>'+l+'</span><i><u style="width:'+v+'%"></u></i></div>',join=a=>a.join(''),page=(name,lead,content,q)=>pages.push('<article class="leaf"><div class="folio">사주도사　 /　 '+tc.name+'의 금전운 수첩 <b>'+pad2(pages.length+1)+'</b></div><h2>'+name+'</h2><div class="opening">'+lead+'</div>'+content+'<aside>'+q+'</aside><footer>재미와 자기 이해를 위한 풀이이며, 투자 권유가 아닙니다.</footer></article>');
@@ -790,10 +810,10 @@ page('가족과 돈을 이야기하는 순서','돈을 맡을 사람은 띠가 �
 page(tc.name+'의 금전 세 가지 처방',voice,box('하나 · 성향을 한 문장으로',t.full+'의 장점은 '+stem[1]+'입니다. 이 장점을 내가 언제 잘 썼는지 먼저 기억해 내세요.')+box('둘 · 불안을 부르는 장면','“'+scene[4]+'.” 이런 날엔 물타기나 공포에 따른 처분을 떠올리기 전에 내 판단의 근거가 달라졌는지부터 따져 보세요.')+box('셋 · 오늘의 실천',hook[1]+' 종이 한 장을 반으로 접고 왼쪽에는 확인한 사실, 오른쪽에는 떠오른 감정을 쓰세요. 두 칸을 바꾸어 읽어 보세요.'),'결론을 오늘 다 내지 않아도 됩니다. 돈이 걱정된다는 말부터 누군가에게 꺼내도 괜찮습니다.');
 const tasks='자주 보는 시세 알림 세기|걱정 한 줄 쓰기|미뤄 둔 청구서 확인하기|고정 지출 세 개 찾기|처음 세운 목표 읽기|최근 뉴스의 원문 찾기|한 주 동안 편했던 날 표시하기|생활비 달력 만들기|자동 갱신 목록 적기|정보를 준 사람의 근거 묻기|비교가 시작된 순간 찾기|불안할 때 한 행동 기록하기|가족에게 질문 하나 건네기|휴대폰 없이 산책하기|첫날 기록과 비교하기|놓친 비용 한 가지 찾기|계획과 실제 지출 비교하기|후회와 사실을 나눠 쓰기|지킬 약속 하나 정하기|도움을 청할 사람 적기|반대 의견을 내 말로 적기|한 달 뒤 필요한 돈 확인하기|마음이 급해지는 신호 찾기|이해하지 못한 용어 적기|내 선택의 이유를 말로 설명하기|서로의 역할을 바꿔 보기|한 달간 지킨 일 세기|덜어낼 걱정 고르기|이어 갈 습관 고르기|다음 점검일에 질문 남기기'.split('|');
 for(let start of [0,15]) page('30일 실천표 · '+(start+1)+'~'+(start+15)+'일',start?'기록에서 반복되는 한 가지를 찾아 내 습관으로 만듭니다.':'완벽히 채우지 않아도 됩니다. 오늘 할 수 있는 한 칸부터 시작하세요.',join(tasks.slice(start,start+15).map((v,i)=>'<label class="day"><input type="checkbox">'+(start+i+1)+'일　'+v+'</label>')),'체크는 이 화면에만 남습니다. 닫기 전에 인쇄하거나 PDF로 저장하세요.');
-page(mountain?'태산도사가 보내는 편지':'나의 한 장 요약',animal+' · '+t.full,(mountain?para('“내년에는 좀 나아질까요?” 그 말 속에서 저는 마음 편히 저녁을 보내고 싶다는 바람을 듣습니다. 오늘의 손실이 그동안 애써 온 시간을 지워 버릴 수는 없습니다.')+para('당신의 명식에서 '+stem[0]+'을 떠올렸습니다. '+stem[1]+'에 쏟았던 정성을 이제 자신에게도 조금 나눠 주십시오. '+way[1]+', 이 수첩의 한 줄을 기억해 주시면 좋겠습니다. '+way[2])+para('2027년 어느 저녁, 장이 끝난 뒤에도 내게 좋은 하루가 남아 있었다고 말할 수 있기를 바랍니다.'):'')+box('나의 속도',fast+' · '+focus)+box('기억할 장면',scene[2]+'는 순간을 알아차리세요. '+hook[1])+box('2027년의 질문',lens[groups.indexOf(gg[0])])+para(tc.name+' 드림　·　사주도사.com'),'공유 이미지에는 이름·생년월일·계좌 정보가 들어가지 않습니다. 띠와 유형은 표시됩니다.');
-drawBook(sample,sample?join(pages):'<div class="tools"><button id="btn-print-top">인쇄 / PDF 저장</button><button id="jump">30일 실천표</button></div>'+join(pages)+'<div class="tools"><button id="btn-print">인쇄 / PDF 저장</button><button id="other">다른 도사 풀이</button><button id="family">가족 투자 체질 보기</button><button id="save">요약 이미지 저장</button><button id="share">친구에게 공유</button><a href="../index.html">사주도사 홈</a></div>',counts,pct,mon.rows);
+page(mountain?'태산도사가 보내는 편지':'나의 한 장 요약',animal+' · '+t.full,(mountain?para('“내년에는 좀 나아질까요?” 그 말 속에서 저는 마음 편히 저녁을 보내고 싶다는 바람을 듣습니다. 오늘의 손실이 그동안 애써 온 시간을 지워 버릴 수는 없습니다.')+para('당신의 명식에서 '+stem[0]+'을 떠올렸습니다. '+stem[1]+'에 쏟았던 정성을 이제 자신에게도 조금 나눠 주십시오. '+way[1]+', 이 수첩의 한 줄을 기억해 주시면 좋겠습니다. '+way[2])+para('2027년 어느 저녁, 장이 끝난 뒤에도 내게 좋은 하루가 남아 있었다고 말할 수 있기를 바랍니다.'):'')+box('나의 속도',fast+' · '+focus)+box('기억할 장면',scene[2]+'는 순간을 알아차리세요. '+hook[1])+box('2027년의 질문',lens[groups.indexOf(gg[0])])+'<p class="letter-sign"><span>'+tc.name+' 드림</span><span>사주도사.com</span></p>','공유 이미지에는 이름·생년월일·계좌 정보가 들어가지 않습니다. 띠와 유형은 표시됩니다.');
+drawBook(sample,sample?join(pages):'<div class="tools"><button id="btn-print-top">인쇄 / PDF 저장</button><button id="jump">30일 실천표</button></div>'+join(pages)+'<div class="tools"><button id="other">다른 도사 풀이</button><button id="family">가족 투자 체질 보기</button><button id="save">요약 이미지 저장</button><button id="share">친구에게 공유</button></div>',counts,pct,mon.rows);
 if(sample)return;
-$('btn-print').onclick=$('btn-print-top').onclick=()=>window.print();
+$('btn-print-top').onclick=()=>window.print();
 $('jump').onclick=()=>document.querySelectorAll('.leaf')[pages.length-3].scrollIntoView();
 $('other').onclick=()=>{showScreen('form');document.querySelector('.teacher.selected').focus()};
 $('family').onclick=()=>{location.hash='form';location.reload()};
@@ -854,6 +874,7 @@ zodiac.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a+'�
 let ac;
 function bell(long=false){try{ac=ac||new AudioContext();ac.resume();(long?[1100,1650,2200,1650]:[1650]).forEach((f,i)=>{const o=ac.createOscillator(),v=ac.createGain(),at=ac.currentTime+i*.08;o.frequency.value=f;v.gain.setValueAtTime(.04,at);v.gain.exponentialRampToValueAtTime(.0001,at+.3);o.connect(v).connect(ac.destination);o.start(at);o.stop(at+.31)})}catch{}}
 document.addEventListener('mouseover',e=>{const b=e.target.closest('button:enabled,a[href]');if(b&&!b.contains(e.relatedTarget))bell()});
+document.querySelectorAll('.dosa-home').forEach(a=>a.addEventListener('click',()=>bell(true)));
 document.querySelector('.moneyhome').addEventListener('click',function(e){if(e.ctrlKey||e.metaKey)return;e.preventDefault();this.style.setProperty('background','#c8102e','important');bell(true);setTimeout(()=>location.assign(this.href),510)});
 const inks=['#187b63','#d24c36','#be7a15','#7560ae','#2469ad'];
 function circleChart(names,values,caption){
@@ -885,15 +906,15 @@ function drawBook(sample,html,vals,pace,months){
  if([0,2,5,8,10,12,17,18,21].includes(i))mask(s.querySelector('aside'));
  });
  if(!sample)return;
- const nav=document.createElement('nav');nav.className='reader tools';nav.innerHTML='<button id="exitSample">← 처음</button><select aria-label="샘플 목차">'+sheets.map((s,i)=>'<option value="'+i+'">'+(i+1)+' / 22　'+s.querySelector('h2').textContent+'</option>').join('')+'</select><button id="myBook">내 풀이 보기</button>';
+ const nav=document.createElement('nav');nav.className='reader tools';nav.innerHTML='<button id="exitSample">금전운 처음</button><select aria-label="샘플 목차">'+sheets.map((s,i)=>'<option value="'+i+'">'+(i+1)+' / 22　'+s.querySelector('h2').textContent+'</option>').join('')+'</select><button id="myBook">내 풀이 보기</button>';
  book.prepend(nav);
  nav.insertAdjacentHTML('afterend','<div class="sampleInfo"><strong>태산도사의 금전운 수첩 · 22쪽 샘플</strong><br>가상의 사주로 만든 예시입니다. 흐린 부분은 직접 입력하면 본인의 풀이로 채워집니다.</div>');
- book.insertAdjacentHTML('beforeend','<div class="tools"><button id="finishSample">내 사주로 22쪽 무료 풀이 보기</button></div>');
+ book.insertAdjacentHTML('beforeend','<div class="tools sample-end"><button id="backSample">금전운 처음</button><button id="finishSample">내 풀이 보기</button></div>');
  const select=nav.querySelector('select');select.onchange=()=>sheets[+select.value].scrollIntoView();
  const track=()=>{let i=sheets.findLastIndex(a=>a.getBoundingClientRect().top<=135);select.value=String(Math.max(0,i))};
  window.addEventListener('scroll',track,{passive:true});
  function leave(name){window.removeEventListener('scroll',track);book.replaceChildren();document.body.classList.remove('sampling');showScreen(name);$(name==='form'?'year':'previewBtn').focus({preventScroll:true})}
- $('exitSample').onclick=()=>leave('intro');$('myBook').onclick=$('finishSample').onclick=()=>leave('form');
+ $('exitSample').onclick=$('backSample').onclick=()=>leave('intro');$('myBook').onclick=$('finishSample').onclick=()=>leave('form');
 }
 function prepareExample(){
  const input={year:1990,month:5,day:12,calendarType:'solar',isTimeUnknown:false,birthTime:'12:59',sex:'남성'};
