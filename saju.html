@@ -695,6 +695,14 @@ html body #planChip{background:#fff6d9;color:#241732;border:none;cursor:default}
 html body #changeTeacher{background:#ffd400;color:#171717;border:1px solid #d4a922;box-shadow:0 4px 0 #916008}
 html body #changeTeacher:active{transform:translateY(3px)}
 </style><style id="birth-clock-units">
+html body form#sajuForm :is(.birth-parts,.birth-choice-row) label[for] > span,
+html body form#sajuForm :is(.birth-time-row,.birth-choices) .birth-choice-row > label > span{
+ font:800 clamp(18px,5vw,21px)/1.15 var(--sans)!important;letter-spacing:0!important;white-space:nowrap
+}
+html body form#sajuForm .birth-parts label[for] > span{width:1em!important;flex:0 0 1em!important}
+html body form#sajuForm .birth-date-box .birth-parts{gap:clamp(3px,1vw,8px)!important;justify-content:space-between!important}
+html body form#sajuForm .birth-date-box .birth-parts label[for]{gap:2px!important}
+
 html body form#sajuForm .birth-time-row > :is(.birth-period,.birth-clock){
  margin:0!important;padding:0!important;align-self:start!important;height:48px!important;align-items:start!important
 }
@@ -724,11 +732,11 @@ html body form#sajuForm .birth-time-row .birth-clock label[for]{
 }
 html body form#sajuForm .birth-time-row .birth-clock label[for] input:is(#birthHour,#birthMinute){
  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;
- height:48px!important;margin:0!important;padding:0 24px 0 2px!important;text-align:center!important
+ height:48px!important;margin:0!important;padding:0 27px 0 1px!important;text-align:center!important
 }
 html body form#sajuForm .birth-time-row .birth-clock label[for] > span{
- position:absolute!important;inset:50% 9px auto auto!important;transform:translateY(-50%)!important;
- margin:0!important;padding:0!important;font-size:16px!important;line-height:1!important;
+ position:absolute!important;inset:50% 7px auto auto!important;transform:translateY(-50%)!important;
+ margin:0!important;padding:0!important;line-height:1!important;
  color:#5c3a14!important;pointer-events:none
 }
 </style></head>
