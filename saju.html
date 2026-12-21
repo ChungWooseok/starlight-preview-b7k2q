@@ -684,18 +684,22 @@ html body main #sajuForm input[type="text"][name]:is(#nameField,#birthPlace,#bir
 }
 #sajuForm input[type="text"]:autofill {box-shadow:inset 0 0 0 1000px #fff6c5!important}
 </style><style id="teacher-plan-alignment">
-html body main > section.hero > .hero-card.wrap:has(> .teacher-portrait) > :is(#teacherChip,#planChip):not([hidden]){
+html body main > section.hero > .hero-card.wrap:has(> .teacher-portrait) > :is(#teacherChip,#planChip,#changeTeacher):not([hidden]){
   display:flex;align-items:center;justify-content:center;text-align:center;
   width:min(100%,320px)!important;height:48px;box-sizing:border-box;
   padding:0 4px;font-size:clamp(12px,3.6vw,16px);font-weight:800;line-height:1.3;word-break:keep-all;
 }
 </style>
-</head>
+<style>
+html body #planChip{background:#fff6d9;color:#241732;border:none;cursor:default}
+html body #changeTeacher{background:#ffd400;color:#171717;border:1px solid #d4a922;box-shadow:0 4px 0 #916008}
+html body #changeTeacher:active{transform:translateY(3px)}
+</style></head>
 <body><p style="margin:0;padding:10px 14px;text-align:center;background:#393239;color:white;font-weight:700">입력 화면 검토용 · 실제 개인정보는 입력하지 마세요.</p>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 사주 입력</div>
   <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="사주도사 홈"><span class="mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span><span class="brand-copy"><span class="brand-name"><b class="saju-wordmark">사주도사</b></span><span class="brand-domain" aria-hidden="true"><span aria-hidden="true">사</span><span aria-hidden="true">주</span><span aria-hidden="true">도</span><span aria-hidden="true">사</span><span aria-hidden="true">.com</span></span></span></a><a class="return-link" id="returnLink" href="index.html#teachers">도사 소개로 돌아가기</a></div></header>
   <main>
-    <section class="hero"><div class="hero-card wrap"><p class="kicker">SAJU READING · BEGIN WITH YOUR BIRTH INFO</p><h1 id="pageTitle">태어난 때의 흐름을 살펴볼 준비</h1><p class="hero-copy">이름과 생년월일시, 출생 지역을 넣으면 명식표와 여섯 도사의 2027년 풀이가 담긴 결과지로 이어집니다.</p><span class="teacher-chip" id="teacherChip" hidden></span><a class="teacher-chip" id="planChip" href="#" hidden></a></div></section>
+    <section class="hero"><div class="hero-card wrap"><p class="kicker">SAJU READING · BEGIN WITH YOUR BIRTH INFO</p><h1 id="pageTitle">태어난 때의 흐름을 살펴볼 준비</h1><p class="hero-copy">이름과 생년월일시, 출생 지역을 넣으면 명식표와 여섯 도사의 2027년 풀이가 담긴 결과지로 이어집니다.</p><span class="teacher-chip" id="teacherChip" hidden></span><span class="teacher-chip" id="planChip" hidden></span><a class="teacher-chip" id="changeTeacher" href="index.html">도사 바꾸기</a></div></section>
     <section class="wrap form-wrap"><form class="form-card" id="sajuForm" novalidate aria-labelledby="sajuFormTitle">
       <h2 class="saju-form-title" id="sajuFormTitle">사주 입력</h2>
       <div class="field name-entry"><label for="nameField">이름</label><input id="nameField" lang="ko" inputmode="text" name="name" type="text" maxlength="20" autocomplete="name" aria-label="이름 (선택)" aria-describedby="nameHelp" placeholder="예: 홍길동"><p class="field-hint" id="nameHelp">비워 두면 결과지에 ‘손님’으로 표시됩니다.</p></div>
@@ -803,14 +807,15 @@ html body main > section.hero > .hero-card.wrap:has(> .teacher-portrait) > :is(#
       chip.textContent = `${teacher.name}(${teacher.hanja}) · ${teacher.role}`;
       const back = document.getElementById('returnLink');
       back.href = `index.html?teacher=${encodeURIComponent(teacherId)}&v=order1219b`;
-      back.textContent = `${teacher.name} 소개로 돌아가기`;
+      back.textContent = '첫 화면으로 돌아가기';
     }
     const planChip = document.getElementById('planChip');
     if (planChip) {
       planChip.hidden = false;
-      planChip.textContent = `선택한 풀이: ${planInfo.name} · ${planInfo.priceText}${teacherId ? ' · 바꾸기' : ''}`;
-      planChip.href = teacherId ? `index.html?teacher=${encodeURIComponent(teacherId)}&v=order1219b` : 'index.html#teachers';
-      planChip.setAttribute('aria-label', `선택한 풀이 ${planInfo.name} ${planInfo.priceText}. 풀이 바꾸기`);
+      const price = document.createElement('strong');
+      price.textContent = '(' + planInfo.priceText + ')';
+      price.style.cssText = 'color:#b00016;font-weight:900;margin-inline:0.25em';
+      planChip.replaceChildren('선택한 풀이 · ' + planInfo.name, price);
     }
     const paidNotice = document.getElementById('paidNotice');
     const submitBtn = document.getElementById('sajuSubmit');
