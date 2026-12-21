@@ -1,0 +1,11 @@
+/* 사주도사 공통 글씨체 (2026-12-21 Claude 수정: 글꼴을 CDN에서 불러옴)
+   제목 = 본명조(Noto Serif KR) · 본문 = 프리텐다드(Pretendard) */
+700;900&display=swap");
+
+
+:root {
+  --font-title: "Noto Serif KR", "본명조", "Nanum Myeongjo", Batang, "AppleMyungjo", serif;
+  --font-body: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+}
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-title); }
+body, button, input, select, textarea, table, caption, th, td, label, summary, figcaption, small, dt, dd { font-family: var(--font-body); }
