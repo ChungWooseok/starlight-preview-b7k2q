@@ -257,7 +257,7 @@ select,button{-webkit-appearance:none;appearance:none}
   .type-name{font-size:27px}
 }
 </style>
-<link rel="stylesheet" href="assets/book.css?v=133"></head>
+<link rel="stylesheet" href="assets/book.css?v=133"><style>#intro #hook{height:auto;max-height:none;overflow:visible;word-break:keep-all;overflow-wrap:anywhere;line-height:1.7}#intro #animals button{min-height:44px}#intro .lead{word-break:keep-all;overflow-wrap:anywhere}</style></head>
 <body data-screen="intro"><a class="moneyhome" href="../tarot/index.html"><img src="../assets/moon-tarot.png" alt="">별빛타로</a>
 
 <!-- ===================== 01 인트로 ===================== -->
@@ -272,8 +272,8 @@ select,button{-webkit-appearance:none;appearance:none}
       </div>
     </header>
     <p class="kicker">금전·투자 전문 도사 — 재물·투자 체질 사주</p>
-    <h1>나의 투자 체질은?<br><em>금전운 리포트</em></h1>
-    <p class="lead"><b>금전운 전문 태산도사</b>와 함께 나의 투자 습관을 돌아보세요. 여섯 가지 성향과 2027년 월별 질문을 담은 무료 수첩입니다.</p>
+    <h1>본전 생각에<br>잠 못 드는 밤<br><em>태산도사의 금전운</em></h1>
+    <p class="lead">“그때 왜 샀을까.” 장이 끝나도 그 생각이 남는 날이 있지요. <b>내 띠와 사주 오행</b>으로 손실 앞에서 드러나는 습관을 짚고, 2027년 열두 달을 함께 준비해 봅시다.</p>
     <div class="showbook"><div id="peek"></div><button id="previewBtn">22쪽 샘플 펼쳐보기　→</button><button type="button" class="btn-gold big" id="quick">내 금전운 수첩 열기</button></div><div id="animals" aria-label="띠별 질문"></div><div id="hook" aria-live="polite">내 띠를 눌러 2027년의 질문을 먼저 만나 보세요.</div><ul class="type-preview" aria-label="6가지 투자 체질">
       <li><span class="tp-hanja wood">木</span><span><b>성장 개척형</b><small>새 테마에 먼저 뛰어든다</small></span></li>
       <li><span class="tp-hanja fire">火</span><span><b>불꽃 단타형</b><small>급해서 사고, 겁나서 판다</small></span></li>
@@ -311,7 +311,7 @@ select,button{-webkit-appearance:none;appearance:none}
           <button type="button" class="teacher" data-t="wolha" role="radio" aria-checked="false"><img src="assets/teachers/t1.webp" alt=""><span><b>월하도사</b><small>달빛 사주 · 타로 · 궁합</small></span></button>
           <button type="button" class="teacher" data-t="cheongun" role="radio" aria-checked="false"><img src="assets/teachers/t2.webp" alt=""><span><b>청운도사</b><small>사주 · 명리 · 진로운</small></span></button>
           <button type="button" class="teacher" data-t="wolhyang" role="radio" aria-checked="false"><img src="assets/teachers/t3.webp" alt=""><span><b>월향도사</b><small>살림 · 가족 · 돈 흐름</small></span></button>
-          <button type="button" class="teacher selected" data-t="taesan" role="radio" aria-checked="true"><img src="assets/teachers/t4.webp" alt=""><span><b>태산도사</b><small>금전운 전문 · 살림과 투자</small></span></button>
+          <button type="button" class="teacher selected" data-t="taesan" role="radio" aria-checked="true"><img src="assets/teachers/t4.webp" alt=""><span><b>태산도사</b><small>금전운 전문 · 투자 심리</small></span></button>
           <button type="button" class="teacher" data-t="cheonsu" role="radio" aria-checked="false"><img src="assets/teachers/t5.webp" alt=""><span><b>천수도사</b><small>인생 큰 흐름 · 신비감</small></span></button>
           <button type="button" class="teacher" data-t="cheongi" role="radio" aria-checked="false"><img src="assets/teachers/t6.webp" alt=""><span><b>천기도사</b><small>하늘 기운 · 지혜</small></span></button>
         </div>
@@ -721,35 +721,76 @@ const monthTasks=[
 const groups=['비겁','식상','재성','관성','인성'];
 const lens=['비교할 대상은 누구였나요?','가장 먼저 취한 행동은 무엇인가요?','무엇을 얻어야 만족했을까요?','어떤 약속이 마음에 걸렸나요?','아직 답을 찾지 못한 질문은 무엇인가요?'];
 const voices=['잠들기 전까지 붙잡고 있던 생각을 이 종이에 내려놓으세요.','내일 일을 준비할 힘까지 오늘의 걱정에 다 쓰지 마세요.','마음이 헛헛한 날엔 끼니부터 챙겨요. 굶어 가며 들여다본 숫자가 내 살림을 대신해 주진 않아요.','여기서 내가 먼저 여쭐 건 수익이 아닙니다. 이번 달 꼭 지켜야 할 약속이 무엇입니까?','혼자 다 감당하려 애쓰지 마세요. 누구에게 어디까지 말할 수 있을지 정하는 것도 시작입니다.','마음이 바쁠 때일수록 오늘 확인한 사실과 아직 모르는 일을 나눠 보세요.'];
+
+const mountainLetters=[
+'놓친 가격을 기억하는 힘은 대단합니다. 다만 그날의 최저가와 다음 날의 최고가를 이어 놓으면 누구라도 쉬운 일처럼 보이지요. 그 두 숫자 사이에서 무엇을 몰랐는지도 기억해 주십시오.',
+'버틴 날을 달력에 하나씩 세다 보면 그 시간이 아까워집니다. 그사이 가족의 형편도, 돈을 쓰기로 한 날짜도 바뀌었을 수 있습니다. 묵묵히 지낸 나에게 그동안 무엇이 제일 힘들었는지 물어보세요.',
+'한 번에 만회하면 마음이 편해질 것 같지요. 그 마음 뒤에 혹시 누군가에게 다시 당당해지고 싶은 소망이 있습니까? 오늘 용기를 쓸 곳은 어려웠다는 말을 먼저 꺼내는 자리일 수도 있습니다.',
+'다들 괜찮다는데 나만 떨리는 것 같아 걱정을 삼켰다면, 혼자 있는 저녁의 마음에 귀를 기울여 보세요. 남들이 편안하다는 이유로 내 사정까지 괜찮아지는 것은 아니니까요.',
+'한때 화면에 찍혔던 큰 금액으로 무엇을 하려 했나요? 가족 여행이었는지, 집 걱정을 더는 일이었는지요. 그 숫자의 뒤에 있던 소망을 기억하면 내가 왜 그토록 속상한지 보입니다.',
+'밤새 자료를 모았는데도 마음이 무겁다면 마지막으로 읽은 글을 떠올려 보세요. 새로운 사실이 있었습니까? 아니면 누군가 내 생각에 고개를 끄덕여 주길 기다렸습니까?',
+'아침에 눈뜨자마자 어제 종가부터 떠올랐나요? 손이 먼저 계좌를 열 때 마음은 벌써 본전을 찾은 날까지 달려갑니다. 그 사이에 놓친 나의 아침 한 끼도 소중하다는 말씀을 드리고 싶습니다.',
+'식구들을 안심시키려고 혼자 괜찮은 척하는 날이 길어지면 집에서도 쉴 곳이 없어집니다. 해결책을 다 찾은 뒤에야 대화할 수 있는 건 아닙니다. 지금 내 마음부터 말해도 됩니다.',
+'새로운 아이디어를 찾아냈을 때 잠깐 걱정이 사라지지요. 그때마다 앞선 선택의 기록이 중간에 멈추지는 않았나요? 이번에는 결말이 불편했던 이야기 하나를 끝까지 써 보십시오.',
+'숫자를 다시 맞춰 보는 꼼꼼함이 밤늦도록 나를 심문하는 습관으로 바뀔 때가 있습니다. 계산기 옆에 오늘 내가 제대로 확인했던 일도 한 줄 남겨 주십시오.',
+'믿었던 사람이 권한 종목 때문에 돈도 잃고 사이도 멀어질까 두려운가요? 그 사람에게 서운한 마음과 당시 설명에서 빠졌던 사실을 따로 적어 보면 첫마디가 한결 쉬워집니다.',
+'손실을 본 저녁에는 오늘만큼은 나를 달래고 싶어지지요. 무엇을 샀는지보다 그때 어떤 위로가 필요했는지 생각해 보세요. 실은 내 편이 되어 줄 사람의 목소리가 그리웠을지도 모릅니다.'
+];
+const mountainWays=[
+['목은 새 가지를 뻗는 힘입니다.','다른 종목 이야기에 귀가 번쩍 뜨이는 날','처음 기대했던 변화와 실제로 확인한 변화를 나란히 쓰십시오.'],
+['화는 순식간에 주변을 밝히는 불빛입니다.','시세 알림 한 번에 가슴이 뛰는 날','화면을 열기 전의 기분과 닫은 뒤의 기분을 한 단어씩 붙여 보십시오.'],
+['토는 오래 자리를 지키는 땅입니다.','여기까지 기다렸는데 하는 생각이 드는 날','처음 세운 계획에서 날짜가 달라진 약속에만 동그라미를 쳐 보십시오.'],
+['금은 복잡한 것을 가르는 날입니다.','결과 하나로 자신에게 낙제점을 주고 싶은 날','당시 알 수 있었던 사실과 나중에 드러난 사실을 갈라 놓으십시오.'],
+['수는 여러 물길을 따라가는 힘입니다.','서로 다른 전망을 읽으며 밤을 보내는 날','여러 글이 결국 같은 소식 하나를 옮긴 것은 아닌지 출처를 따라가 보십시오.'],
+['다섯 기운이 고르게 자리를 나눴습니다.','여러 의견이 모두 일리 있게 들리는 날','오늘 답을 정할 수 없는 질문 하나는 따로 남겨 두십시오.']
+];
+const mountainMonths=[
+'새 달력에 본전 찾을 날짜부터 쓰고 싶다면, 작년 이맘때 적었던 소원을 먼저 읽어 보십시오. 그중 계좌와 상관없이 이룬 일이 하나쯤 있을 겁니다.',
+'명절에 누군가 수익을 자랑해도 내 사정을 다 설명할 의무는 없습니다. “올해는 내 기준을 정리하는 중이야”라는 짧은 답을 준비해 두세요.',
+'작년 이맘때 들었던 전망을 다시 펼쳐 보세요. 당시에는 확실하게 들렸지만 지금 보니 조건이 붙어 있던 말은 무엇이었나요?',
+'처음 주식을 샀을 때의 나에게 편지를 써 보세요. 결과를 아는 지금의 눈으로 그날의 나를 몰아붙이지 말고, 무엇을 기대했는지부터 물어보세요.',
+'가족에게 선물하고 싶었던 마음이 손실 때문에 미안함으로 변했다면, 함께 보내고 싶은 하루의 모습을 먼저 이야기해 보십시오.',
+'반년 동안 계좌를 가장 자주 열었던 날을 기억해 보세요. 그날 실제로 바뀐 소식과 같은 화면을 반복해 본 횟수를 나란히 놓아 봅니다.',
+'여름휴가 중에도 장이 열리는 시각이 신경 쓰인다면, 하루 중 온전히 쉬고 싶은 시간 하나를 고르세요. 그 시간에 누구와 무엇을 하고 싶습니까?',
+'대화방에서 큰 수익을 봤다는 사진을 만났을 때, 그 한 장에 나오지 않는 것이 무엇인지 떠올려 보세요. 내 지난 몇 달을 남의 하루와 비교하고 있지 않습니까?',
+'가을에는 가족과 나눈 약속 하나를 다시 꺼내 보세요. 함께 걱정할 일과 혼자 짐작하고 있던 걱정을 구분하면 말문이 열립니다.',
+'올해 가장 마음이 놓였던 날을 찾아보십시오. 가격이 움직인 덕이었나요, 아니면 모르는 것을 솔직히 묻고 답을 들은 덕이었나요?',
+'연말이 다가온다는 이유로 스스로 정한 회복 기한에 쫓기고 있다면, 그 날짜를 누가 정했는지 적어 보세요. 달력의 끝이 내 삶의 마감일은 아닙니다.',
+'올해 마지막 기록에는 수익률 옆에 지켜 낸 일상을 한 가지 남겨 주세요. 가족에게 솔직히 말한 날이나 잠들기 전 화면을 내려놓은 날도 좋습니다.'
+];
 function renderResult(rec,sample=false){
 const {engine:r,monthly:mon,g,typeKey:key,teacher}=rec,t=TYPES[key],tc=TEACHERS[teacher],p=r.pillars,c=r.elements.counts,idx=['wood','fire','earth','metal','water','balance'].indexOf(key),scene=scenes[idx],z=branches.indexOf(p.year[1]),animal=zodiac[z]+'띠',hook=hooks[z],stem=root[stems.indexOf(r.dayStem)],voice=voices[TEACHER_ORDER.indexOf(teacher)],n=r.elements.total;
 const pages=[],para=s=>'<p>'+s+'</p>',box=(a,b)=>'<section class="note"><h3>'+a+'</h3>'+para(b)+'</section>',bar=(a,v,l)=>'<div class="meter"><b>'+a+'</b><span>'+l+'</span><i><u style="width:'+v+'%"></u></i></div>',join=a=>a.join(''),page=(name,lead,content,q)=>pages.push('<article class="leaf"><div class="folio">사주도사　 /　 '+tc.name+'의 금전운 수첩 <b>'+pad2(pages.length+1)+'</b></div><h2>'+name+'</h2><div class="opening">'+lead+'</div>'+content+'<aside>'+q+'</aside><footer>재미와 자기 이해를 위한 풀이이며, 투자 권유가 아닙니다.</footer></article>');
 const daily=stems.indexOf(r.dayStem),gg=topGroups(g),counts=ELEM_ORDER.map(e=>c[e]||0),speed=[counts[1]+g.식상,counts[0]+counts[4]+g.재성,counts[2]+counts[3]+g.인성+g.관성],pct=speed.map(v=>Math.round(100*v/speed.reduce((a,b)=>a+b,0)));pct[speed.indexOf(Math.max(...speed))]+=100-pct.reduce((a,b)=>a+b,0);
 const fast=['즉시 반응','흐름 관찰','긴 호흡'][pct.indexOf(Math.max(...pct))],support=(g.인성+g.비겁)*2>=n-1,wealth=g.재성>=2,focus=['작은 시도와 기록','책임의 범위','내 기준을 설명하는 힘','결과와 과정의 균형'][+support*2 + +wealth];
 const dob=new Date(r.solar+'T00:00:00Z'),now=new Date(),minor=Date.UTC(dob.getUTCFullYear()+19,dob.getUTCMonth(),dob.getUTCDate())>now.getTime();
-page('한눈에 보는 나의 돈 사주',animal+', '+hook[0],'<div class="seal"><img src="'+tc.img+'" alt=""><div>금전운 전문 · '+tc.name+'<strong>'+t.full+'</strong></div></div>'+para(voice)+box('2027년, 한 가지만 기억한다면',hook[1])+box('돈을 대하는 속도 · '+fast,'돈 그릇을 읽는 열쇠는 ‘'+focus+'’입니다. '+mon.best.m+'월에는 잘 지킨 약속을, '+mon.worst.m+'월에는 놓친 조건을 돌아봅니다.')+para('명식의 연지로 읽은 띠입니다. 입춘 무렵에는 평소 알고 계신 띠와 다를 수 있습니다.'+(minor?' 이 내용은 성인 기준입니다. 보호자와 용돈 관리 이야기로만 읽어 주세요.':'')),'이 풀이로 주가나 손실 회복 여부를 알 수 없습니다. 맞지 않는 대목은 지우고 내 경험을 기준으로 읽으세요.');
+const mountain=teacher==='taesan'&&!minor,way=mountainWays[idx];
+const abundant=ELEM_ORDER.filter((_,i)=>counts[i]===Math.max(...counts));
+const personal=mountain?box(animal+'에게 드리는 말씀',mountainLetters[z]):'';
+const fiveStory=mountain?box(animal+' · '+r.dayStem+' 일간과 '+t.full,'태어난 날의 첫 글자 '+r.dayStem+'은 '+stem[0]+'에 빗댑니다. '+n+'글자 가운데 가장 자주 보이는 기운은 '+abundant.join('·')+'입니다. '+(idx===5?'오행이 모두 있고 개수 차이가 한 글자 이내라 균형형으로 읽었습니다.':'이 수첩은 오행의 개수와 별개로 일간의 오행인 '+r.dayStemElement+'에 따라 유형을 정합니다.')+' '+way[0]):'';
+page('한눈에 보는 나의 돈 사주',animal+', '+hook[0],'<div class="seal"><img src="'+tc.img+'" alt=""><div>금전운 전문 · '+tc.name+'<strong>'+t.full+'</strong></div></div>'+para(voice)+personal+box('2027년, 한 가지만 기억한다면',hook[1])+box('돈을 대하는 속도 · '+fast,'돈 그릇을 읽는 열쇠는 ‘'+focus+'’입니다. '+mon.best.m+'월에는 잘 지킨 약속을, '+mon.worst.m+'월에는 놓친 조건을 돌아봅니다.')+para('명식의 연지로 읽은 띠입니다. 입춘 무렵에는 평소 알고 계신 띠와 다를 수 있습니다.'+(minor?' 이 내용은 성인 기준입니다. 보호자와 용돈 관리 이야기로만 읽어 주세요.':'')),'이 풀이로 주가나 손실 회복 여부를 알 수 없습니다. 맞지 않는 대목은 지우고 내 경험을 기준으로 읽으세요.');
 page('네 기둥으로 돌아보는 돈 이야기','양력 '+r.solar+' · '+(r.input.birthTime||'태어난 시 미상')+' · '+rec.input.sex,join(['year','month','day','hour'].map((k,i)=>{let a=p[k];return box(['년주 · 어릴 적 배운 돈','월주 · 일터와 수입','일주 · 나의 선택','시주 · 미래의 살림'][i]+'　'+(a||'보류'),a?a[0]+'은 '+root[stems.indexOf(a[0])][0]+', '+a[1]+'는 '+branchWords[branches.indexOf(a[1])]+'을 떠올리게 합니다. '+['집에서 가장 자주 들은 돈 이야기는 무엇이었나요?','내 일이 주는 보람과 수입을 어떻게 구별하나요?','최근에 남의 조언과 내 생각이 갈린 장면을 떠올리세요.','오래 지키고 싶은 생활의 모습을 적어보세요.'][i]:'시각을 짐작해 채우지 않습니다. 나머지 여섯 글자만으로 읽습니다.')})), '절입 기준 · '+r.term.name+' / '+r.term.kst.slice(0,16).replace('T',' ')+(r.pillarsConfirmed===false?' · 경계 시각이라 명식 확정 보류':'')+' · 전통 해석 참고용, 공식 검증 전');
 page('내 마음이 먼저 보는 것',r.dayStem+'('+r.dayStemElement+') 일간의 상징은 '+stem[0]+'입니다.',box('힘을 쓰는 자리','내가 자연스럽게 하는 일은 '+stem[1]+'입니다. 이 힘은 남들이 지나치는 장면을 붙잡아 줍니다. 최근 한 달, 이 힘 덕분에 덜 불안했던 순간을 찾아보세요.')+box('시야가 좁아지는 순간','마음이 급해지면 '+stem[2]+'에 기대고 싶어집니다. 그럴 때는 '+stem[3]+'부터 살펴보세요.')+box('일주 '+p.day+'로 읽는 질문','일지는 ‘'+branchWords[branches.indexOf(p.day[1])]+'’입니다. '+scene[1]+'는 장면이 익숙한가요? 그렇지 않다면 내가 달리 행동한 이유가 오히려 좋은 단서입니다.'),'내가 지키고 싶은 원칙 하나와 그 원칙이 나를 힘들게 한 예외 하나를 나란히 적으세요.');
 function dist(labels,values,start){return join(labels.map((e,i)=>{let v=values[i],m=meaning[start+i];return bar(m[0],100*v/(start?n-1:n),v+'글자')+para(m[v>=3?3:v?2:1])}))}
-page('오행으로 보는 돈의 쓰임','명식 '+n+'글자에서 목·화·토·금·수가 맡은 역할을 읽습니다.',dist(ELEM_ORDER,counts,0),'세 글자 이상은 자주 등장하는 상징, 한두 글자는 일상의 단서입니다. 없는 글자도 능력의 부족을 뜻하지 않습니다.');
+page('오행으로 보는 돈의 쓰임','명식 '+n+'글자에서 목·화·토·금·수가 맡은 역할을 읽습니다.',dist(ELEM_ORDER,counts,0)+fiveStory,'세 글자 이상은 자주 등장하는 상징, 한두 글자는 일상의 단서입니다. 없는 글자도 능력의 부족을 뜻하지 않습니다.');
 page('십성으로 보는 나와 돈의 관계','나를 뜻하는 일간을 빼고 '+(n-1)+'자리를 다섯 관계로 묶었습니다.',dist(groups,groups.map(k=>g[k]),5),'같은 숫자라도 경험에 따라 의미가 달라집니다. '+lens[groups.indexOf(gg[0])]);
 page('돈 그릇의 크기를 묻는다면','여기서 그릇은 감당할 수 있는 약속을 뜻합니다. 금액으로 사람의 크기를 재지 않습니다.',box('첫 번째 축 · 나를 받치는 힘','비겁 '+g.비겁+'개와 인성 '+g.인성+'개가 '+(n-1)+'자리 중 '+(g.비겁+g.인성)+'자리입니다. 절반 이상이면 지지 신호가 많은 쪽으로 읽었습니다.')+box('두 번째 축 · 결과에 쏠리는 관심','재성은 '+g.재성+'개입니다. 이 수첩에서는 두 자리부터 결과를 자주 생각하는 쪽으로 분류합니다. 정식 신강·신약 판정과는 다릅니다.')+box(focus,['당장 성과보다 반복할 수 있는 작은 기록을 고르세요. 한 번에 바꾸려는 일이 얼마나 되는지 살펴보세요.','책임이 무거울수록 빚까지 내서 만회해야 한다는 압박을 경계하세요. 가족에게 말하지 못한 부담부터 적어보세요.','내 확신을 다른 사람도 이해할 말로 풀어보세요. 듣는 사람이 가장 먼저 물은 대목이 빈칸입니다.','성과를 재는 힘과 버티는 힘을 함께 씁니다. 목표가 커질수록 쉬는 시간까지 성과표에 넣으세요.'][+support*2 + +wealth]),'이번 달에 반드시 지킬 약속은 무엇이며 누가 함께 책임질 수 있나요?');
 page('내 판단은 얼마나 빠를까',fast+'에 가장 많은 상징이 모였습니다. 실제 거래 이력과 비교해 보세요.',join(['단타 · 즉시 반응','스윙 · 흐름 관찰','장기 · 긴 호흡'].map((s,i)=>bar(s,pct[i],pct[i]+'%')+para(['화와 식상은 자극을 행동으로 옮기는 모습입니다. 알림을 본 뒤 첫 행동까지 얼마나 걸렸나요?','수·목과 재성은 변화의 이유를 찾는 모습입니다. 며칠 뒤에도 같은 이유를 말할 수 있나요?','토·금과 인성·관성은 계획을 지키는 모습입니다. 계획을 다시 검토할 날짜가 있나요?'][i])))+box('읽는 법','세 묶음의 등장 횟수를 합계 100으로 환산했습니다. 실제 성향 검사나 수익 확률, 권장 거래 비율로 해석하지 마세요.'),'최근 결정 세 번을 시간 순으로 적어 가장 자주 반복된 행동에 표시하세요.');
 
 page('손실 앞에서 떠오르는 다섯 장면',scene[0]+' · '+t.name,join(scene.slice(1).map((s,i)=>box((i+1)+'　'+s,['그날의 뉴스 제목을 지우고 내가 확인한 사실만 다시 써 봅니다.','같은 금액도 사람마다 쓰임이 다릅니다. 나와 상대의 기한을 나눠 씁니다.','한 가지 전제가 달라지면 함께 달라질 약속에 표시합니다.','그 말을 친한 사람에게도 그대로 권할지 생각해 봅니다.','다음 달력에 확인할 질문 하나를 남깁니다.'][i]))),'가장 낯익은 장면을 골라 ‘'+lesson[idx%5]+'’을 적어 보세요.');
-page('본전이라는 말이 떠오른 날','주식이 물렸다는 말 속에는 돈을 잃은 아픔과 잘못 판단했다는 자책이 함께 있습니다.',box('내 반응을 알아차리기',['새 기회를 찾으면 지난 불편함이 사라질 것 같나요?','무언가 바로 해야 불안이 줄 것 같나요?','기다린 시간이 아까워 처음 이유를 다시 묻기 어렵나요?','한 가지 실수 때문에 세운 원칙을 전부 버리고 싶나요?','누가 괜찮다고 말해 줄 때까지 대화방을 찾나요?','서로 반대되는 의견을 다 따르려다 지쳤나요?'][idx])+box('세 칸으로 나눌 이야기','사실에는 확인된 숫자만, 마음에는 가장 두려운 일을, 질문에는 아직 모르는 것을 씁니다. “다시 오를 거야”와 “다 끝났어”는 모두 지금 느끼는 생각 칸에 놓아 보세요.')+box('오늘 나에게 해 줄 말',voice+' 계좌에서 보이는 등락이 내 삶의 성적표가 될 수는 없습니다.'),'매도·보유·추가 매수 중 어느 쪽을 택할지는 사주로 정하지 마세요. 생활에 부담이 크다면 실제 사정을 함께 검토할 수 있는 전문가에게 상담하세요.');
+page('본전이라는 말이 떠오른 날','주식이 물렸다는 말 속에는 돈을 잃은 아픔과 잘못 판단했다는 자책이 함께 있습니다.',(mountain?box(way[1],way[2]+' '+animal+'에게 드린 첫 질문을 다시 떠올려 보세요. '+hook[0]):'')+box('내 반응을 알아차리기',['새 기회를 찾으면 지난 불편함이 사라질 것 같나요?','무언가 바로 해야 불안이 줄 것 같나요?','기다린 시간이 아까워 처음 이유를 다시 묻기 어렵나요?','한 가지 실수 때문에 세운 원칙을 전부 버리고 싶나요?','누가 괜찮다고 말해 줄 때까지 대화방을 찾나요?','서로 반대되는 의견을 다 따르려다 지쳤나요?'][idx])+box('세 칸으로 나눌 이야기','사실에는 확인된 숫자만, 마음에는 가장 두려운 일을, 질문에는 아직 모르는 것을 씁니다. “다시 오를 거야”와 “다 끝났어”는 모두 지금 느끼는 생각 칸에 놓아 보세요.')+box('오늘 나에게 해 줄 말',voice+' 계좌에서 보이는 등락이 내 삶의 성적표가 될 수는 없습니다.'),'매도·보유·추가 매수 중 어느 쪽을 택할지는 사주로 정하지 마세요. 생활에 부담이 크다면 실제 사정을 함께 검토할 수 있는 전문가에게 상담하세요.');
 page('돈을 관리하는 여섯 질문','막대는 각 주제와 연결한 상징의 수입니다. 상품 적합성이나 추천 순위가 아닙니다.',join(['적립식|매달 같은 날 쓸 수 있는 여유가 실제로 있었나요?','분산|이름이 다른 계획이 한 가지 사건에 함께 흔들리나요?','배당|정기적인 수입을 기대한 이유는 무엇이었나요?','예금|돈이 필요한 날짜와 약속한 기간을 확인했나요?','부동산|오랫동안 책임질 비용은 누가 살펴보나요?','금|불안할 때 안전하다는 말만 들은 것은 아닌가요?'].map((s,i)=>{let [a,b]=s.split('|'),v=[g.관성,g.비겁,g.재성,g.인성,counts[2],counts[3]][i];return bar(a,100*v/n,v+'자리')+para(b)})),'순서대로 관성·비겁·재성·인성·토·금을 전체 글자 수에 견주었습니다. 막대가 짧아도 중요한 질문일 수 있습니다.');
 const leaks=['지인의 부탁과 단체 대화방|상대의 말에 동의한 때와 돈을 쓰기로 약속한 때를 구분하세요.','즉흥 결제|구매 버튼을 누르기 전 감정과 물건을 받은 뒤 감정을 비교하세요.','성과 욕심과 빚|손실을 메우고 싶은 마음에 새 부담을 떠안으려 했는지 살펴보세요.','체면을 위한 지출|나만 빠지기 어렵다는 이유로 참석한 자리를 찾아보세요.','유료 강의와 정보|결제한 자료 중 내 말로 설명할 수 있는 내용을 한 줄씩 적으세요.'];
 page('돈이 새기 쉬운 세 자리','실제 지출 내역 대신 십성 빈도에서 뽑은 점검 후보입니다. 동률은 기본 순서로 표시합니다.',join(gg.slice(0,3).map((k,i)=>{let [a,b]=leaks[groups.indexOf(k)].split('|');return box((i+1)+'　'+a+' · '+k+' '+g[k],b+' '+lens[groups.indexOf(k)])}))+para('지난달 내역에서 이 세 가지에 맞는 항목을 찾지 못했다면 빈칸으로 두세요. 내 기록이 풀이보다 우선합니다.'),'실제로 줄이고 싶은 지출 하나와 오히려 지키고 싶은 지출 하나를 골라 보세요.');
 const dw=r.daewoon?.list||[],current=dw.find(x=>x.year<=2027&&2027<x.year+10),next=dw.find(x=>x.year>2027);
 page('십 년씩 펼쳐 보는 대운','2027년을 기준으로 본 '+(r.daewoon?.direction||'')+' 흐름입니다. 시작 연도는 절입에 따른 근삿값입니다.',join(dw.map(x=>'<div class="cycle">'+x.year+' – '+(x.year+9)+'　 '+x.age+'세 시작　 <b>'+x.gapja+'</b> '+(x===current?' · 2027년 포함':x===next?' · 다음':'')+'</div>'))+join([current,next].map((x,i)=>box(i?'다음 구간의 준비':'지금 돌아볼 약속',x?x.gapja+'의 '+root[stems.indexOf(x.gapja[0])][0]+'을 떠올리세요. '+branchWords[branches.indexOf(x.gapja[1])]+' 가운데 '+(i?'미리 의논할 일이 무엇인지 적으세요.':'이미 변한 조건을 찾아보세요.'):'제공된 범위를 벗어나 임의로 연장하지 않습니다.'))),'출생 시각을 모르면 구간의 경계는 더욱 조심해서 읽으세요. 대운은 거래 날짜를 정하는 달력이 아닙니다.');
 page('2027년 정미년의 돈 이야기','작은 불빛 정(丁)과 여름 끝의 미(未)를 한 해의 주제로 읽었습니다.',box('정 · 작게 비춰 볼 것','하루 종일 전체 계좌를 들여다보기보다, 내 판단이 달라진 순간 하나를 떠올려 보세요. '+hook[1])+box('미 · 함께 돌볼 것','살림에 필요한 돈과 마음을 달래려고 쓴 돈을 가족과 함께 살펴보세요. 누구 탓인지 묻기 전에 어떤 도움이 필요한지 물어봅니다.')+box('달력에서 읽을 두 장면',mon.best.m+'월에는 잘 지킨 습관을, '+mon.worst.m+'월에는 놓치기 쉬운 약속을 돌아봅니다. 같은 점수라면 먼저 오는 달을 표시합니다.'),'각 달 15일의 월주와 원국의 오행·십성, 유형별 가중치로 만든 콘텐츠 지수입니다. 매매의 길흉을 나타내지 않습니다.');
-for(let i=0;i<4;i++)page('2027년 '+(i+1)+'분기 · '+['기준 세우기','약속 돌아보기','마음 살피기','기록 갈무리'][i],animal+'의 질문　'+[hook[0],lens[groups.indexOf(gg[0])],lens[groups.indexOf(gg[1])],'올해 나를 덜 힘들게 한 습관은 무엇인가요?'][i],join(mon.rows.slice(i*3,i*3+3).map(x=>bar(x.m+'월　'+x.gz+' · '+x.grp,x.score,'상징 '+x.score)+para(monthTasks[x.m-1]+' '+lens[groups.indexOf(x.grp)]))),'분기 메모　'+['지켜야 할 기한 세 가지를 적으세요.','둘이서 함께 지킨 약속에 표시하세요.','알림을 끈 뒤의 변화를 기록하세요.','다음 해에도 이어 갈 질문을 남기세요.'][i]);
+for(let i=0;i<4;i++)page('2027년 '+(i+1)+'분기 · '+['기준 세우기','약속 돌아보기','마음 살피기','기록 갈무리'][i],animal+'의 질문　'+[hook[0],lens[groups.indexOf(gg[0])],lens[groups.indexOf(gg[1])],'올해 나를 덜 힘들게 한 습관은 무엇인가요?'][i],join(mon.rows.slice(i*3,i*3+3).map(x=>bar(x.m+'월　'+x.gz+' · '+x.grp,x.score,'상징 '+x.score)+(mountain?para(mountainMonths[x.m-1]):'')+para(monthTasks[x.m-1]+' '+lens[groups.indexOf(x.grp)]))),'분기 메모　'+['지켜야 할 기한 세 가지를 적으세요.','둘이서 함께 지킨 약속에 표시하세요.','알림을 끈 뒤의 변화를 기록하세요.','다음 해에도 이어 갈 질문을 남기세요.'][i]);
 page('가족과 돈을 이야기하는 순서','돈을 맡을 사람은 띠가 아니라 두 사람이 합의한 역할로 정합니다.',box('내가 편한 역할',fast+'의 장점을 살리려면 '+['새로운 선택지를 조사하고','처음 떠오른 문제를 말하고','지난 기록을 정리하고','약속의 조건을 확인하고','상대의 의견을 듣고','각자 생각을 하나로 모으고'][idx]+' 나서 상대에게 빠진 점을 물어보세요.')+box('함께하기 좋은 상대',['마무리 날짜를 챙기는 사람','천천히 다시 물어봐 주는 사람','변한 조건을 발견하는 사람','예외를 설명할 줄 아는 사람','출처를 또렷이 묻는 사람','오늘의 우선순위를 정리하는 사람'][idx]+'과 대화해 보세요. 역할을 바꿔 보면 서로의 수고도 보입니다.')+box('첫 대화 예시','“걱정이 돼서 자꾸 혼자 계산했어. 오늘은 결론을 내기보다 이번 달에 꼭 필요한 돈부터 같이 확인하고 싶어.”'),'한 사람은 기록하고 다른 사람은 확인합니다. 다음 달에는 두 사람이 역할을 바꿔 보세요.');
 page(tc.name+'의 금전 세 가지 처방',voice,box('하나 · 성향을 한 문장으로',t.full+'의 장점은 '+stem[1]+'입니다. 이 장점을 내가 언제 잘 썼는지 먼저 기억해 내세요.')+box('둘 · 불안을 부르는 장면','“'+scene[4]+'.” 이런 날엔 물타기나 공포에 따른 처분을 떠올리기 전에 내 판단의 근거가 달라졌는지부터 따져 보세요.')+box('셋 · 오늘의 실천',hook[1]+' 종이 한 장을 반으로 접고 왼쪽에는 확인한 사실, 오른쪽에는 떠오른 감정을 쓰세요. 두 칸을 바꾸어 읽어 보세요.'),'결론을 오늘 다 내지 않아도 됩니다. 돈이 걱정된다는 말부터 누군가에게 꺼내도 괜찮습니다.');
 const tasks='자주 보는 시세 알림 세기|걱정 한 줄 쓰기|미뤄 둔 청구서 확인하기|고정 지출 세 개 찾기|처음 세운 목표 읽기|최근 뉴스의 원문 찾기|한 주 동안 편했던 날 표시하기|생활비 달력 만들기|자동 갱신 목록 적기|정보를 준 사람의 근거 묻기|비교가 시작된 순간 찾기|불안할 때 한 행동 기록하기|가족에게 질문 하나 건네기|휴대폰 없이 산책하기|첫날 기록과 비교하기|놓친 비용 한 가지 찾기|계획과 실제 지출 비교하기|후회와 사실을 나눠 쓰기|지킬 약속 하나 정하기|도움을 청할 사람 적기|반대 의견을 내 말로 적기|한 달 뒤 필요한 돈 확인하기|마음이 급해지는 신호 찾기|이해하지 못한 용어 적기|내 선택의 이유를 말로 설명하기|서로의 역할을 바꿔 보기|한 달간 지킨 일 세기|덜어낼 걱정 고르기|이어 갈 습관 고르기|다음 점검일에 질문 남기기'.split('|');
 for(let start of [0,15]) page('30일 실천표 · '+(start+1)+'~'+(start+15)+'일',start?'기록에서 반복되는 한 가지를 찾아 내 습관으로 만듭니다.':'완벽히 채우지 않아도 됩니다. 오늘 할 수 있는 한 칸부터 시작하세요.',join(tasks.slice(start,start+15).map((v,i)=>'<label class="day"><input type="checkbox">'+(start+i+1)+'일　'+v+'</label>')),'체크는 이 화면에만 남습니다. 닫기 전에 인쇄하거나 PDF로 저장하세요.');
-page('나의 한 장 요약',animal+' · '+t.full,box('나의 속도',fast+' · '+focus)+box('기억할 장면',scene[2]+'는 순간을 알아차리세요. '+hook[1])+box('2027년의 질문',lens[groups.indexOf(gg[0])])+para(tc.name+' 드림　·　사주도사.com'),'공유 이미지에는 이름·생년월일·계좌 정보가 들어가지 않습니다. 띠와 유형은 표시됩니다.');
+page(mountain?'태산도사가 보내는 편지':'나의 한 장 요약',animal+' · '+t.full,(mountain?para('“내년에는 좀 나아질까요?” 그 말 속에서 저는 마음 편히 저녁을 보내고 싶다는 바람을 듣습니다. 오늘의 손실이 그동안 애써 온 시간을 지워 버릴 수는 없습니다.')+para('당신의 명식에서 '+stem[0]+'을 떠올렸습니다. '+stem[1]+'에 쏟았던 정성을 이제 자신에게도 조금 나눠 주십시오. '+way[1]+', 이 수첩의 한 줄을 기억해 주시면 좋겠습니다. '+way[2])+para('2027년 어느 저녁, 장이 끝난 뒤에도 내게 좋은 하루가 남아 있었다고 말할 수 있기를 바랍니다.'):'')+box('나의 속도',fast+' · '+focus)+box('기억할 장면',scene[2]+'는 순간을 알아차리세요. '+hook[1])+box('2027년의 질문',lens[groups.indexOf(gg[0])])+para(tc.name+' 드림　·　사주도사.com'),'공유 이미지에는 이름·생년월일·계좌 정보가 들어가지 않습니다. 띠와 유형은 표시됩니다.');
 drawBook(sample,sample?join(pages):'<div class="tools"><button id="btn-print-top">인쇄 / PDF 저장</button><button id="jump">30일 실천표</button></div>'+join(pages)+'<div class="tools"><button id="btn-print">인쇄 / PDF 저장</button><button id="other">다른 도사 풀이</button><button id="family">가족 투자 체질 보기</button><button id="save">요약 이미지 저장</button><button id="share">친구에게 공유</button><a href="../index.html">사주도사 홈</a></div>',counts,pct,mon.rows);
 if(sample)return;
 $('btn-print').onclick=$('btn-print-top').onclick=()=>window.print();
@@ -809,7 +850,7 @@ window.__INVEST_SAJU__={
   typeInfo:function(k){ var t=TYPES[k]; return {full:t.full, tagline:t.tagline}; }
 };
 
-zodiac.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a+'띠';b.onclick=()=>{for(const other of $('animals').children)other.setAttribute('aria-pressed',String(other===b));$('hook').textContent=a+'띠, '+hooks[i][0]+' 2027년에는 '+hooks[i][1]};$('animals').append(b)});
+zodiac.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a+'띠';b.onclick=()=>{for(const other of $('animals').children)other.setAttribute('aria-pressed',String(other===b));$('hook').textContent=a+'띠, '+hooks[i][0]+' '+mountainLetters[i]+' 2027년에는 '+hooks[i][1]};$('animals').append(b)});
 let ac;
 function bell(long=false){try{ac=ac||new AudioContext();ac.resume();(long?[1100,1650,2200,1650]:[1650]).forEach((f,i)=>{const o=ac.createOscillator(),v=ac.createGain(),at=ac.currentTime+i*.08;o.frequency.value=f;v.gain.setValueAtTime(.04,at);v.gain.exponentialRampToValueAtTime(.0001,at+.3);o.connect(v).connect(ac.destination);o.start(at);o.stop(at+.31)})}catch{}}
 document.addEventListener('mouseover',e=>{const b=e.target.closest('button:enabled,a[href]');if(b&&!b.contains(e.relatedTarget))bell()});
