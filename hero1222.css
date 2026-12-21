@@ -1,0 +1,27 @@
+.hero .hero-media{position:relative;inset:auto;z-index:1;aspect-ratio:9/16;height:auto;align-self:center;overflow:hidden}
+.hero .hero-media:before,.hero .hero-media:after,.hero .hero-shade,.hero .hero-glint,.hero .hero-poster{display:none}
+.hero .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:none;mask:none;filter:none;opacity:1}
+.hero .hero-knots{z-index:0}
+.hero .video-tools{position:relative;inset:auto;justify-content:center;margin:16px auto;flex-wrap:wrap}
+@media(min-width:761px){
+ html body main .hero-wrap>.hero{display:grid;grid-template-columns:minmax(0,1fr) min(48%,56vh,540px);grid-template-rows:1fr auto;min-height:0;height:auto;background:var(--night);padding:0;max-width:1280px!important}
+ .hero .hero-media{grid-area:1/2/3/3;width:100%}
+ .hero .hero-content{grid-area:1/1;height:auto;min-width:0;justify-content:center;padding:76px clamp(22px,4vw,70px) 10px}
+ .hero .video-tools{grid-area:2/1;margin:10px auto 60px}
+ .hero .doors{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+ .hero .doors .door-money{grid-column:1/-1}
+ .hero .hero-lead{font-size:16px;margin-top:16px}
+ .hero h1{font-size:clamp(26px,3.1vw,48px)}
+ .hero .doors .door-line,.hero .doors .door-go{font-size:14px}
+ .hero .doors .door{padding:14px}
+ .hero .hero-knots .tr,.hero .hero-knots .br{display:none}
+}
+@media(max-width:760px){.hero .hero-media{width:min(100%,540px);height:auto;aspect-ratio:9/16}.hero .video-tools{display:flex}.hero .hero-content{height:auto}}
+@media(min-width:761px){html body main .hero-wrap>.hero{grid-template-columns:minmax(0,1fr) min(48%,max(340px,calc(56.25vh - 59px)),540px)} .hero .hero-content{padding-top:52px}.hero .video-tools{margin-bottom:32px}}
+html body main>.hero-wrap{background:var(--night)!important;padding-bottom:0!important}
+html body .hero-wrap>.hero{background-color:var(--night)!important;box-shadow:0 0 0 1px #bf9854!important}
+html body .hero .hero-media{background:var(--night)!important;line-height:0}
+html body .hero .hero-video{display:block;background:var(--night)}
+@media(min-width:761px){html body main>.hero-wrap{padding-top:12px!important}}
+html body .hero-wrap>.hero,html body .hero-wrap+.oct-divider.on-night{background:var(--night)!important}html body .hero-wrap>.hero{border-radius:0!important;box-shadow:none!important;outline:1px solid #d8b66a;outline-offset:0}
+@media(min-width:761px){html body main .hero-wrap>.hero{background:var(--night)!important}}

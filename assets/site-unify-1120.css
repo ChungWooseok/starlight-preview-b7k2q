@@ -1,0 +1,157 @@
+/* v3 (2026-12-21): 사이트 전체 PC 본문 폭 통일
+   - 컴퓨터(≥761px): 모든 주요 페이지의 액자·본문 컨테이너를 최대 1120px 하나로 맞춰 가운데 정렬한다.
+     (홈 히어로·섹션, 사주 입력, 결과지, 결제, 이용안내, 보관함, 도사 소개, 약관, 금전운, 타로 전 단계)
+   - 스마트폰(≤760px): 각 페이지의 기존 '화면 꽉 찬(100% - 좌우 여백)' 배치를 그대로 둔다.
+   - 이 파일은 모든 주요 페이지 <head>의 맨 끝에서 마지막으로 불러온다. */
+
+@media (min-width: 761px) {
+  /* ── 공통 상단 헤더 ───────────────────────────────────────────── */
+  html body .header-inner {
+    width: min(1120px, 100% - 48px) !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  /* 공통 하단(법적 안내) 폭 */
+  html body .legal-inner {
+    width: min(1120px, 100% - 48px) !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* ── index.html · support.html : 히어로 액자 ─────────────────── */
+  html body .hero-wrap > .hero { max-width: 1120px !important; }
+  html body .container { width: min(1120px, 100%) !important; max-width: 1120px !important; }
+
+  /* ── saju · pay · support · archive · teacher · policy : 공통 .wrap ── */
+  html body .wrap {
+    width: min(1120px, 100% - 48px) !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  /* saju.html 히어로 카드 */
+  html body .hero-card {
+    width: min(1120px, 100% - 48px) !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  /* teacher.html 도사 소개 액자 */
+  html body .profile,
+  html body main > .hero > .profile,
+  html body main > .wrap.section {
+    width: min(1120px, 100% - 48px) !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  /* policy.html 상단 탭·제목 상자 */
+  html body .tabbar { max-width: 1120px !important; }
+  html body .title-box { max-width: 1120px !important; }
+
+  /* ── result.html : 결과지 종이 ──────────────────────────────── */
+  html body main.page {
+    width: min(1120px, 100% - 48px) !important;
+    max-width: 1120px !important;
+  }
+  html body main.page .body { padding-left: clamp(28px, 5vw, 72px); padding-right: clamp(28px, 5vw, 72px); }
+  html body main.page .body p,
+  html body main.page .body li { font-size: 17px; line-height: 1.95; }
+  html body main.page .chap h2 { font-size: 26px; }
+  /* 결과지 마지막 '도사님 말씀' 편지 액자는 A4 비율 대신 가로가 넓은 편지지 비율로 */
+  html body main.page > #closing .certificate-gold-frame { aspect-ratio: auto !important; min-height: 560px; }
+  html body main.page > #closing #closingLetter { padding: clamp(56px, 7vw, 84px) clamp(48px, 9vw, 120px) clamp(48px, 6vw, 72px) !important; }
+
+  /* ── money/index.html : 금전운 도사 ─────────────────────────── */
+  html body .screen { max-width: 1120px !important; }
+  html body .screen.result { max-width: 1120px !important; }
+}
+
+/* ── 타로(tarot/index.html) : PC에서 액자 폭을 1120px 하나로 고정하고, 안쪽 상자는 단계와 관계없이 900px로 통일 ── */
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  html body:has(#starlight-main) > .tarot-shell {
+    width: min(1120px, calc(100% - 48px)) !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  html body:has(#starlight-main) > .tarot-shell > #starlight-main {
+    width: 100% !important;
+    max-width: 1120px !important;
+  }
+  html body #reading-topics,
+  html body #lumina.paid-entry-view,
+  html body #card-guide {
+    width: min(1120px, calc(100% - 48px)) !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  /* 첫 화면·오늘의 타로·타로 리딩: 안쪽 상자 모두 같은 폭 */
+  html body #starlight-main.entry-view > header,
+  html body #starlight-main.entry-view #tarot-entry,
+  html body #starlight-main.entry-view .bm-menu,
+  html body #starlight-main.entry-view .bm-hello,
+  html body #starlight-main #starlight-route {
+    width: min(100%, 900px) !important;
+    max-width: 900px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  html body #starlight-main.daily-design:not(.result-view) #chooser {
+    width: 100% !important;
+    max-width: 900px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  html body #starlight-main.daily-design.result-view #reading {
+    width: 100% !important;
+    max-width: 900px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  html body #reading-topics #topic-grid,
+  html body #reading-topics #topic-choice {
+    width: 100% !important;
+    max-width: 900px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  /* 별빛 지갑(별빛 충전·주문) 안쪽 상자 */
+  html body #lumina.paid-entry-view > :is(.lum-wallet, .lum-grid, #lum-order, #lum-outcome, #lum-status, .lum-label, h2, .lum-special-intro, small),
+  html body #lumina.paid-entry-view > p:not(#lum-status) {
+    width: 100% !important;
+    max-width: 900px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  /* '50별빛이 더 필요해요' 주문 상자: 글·표·버튼을 가운데로 모아 좌우 균형을 맞춘다 */
+  html body #lumina.paid-entry-view #lum-order { text-align: center !important; }
+  html body #lumina.paid-entry-view #lum-order #lum-next { text-align: center !important; }
+  html body #lumina.paid-entry-view #lum-order .bm-bill {
+    width: min(100%, 680px) !important;
+    max-width: 680px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  html body #lumina.paid-entry-view #lum-order :is(#lum-detail, #lum-fiat) {
+    max-width: 680px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+  html body #lumina.paid-entry-view #lum-order #lum-primary {
+    width: min(100%, 520px) !important;
+    max-width: 520px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  html body #lumina.paid-entry-view #lum-outcome { text-align: center !important; }
+  html body #lumina.paid-entry-view #lum-outcome > #lum-summary,
+  html body #lumina.paid-entry-view #lum-outcome > #lum-spread,
+  html body #lumina.paid-entry-view #lum-outcome > .lum-card-pager { margin-left: auto !important; margin-right: auto !important; }
+}
