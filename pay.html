@@ -386,6 +386,7 @@ main.body{padding-top:8px!important}
     }
     function openConfirm() {
       clearMessage();
+      if (!window.SAJU_CONFIG || !window.SAJU_CONFIG.inicis || window.SAJU_CONFIG.inicis.enabled !== true) { showMessage('결제 서비스 연결 준비 중입니다. 현재 실제 청구가 발생하지 않습니다.'); return; }
       var v = validate();
       if (!v.ok) {
         if (v.agreement) agreeStatus.hidden = false;
@@ -422,6 +423,7 @@ main.body{padding-top:8px!important}
     confirmOk.addEventListener('click', function () {
       if (confirming) return;
       clearMessage();
+      if (!window.SAJU_CONFIG || !window.SAJU_CONFIG.inicis || window.SAJU_CONFIG.inicis.enabled !== true) { layer.hidden = true; showMessage('결제 서비스 연결 준비 중입니다. 현재 실제 청구가 발생하지 않습니다.'); return; }
       birth = orderBirth();
       if (!birth) {
         layer.hidden = true;
@@ -430,7 +432,7 @@ main.body{padding-top:8px!important}
       }
       if (!window.SajuApi || !window.SajuApi.configured()) {
         layer.hidden = true;
-        showMessage('결제 서버 주소가 아직 설정되지 않았습니다. <b>assets/saju-config.js</b>의 <b>apiBase</b>에 Supabase 프로젝트 주소를 넣으면 결제가 열립니다.');
+        showMessage('결제 서비스 준비 중입니다. 현재 실제 청구가 발생하지 않습니다.');
         return;
       }
       confirming = true;
