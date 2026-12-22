@@ -68,7 +68,7 @@
     .closing{position:relative;margin:34px 0 6px;padding:42px 14px 36px;text-align:center;overflow:hidden}
     .closing::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;
       width:190px;height:170px;opacity:.22;
-      background:url(assets/wm-dokkaebi.png) no-repeat center/contain;filter:sepia(.15)}
+      background:url(assets/wm-dokkaebi.webp) no-repeat center/contain;filter:sepia(.15)}
     .closing > *{position:relative;z-index:1}
     .closing h3{margin:0 0 23px;color:var(--gold-deep);font:800 clamp(22px,5.8vw,26px)/1.4 var(--serif);letter-spacing:.12em}
     .closing p{margin:0 auto 10px;max-width:22em;color:#3a3229;font-size:16.5px;font-weight:650;line-height:1.95;word-break:keep-all}
@@ -643,7 +643,34 @@
 .chap :is(#personalityTop,#personalityBottom,#workParas,#relationParas,#healthParas,#monthsIntro) > p {text-indent:1em}
 .chapter-gold-divider.summary-knot{background:#8e693a;mask:url(assets/octagon-mark.png) center/contain no-repeat}
 </style>
-<style id="tarot-cta">html body .cross{margin-top:46px!important}html body .cross a{background:#393239!important;color:#fff!important;border:1px solid rgb(179,153,112)!important;padding:11px 22px!important;font-size:15px!important;font-weight:800!important;box-shadow:0 6px 16px rgba(57,50,57,.35)!important}html body .cross a:active{filter:brightness(1.15)}</style></head>
+<style id="tarot-cta">html body .cross{margin-top:46px!important}html body .cross a{background:#393239!important;color:#fff!important;border:1px solid rgb(179,153,112)!important;padding:11px 22px!important;font-size:15px!important;font-weight:800!important;box-shadow:0 6px 16px rgba(57,50,57,.35)!important}html body .cross a:active{filter:brightness(1.15)}</style><style id="question-193">#questionQuote{margin:0 0 14px;padding:12px 14px;border-left:3px solid #b68c43;background:#f7f0e3;font-weight:700;color:#4a3b1e;border-radius:6px;line-height:1.65;word-break:keep-all}.chap-personal .no{font-family:var(--font-title)}</style><style id="v3-print-action">
+/* v3 (2026-12-21): 결과지 맨 아래 출력하기(인쇄·PDF 저장) 버튼과 인쇄 규칙 */
+.print-action{margin:22px 0 4px;padding:16px 14px 14px;border:1px solid rgba(141,106,28,.45);border-radius:10px;background:linear-gradient(180deg,#fffaf0 0%,#f9eed3 100%);text-align:center}
+.print-action-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;padding:13px 16px;border:1.5px solid #b08c2e;border-radius:12px;background:linear-gradient(135deg,#f8e6ab 0%,#e3bc5e 100%);color:#33270c;font:800 18px/1.3 var(--sans);letter-spacing:-.01em;cursor:pointer;box-shadow:0 3px 0 #8d6a1c,0 10px 18px rgba(90,66,18,.16);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+.print-action-btn:hover{filter:brightness(1.04)}
+.print-action-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #8d6a1c}
+.print-action-btn .pa-icon{font-size:20px;line-height:1}
+.print-action-note{margin:9px 0 0;color:#6b5f45;font-size:13px;line-height:1.65;word-break:keep-all}
+.print-action-note b{color:#4b412f}
+@media print{
+  @page{size:A4;margin:10mm}
+  html,body{background:#fff !important;background-image:none !important}
+  body{font-size:13px;line-height:1.62}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  .topbar,.archive-bar,.no-print,.print-action,.closing-voice,.voice-btn,.voice-note,.cross,.back,.legal-bar,.skip-link{display:none !important}
+  main.page{width:auto !important;max-width:none !important;margin:0 !important;padding:0 !important}
+  .gold-frame{padding:8px;background:#fff !important;border:1.5px solid #c39c40;box-shadow:none !important}
+  .red-frame{padding:16px 16px 14px}
+  .head{padding-top:6px}
+  .chart-card,.certificate-gold-frame,#closing .closing-letter,.disclaimer,.months-list > *,.glance-list{break-inside:avoid}
+  .chap h2,.subhead,.chart-card h2{break-after:avoid;break-inside:avoid}
+  p,li{orphans:2;widows:2}
+  .chap{margin-top:14px}
+  .chapter-gold-divider,.chapter-octagon,.chapter-wave,.paragraph-ornament{margin-top:8px;margin-bottom:8px}
+  .closing{margin-top:12px;padding-top:8px}
+  a{text-decoration:none !important}
+}
+</style><link rel="stylesheet" href="assets/site-unify-1120.css?v=3"><style>#resultContent[hidden]{display:none!important}</style></head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
     <defs><filter id="reportFlowerInk" color-interpolation-filters="sRGB">
@@ -687,7 +714,7 @@
             <a class="go" id="needInfoLink" href="saju.html">사주 정보 입력하러 가기 →</a>
           </section>
 
-          <div id="resultContent">
+          <div id="resultContent" hidden>
             <section class="chart-card" id="chartCard" aria-labelledby="chartTitle">
               <h2 id="chartTitle">사주 명식표</h2>
               <p class="chart-birth" id="chartBirth"></p>
@@ -758,6 +785,12 @@
               <h3 class="subhead">띠 궁합</h3>
               <div id="glanceZodiac"></div>
             </section>
+            <div id="personalExtras"></div>
+            <section class="chap" id="chapQuestion" hidden>
+              <h2><span class="no no-arabic" id="chapQuestionNo">8.</span> 고민 질문 답장</h2>
+              <p class="question-quote" id="questionQuote"></p>
+              <div id="questionReply"></div>
+            </section>
             <div class="closing" id="closing">
               <div class="closing-voice"><button class="voice-btn" id="closingVoiceBtn" type="button" data-label-idle="도사님 마무리 인사 듣기" data-label-playing="마무리 인사 멈춤" aria-pressed="false"><span data-voice-text>도사님 마무리 인사 듣기</span></button><p class="voice-note" id="closingVoiceNote">소리가 나오지 않으면 위 단추를 눌러 주세요.</p></div>
               <div class="gold-frame certificate-gold-frame">
@@ -768,7 +801,7 @@
                 </span>
                 <h3 id="closingTitle">도사님 말씀</h3>
               <div class="certificate-copy">
-                <svg class="certificate-goblin" viewBox="0 0 474 414" aria-hidden="true" focusable="false"><image href="assets/wm-dokkaebi.png" width="474" height="414" filter="url(#reportGoblinWatermark)"/></svg>
+                <svg class="certificate-goblin" viewBox="0 0 474 414" aria-hidden="true" focusable="false"><image href="assets/wm-dokkaebi.webp" width="474" height="414" filter="url(#reportGoblinWatermark)"/></svg>
                 <div id="closingParas"></div>
               </div>
               <div class="certificate-sign">
@@ -776,7 +809,7 @@
               <div class="signoff">
                 <span><b class="saju-wordmark" id="signoffTeacher">월향도사</b> 올림</span>
                 <svg id="teacherSeal" class="teacher-seal" viewBox="850 113 286 286" role="img" aria-label="월향도사 직인" hidden>
-                  <image href="assets/teachers-seals-original.png" width="1248" height="832"/>
+                  <image href="assets/teachers-seals-original.webp" width="1248" height="832"/>
                 </svg>
               </div>
               </div>
@@ -785,6 +818,10 @@
             </div>
 
             <p class="disclaimer" id="disclaimer"><strong>참고 안내</strong> · 이 결과지는 명리 해석에 바탕을 둔 참고 자료입니다. 미래를 확정하거나 보장하지 않습니다. 건강 풀이는 참고용이며, 진단과 치료는 병원에서 받으세요.</p>
+            <div class="print-action no-print" id="printAction">
+              <button type="button" class="print-action-btn" id="printBtn" onclick="window.print()"><span class="pa-icon" aria-hidden="true">🖨️</span><span>출력하기 (PDF 저장·인쇄)</span></button>
+              <p class="print-action-note">누르면 인쇄 창이 열립니다. 프린터 대신 <b>PDF로 저장</b>을 고르면 파일로도 받을 수 있습니다.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -806,12 +843,13 @@
   </footer>
 
   <script src="teachers.js"></script>
-  <script src="assets/saju-flow.js?v=20261219-order-isolated"></script>
+  <script src="assets/saju-flow.js?v=20261222-recovered-v3"></script>
 <script src="assets/saju-extra.js?v=2"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
   <script src="assets/saju-reading.js"></script>
+  <script src="assets/saju-personal.js?v=20261222"></script>
   <script src="assets/saju-voice-wolha.js"></script>
   <script src="assets/saju-voice-cheongun.js"></script>
   <script src="assets/saju-voice-wolhyang.js"></script>
@@ -839,6 +877,10 @@
     if (!teachers[teacherId]) teacherId = flow.teacherId || 'wolhyang';
     var teacher = teachers[teacherId];
     var plan = flow.plan || (params.get('plan') === 'basic' ? 'basic' : 'premium');
+    // UX gate only; paid content MUST be served by authenticated backend, never trusted as browser state.
+    if (plan === 'premium' && !['localhost','127.0.0.1'].includes(location.hostname)) {
+      $('resultContent').hidden = true; $('needInfo').hidden = false; $('needInfoText').textContent = '종합 풀이의 서버 발행 기능이 아직 준비 중입니다.'; $('needInfoLink').href = 'saju.html?teacher=' + encodeURIComponent(teacherId) + '&plan=basic'; $('needInfoLink').textContent = '기본 풀이 체험하기'; return;
+    }
     var SEAL_CROP = { wolha: '111 113 286 286', cheongun: '480 113 286 286', wolhyang: '850 113 286 286', taesan: '111 489 286 286', cheonsu: '480 489 286 286', cheongi: '850 489 286 286' };
     var EL_CLASS = { '목': 'el-mok', '화': 'el-hwa', '토': 'el-to', '금': 'el-geum', '수': 'el-su' };
     var PILLAR_ORDER = ['year', 'month', 'day', 'hour'];
@@ -859,7 +901,7 @@
       svg.setAttribute('viewBox', '0 14 164 155');
       svg.setAttribute('focusable', 'false');
       var art = document.createElementNS(ns, 'image');
-      art.setAttribute('href', 'assets/report-flower-references.png');
+      art.setAttribute('href', 'assets/report-flower-references.webp');
       art.setAttribute('width', '494');
       art.setAttribute('height', '498');
       art.setAttribute('filter', 'url(#reportFlowerInk)');
@@ -914,7 +956,7 @@
 
     /* 보관 링크는 그 기록만, 새 풀이는 현재 브라우저 입력만 사용한다. */
     var stored = archive || (window.SajuFlow && window.SajuFlow.getOrderBirth(params.get('draft'), teacherId, plan));
-    var inp = stored ? { name: stored.name || '', cal: stored.cal === 'lunar' ? 'lunar' : 'solar', y: stored.y || '', m: stored.m || '', d: stored.d || '', time: stored.time || '', sex: stored.sex || '', place: stored.place || '', lon: stored.lon === undefined || stored.lon === null ? '' : String(stored.lon) } : {};
+    var inp = stored ? { name: stored.name || '', cal: stored.cal === 'lunar' ? 'lunar' : 'solar', y: stored.y || '', m: stored.m || '', d: stored.d || '', time: stored.time || '', sex: stored.sex || '', place: stored.place || '', lon: stored.lon === undefined || stored.lon === null ? '' : String(stored.lon), question: stored.question || '' } : {};
     var hasBirth = /^\d{4}$/.test(inp.y) && /^\d{1,2}$/.test(inp.m) && /^\d{1,2}$/.test(inp.d);
     if (!hasBirth) {
       $('resultContent').hidden = true;
@@ -938,6 +980,25 @@
       return;
     }
 
+    $('resultContent').hidden = false;
+    /* ── 193호: 클라이언트 맞춤 확장 (명식·오행·십성·대운·세운·질문) ── */
+    var hasPremium = plan === 'premium';
+    if (!hasPremium) {
+      reading.summary = (reading.summary || []).map(function (t) { return String(t).replace(/[^.。!?]*여섯 번째 장[^.。!?]*[.!?]?/g, '').trim(); }).filter(Boolean);
+      if (reading.summary.length) reading.summary.push('2027년 월별 흐름은 종합 풀이에서 절기 기준으로 1월부터 12월까지 펼쳐 드립니다.');
+    }
+    var personalLines = (window.SajuPersonal && window.SajuPersonal.extraLines) ? window.SajuPersonal.extraLines(facts, teacherId) : null;
+    if (personalLines) {
+      reading.summary = (reading.summary || []).concat(personalLines.summary || []);
+      reading.personality.bottom = (reading.personality.bottom || []).concat(personalLines.personality || []);
+      reading.work.paras = (reading.work.paras || []).concat(personalLines.work || []);
+      reading.relation.paras = (reading.relation.paras || []).concat(personalLines.relation || []);
+      reading.health.paras = (reading.health.paras || []).concat(personalLines.health || []);
+      if (window.SajuPersonal.monthExtra) {
+        (reading.months || []).forEach(function (mo) { var ex = window.SajuPersonal.monthExtra(facts, teacherId, mo); if (ex) mo.paras = (mo.paras || []).concat([ex]); });
+      }
+    }
+
     if (facts.name && $('guestName')) { $('guestName').textContent = facts.name + ' 님의 사주풀이'; $('guestName').hidden = false; }
     document.title = teacher.name + ' · ' + (facts.name ? facts.name + ' 님 ' : '') + '2027 신년운세 결과지 | 사주도사';
     var issuedAt = archive ? (archive.issuedAt || archive.savedAt) : Date.now();
@@ -946,7 +1007,7 @@
       var storedReport = window.SajuFlow.saveArchive({
         teacher: teacherId, plan: plan, name: facts.name || '', cal: inp.cal,
         y: inp.y, m: inp.m, d: inp.d, time: inp.time, sex: inp.sex,
-        place: inp.place, lon: inp.lon
+        place: inp.place, lon: inp.lon, question: inp.question || ''
       });
       if (storedReport) {
         issuedAt = storedReport.issuedAt || storedReport.savedAt || issuedAt;
@@ -1068,6 +1129,37 @@
         heading.before(small);
       });
     });
+    /* ── 193호: 명식 맞춤 심층 장 + 고민 질문 답장 ── */
+    (function renderPersonal() {
+      var host = $('personalExtras');
+      var baseNo = hasPremium ? 7 : 5;
+      var extras = (window.SajuPersonal && window.SajuPersonal.buildExtras) ? window.SajuPersonal.buildExtras(facts, teacherId, plan) : [];
+      extras.forEach(function (ex, i) {
+        var sec = h('section', 'chap chap-personal');
+        sec.id = 'chapPersonal' + (i + 1);
+        var h2 = h('h2'); h2.appendChild(h('span', 'no no-arabic', (baseNo + i + 1) + '.'));
+        h2.appendChild(document.createTextNode(' ' + ex.title)); sec.appendChild(h2);
+        var inner = h('div', ''); appendParas(inner, ex.paras); sec.appendChild(inner);
+        host.appendChild(sec);
+      });
+      var qNo = baseNo + extras.length + 1;
+      $('chapQuestionNo').textContent = qNo + '.';
+      var qBox = $('chapQuestion');
+      if (hasPremium) {
+        qBox.hidden = false;
+        var qText = inp.question || '';
+        if (qText && window.SajuQuestion) {
+          var rep = window.SajuQuestion.build(facts, teacherId, qText);
+          $('questionQuote').textContent = '질문 · ' + rep.quote;
+          appendParas($('questionReply'), rep.paras);
+        } else {
+          $('questionQuote').hidden = true;
+          appendParas($('questionReply'), [window.SajuPersonal ? window.SajuPersonal.noQuestionNote(facts, teacherId) : '']);
+        }
+      } else {
+        qBox.hidden = true;
+      }
+    })();
     appendParas($('closingParas'), reading.closing);
     document.querySelector('main.page > .gold-frame').after($('closing'), $('disclaimer'));
     if (!hasPremium) return;
