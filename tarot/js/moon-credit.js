@@ -126,7 +126,7 @@
       relationship:['좋은 관계는 무조건 맞추는 데서 생기는 것이 아니라, 서로의 한계와 바람을 존중하는 데서 시작해요.','상대의 의도를 단정하지 말고 내가 원하는 거리와 말을 차분히 정리해 보세요.']
     };
     const theme=coreThemes[topic?.id]||['지금 마음에 남은 일을 서둘러 판단하기보다, 내가 바꿀 수 있는 부분부터 살펴보세요.','오늘 무리 없이 옮길 수 있는 한 가지를 골라 보세요.'];
-    const cardBridge='처음 카드 「'+first.name+'」는 ‘'+firstKey(first.key)+'’, 마지막 카드 「'+last.name+'」는 ‘'+firstKey(last.key)+'’에 주목하게 해요.';
+    const cardBridge='처음 카드 「'+first.name+'」의 핵심어는 ‘'+firstKey(first.key)+'’, 마지막 카드 「'+last.name+'」의 핵심어는 ‘'+firstKey(last.key)+'’입니다.';
     $('lum-summary-core').textContent=[theme[0],cardBridge,theme[1]].join(' ');
     const list=$('lum-summary-positions');list.replaceChildren();
     picked.forEach((c,i)=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=String(i+1).padStart(2,'0')+' · '+info[i].label;li.append(b,' — '+c.name);list.append(li);});
