@@ -752,6 +752,14 @@ html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden])
  font-size:13px!important;line-height:1.7!important;font-weight:600!important;word-break:keep-all!important;white-space:normal!important;text-decoration:none;
 }
 @media(max-width:560px){html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden]),#moneyChip){font-size:12px!important;min-height:44px!important}}
+</style><style id="reading-plan-benefits-20261222">
+#sajuForm .reading-plan-option{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;align-content:start;align-items:start;gap:5px 8px;padding:18px 12px 20px;text-align:center;min-height:220px}
+#sajuForm .reading-plan-option > input{grid-column:1;grid-row:1;align-self:center}
+#sajuForm .reading-plan-option > .reading-plan-title{grid-column:2;grid-row:1;gap:5px}
+#sajuForm .reading-plan-option > .reading-plan-benefits{grid-column:1/-1;display:flex;align-items:flex-start;text-align:left;width:min(100%,260px);margin:12px auto 0;gap:5px;font-size:14px;line-height:1.5;word-break:keep-all}
+#sajuForm .reading-plan-benefits > b{font-size:14px;white-space:normal;font-weight:800;line-height:1.5;margin:0 0 3px}
+#sajuForm .reading-plan-benefits > span{display:block;font-size:14px;line-height:1.5;align-items:initial;white-space:normal}
+@media(max-width:520px){#sajuForm .reading-plan-options{grid-template-columns:1fr;gap:12px}#sajuForm .reading-plan-option{padding:16px 12px;min-height:220px}#sajuForm .reading-plan-benefits{max-width:270px}}
 </style></head>
 <body>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 사주 입력</div>
@@ -852,8 +860,8 @@ html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden])
         <legend>풀이 선택</legend>
         <p id="readingPlanHelp">원하시는 풀이를 선택해 주세요.</p>
         <div class="reading-plan-options">
-          <label class="reading-plan-option"><input type="radio" name="readingPlan" value="basic" required><span><b>기본 풀이</b><strong>9,900원</strong></span></label>
-          <label class="reading-plan-option"><input type="radio" name="readingPlan" value="premium" required><span><b>종합 풀이</b><strong>24,900원</strong></span></label>
+          <label class="reading-plan-option"><input type="radio" name="readingPlan" value="basic" required><span class="reading-plan-title"><b>기본 풀이</b><strong>9,900원</strong></span><span class="reading-plan-benefits"><b>내 사주의 핵심을 자세히</b><span>· 총평 · 타고난 성향</span><span>· 일과 재물 · 관계와 인연</span><span>· 건강과 생활 · 도사님 말씀</span></span></label>
+          <label class="reading-plan-option"><input type="radio" name="readingPlan" value="premium" required><span class="reading-plan-title"><b>종합 풀이</b><strong>24,900원</strong></span><span class="reading-plan-benefits"><b>기본 풀이 전부 포함 +</b><span>· 2027년 1~12월 월별 흐름</span><span>· 상·하반기와 분야별 운세</span><span>· 사주 명식 심층 풀이</span><span>· 고민 질문 답장 (입력 시)</span></span></label>
         </div>
       </fieldset>
       <p class="status" id="paidNotice" style="margin-block:0 14px;line-height:1.2" hidden></p>
