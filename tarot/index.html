@@ -666,7 +666,8 @@ html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img[src$="card-back.we
   <div class="daily-story">
     <section aria-labelledby="daily-image-heading"><h3 id="daily-image-heading">카드가 보여주는 것</h3><p id="daily-symbol"></p></section>
     <div class="daily-divider" aria-hidden="true"></div>
-    <section aria-labelledby="daily-reading-heading"><h3 id="daily-reading-heading">오늘의 풀이</h3><p id="words"></p><div id="daily-detail"></div></section>
+    <section aria-labelledby="daily-reading-heading"><h3 id="daily-reading-heading">오늘의 종합운</h3><p id="words"></p><div id="daily-detail"></div></section>
+    <div id="daily-domains" class="daily-domains" aria-label="분야별 오늘의 운세"></div>
     <div class="daily-divider lower" aria-hidden="true"></div>
     <section aria-labelledby="daily-action-heading"><h3 id="daily-action-heading">오늘 해볼 한 가지</h3><p id="daily-action"></p></section>
   </div>
@@ -918,7 +919,17 @@ function pick(ix,b){
  if(!reduce())starField('rise',148);
  const c=deck[ix], face=$('#face');face.src=c.img;face.alt=c.name+' 카드';
  $('#daily-guide').dataset.guideCard=String(ix+1);$('#name').textContent=c.name;$('#daily-art-status').textContent=c.artStatus==='candidate'?'새 유화풍 앞면':'기본 앞면';$('#key').textContent=c.key;const exhibit=window.StarlightDailyReadings[ix];
- $('#daily-symbol').textContent=exhibit[1];$('#words').textContent=c.a1;{const box=$('#daily-detail');box.replaceChildren();[exhibit[2],window.StarlightDeep?.question(ix)].filter(Boolean).join(' ').split(/(?<=[.!?。])\s+/).filter(Boolean).forEach(s=>{const p=document.createElement('p');p.className='daily-chunk';p.textContent=s;box.append(p);});}$('#daily-action').textContent=exhibit[3];
+ const expanded=window.StarlightSpread.daily(deck,c);
+ $('#daily-symbol').textContent=exhibit[1];
+ $('#words').textContent=expanded.headline;
+ const box=$('#daily-detail');box.replaceChildren();
+ [...expanded.overall,...String(exhibit[2]||'').split(/(?<=[.!?。])\s+/)].filter(Boolean).forEach(s=>{const p=document.createElement('p');p.className='daily-chunk';p.textContent=s;box.append(p);});
+ const domains=$('#daily-domains');domains.replaceChildren();
+ expanded.domains.forEach((item,j)=>{
+   const section=document.createElement('section'),heading=document.createElement('h3');heading.id='daily-domain-'+j;heading.textContent=item.title;section.setAttribute('aria-labelledby',heading.id);section.append(heading);
+   item.paragraphs.forEach(copy=>{const p=document.createElement('p');p.className='daily-chunk';p.textContent=copy;section.append(p);});domains.append(section);
+ });
+ $('#daily-action').textContent=exhibit[3];
  setTimeout(()=>{
   $('#chooser').hidden=true;$('#intro').hidden=true;$('#result').hidden=false;document.querySelector('main').classList.add('result-view');
   requestAnimationFrame(()=>requestAnimationFrame(()=>$('#turn').classList.add('open')));
@@ -1193,7 +1204,7 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <button id="topic-change" type="button">주제 다시 고르기</button>
   </section>
 </section>
-<script src="js/spread-reading.js?v=20261222-2141"></script><script src="js/moon-credit.js?v=2141"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20"></script><script src="js/benchmark-intro-wallet.js?v=pager1222"></script>
+<script src="js/spread-reading.js?v=20261222-2148"></script><script src="js/moon-credit.js?v=2141"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20"></script><script src="js/benchmark-intro-wallet.js?v=pager1222"></script>
 <link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=uniform108">
 <script src="js/tarot-deep.js?v=2141"></script><script src="js/chunk-text.js?v=4"></script>
 
@@ -1441,6 +1452,23 @@ html body :is(.bm-shuffle,#lum-pick .pick-intro) .bm-fan i{
  html body #starlight-main#starlight-main#starlight-main #intro strong em{
   color:#ffd400!important;-webkit-text-fill-color:#ffd400!important;
  }
+}
+</style>
+<style id="daily-multi-domain-reading-1222">
+@layer review109 {
+ html body #starlight-main.daily-design.result-view #reading #daily-domains{
+   display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:32px!important;margin:28px 0 32px!important;width:100%!important
+ }
+ html body #starlight-main.daily-design.result-view #reading #daily-domains section{
+   margin:0!important;text-align:left!important;box-sizing:border-box!important;
+ }
+ html body #starlight-main.daily-design.result-view #reading #daily-domains h3{
+   color:#8a2e1c!important;-webkit-text-fill-color:#8a2e1c!important;font-size:clamp(20px,5vw,23px)!important;margin:0 0 18px!important;
+ }
+ html body #starlight-main.daily-design.result-view #reading #daily-domains p{
+  font-size:clamp(17px,4.2vw,20px)!important;line-height:1.8!important;font-weight:600!important;text-align:left!important;margin:0 0 14px!important;
+ }
+ html body #starlight-main.daily-design.result-view #reading #daily-domains p:last-child{margin-bottom:0!important}
 }
 </style>
 </body></html>
