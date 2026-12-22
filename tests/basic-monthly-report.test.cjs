@@ -239,3 +239,9 @@ test('Recipient courtesy suffix appears once in summary, title, and daily readin
   assert.equal(out.summary[0],'이름검수 님의 사주');
  }
 });
+
+test('Email and phone share the exact birthplace field width at every viewport',()=>{
+ const html=read('saju.html');
+ assert.match(html,/\.birth-place-entry,[\s\S]*?width:var\(--field-rail-width\);[\s\S]*?max-width:100%/);
+ assert.match(html,/\.contact-entry\{box-sizing:border-box;width:var\(--field-rail-width\);max-width:100%/);
+});
