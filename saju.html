@@ -948,6 +948,7 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
         <div class="birth-place-entry">
           <input id="birthPlace" lang="ko" inputmode="text" autocapitalize="off" spellcheck="false" name="birthPlace" type="text" placeholder="예: 경상북도 울릉군" required autocomplete="off" aria-describedby="placePreview">
         </div>
+        <button type="button" data-name-language-switch="birthPlace" data-input-kind="region" aria-pressed="false" style="display:block;margin:5px auto 0;padding:3px 0;background:none;border:0;color:inherit;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer">영문 지역 입력</button>
         <p class="field-hint" id="placePreview" aria-live="polite"></p>
       </div>
       <div class="field contact-entry">
@@ -1064,43 +1065,10 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
       placePreview.textContent = `${p.name} · 동경 ${p.lon}° — ${dir}합니다.`;
       return p;
     }
-    // Windows can leave the keyboard in Latin mode after numeric fields.
-    // Match only known Korean place names, leaving native IME and paste alone.
-    const placeKeys = new Map();
-    function koreanKeys(word) {
-      const initial='rRseEfaqQtTdwWczxvg';
-      const vowels='k o i O j p u P h hk ho hl y n nj np nl b m ml l'.split(' ');
-      const final=' r R rt s sw sg e f fr fa fq ft fx fv fg a q qt t T d w c z x v g'.split(' ');
-      return Array.from(word, char=>{
-        const n=char.charCodeAt(0)-44032;
-        return n<0||n>11171?char:initial[Math.floor(n/588)]+vowels[Math.floor(n/28)%21]+final[n%28];
-      }).join('');
-    }
-    for(const entry of window.SajuPlaces?.list || []) {
-      for(const word of [entry.name,entry.short,...entry.name.split(/\s+/)]) {
-        if(word && /^[가-힣]{2,}$/.test(word)) placeKeys.set(koreanKeys(word),word);
-      }
-    }
-    let composingPlace=false;
-    placeField.addEventListener('compositionstart',()=>{composingPlace=true});
-    placeField.addEventListener('compositionend',()=>{composingPlace=false;lookupPlace()});
-    placeField.addEventListener('input',event=>{
-      if(composingPlace||event.isComposing)return;
-      if(event.inputType==='insertText' && /^[a-zA-Z]$/.test(event.data||'') &&
-          /[가-힣]/.test(document.getElementById('nameField').value) &&
-          placeField.selectionStart===placeField.value.length){
-        const token=placeField.value.match(/[a-zA-Z]+$/)?.[0];
-        if(token){
-          const start=placeField.value.length-token.length;
-          const prefix=placeField.value.slice(0,start).split(/\s/).pop();
-          const keys=token.replace(/[A-Z]/g,k=>'REQTWOP'.includes(k)?k:k.toLowerCase());
-          const full=placeKeys.get(koreanKeys(prefix)+keys);
-          const match=full?.startsWith(prefix)?full.slice(prefix.length):placeKeys.get(keys);
-          if(match)placeField.setRangeText(match,start,placeField.value.length,'end');
-        }
-      }
-      lookupPlace();
-    });
+    // Same two-beolsik input as the name field. Lookup only after conversion or native IME.
+    placeField.addEventListener('compositionend',lookupPlace);
+    placeField.addEventListener('input',event=>{if(!event.isComposing)lookupPlace()});
+    placeField.addEventListener('saju-hangul-input',lookupPlace);
 
     // v2 (2026-12-21): 시·분은 24시간제 드럼 휠 피커가 hidden input에 값을 넣는다.
     const [hour, minute] = ['birthHour', 'birthMinute'].map(id => document.getElementById(id));
@@ -1505,6 +1473,6 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
   }
   window.SajuWheels = { state: state, snapTo: snapTo };
 })();
-</script><script src="assets/saju-name-input.js?v=hangul1222"></script>
+</script><script src="assets/saju-name-input.js?v=region-hangul1222"></script>
 </body>
 </html>

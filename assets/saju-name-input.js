@@ -1,4 +1,4 @@
-/* 사주도사 2026-12-22: 한글 이름 우선. 운영체제 IME와 붙여넣기는 그대로, 영문 키보드 직접 입력만 두벌식으로 조합. */
+/* 사주도사 2026-12-22: 이름과 태어난 지역 한글 우선. 운영체제 IME와 붙여넣기는 그대로, 영문 키보드 직접 입력만 두벌식으로 조합. */
 (function(){
   'use strict';
   const initial='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
@@ -39,7 +39,8 @@
       if(full.length>field.maxLength&&field.maxLength>0){reset();return;}
       field.value=full;const caret=prefix.length+value.length;
       field.setSelectionRange(caret,caret);
-      run={prefix,raw,suffix,full,caret}; 
+      run={prefix,raw,suffix,full,caret};
+      field.dispatchEvent(new Event('saju-hangul-input',{bubbles:true})); 
     }
     field.addEventListener('compositionstart',()=>{composing=true;reset();});
     field.addEventListener('compositionend',()=>{composing=false;reset();});
@@ -62,7 +63,7 @@
     });
     toggle.addEventListener('click',()=>{
       korean=!korean;reset();field.lang=korean?'ko':'en';
-      toggle.textContent=korean?'영문 이름 입력':'한글 이름 입력';toggle.setAttribute('aria-pressed',korean?'false':'true');field.focus();
+      const label=toggle.dataset.inputKind==='region'?'지역':'이름';toggle.textContent=(korean?'영문 ':'한글 ')+label+' 입력';toggle.setAttribute('aria-pressed',korean?'false':'true');field.focus();
     });
   }
   function formatPhone(value){

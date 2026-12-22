@@ -245,3 +245,13 @@ test('Email and phone share the exact birthplace field width at every viewport',
  assert.match(html,/\.birth-place-entry,[\s\S]*?width:var\(--field-rail-width\);[\s\S]*?max-width:100%/);
  assert.match(html,/\.contact-entry\{box-sizing:border-box;width:var\(--field-rail-width\);max-width:100%/);
 });
+
+test('Birthplace uses default Korean keyboard composition even with an empty name; lookup refreshes after composition',()=>{
+ const html=read('saju.html'),script=read('assets/saju-name-input.js');
+ assert.match(html,/data-name-language-switch="birthPlace" data-input-kind="region"/);
+ assert.match(html,/placeField\.addEventListener\('saju-hangul-input',lookupPlace\)/);
+ assert.doesNotMatch(html,/const placeKeys = new Map/);
+ const module={exports:{}};vm.runInNewContext(script,{module});
+ assert.equal(module.exports.compose('wpwneh'),'제주도');assert.equal(module.exports.compose('tjdnf'),'서울');
+ assert.match(script,/field.dispatchEvent\(new Event\('saju-hangul-input'/);
+});
