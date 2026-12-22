@@ -30,8 +30,8 @@ window.SB_PRODUCTS = {
   full: {
     key: 'full',
     name: '종합 감정서',
-    price: 24900,
-    priceText: '24,900원',
+    price: 30000,
+    priceText: '30,000원',
     tag: '전 항목',
     line: '타고난 바탕부터 재물·직업·연애·건강·앞으로 3년까지 전 항목',
     short: '전 항목 + 앞으로 3년 + PDF',
