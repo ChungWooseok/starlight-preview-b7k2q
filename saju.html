@@ -807,7 +807,7 @@ html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden])
           <input type="hidden" id="birthMinute" name="birthMinute" value="30">
         </div>
         <label class="check-line birth-unknown" for="unknownTime"><input id="unknownTime" type="checkbox"><span>정확한 시간을 몰라요</span></label>
-        <p class="wp-hint">숫자를 위아래로 밀거나 ▲▼ 버튼·마우스 휠·드래그·숫자 클릭으로 돌려 고르세요.</p>
+        <p class="wp-hint">숫자를 위아래로 밀거나 ▲▼ 버튼·마우스 휠·드래그로 돌려 고르세요. 월·일·시·분은 끝에서 처음으로 이어집니다.</p>
       </fieldset>
       </div>
       <div class="birth-choices">
@@ -1103,6 +1103,16 @@ html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden])
   function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
   function fmt(v, pad){ return pad ? String(v).padStart(pad, '0') : String(v); }
   function range(a, b){ var out = []; for (var v = a; v <= b; v++) out.push(v); return out; }
+  // Month, day, hour and minute are circular; the valid birth-year range remains bounded.
+  function middleIndex(st, idx){ return st.cycle ? 2*st.cycle + ((idx % st.cycle + st.cycle) % st.cycle) : idx; }
+  function recenter(st){
+    if (!st.cycle) return;
+    var idx = middleIndex(st, st.index);
+    if (idx === st.index) return;
+    st.target = st.progTarget = idx; st.progUntil = 0;
+    commit(st, idx, true);
+    st.drum.scrollTo({top:idx*ITEM_H,behavior:'auto'});
+  }
   var defs = {
     birthYear:   { drum: 'wheelYear',   min: 1930, max: 2026, def: 1988, pad: 0 },
     birthMonth:  { drum: 'wheelMonth',  min: 1,    max: 12,   def: 7,    pad: 0 },
@@ -1117,6 +1127,7 @@ html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden])
       var on = i === idx;
       items[i].classList.toggle('is-active', on);
       items[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      if (st.cycle) items[i].setAttribute('aria-hidden', (on || (i >= 2*st.cycle && i < 3*st.cycle)) ? 'false' : 'true');
     }
   }
   function refreshDays(silent){
@@ -1151,12 +1162,16 @@ html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden])
     var cur = desired != null ? Number(desired) : (st.hidden.value !== '' ? Number(st.hidden.value) : cfg.def);
     var idx = values.indexOf(cur);
     if (idx < 0) idx = clamp(cfg.def - cfg.min, 0, values.length - 1);
+    st.baseValues = values.slice();
+    st.cycle = key === 'birthYear' ? 0 : values.length;
+    if (st.cycle) { values = [].concat(values,values,values,values,values); idx = middleIndex(st, idx); }
     st.drum.innerHTML = values.map(function(v, i){
       return '<div class="wp-item' + (i === idx ? ' is-active' : '') + '" role="option" aria-selected="' + (i === idx) + '" data-value="' + v + '">' + fmt(v, cfg.pad) + '</div>';
     }).join('');
     st.values = values;
     st.index = idx;
-    st.target = idx;
+    st.target = st.progTarget = idx;
+    st.progUntil = 0;
     st.drum.scrollTop = idx * ITEM_H;
     var val = fmt(values[idx], cfg.pad);
     if (st.hidden.value !== val) {
@@ -1166,6 +1181,14 @@ html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden])
     updateAria(st, idx);
   }
   function snapTo(st, idx, smooth){
+    if (st.cycle && (idx < 0 || idx >= st.values.length)) {
+      var delta = idx - st.index;
+      var middle = middleIndex(st, st.index);
+      st.drum.scrollTo({top:middle*ITEM_H,behavior:'auto'});
+      st.index = middle;
+      idx = middle + delta;
+      if (idx < 0 || idx >= st.values.length) idx = middleIndex(st,idx);
+    }
     idx = clamp(idx, 0, st.values.length - 1);
     st.target = idx;
     st.progTarget = idx;
@@ -1190,20 +1213,32 @@ html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden])
 
   Object.keys(state).forEach(function(key){
     var st = state[key], drum = st.drum;
-    var settleTimer = null;
-    drum.addEventListener('scroll', function(){
-      var idx = clamp(Math.round(drum.scrollTop / ITEM_H), 0, st.values.length - 1);
-      if (idx !== st.index) { st.target = idx; commit(st, idx); }
+    var settleTimer = null, touching = false;
+    function settle(){
       clearTimeout(settleTimer);
       settleTimer = setTimeout(function(){
+        // Recenter only after native scrolling / dragging has stopped, so 31→1 is seamless.
+        if (drag || touching) return;
         var i = clamp(Math.round(drum.scrollTop / ITEM_H), 0, st.values.length - 1);
+        if (performance.now() < st.progUntil && i !== st.progTarget) { settle(); return; }
+        st.progUntil = 0;
         if (i !== st.index) commit(st, i);
+        recenter(st);
       }, 120);
+    }
+    drum.addEventListener('scroll', function(){
+      var idx = clamp(Math.round(drum.scrollTop / ITEM_H), 0, st.values.length - 1);
+      if (performance.now() >= st.progUntil || idx === st.progTarget) {
+        if (idx !== st.index) { st.target = idx; commit(st, idx); }
+      }
+      settle();
     }, { passive: true });
+    drum.addEventListener('touchstart',function(){touching=true;st.progUntil=0;},{passive:true});
+    ['touchend','touchcancel'].forEach(function(ev){drum.addEventListener(ev,function(){touching=false;settle();},{passive:true});});
     drum.addEventListener('click', function(e){
       if (st.suppressClick) { st.suppressClick = false; return; }
       var item = e.target.closest ? e.target.closest('.wp-item') : null;
-      var idx = item ? st.values.indexOf(Number(item.getAttribute('data-value'))) : -1;
+      var idx = item ? Array.prototype.indexOf.call(drum.children,item) : -1;
       /* v3: 밴드·빈 곳·숫자 어디를 눌러도 그 위치의 숫자로 부드럽게 이동 */
       if (idx < 0) {
         var box = drum.getBoundingClientRect();
@@ -1258,13 +1293,14 @@ html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden])
       e.preventDefault();
       var now = performance.now();
       var base = (now < st.progUntil) ? st.progTarget : clamp(Math.round(drum.scrollTop / ITEM_H), 0, st.values.length - 1);
-      if (e.key === 'Home') snapTo(st, 0, true);
-      else if (e.key === 'End') snapTo(st, st.values.length - 1, true);
+      if (e.key === 'Home') snapTo(st, st.cycle ? 2*st.cycle : 0, true);
+      else if (e.key === 'End') snapTo(st, st.cycle ? 3*st.cycle-1 : st.values.length - 1, true);
       else snapTo(st, base + step, true);
     });
     var drag = null;
     drum.addEventListener('pointerdown', function(e){
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      st.progUntil = 0;
       drag = { y: e.clientY, top: drum.scrollTop, moved: false, id: e.pointerId };
       drum.classList.add('is-dragging');
       try { drum.setPointerCapture(e.pointerId); } catch (_) {}
