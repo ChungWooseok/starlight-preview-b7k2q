@@ -691,6 +691,13 @@
 .important-tips-quote::after{content:"”";right:0;top:calc(100% + .4em)}
 .important-tips-quote .subhead{margin:0 0 12px}
 .important-tips-quote .tips{margin:0}
+/* A consistent compact quotation frame for every one of the 12 monthly tips. */
+.month-advice-quote{
+  margin:clamp(56px,8vw,76px) auto clamp(56px,8vw,76px);
+  padding:12px 0;
+}
+.month-advice-quote::before,.month-advice-quote::after{font-size:clamp(48px,9vw,64px)}
+.month-card .month-advice-quote .month-advice{margin:0;padding:10px 12px}
 @media print{.important-tips-quote{break-inside:avoid}.summary-copy.important-tips-quote{break-inside:auto}}
 </style>
 </head>
@@ -1372,7 +1379,9 @@
         var adv = h('p', 'month-advice');
         adv.appendChild(h('b', '', mo.m + '월 한 줄 조언'));
         adv.appendChild(document.createTextNode(mo.advice));
-        card.appendChild(adv);
+        var quote = h('div', 'important-tips-quote month-advice-quote');
+        quote.appendChild(adv);
+        card.appendChild(quote);
       }
       panel.appendChild(card);
       monthsList.appendChild(panel);
