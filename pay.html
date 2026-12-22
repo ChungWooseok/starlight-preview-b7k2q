@@ -243,7 +243,7 @@ main.body{padding-top:8px!important}
         <legend>주문자 정보</legend>
         <div class="orderer-field">
           <label for="orderName">이름 <span class="req">(필수)</span></label>
-          <input id="orderName" name="orderName" type="text" maxlength="40" autocomplete="name" placeholder="결과지에 표시할 이름">
+          <input id="orderName" name="orderName" type="text" lang="ko" inputmode="text" autocapitalize="off" spellcheck="false" maxlength="40" autocomplete="name" placeholder="결과지에 표시할 이름"><button type="button" data-name-language-switch="orderName" aria-pressed="false" style="margin:5px 0 0;padding:3px 0;align-self:flex-end;background:none;border:0;color:inherit;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer">영문 이름 입력</button>
         </div>
         <div class="orderer-field">
           <label for="orderEmail">이메일 <span class="req">(필수)</span></label>
@@ -534,5 +534,6 @@ main.body{padding-top:8px!important}
 <script>(function(){var m=document.querySelector('main.body');var w=m&&m.querySelector('.wrap');if(w){}})()</script>
 <script>(function(){var a=document.getElementById('agreeAll');if(!a)return;var ids=['agreeTerms','agreePrivacy','agreeAd'].map(function(i){return document.getElementById(i)});function fire(e){e.dispatchEvent(new Event('change',{bubbles:true}));e.dispatchEvent(new Event('input',{bubbles:true}))}a.addEventListener('change',function(){var wanted=a.checked;ids.forEach(function(e){if(e.checked!==wanted){e.checked=wanted;fire(e)}});a.checked=ids.every(function(x){return x.checked})});ids.forEach(function(e){e.addEventListener('change',function(){a.checked=ids.every(function(x){return x.checked})})})})()</script>
 <script>(function(){var nx=document.querySelector('.next');if(nx){var o=document.createElement('div');o.className='oct-gap after-sheet';o.setAttribute('aria-hidden','true');nx.parentNode.insertBefore(o,nx)}})()</script>
+<script src="assets/saju-name-input.js?v=hangul1222"></script>
 </body>
 </html>
