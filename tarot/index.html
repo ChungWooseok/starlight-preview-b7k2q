@@ -1172,6 +1172,7 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
       <h4>오늘 해볼 한 가지</h4><p id="guide-action"></p>
     </div></div>
     <div id="guide-neighbors"><button type="button" id="guide-prev">← 이전 카드</button><button type="button" id="guide-next">다음 카드 →</button></div>
+    <a id="guide-saju-cta" href="../index.html#teachers">사주 보러 가기</a>
   </article>
   <p class="guide-foot">번호는 도감의 목록 순서이며 카드에 인쇄된 번호와 다를 수 있어요. 카드 뜻은 별빛 타로의 참고용 풀이입니다.</p>
 </section>
@@ -1379,6 +1380,30 @@ html body #starlight-main.daily-design.result-view #reading .daily-divider{backg
   background:#ffd400!important;color:#17120b!important;-webkit-text-fill-color:#17120b!important;box-shadow:none!important
  }
  html body #lumina#lumina#lumina#lumina#lumina#lumina #lum-card-pager :is(#lum-card-prev,#lum-card-next):disabled{opacity:.46!important}
+}
+</style>
+<style id="tarot-frame-width-cta-1222">
+/* 화면 폭에 반응하는 모든 외곽 액자 공통 규격. 그림자까지 좌우 여백 안에 남긴다. */
+@layer review109{
+ html body:has(#starlight-main){--tarot-frame-width:min(1120px,calc(100% - 48px))}
+ @media(max-width:760px){html body:has(#starlight-main){--tarot-frame-width:calc(100% - 44px)}}
+ html body:has(#starlight-main) > .tarot-shell,
+ html body :is(#reading-topics#reading-topics#reading-topics,#lumina#lumina#lumina.paid-entry-view,#card-guide#card-guide#card-guide){
+   box-sizing:border-box!important;width:var(--tarot-frame-width)!important;max-width:var(--tarot-frame-width)!important;margin-inline:auto!important
+ }
+ html body:has(#starlight-main) > .tarot-shell > #starlight-main#starlight-main#starlight-main{
+   box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin-inline:auto!important
+ }
+ html body #card-guide#card-guide#card-guide #guide-saju-cta{
+   display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box;
+   width:min(100%,340px)!important;min-height:68px!important;padding:12px 18px!important;margin:40px auto 38px!important;
+   border:1px solid #d9a32a!important;border-radius:999px!important;
+   background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,250,188,.50) 28%,rgba(255,241,143,.15) 49%,transparent 50%),linear-gradient(102deg,#ffdd35 0%,#ffd000 56%,#efab00 100%)!important;
+   color:#231805!important;-webkit-text-fill-color:#231805!important;
+   font:900 clamp(19px,5vw,25px)/1.2 "Noto Sans KR","Malgun Gothic",sans-serif!important;text-align:center!important;text-decoration:none!important;
+   box-shadow:0 12px 10px -5px #10081a99,0 20px 18px -11px #10081ab0,inset 0 1px 1px #ffffffb9!important
+ }
+ html body #card-guide#card-guide#card-guide #guide-saju-cta:is(:hover,:focus-visible,:active){filter:brightness(1.07)!important;outline:2px solid #ffe49c;outline-offset:3px}
 }
 </style>
 </body></html>
