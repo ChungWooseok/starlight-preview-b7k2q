@@ -763,6 +763,12 @@
               <div id="chartNotes"></div>
             </section>
 
+            <section class="chap" id="chapDaily" hidden>
+              <h2>오늘의 운세</h2>
+              <p class="glance-note" id="dailyDate"></p>
+              <div id="dailyFortune"></div>
+            </section>
+
             <section class="chap chap-summary" id="chapSummary">
               <h2><span class="no no-arabic">1.</span> 총평</h2>
               <div class="summary-copy important-tips-quote" id="summaryCopy"></div>
@@ -892,7 +898,7 @@
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
-  <script src="assets/saju-reading.js?v=relation1222"></script>
+  <script src="assets/saju-reading.js?v=daily1222"></script>
   <script src="assets/saju-personal.js"></script>
   <script src="assets/saju-voice-wolha.js"></script>
   <script src="assets/saju-voice-cheongun.js"></script>
@@ -1298,6 +1304,13 @@
     (facts.engineNotes || []).forEach(function (n) { notes.appendChild(h('p', 'note-box', n)); });
 
     /* ── 풀이 7장 ── */
+    var dailyFortune = window.SajuReading.buildDaily(facts, teacherId);
+    $('dailyDate').textContent = dailyFortune.date + ' · ' + dailyFortune.gz + '일 · 한국 표준시 기준';
+    dailyFortune.sections.forEach(function(section){
+      $('dailyFortune').appendChild(h('h3','subhead',section.title));
+      $('dailyFortune').appendChild(h('p','',section.text));
+    });
+    $('chapDaily').hidden = false;
     appendParas($('summaryCopy'), reading.summary);
     appendParas($('personalityTop'), reading.personality.top);
     appendParas($('personalityBottom'), reading.personality.bottom);
@@ -1312,6 +1325,7 @@
     var hasPremium = plan === 'premium';
     var summaryKnot = h('div','chapter-gold-divider summary-knot');
     summaryKnot.setAttribute('aria-hidden','true');
+    $('chapDaily').before(summaryKnot.cloneNode(false));
     $('chapSummary').before(summaryKnot);
     if (hasPremium) {
       var divider = summaryKnot.cloneNode(false);

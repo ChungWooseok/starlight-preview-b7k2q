@@ -84,3 +84,27 @@ test('Love reading uses calculated day-branch relationship, differentiated plans
  assert.ok(voices.size>=TEACHERS.length);
  const html=read('result.html');assert.match(html,/out\.relation = window\.SajuReading\.buildRelationship\(facts, tid, planKey\)/);
 });
+
+test('Daily saju: actual Korean date rollover, six domains, both plans and six teachers',()=>{
+ const titles=['총운','애정운','소망운','사업운','방위운','금전운'];
+ const cases=new Set();
+ for(const birth of births) for(const teacherId of TEACHERS){
+  const facts=w.SajuReading.buildFacts({...birth,name:'가상',cal:'solar',place:'가상'});
+  const today=w.SajuReading.buildDaily(facts,teacherId,'2026-12-22T14:59:59.999Z');
+  const next=w.SajuReading.buildDaily(facts,teacherId,'2026-12-22T15:00:00Z');
+  assert.equal(today.gz,'경오');assert.equal(next.gz,'신미');
+  assert.deepEqual(Array.from(today.sections,x=>x.title),titles);
+  assert.deepEqual(Array.from(next.sections,x=>x.title),titles);
+  assert.ok(today.sections.every(x=>x.text.length>40));
+  assert.ok(next.sections.every(x=>x.text.length>40));
+  assert.notEqual(today.sections[0].text,next.sections[0].text);
+  assert.match(today.sections[4].text,/상징적 참고/);
+  assert.doesNotMatch(today.sections.map(x=>x.text).join(' '),/undefined|NaN|\bnull\b/);
+  cases.add(today.sections[0].text);
+ }
+ assert.ok(cases.size>=6);
+ const html=read('result.html');const begin=html.indexOf('    var dailyFortune = window.SajuReading.buildDaily(facts, teacherId);'),end=html.indexOf("    $('chapDaily').hidden = false;",begin);
+ assert.ok(begin>0&&end>begin);
+ assert.ok(html.indexOf('id="chapDaily"')<html.indexOf('id="chapSummary"'));
+ assert.ok(begin<html.indexOf("    var hasPremium = plan === 'premium';",begin));
+});

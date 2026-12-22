@@ -371,6 +371,57 @@
     return {paras:paras.map(tone),tips:[tone(pattern[4]),tone('말보다 약속을 지키는 행동을 확인하고, 상대를 바꾸기보다 두 사람이 함께 지킬 기준을 만드세요.')],};
   }
 
+  // 한국 표준시 자정 기준 오늘 날짜와 일진. 매일 재열람 시 현재 날짜로 다시 계산한다.
+  function kstDay(now) {
+    var dt = now === undefined ? new Date() : new Date(now);
+    if (!Number.isFinite(dt.getTime())) throw new Error('오늘 날짜를 확인하지 못했습니다.');
+    var k = new Date(dt.getTime() + 9 * 3600000);
+    return {y:k.getUTCFullYear(),m:k.getUTCMonth()+1,d:k.getUTCDate()};
+  }
+  function buildDaily(f, teacherId, now) {
+    var d=kstDay(now), engine=global.SajuEngine;
+    var gz=engine.dayGapja(d.y,d.m,d.d), stemGod=engine.tenGod(f.dayStem,gz.charAt(0)), branchGod=engine.tenGod(f.dayStem,JI_MAIN[gz.charAt(1)]);
+    var inf={
+      비견:['자기 판단과 독립성을 발휘하는 날','혼자 결정하기 전에 함께할 사람의 의견을 먼저 묻기','스스로 통제할 수 있는 목표를 하나 정해 끝내기','협업의 역할과 일정, 책임의 경계를 명확히 나누기','공동 지출보다 내 몫과 예산을 먼저 확인하기'],
+      겁재:['친구나 동료와 경쟁·협력의 균형을 점검할 날','가까운 사람을 다른 사람과 비교하는 말을 삼가기','다른 사람의 성과 대신 내 계획의 진행률을 확인하기','공동 일감의 비용 분담과 성과 배분을 기록하기','충동적인 동업 제안이나 돈 빌려 달라는 요청은 조건을 먼저 확인하기'],
+      식신:['작은 성과와 편안한 일상이 힘이 되는 날','함께 식사하거나 가볍게 산책하며 고마웠던 일을 말하기','오래 미룬 과제를 작게 나누어 첫 단계 완료하기','기존 고객에게 필요한 개선 사항을 물어보고 한 가지 시험하기','생활비 지출 계획을 먼저 정한 뒤 즐거움에도 적당히 쓰기'],
+      상관:['표현과 아이디어의 장점을 살릴 날','불편한 점을 비난 대신 구체적인 행동과 감정으로 설명하기','아이디어를 글이나 그림 한 장으로 정리하기','새 제안서를 작성하고 숫자와 약속을 다시 읽어 보기','말로만 제시된 가격이나 할인 조건을 실제 계약서에서 확인하기'],
+      편재:['새로운 활동과 교류에 관심이 가기 쉬운 날','호감이 생겨도 무리한 선물보다 편안한 대화를 먼저 나누기','관심 있는 분야의 작은 기회를 찾아 실제 일정 하나 잡기','새 고객이나 상품 아이디어를 작은 규모로 검증하기','갑자기 생긴 지출을 결제하기 전에 고정비와 잔액을 확인하기'],
+      정재:['생활의 질서와 꾸준한 성과를 챙길 날','약속 시각과 연락을 지키며 말보다 행동으로 신뢰 보여 주기','마감일이 가까운 일부터 하나씩 완료하기','정산 내역과 매출·비용을 대조하고 미수금 여부를 확인하기','자동이체와 납부일을 확인하고 필요한 생활비를 따로 남기기'],
+      편관:['책임과 판단의 우선순위를 세울 날','다른 의견을 강요하지 않고 중요한 결정은 서로 합의하기','부담스러운 목표는 시간과 역할을 나누어 첫 작업 시작하기','급한 요청과 중요한 업무를 나누고 무리한 납기 약속은 피하기','큰 계약이나 대출 제안을 받으면 부담 가능한 금액과 조건 확인하기'],
+      정관:['정해 둔 질서와 신뢰를 지킬 날','작은 약속을 지키고 서운함이 있다면 차분히 이야기하기','목표에 필요한 규칙이나 준비 서류부터 확인하기','계약과 운영 절차에서 빠진 항목이 없는지 체크하기','세금·수수료·결제 조건처럼 빠뜨리기 쉬운 비용 확인하기'],
+      편인:['생각을 정리하고 새 관점을 찾아볼 날','혼자 쉬고 싶다면 상대에게 이유와 다시 이야기할 시각 알려 주기','막힌 문제를 다른 방법으로 시도할 자료 하나 찾아보기','기존 작업 방법에서 반복되는 오류의 원인을 한 가지 찾아 개선하기','새로운 투자 정보는 소문보다 실제 조건을 비교하기'],
+      정인:['배우고 도움을 받아 내실을 다질 날','마음을 읽어 주길 기다리지 말고 필요한 위로나 도움을 직접 말하기','경험 있는 사람에게 조언을 듣고 오늘 익힐 것 하나 정하기','매뉴얼과 작업기록을 점검하고 알게 된 내용을 정리하기','예산표를 확인하며 나중에 필요한 비용을 여유 있게 남기기']
+    };
+    var a=inf[stemGod], b=inf[branchGod];
+    if (!a || !b) throw new Error('오늘의 십성을 계산하지 못했습니다.');
+    var p={
+      wolha:['손님의 마음부터 차분히 살펴봐요.','보면 좋아요.','한번 해 보세요.'],
+      cheongun:['오늘은 실제 행동으로 하루의 방향을 잡으십시오.','하는 것이 좋습니다.','실천하십시오.'],
+      wolhyang:['오늘은 손님 살림과 마음을 함께 챙겨 보세요.','해 두면 좋아요.','해 보세요.'],
+      taesan:['하루의 힘을 어디에 쓸지 분명히 하십시오.','하는 것이 좋습니다.','실행해 보십시오.'],
+      cheonsu:['하루하루가 모여 복이 된답니다.','해 두면 마음이 편하답니다.','잊지 말고 해 보세요.'],
+      cheongi:['오늘의 일진을 자신의 명식에 비추어 살펴보겠습니다.','하는 것이 좋습니다.','실천해 보십시오.']
+    }[teacherId]||['오늘의 흐름을 살펴봐요.','하면 좋아요.','해 보세요.'];
+    var formal=['cheongun','taesan','cheongi'].indexOf(teacherId)>=0;
+    var branchElement=ELEM[gz.charAt(1)], directions={목:'동쪽',화:'남쪽',토:'중앙',금:'서쪽',수:'북쪽'};
+    // 방위는 전통 오행의 상징만 표시하며, 실제 이동·재난·건강 판단과 연결하지 않는다.
+    function directive(x){
+      var rules=[['묻기','물어보세요','물어보십시오'],['삼가기','삼가세요','삼가십시오'],['나누기','나누세요','나누십시오'],['주기','주세요','주십시오'],['잡기','잡으세요','잡으십시오'],['남기기','남기세요','남기십시오'],['내기','내세요','내십시오'],['보기','보세요','보십시오'],['하기','하세요','하십시오']];
+      for(var i=0;i<rules.length;i++){var r=rules[i];if(x.endsWith(r[0]))return x.slice(0,-r[0].length)+(formal?r[2]:r[1])+'.';}
+      return x.replace(/기$/,'')+(formal?'십시오.':'세요.');
+    }
+    var sections=[
+      {title:'총운',text:p[0]+' '+d.m+'월 '+d.d+'일 '+gz+' 일진은 '+f.dayStem+' 일간에게 '+stemGod+'·'+branchGod+'의 관계로 풀이됩니다. 전통 명리에서는 각각 ‘'+a[0]+'’, ‘'+b[0]+'’이라는 뜻을 참고해요. '+(formal?'오전에 오늘 반드시 해낼 일 하나를 정하고, 저녁에는 실제로 해낸 결과를 살피십시오.':'오전에 오늘 반드시 해낼 일 하나를 정하고, 저녁에는 실제로 해낸 결과를 살펴보세요.')},
+      {title:'애정운',text:'오늘의 '+branchGod+' 기운은 가까운 관계를 살피는 단서입니다. '+directive(b[1])+' 새로운 만남이든 오래된 관계든 상대가 실제로 보여 주는 말과 행동을 함께 보'+(formal?'십시오.':'세요.')},
+      {title:'소망운',text:'기다리는 결과를 운에만 맡기기보다 오늘 할 수 있는 일에 힘을 써 보'+(formal?'십시오.':'세요.')+' '+directive(a[2])+' 저녁에 끝낸 일을 한 줄로 남기면 내일 이어갈 일이 분명해집니다.'},
+      {title:'사업운',text:'일이나 사업에서는 '+branchGod+'의 기운을 구체적인 행동으로 연결해 볼 수 있는 날입니다. '+directive(b[3])+' 사업을 하지 않는 분이라면 직장 또는 자신이 맡은 일에 같은 기준을 적용할 수 있습니다.'},
+      {title:'방위운',text:'오늘 지지 '+gz.charAt(1)+'의 오행 '+branchElement+'('+EL_HANJA[branchElement]+')에 대응하는 전통 상징 방위는 '+directions[branchElement]+'입니다. 이는 명리의 상징적 참고일 뿐 안전이나 행운을 보장하는 방향이 아닙니다. 실제 이동은 교통·기상·안전 안내를 기준으로 결정'+(formal?'하십시오.':'하세요.')},
+      {title:'금전운',text:'오늘의 '+stemGod+' 기운을 금전생활에 적용해 보'+(formal?'십시오.':'세요.')+' '+directive(a[4])+' 실제 수입과 지출을 확인한 다음 감당할 수 있는 범위에서 판단'+(formal?'하십시오.':'하세요.')}
+    ];
+    return {date:d.y+'년 '+d.m+'월 '+d.d+'일',gz:gz,stemGod:stemGod,branchGod:branchGod,sections:sections};
+  }
+
   function buildReading(f, teacherId) {
     var voice = pickVoice(teacherId);
     if (!voice) throw new Error('도사 말투를 불러오지 못했습니다.');
@@ -392,7 +443,7 @@
   }
 
   global.SajuReading = {
-    buildFacts: buildFacts, buildReading: buildReading, buildClosing: buildClosing, buildRelationship: buildRelationship, pickVoice: pickVoice,
+    buildFacts: buildFacts, buildReading: buildReading, buildClosing: buildClosing, buildRelationship: buildRelationship, buildDaily: buildDaily, kstDay: kstDay, pickVoice: pickVoice,
     yearGz: yearGz, hanjaOf: hanjaOf, gzLabel: gzLabel, rel: rel, josa: josa, hae: hae, eul: eul, ieyo: ieyo,
     CAN: CAN, JI: JI, HANJA_CAN: HANJA_CAN, HANJA_JI: HANJA_JI, ELEM: ELEM, EL_ORDER: EL_ORDER,
     EL_WORD: EL_WORD, EL_HANJA: EL_HANJA, SEASON: SEASON, TONE_LABEL: TONE_LABEL, REL_WORD: REL_WORD, GOD_GROUP: GOD_GROUP
