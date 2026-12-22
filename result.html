@@ -1311,8 +1311,7 @@
     summaryKnot.setAttribute('aria-hidden','true');
     $('chapSummary').before(summaryKnot);
     if (hasPremium) {
-      var divider = paragraphOrnament(true);
-      divider.classList.add('chapter-gold-divider');
+      var divider = summaryKnot.cloneNode(false);
       divider.id = 'glanceDragon';
       $('chapGlance').before(divider);
     }
