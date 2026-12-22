@@ -885,7 +885,7 @@
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
-  <script src="assets/saju-reading.js"></script>
+  <script src="assets/saju-reading.js?v=closing1222"></script>
   <script src="assets/saju-personal.js"></script>
   <script src="assets/saju-voice-wolha.js"></script>
   <script src="assets/saju-voice-cheongun.js"></script>
@@ -1077,6 +1077,9 @@
       }
       if (raw.question && typeof raw.question === 'object' && arr(raw.question.paras, []).length) {
         out.question = { quote: String(raw.question.quote || ''), paras: arr(raw.question.paras, []) };
+      }
+      if (window.SajuReading && typeof window.SajuReading.buildClosing === 'function') {
+        out.closing = window.SajuReading.buildClosing(facts, tid, planKey, out.months);
       }
       return out;
     }
