@@ -139,34 +139,7 @@
     bar.innerHTML = '<b>2단계</b> 마음에 둔 일을 떠올리며, 끌리는 카드를 한 장 눌러 보세요.';
     chooser.insertAdjacentElement('beforebegin', bar);
   }
-  /* 5. 유료 풀이: 카드 위치 이름표 (FateTown의 과거·현재·미래 표시처럼 지금 읽는 자리를 한눈에) */
-  const pager = $('lum-card-pager'), spread = $('lum-spread'), pageEl = $('lum-card-page');
-  if (pager && spread && pageEl) {
-    const track = document.createElement('ol');
-    track.className = 'bm-track';
-    track.setAttribute('aria-label', '카드 자리');
-    pager.insertAdjacentElement('beforebegin', track);
-    const render = () => {
-      const arts = Array.from(spread.children);
-      const cur = Math.max(0, (parseInt(pageEl.textContent, 10) || 1) - 1);
-      if (arts.length < 2) { track.hidden = true; return; }
-      track.hidden = false;
-      if (track.children.length !== arts.length) {
-        track.replaceChildren();
-        arts.forEach(a => {
-          const label = ((a.querySelector('b') || {}).textContent || '').replace(/^\d+\s*·\s*/, '');
-          const name = ((a.querySelector('strong') || {}).textContent || '');
-          const li = document.createElement('li');
-          li.innerHTML = '<span>' + esc(label) + '</span><em>' + esc(name) + '</em>';
-          track.appendChild(li);
-        });
-      }
-      Array.from(track.children).forEach((li, i) => li.classList.toggle('on', i === cur));
-    };
-    new MutationObserver(render).observe(pageEl, { childList: true, characterData: true, subtree: true });
-    new MutationObserver(render).observe(spread, { childList: true });
-    render();
-  }
+  /* 카드별 위치는 결과 본문에 표시하고, 하단은 이전/다음과 현재 장 번호만 남긴다. */
   /* 6. 결제 전 한 화면 요약 (닷·큐 일치 4번: 사용 별빛·잔액·남는 별빛·정기결제·취소 조건) */
   const detail = $('lum-detail'), order = $('lum-order');
   if (detail && order) {
