@@ -171,7 +171,7 @@
   const question = (i)=>questions[i] || '';
   const lens = i=>i<22?[0,0,2,1,3,3,1,0,1,2,0,2,2,3,3,1,2,1,2,0,2,3][i]:Math.floor((i-22)/14);
   function together(cards,picked,key){return window.StarlightSpread.interpret(cards,picked,key).flow;}
-  function render({ picked, topic, cards }) {
+  function render({ picked, topic, cards, directions=[] }) {
     const out = document.getElementById('lum-outcome'); if (!out) return;
     let box = document.getElementById('lum-deep');
     if (!box) { box = el('section'); box.id = 'lum-deep'; const pager = document.getElementById('lum-card-pager'); (pager || document.getElementById('lum-spread')).after(box); }
@@ -199,7 +199,7 @@
     sec1.append(el('h3', 'lum-deep-title', T.title));
     const selectedSlots=picked.length===3?[0,1,4]:[0,1,2,3,4];
     selectedSlots.forEach((slot,i) => {
-      const title=T.parts[slot][0], c=picked[i], r=window.StarlightSpread.practical(cards,c,id,i);
+      const title=T.parts[slot][0], c=picked[i], r=window.StarlightSpread.practical(cards,c,id,i,!!directions[i]);
       const part=el('section','lum-deep-part');
       part.append(el('h4',null,title),el('p',null,r.body));
       // A real-life example is guidance in addition to the position's actual reading.
@@ -221,9 +221,10 @@
     const monthMarks = ['205624','205738','205842','205543','205713','210010','205927','205659','210042','205957','205644'];
     months.forEach((c, i) => {
       if (i) addCrest(sec2, monthMarks[i-1]);
-      const r=window.StarlightSpread.month(cards,c,id);
+      const reversed=window.StarlightSpread.orientation();
+      const r=window.StarlightSpread.month(cards,c,id,reversed);
       const part=el('section','lum-deep-part lum-month');
-      part.append(el('h4',null,(i+1)+'월 · '+c.name));
+      part.append(el('h4',null,(i+1)+'월 · '+c.name+' · '+window.StarlightSpread.directionName(reversed)));
       part.append(el('p',null,r.body));
       part.append(el('p',null,'이달에 할 일: '+r.action));
       sec2.append(part);

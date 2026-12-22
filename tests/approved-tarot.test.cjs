@@ -14,12 +14,12 @@ test('Do not restore the discarded generic advice or last card copy',()=>{
  assert.ok(!moon.includes("const core=String(info[info.length-1].action"));
  assert.ok(!moon.includes("기대하는 결과와 지금의 여건을 구별하고"));
  assert.ok(!deep.includes("큰 결정은 실제 사정과 숫자를 확인한 뒤에 하세요."));
- assert.match(moon,/StarlightSpread\.interpret\(cards,picked,topic\?\.id\)/);
+ assert.match(moon,/StarlightSpread\.interpret\(cards,picked,topic\?\.id,directions,question\)/);
  assert.match(moon,/lum-summary-core'\)\.textContent=interpretation\.core/);
  assert.match(moon,/lum-summary-flow'\)\.textContent=interpretation\.flow/);
  assert.ok(!moon.includes('const themeCases='));
  assert.ok(!moon.includes("detail?.[2]||c.a1"));
- assert.match(deep,/StarlightSpread\.month\(cards,c,id\)/);
+ assert.match(deep,/StarlightSpread\.month\(cards,c,id,reversed\)/);
 });
 test('Only one saju link and a simple two-button pager in tarot results',()=>{
  const html=read('tarot/index.html'),bm=read('tarot/js/benchmark-intro-wallet.js');
@@ -108,7 +108,49 @@ test('Daily tarot has an overall reading plus five practical domains for every c
   unique.add(r.headline);
  }
  assert.equal(unique.size,78);
- assert.match(read('tarot/index.html'),/StarlightSpread\.daily\(deck,c\)/);
+ assert.match(read('tarot/index.html'),/StarlightSpread\.daily\(deck,c,reversed,/);
 });
 // Keep the basic 9,900 won monthly-card entitlement protected by this existing workflow.
 require('./basic-monthly-report.test.cjs');
+
+test('All 78 cards have distinct reversed readings; reversed and upright spreads retain their positions',()=>{
+ const vm=require('node:vm'),ctx={window:{}};
+ vm.runInNewContext(read('tarot/js/spread-reading.js'),ctx);
+ const E=ctx.window.StarlightSpread, deck=Array.from({length:78},(_,i)=>({name:'card-'+i}));
+ const unique=new Set();
+ for(let i=0;i<78;i++){
+  const a=E.daily(deck,deck[i]),b=E.daily(deck,deck[i],true);
+  assert.notEqual(a.overall[0],b.overall[0]);assert.notEqual(a.action,b.action);
+  assert.equal(b.domains.length,5);assert.ok(b.domains.every(x=>x.paragraphs.length>=2));
+  unique.add(b.overall[0]);
+ }
+ assert.equal(unique.size,78);
+ for(const key of ['love','work','money','business','health','relationship'])for(let i=0;i<78;i++)for(const n of [3,5]){
+  const picked=Array.from({length:n},(_,j)=>deck[(i+j*17)%78]);
+  const directions=picked.map((_,j)=>j%2===0);
+  const r=E.interpret(deck,picked,key,directions);
+  assert.equal(r.positions.length,n);assert.equal(r.positions[0].reversed,true);assert.equal(r.positions[1].reversed,false);
+  assert.ok(r.flow.length>100);assert.doesNotMatch(r.flow,/undefined/);
+ }
+ assert.match(E.daily(deck,deck[48],true).overall[0],/남의 감정까지/);
+});
+test('Specific questions change guidance without claiming predictive certainty; no question remains optional',()=>{
+ const vm=require('node:vm'),ctx={window:{}};
+ vm.runInNewContext(read('tarot/js/spread-reading.js'),ctx);
+ const E=ctx.window.StarlightSpread, deck=Array.from({length:78},(_,i)=>({name:'card-'+i})),picked=[deck[48],deck[51],deck[64]];
+ const cases=[['재회할 수 있을까요?','재회와 이별'],['고백해도 될까요?','상대의 마음과 연락'],['이직해야 하나요?','이직과 퇴사'],['면접에 합격할까요?','취업과 면접'],['주식 투자할까요?','투자와 큰 금전 결정'],['매출을 늘리고 싶어요','매출과 고객'],['잠이 안 와요','피로와 휴식'],['가족과 갈등이 있어요','가족 관계']];
+ const answers=new Set();
+ for(const [question,title] of cases){
+  const a=E.daily(deck,deck[48],true,question), b=E.interpret(deck,picked,'love',[true,false,true],question);
+  assert.equal(a.personal.title,title);assert.equal(b.personal.title,title);assert.equal(a.personal.question,question);
+  assert.ok(a.personal.action.length>40);answers.add(b.core);
+ }
+ assert.equal(answers.size,cases.length);
+ assert.equal(E.daily(deck,deck[48],false,'').personal,null);
+ assert.equal(E.daily(deck,deck[48],true,'알 수 없는 질문').personal.recognized,false);
+ assert.equal(E.daily(deck,deck[48],true,'가슴 통증').personal.safety,true);
+ const html=read('tarot/index.html'), moon=read('tarot/js/moon-credit.js'), entry=read('tarot/js/tarot-entry.js');
+ assert.match(entry,/daily-personal-input/);assert.match(html,/daily-personal-result/);
+ assert.match(moon,/lum-personal-input/);assert.match(moon,/questionField.querySelector\('textarea'\).value/);
+ assert.match(moon,/directionName\(directions\[i\]\)/);
+});

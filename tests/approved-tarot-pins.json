@@ -21,8 +21,8 @@
       "label": "3장·5장 자동 결과",
       "file": "tarot/js/moon-credit.js",
       "start": "  function startPick(flow){",
-      "end": "  function openResult(flow,chosenCards){",
-      "fingerprint": "6934bf8db4bb94ca"
+      "end": "  function openResult(flow,chosenCards,question){",
+      "fingerprint": "672e3ea68eb2306a"
     },
     {
       "label": "인용 디자인·여백",
@@ -78,7 +78,7 @@
       "file": "tarot/js/spread-reading.js",
       "start": "const CARDS=",
       "end": "window.StarlightSpread=",
-      "fingerprint": "8c4ac38975e26777"
+      "fingerprint": "cac726e9e7ef222f"
     }
   ],
   "revisions": [
@@ -91,6 +91,11 @@
       "date": "2026-12-22 21:46 KST",
       "author": "우석 님 요청 / 닷 구현",
       "reason": "모두의 AI 무료 타로 예시 제공 후 한 장 풀이를 종합·애정인간관계·직장학업·금전·사업·건강으로 확장하도록 직접 요청. 기존 다중 카드 문안·디자인은 유지."
+    },
+    {
+      "date": "2026-12-22 22:02 KST",
+      "author": "우석 님 요청 / 닷 구현",
+      "reason": "카드별 정·역방향, 고객 고민 선택 입력과 질문 유형별 답변, 카드 관계 연결. 기존 자동 결과 로직은 유지하고 입력값 전달만 추가. 디자인·결제·마지막 조언 핀 유지."
     }
   ]
 }

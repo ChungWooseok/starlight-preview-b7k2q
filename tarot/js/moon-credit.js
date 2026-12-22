@@ -83,15 +83,16 @@
   }
   $('lum-card-prev').addEventListener('click',()=>showResultPage(resultPage-1,true));
   $('lum-card-next').addEventListener('click',()=>showResultPage(resultPage+1,true));
-  function reveal(flow,chosen){
+  function reveal(flow,chosen,question=''){
     const available=cards.filter(c=>!chosen?.includes(c)), picked=flow.positions.map((_,i)=>chosen?.[i]||available.splice(Math.floor(Math.random()*available.length),1)[0]), info=[];
-    const interpretation=window.StarlightSpread.interpret(cards,picked,topic?.id);
+    const directions=picked.map(()=>window.StarlightSpread.orientation());
+    const interpretation=window.StarlightSpread.interpret(cards,picked,topic?.id,directions,question);
     const area=$('lum-spread');area.replaceChildren();
     flow.positions.forEach((label,i)=>{
       const c=picked[i], reading=interpretation.positions[i];
       const row=document.createElement('article'), img=document.createElement('img'), box=document.createElement('div'), pos=document.createElement('b'), title=document.createElement('strong'), p=document.createElement('p');
-      row.tabIndex=-1;img.src=c.img;img.alt=c.name+' 카드';pos.textContent=String(i+1).padStart(2,'0')+' · '+label;title.textContent=c.name;
-      const key=document.createElement('span');key.className='lum-result-keys';key.textContent=c.key;
+      row.tabIndex=-1;img.src=c.img;img.alt=c.name+' '+window.StarlightSpread.directionName(directions[i])+' 카드';img.classList.toggle('reversed-card',directions[i]);pos.textContent=String(i+1).padStart(2,'0')+' · '+label;title.textContent=c.name+' · '+window.StarlightSpread.directionName(directions[i]);
+      const key=document.createElement('span');key.className='lum-result-keys';key.textContent=directions[i]?'역방향 해석':c.key;
       const cardIndex=cards.indexOf(c), detail=window.StarlightDailyReadings?.[cardIndex];
       function paragraph(label,copy){
         const part=document.createElement('section'), tag=document.createElement('h4');
@@ -104,7 +105,7 @@
       const action=paragraph('오늘 할 일',reading.action);
       const why=document.createElement('details');why.className='lum-why';
       const whyHead=document.createElement('summary');whyHead.textContent='이렇게 읽은 이유';
-      const whyBase=document.createElement('p');whyBase.textContent='카드의 기본 뜻: '+(detail?.[1]||c.a1);
+      const whyBase=document.createElement('p');whyBase.textContent=directions[i]?'역방향은 이 카드의 힘이 막히거나 균형을 잃는 관점에서 읽어요.':'카드의 기본 뜻: '+(detail?.[1]||c.a1);
       const whyKey=document.createElement('p');whyKey.textContent=window.StarlightDeep?.question(cardIndex)||c.key;
       why.append(whyHead,whyBase,whyKey);
       info.push({label,action:reading.action});
@@ -116,10 +117,12 @@
     $('lum-summary-lead').textContent=interpretation.lead;
     $('lum-summary-flow').textContent=interpretation.flow;
     const list=$('lum-summary-positions');list.replaceChildren();
-    picked.forEach((c,i)=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=String(i+1).padStart(2,'0')+' · '+info[i].label;li.append(b,' — '+c.name);list.append(li);});
+    picked.forEach((c,i)=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=String(i+1).padStart(2,'0')+' · '+info[i].label;li.append(b,' — '+c.name+' · '+window.StarlightSpread.directionName(directions[i]));list.append(li);});
+    const oldQuestion=$('lum-personal-question');if(oldQuestion)oldQuestion.remove();
+    const personal=window.StarlightSpread.questionBlock(interpretation.personal);if(personal){personal.id='lum-personal-question';$('lum-summary').prepend(personal);}
     $('lum-summary').hidden=false;
     showResultPage(0);
-    return picked;
+    return {picked,directions};
   }
   $('lum-join').addEventListener('click',()=>{join();if(pending)show(true);else $('lumina').querySelector('[data-tier]').focus();});
   $('lumina').querySelectorAll('[data-tier]').forEach(b=>b.addEventListener('click',()=>{origin=b;pending=null;$('lum-order').hidden=true;startPick(catalog[b.dataset.tier]);}));
@@ -190,6 +193,7 @@
     if(!pick){pick=document.createElement('section');pick.id='lum-pick';pick.setAttribute('aria-labelledby','lum-pick-title');$('lum-outcome').before(pick);}
     pick.hidden=false;pick.replaceChildren();
     const h=document.createElement('h3');h.id='lum-pick-title';h.tabIndex=-1;h.textContent='마음속 질문을 떠올리며 카드 '+need+'장을 골라 주세요';
+    const questionField=window.StarlightSpread.questionField('lum-personal-input',topic?.id==='love'?'예: 헤어진 사람과 다시 만날 수 있을까요?':undefined);
     const count=document.createElement('p');count.className='lum-pick-count';
     /* 78장 전부를 섞어 엎어 두고, 화살표로 넘기며 고른다. 고른 자리의 카드가 그대로 풀이에 쓰인다. */
     const deck=cards.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
@@ -206,7 +210,7 @@
       finished=true;clearTimeout(autoTimer);
       if(moving)stopSlide();
       go.disabled=true;pick.hidden=true;
-      openResult(flow,chosen.map(b=>b._card));
+      openResult(flow,chosen.map(b=>b._card),questionField.querySelector('textarea').value);
     }
     const update=()=>{count.textContent=chosen.length+' / '+need+'장 골랐어요';go.disabled=false;go.textContent=chosen.length<need?'카드 '+(need-chosen.length)+'장 더 고르기':'오늘의 풀이 보기';
       grid.querySelectorAll('button').forEach(b=>{const n=chosen.indexOf(b);b.classList.toggle('on',n>=0);b.querySelector('em').textContent=n>=0?String(n+1):'';b.setAttribute('aria-pressed',n>=0?'true':'false');});};
@@ -285,11 +289,11 @@
       }
       return;
     }finishPick();});
-    pick.append(h,count,wrap,where,go);update();grid.scrollLeft=34*stride();showWhere();requestAnimationFrame(showWhere);setTimeout(showWhere,120);h.focus();
+    pick.append(h,questionField,count,wrap,where,go);update();grid.scrollLeft=34*stride();showWhere();requestAnimationFrame(showWhere);setTimeout(showWhere,120);h.focus();
   }
-  function openResult(flow,chosenCards){
-    const picked=reveal(flow,chosenCards);
-    try{window.StarlightDeep?.render({picked,topic,cards});}catch(e){}
+  function openResult(flow,chosenCards,question){
+    const {picked,directions}=reveal(flow,chosenCards,question);
+    try{window.StarlightDeep?.render({picked,topic,cards,directions});}catch(e){}
     $('lum-outcome').hidden=false;$('lum-out-title').textContent=(topic?.name?topic.name+' 리딩':flow.title)+' 결과';
     $('lum-result-tag').textContent='별빛 타로 · 카드 '+flow.positions.length+'장';
     $('lum-result-ledger').textContent='무료 리딩 · 차감 없음';
