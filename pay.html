@@ -304,7 +304,7 @@ html body #payBtn:active{transform:translateY(4px)}
     var teacherId = flowState.teacherId || 'wolhyang';
     var plan = flowState.plan === 'premium' ? 'premium' : 'basic';
     var teacher = (window.SAJUBOSAL_TEACHERS || {})[teacherId];
-    var PLANS = window.SajuFlow ? window.SajuFlow.PLANS : { basic: { name: '기본 풀이', price: 9900, priceText: '9,900원' }, premium: { name: '종합 풀이', price: 24900, priceText: '24,900원' } };
+    var PLANS = window.SajuFlow ? window.SajuFlow.PLANS : { basic: { name: '기본 풀이', price: 9900, priceText: '9,900원' }, premium: { name: '종합 풀이', price: 30000, priceText: '30,000원' } };
     var chosen = PLANS[plan];
     var draft = params.get('draft');
     function orderBirth() {
