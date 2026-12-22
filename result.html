@@ -838,6 +838,7 @@
               <p class="question-quote" id="questionQuote"></p>
               <div id="questionReply"></div>
             </section>
+            <div id="storyChapters"></div>
             <div class="closing" id="closing">
               <div class="closing-voice"><button class="voice-btn" id="closingVoiceBtn" type="button" data-label-idle="도사님 마무리 인사 듣기" data-label-playing="마무리 인사 멈춤" aria-pressed="false"><span data-voice-text>도사님 마무리 인사 듣기</span></button><p class="voice-note" id="closingVoiceNote">소리가 나오지 않으면 위 단추를 눌러 주세요.</p></div>
               <div class="gold-frame certificate-gold-frame">
@@ -904,9 +905,10 @@
   <script src="assets/saju-voice-cheongun.js"></script>
   <script src="assets/saju-voice-wolhyang.js"></script>
   <script src="assets/saju-voice-taesan.js"></script>
-  <script src="assets/saju-voice-cheonsu.js?v=recipient-name1222"></script>
+  <script src="assets/saju-voice-cheonsu.js?v=recipient-name1222-place"></script>
   <script src="assets/saju-voice-cheongi.js"></script>
-  <script src="assets/voice-player.js"></script>
+  <script src="assets/saju-story.js?v=1"></script>
+<script src="assets/voice-player.js"></script>
   <script>  (function () {
     'use strict';
     var params = new URLSearchParams(location.search);
@@ -1400,6 +1402,15 @@
       }
     })();
     appendParas($('closingParas'), reading.closing);
+    // 명식에 맞춘 '이어 읽는 이야기' 장 (assets/saju-story.js)
+    (function () {
+      var host = $('storyChapters'); if (!host || !window.SajuStory) return;
+      clear(host);
+      window.SajuStory.build(facts, plan).forEach(function (s) {
+        var sec = h('section', 'chap chap-story'); sec.appendChild(h('h2', '', s.title));
+        var inner = h('div', ''); appendParas(inner, s.paras); sec.appendChild(inner); host.appendChild(sec);
+      });
+    })();
     document.querySelector('main.page > .gold-frame').after($('closing'), $('disclaimer'));
     // Basic: include all twelve personalized monthly summaries. This runs only after
     // the existing verified-order (or explicit sample) gate above; premium content stays separate.
