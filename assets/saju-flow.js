@@ -16,7 +16,7 @@
 
   var PLANS = {
     basic: { key: 'basic', name: '기본 풀이', price: 9900, priceText: '9,900원', detail: '총평 · 성향과 기질 · 일과 재물 · 관계와 인연 · 건강과 생활 · 2027년 1~12월 월별 핵심 운세' },
-    premium: { key: 'premium', name: '종합 풀이', price: 24900, priceText: '24,900원', detail: '기본 풀이 전부 + 월별 상세 풀이 · 상·하반기 및 분야별 운세 · 심층 풀이 · 질문 답장' }
+    premium: { key: 'premium', name: '종합 풀이', price: 30000, priceText: '30,000원', detail: '기본 풀이 전부 + 월별 상세 풀이 · 상·하반기 및 분야별 운세 · 심층 풀이 · 질문 답장' }
   };
 
   function teacherExists(id) {
