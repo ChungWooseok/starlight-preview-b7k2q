@@ -497,7 +497,6 @@
 .paragraph-ornament:not(.chapter-gold-divider) {width:34px;height:34px;margin:25px auto}
 .chapter-gold-divider {width:clamp(74px,20vw,94px)}
 .chapter-hexagon.chapter-octagon svg {width:clamp(65px,18vw,80px);height:auto}
-#monthsWave {width:clamp(88px,24vw,108px);margin-block:58px 39px}
 #chapMonths #monthsList > .month-opening-mark {margin:35px auto 26px}
 #chapMonths #monthsList > .month-break-mark {margin:25px auto}
 </style>
@@ -518,7 +517,6 @@
 <style>
 :root {--report-motif-gold:#858380}
 #reportFlowerInk feFlood {flood-color:#858380}
-#monthsWave svg {display:block;width:100%;height:auto}
 #closing .certificate-copy {grid-row:2;position:relative;isolation:isolate;width:100%}
 #closingParas::before {content:none}
 #closing .certificate-goblin {position:absolute;z-index:-1;top:50%;left:50%;width:min(88%,315px);height:auto;transform:translate(-50%,-50%);opacity:.42;pointer-events:none}
@@ -802,9 +800,7 @@
               </div>
             </section>
 
-            <div class="chapter-gold-divider chapter-gold-divider--wave" id="monthsWave" aria-hidden="true" hidden>
-              <svg viewBox="0 0 351 354" focusable="false"><image href="assets/result-wave.png" width="351" height="354" filter="url(#reportWaveContrast)"/></svg>
-            </div>
+            <div class="chapter-gold-divider summary-knot" id="monthsWave" aria-hidden="true" hidden></div>
             <section class="chap" id="chapMonths" hidden>
               <h2><span class="no no-arabic">6.</span> 2027년 월별 흐름</h2>
               <div id="monthsIntro"></div>
