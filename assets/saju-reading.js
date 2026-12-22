@@ -251,6 +251,56 @@
 
   function pickVoice(teacherId) { var v = global.SAJU_VOICES || {}; return v[teacherId] || v.wolhyang || v.wolha || null; }
 
+  // 마지막 장은 인사말이 아니라 명식·세운·월별 풀이에서 도출한 결론이다.
+  function buildClosing(f, teacherId, planKey, displayedMonths) {
+    teacherId = ['wolha','cheongun','wolhyang','taesan','cheonsu','cheongi'].indexOf(teacherId) < 0 ? 'wolhyang' : teacherId;
+    var who = f.name ? f.name + ' 님' : '손님';
+    var day = f.dayStem + f.dayEl;
+    var strongest = f.most.map(function(e){return EL_WORD[e] + ' ' + f.counts[e] + '개';}).join('·');
+    var yearRel = f.year2027.stemRel;
+    var yearActions = {
+      win: ['재물과 성과를 챙기는 해','받을 돈과 고정비를 정리하고 들어오는 돈에서 비상금부터 남기세요.'],
+      grow: ['솜씨를 밖으로 보여 주는 해','지금껏 쌓은 경험을 한 가지 일에 집중해 보여 주세요. 새 일은 작은 규모로 시험하고 반응을 본 뒤 넓히세요.'],
+      help: ['배우고 내실을 쌓는 해','혼자 오래 붙들었던 일은 경험 있는 사람에게 묻고, 꾸준히 익힐 기술 하나를 정해 보세요.'],
+      same: ['사람과 역할을 나누는 해','가까운 사람일수록 돈과 책임의 경계를 분명히 하세요. 함께할 일과 혼자 결정할 일을 나눠 두세요.'],
+      press: ['책임과 질서를 세우는 해','모든 부탁에 답하려 하지 말고 본업과 약속을 먼저 지키세요. 계약과 일정은 기록으로 남겨 두세요.']
+    };
+    var annual = yearActions[yearRel] || yearActions.help;
+    var strength = f.strength;
+    var caution = {
+      weak:'밖으로 쓰는 기운이 더 많은 편이니 일을 떠맡기보다 자기 몫과 휴식부터 챙기세요.',
+      balanced:'기운이 비교적 균형을 이루니 무리하게 한쪽으로 치우치지 마세요.',
+      strong:'이끌 힘이 큰 편이니 독단으로 결정하기보다 다른 의견도 들어 보세요.'
+    }[strength];
+    var profile = {
+      wolha:['지금 가장 아끼셔야 할 건 손님 자신의 마음과 시간이에요.','모든 것을 잘 해내야만 귀한 사람이 되는 건 아니에요. 올해는 남의 속도가 아니라 자신의 속도에 맞춰 걸으세요.','잘 해나가고 있다면 그 흐름을 놓치지 마세요.','자신의 생각을 믿되 주변의 손도 기꺼이 잡아 주세요.'],
+      cheongun:['올해의 방향은 분명합니다.','책임을 다한다는 것과 모든 책임을 짊어진다는 건 다릅니다. 내 몫을 지켜야 다음 기회도 잡을 수 있습니다.','무리한 한 걸음보다 지속할 수 있는 한 걸음이 더 멀리 갑니다.','추진력이 강점일수록 중간에 방향을 확인하는 습관이 성과를 지켜 줍니다.'],
+      wolhyang:['올해 먼저 지켜야 할 것은 손님의 살림과 기운이에요.','가족을 위한다는 마음으로 내 몫까지 내주지 마세요. 내가 지쳐 쓰러지면 애써 지킨 살림도 흔들려요. 복은 더 많이 떠맡는 데 있지 않고 지켜야 할 것을 지키는 데 있어요.','살림은 하루아침에 차는 것이 아니에요. 욕심내지 않고 지켜 온 작은 것들이 손님의 든든한 밑천이 돼요.','살림을 이끄는 힘이 있으니 그 힘으로 사람까지 몰아세우지 마세요. 한 발 물러서면 오래 갈 복이 남아요.'],
+      taesan:['올해는 무엇을 택하고 무엇을 놓을지 분명히 해야 합니다.','무거운 짐을 더 지는 것이 강함은 아닙니다. 감당할 수 없는 짐을 내려놓는 것이 진짜 힘입니다.','흐름이 괜찮다고 한 번에 모든 것을 걸지 마십시오. 이미 세운 기반을 한 칸씩 다져 가십시오.','힘이 있다고 모든 벽을 혼자 넘을 필요는 없습니다. 주변의 충고를 듣는 사람이 오래 앞서 갑니다.'],
+      cheonsu:['이 늙은 도사가 손님의 앞날을 살피며 가장 마음에 남긴 말씀은 이것이에요.','평생 남을 돌보느라 손님 자신을 뒤로 미루지는 마세요. 남은 날은 손님도 보살핌을 받아야 할 귀한 시간이랍니다.','잔잔한 날들이 모여 깊은 강이 되는 법이지요. 지금의 좋은 습관을 오래 품고 가세요.','강물도 둑을 넘치면 다치는 법이에요. 힘이 있는 날일수록 사람과 마음을 넉넉히 살피세요.'],
+      cheongi:['명식과 세운을 함께 살핀 결론을 전하겠습니다.','기운을 아낄 때 아끼고 나아갈 때 나아가는 것이 지혜입니다. 무리하여 얻은 성과보다 오래 지킬 수 있는 성과를 택하십시오.','한 해의 성패를 한 번의 선택에 맡기지 마십시오. 꾸준히 지켜 온 질서가 내일의 길을 만듭니다.','기세가 강할수록 절제가 필요합니다. 이룬 것을 지키기 위해서도 타인의 의견과 때의 흐름을 살피십시오.']
+    }[teacherId] || null;
+    if (!profile) throw new Error('도사 맺음말을 불러오지 못했습니다.');
+    var emphasis = strength === 'weak' ? profile[1] : strength === 'strong' ? profile[3] : profile[2];
+    var first = who + ', ' + profile[0] + ' ' + day + ' 일간의 명식에서 ' + strongest + '가 두드러지는 구성이에요. ' + caution;
+    var second = '2027년은 ' + annual[0] + '로 읽힙니다. ' + annual[1];
+    if (planKey === 'premium') {
+      var months = Array.isArray(displayedMonths) && displayedMonths.length ? displayedMonths : f.months;
+      function monthText(tone){return months.filter(function(m){return m.tone===tone && m.m>=1 && m.m<=12;}).map(function(m){return Number(m.m);}).sort(function(a,b){return a-b;}).map(function(m){return m+'월';}).join('·');}
+      var best = (f.goodMs || []).filter(function(n){return months.some(function(m){return Number(m.m)===Number(n) && m.tone==='good';});});
+      var good=best.length ? best.map(function(n){return n+'월';}).join('·') : monthText('good'), care=monthText('care');
+      if (good) second += ' ' + good + '에는 준비한 일에 힘을 싣고,';
+      if (care) second += (good ? ' ' : ' ') + care + '에는 큰 약속과 결정을 한 번 더 점검하세요.';
+      else if (good) second += ' 무리하게 벌이기보다 성과를 굳히세요.';
+    }
+    if(f.timeUnknown) second += ' 태어난 시각을 모르는 만큼 시주에 관한 해석은 유보합니다.';
+    if (['cheongun','taesan','cheongi'].indexOf(teacherId) >= 0) {
+      first = first.replace('구성이에요.','구성입니다.').replace(/세요\./g,'십시오.');
+      second = second.replace(/세요\./g,'십시오.');
+    }
+    return [first,second,emphasis];
+  }
+
   function buildReading(f, teacherId) {
     var voice = pickVoice(teacherId);
     if (!voice) throw new Error('도사 말투를 불러오지 못했습니다.');
@@ -267,12 +317,12 @@
       health: voice.health(f) || { paras: [], tips: [] },
       monthsIntro: voice.monthIntro(f) || [],
       months: monthsOut,
-      closing: voice.closing(f) || []
+      closing: buildClosing(f, teacherId, 'basic')
     };
   }
 
   global.SajuReading = {
-    buildFacts: buildFacts, buildReading: buildReading, pickVoice: pickVoice,
+    buildFacts: buildFacts, buildReading: buildReading, buildClosing: buildClosing, pickVoice: pickVoice,
     yearGz: yearGz, hanjaOf: hanjaOf, gzLabel: gzLabel, rel: rel, josa: josa, hae: hae, eul: eul, ieyo: ieyo,
     CAN: CAN, JI: JI, HANJA_CAN: HANJA_CAN, HANJA_JI: HANJA_JI, ELEM: ELEM, EL_ORDER: EL_ORDER,
     EL_WORD: EL_WORD, EL_HANJA: EL_HANJA, SEASON: SEASON, TONE_LABEL: TONE_LABEL, REL_WORD: REL_WORD, GOD_GROUP: GOD_GROUP
