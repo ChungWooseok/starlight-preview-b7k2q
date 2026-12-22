@@ -1,0 +1,77 @@
+{
+  "approvedAt": "2026-12-22 19:51 KST",
+  "referenceCommit": "ce3d95f41fe8776646bdc681b005d8c260e7b835",
+  "changePolicy": "Do not update this baseline merely to make CI green. Change a pinned section only when the owner explicitly requests it; verify on the live site and then update only the corresponding pin.",
+  "pins": [
+    {
+      "label": "핵심 한마디 승인 문안",
+      "file": "tarot/js/moon-credit.js",
+      "start": "    const themeCases={",
+      "end": "    const list=$('lum-summary-positions');",
+      "fingerprint": "7cdb7b8990099330"
+    },
+    {
+      "label": "마지막 조언 승인 문안",
+      "file": "tarot/js/tarot-deep.js",
+      "start": "    const closingByTopic={",
+      "end": "    box.append(sec2);",
+      "fingerprint": "eb8316b164a1879d"
+    },
+    {
+      "label": "3장·5장 자동 결과",
+      "file": "tarot/js/moon-credit.js",
+      "start": "  function startPick(flow){",
+      "end": "  function openResult(flow,chosenCards){",
+      "fingerprint": "6934bf8db4bb94ca"
+    },
+    {
+      "label": "인용 디자인·여백",
+      "file": "tarot/index.html",
+      "start": "<style id=\"tarot-important-quote-1222\">",
+      "end": "</style>",
+      "fingerprint": "98373336d3191f30"
+    },
+    {
+      "label": "보조 메뉴와 두 풀이 색상",
+      "file": "tarot/index.html",
+      "start": "<style id=\"flat-guide-colored-tiers-1222\">",
+      "end": "</style>",
+      "fingerprint": "220bfbfe0cbfec6b"
+    },
+    {
+      "label": "결과 도감 평면 버튼",
+      "file": "tarot/index.html",
+      "start": "<style id=\"tarot-flat-result-catalogue-1222\">",
+      "end": "</style>",
+      "fingerprint": "5aabec27cda49ffe"
+    },
+    {
+      "label": "두 버튼과 장 번호",
+      "file": "tarot/index.html",
+      "start": "<style id=\"tarot-simple-card-pager-1222\">",
+      "end": "</style>",
+      "fingerprint": "6c04cada29d83131"
+    },
+    {
+      "label": "기본·종합 결제 유리 버튼",
+      "file": "teacher.html",
+      "start": "<style id=\"teacher-gem-1222\">",
+      "end": "</style>",
+      "fingerprint": "39b1f9479211d8a3"
+    },
+    {
+      "label": "주문 확인 유리 버튼",
+      "file": "pay.html",
+      "start": "<style id=\"pay-confirm-glass-1222\">",
+      "end": "</style>",
+      "fingerprint": "c637019e11bc3508"
+    },
+    {
+      "label": "타로 시작 유리 버튼",
+      "file": "index.html",
+      "start": "<style id=\"tarot-gem-1222\">",
+      "end": "</style>",
+      "fingerprint": "24591abe71014783"
+    }
+  ]
+}

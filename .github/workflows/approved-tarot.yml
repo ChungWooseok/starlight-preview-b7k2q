@@ -1,0 +1,16 @@
+name: Approved tarot regression guard
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  approved-tarot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check approved tarot rules
+        run: node --test tests/approved-tarot.test.cjs
