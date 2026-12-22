@@ -1007,7 +1007,7 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
-  <script src="assets/saju-reading.js"></script>
+  <script src="assets/saju-reading.js?v=recipient-name1222b"></script>
   <script>
     const profiles = window.SAJUBOSAL_TEACHERS || {};
     const params = new URLSearchParams(location.search);
@@ -1185,7 +1185,7 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
         (facts.adj ? ` · 평균태양시 ${facts.adjTime}` : '') +
         (facts.boundaryNote ? ` · ${facts.boundaryNote}` : '');
       const chosenTeacher = teacherId || 'wolhyang';
-      const birthInfo = { teacher: chosenTeacher, name, cal: calValue, y: year, m: month, d: day, time: time24, sex: gender, place, lon: placeHit ? placeHit.lon : '', question };
+      const birthInfo = { teacher: chosenTeacher, name: facts.name, cal: calValue, y: year, m: month, d: day, time: time24, sex: gender, place, lon: placeHit ? placeHit.lon : '', question };
       const checkout = {email,phone,agreePrivacy:document.getElementById('agreePrivacy').checked,agreeTerms:document.getElementById('agreeTerms').checked,agreeAd:document.getElementById('agreeAd').checked};
       const draft = window.SajuFlow && window.SajuFlow.saveOrderBirth(birthInfo, plan, checkout);
       if (!draft) {

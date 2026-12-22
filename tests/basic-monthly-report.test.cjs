@@ -255,3 +255,10 @@ test('Birthplace uses default Korean keyboard composition even with an empty nam
  assert.equal(module.exports.compose('wpwneh'),'제주도');assert.equal(module.exports.compose('tjdnf'),'서울');
  assert.match(script,/field.dispatchEvent\(new Event\('saju-hangul-input'/);
 });
+
+test('Checkout display and saved birth use the same honorific-free name',()=>{
+ const html=read('saju.html'),pay=read('pay.html');
+ assert.match(html,/const birthInfo = \{ teacher: chosenTeacher, name: facts.name/);
+ assert.match(pay,/name:window.SajuReading.normalizeRecipientName\(b.name\)/);
+ assert.equal(w.SajuReading.normalizeRecipientName('이름검수 님'),'이름검수');
+});

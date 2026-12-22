@@ -559,7 +559,7 @@
   }
 
   global.SajuReading = {
-    buildFacts: buildFacts, buildReading: buildReading, buildClosing: buildClosing, buildRelationship: buildRelationship, buildDaily: buildDaily, buildQuestionReply: buildQuestionReply, kstDay: kstDay, pickVoice: pickVoice,
+    buildFacts: buildFacts, normalizeRecipientName: normalizeRecipientName, buildReading: buildReading, buildClosing: buildClosing, buildRelationship: buildRelationship, buildDaily: buildDaily, buildQuestionReply: buildQuestionReply, kstDay: kstDay, pickVoice: pickVoice,
     yearGz: yearGz, hanjaOf: hanjaOf, gzLabel: gzLabel, rel: rel, josa: josa, hae: hae, eul: eul, ieyo: ieyo,
     CAN: CAN, JI: JI, HANJA_CAN: HANJA_CAN, HANJA_JI: HANJA_JI, ELEM: ELEM, EL_ORDER: EL_ORDER,
     EL_WORD: EL_WORD, EL_HANJA: EL_HANJA, SEASON: SEASON, TONE_LABEL: TONE_LABEL, REL_WORD: REL_WORD, GOD_GROUP: GOD_GROUP

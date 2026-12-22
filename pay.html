@@ -287,7 +287,7 @@ html body #payBtn:active{transform:translateY(4px)}
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
-  <script src="assets/saju-reading.js"></script>
+  <script src="assets/saju-reading.js?v=recipient-name1222b"></script>
   <script>
   (function () {
     'use strict';
@@ -307,7 +307,12 @@ html body #payBtn:active{transform:translateY(4px)}
     var PLANS = window.SajuFlow ? window.SajuFlow.PLANS : { basic: { name: '기본 풀이', price: 9900, priceText: '9,900원' }, premium: { name: '종합 풀이', price: 24900, priceText: '24,900원' } };
     var chosen = PLANS[plan];
     var draft = params.get('draft');
-    function orderBirth() { return window.SajuFlow ? window.SajuFlow.getOrderBirth(draft, teacherId, plan) : null; }
+    function orderBirth() {
+      var b=window.SajuFlow ? window.SajuFlow.getOrderBirth(draft,teacherId,plan) : null;
+      if(b&&window.SajuReading&&window.SajuReading.normalizeRecipientName)
+        return Object.assign({},b,{name:window.SajuReading.normalizeRecipientName(b.name)});
+      return b;
+    }
     var birth = orderBirth();
     var checkout = window.SajuFlow && window.SajuFlow.getOrderCheckout && window.SajuFlow.getOrderCheckout(draft, teacherId, plan);
     var paymentReady = !!(window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === true);
