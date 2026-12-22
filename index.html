@@ -482,25 +482,22 @@
  position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
  display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,18px);
  width:100%;max-width:430px;min-height:88px;padding:18px 26px;
- border:1px solid #fff0a5;border-radius:16px;
+ border:1px solid #bd8c0f;border-radius:999px;
  color:#18140b!important;font-size:clamp(23px,2.55vw,31px)!important;font-weight:800!important;
  letter-spacing:-.035em;line-height:1.25;text-align:center;text-decoration:none;
- background:
-  linear-gradient(138deg,rgba(255,252,191,.48) 0%,rgba(255,252,191,.04) 22%,transparent 23%,transparent 77%,rgba(255,220,87,.22) 78%,transparent 100%),
-  linear-gradient(42deg,rgba(255,231,118,.34) 0%,transparent 25%,transparent 73%,rgba(255,251,207,.30) 74%,transparent 100%),
-  linear-gradient(180deg,#fff18a 0%,#ffe052 35%,#f6c735 53%,#dfac20 100%)!important;
- box-shadow:0 8px 0 #81580e,0 15px 23px rgba(45,25,6,.50),inset 0 2px 3px #fffae0,inset 0 -3px 4px rgba(106,69,5,.42),inset 0 0 0 3px rgba(255,243,151,.37);
+ background:linear-gradient(102deg,#f7c62a 0%,#ffdc3d 56%,#efb51d 100%)!important;
+ box-shadow:0 12px 10px -5px rgba(25,16,5,.62),0 20px 18px -11px rgba(25,16,5,.54),inset 0 1px 1px rgba(255,250,213,.90),inset 0 -2px 5px rgba(115,74,0,.20);
  text-shadow:0 1px 1px rgba(255,255,229,.42);
  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease
 }
-#tarot .tarot-actions .tarot-gem::before{content:"";position:absolute;z-index:-1;inset:5px 8px 44%;border-radius:11px 11px 25px 25px;background:linear-gradient(180deg,rgba(255,255,255,.46),rgba(255,255,255,.04));pointer-events:none}
+#tarot .tarot-actions .tarot-gem::before{content:"";position:absolute;z-index:-1;inset:2px 2px 50%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,rgba(255,253,223,.95) 0%,rgba(255,247,181,.62) 34%,rgba(255,246,164,.18) 100%);pointer-events:none}
 #tarot .tarot-actions .tarot-gem::after{content:"";position:absolute;inset:-80% auto -80% -45%;width:25%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);pointer-events:none;transition:translate .65s ease}
-#tarot .tarot-gem:hover,#tarot .tarot-gem:focus-visible{filter:brightness(1.14);transform:translateY(-3px);box-shadow:0 10px 0 #81580e,0 18px 26px rgba(45,25,6,.55),inset 0 2px 3px #fffae0,inset 0 -3px 4px rgba(106,69,5,.42)}
+#tarot .tarot-gem:hover,#tarot .tarot-gem:focus-visible{filter:brightness(1.10);transform:translateY(-2px)}
 #tarot .tarot-gem:hover::after,#tarot .tarot-gem:focus-visible::after{translate:620% 0}
 #tarot .tarot-gem:focus-visible{outline:3px solid #fff0b7;outline-offset:5px}
-#tarot .tarot-gem:active{transform:translateY(5px);box-shadow:0 3px 0 #81580e,0 5px 10px rgba(45,25,6,.48),inset 0 2px 3px #fffae0}
+#tarot .tarot-gem:active{transform:translateY(4px);box-shadow:0 5px 6px -2px rgba(25,16,5,.65),inset 0 2px 3px rgba(115,74,0,.30)}
 #tarot .tarot-gem span{font-size:1.12em;line-height:1}
-@media(max-width:640px){#tarot .tarot-actions .tarot-gem{min-height:76px;padding:15px 14px;font-size:clamp(22px,6.2vw,26px)!important;border-radius:13px}}
+@media(max-width:640px){#tarot .tarot-actions .tarot-gem{min-height:76px;padding:15px 14px;font-size:clamp(22px,6.2vw,26px)!important;border-radius:999px}}
 @media(prefers-reduced-motion:reduce){#tarot .tarot-gem,#tarot .tarot-gem::after{transition:none!important}}
 </style>
 </head>
