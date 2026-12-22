@@ -204,3 +204,16 @@ test('Explicit romantic rejection is interpreted as rejection, not an invitation
  const d=read('tarot/js/tarot-deep.js');assert.match(d,/personal\?\.rejection\?window\.StarlightSpread\.rejectionMonth/);
  assert.match(d,/personal\?\.rejection\?personal\.takeaway/);
 });
+
+test('Home prioritizes all six unchanged portraits and delays the next intro download without blocking manual playback',()=>{
+ const html=read('index.html');
+ const portraits=[...html.matchAll(/<img src="(assets\/teacher-\d\d-[a-z]+\.webp)" alt="[^"]+" loading="eager" decoding="async" fetchpriority="high">/g)].map(x=>x[1]);
+ assert.equal(portraits.length,6);assert.equal(new Set(portraits).size,6);
+ for(const src of portraits)assert.ok(html.includes('<link rel="preload" as="image" href="'+src+'" fetchpriority="high">'),src);
+ assert.ok(!/<img src="assets\/teacher-\d\d-[a-z]+\.webp"[^>]*loading="lazy"/.test(html));
+ assert.match(html,/Promise\.race\(\[allPortraitsReady, new Promise\(resolve => setTimeout\(resolve, 750\)\)\]\)/);
+ assert.match(html,/if \(!videoSourceLoaded && !manual\) await firstVideoBudget/);
+ assert.match(html,/await startHeroVideo\(true\)/);
+ assert.match(html,/allPortraitsReady\.then\(\(\) => \{/);
+ assert.equal(new Set([...html.matchAll(/assets\/intro1222\/\d\d-[a-z]+\.mp4/g)].map(x=>x[0])).size,6);
+});
