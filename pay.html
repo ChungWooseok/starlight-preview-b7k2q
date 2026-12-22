@@ -407,7 +407,10 @@ html body #payBtn:active{transform:translateY(4px)}
     function openConfirm() {
       clearMessage();
       var paymentReady = !!(window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === true);
-      var v = validate();
+      // The disabled-PG path is a separate, synthetic preview: no personal info,
+      // payment, order, consent recording, or email is created. Real checkout still validates.
+      var sampleOnly = !!(window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false);
+      var v = sampleOnly ? { ok: true } : validate();
       if (!v.ok) {
         if (v.agreement) agreeStatus.hidden = false;
         else showMessage(esc(v.message));
