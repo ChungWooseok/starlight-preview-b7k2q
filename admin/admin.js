@@ -5,7 +5,7 @@
  * - 동작  : POST /functions/v1/admin-resend (결과지 메일 재발송), admin-refund (환불 처리)
  * 서버 주소는 ../assets/saju-config.js 의 window.SAJU_CONFIG.apiBase 를 씁니다. */
 (function () {
-  const PRODUCTS = [{ sku: 'basic', label: '기본 풀이', price: 9900 }, { sku: 'premium', label: '종합 풀이', price: 24900 }];
+  const PRODUCTS = [{ sku: 'basic', label: '기본 풀이', price: 9900 }, { sku: 'premium', label: '종합 풀이', price: 30000 }];
   const TEACHERS = [
     { id: 'wolha', name: '월하도사' }, { id: 'cheongun', name: '청운도사' }, { id: 'wolhyang', name: '월향도사' },
     { id: 'taesan', name: '태산도사' }, { id: 'cheonsu', name: '천수도사' }, { id: 'cheongi', name: '천기도사' }
