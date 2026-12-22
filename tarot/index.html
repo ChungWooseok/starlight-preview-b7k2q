@@ -942,7 +942,7 @@ function pick(ix,b){
    const section=document.createElement('section'),heading=document.createElement('h3');heading.id='daily-domain-'+j;heading.textContent=item.title;section.setAttribute('aria-labelledby',heading.id);section.append(heading);
    item.paragraphs.forEach(copy=>{const p=document.createElement('p');p.className='daily-chunk';p.textContent=copy;section.append(p);});domains.append(section);
  });
- $('#daily-action').textContent=reversed?expanded.action:exhibit[3];
+ $('#daily-action').textContent=reversed||expanded.personal?.rejection?expanded.action:exhibit[3];
  $('#daily-personal-result')?.remove();const personal=window.StarlightSpread.questionBlock(expanded.personal);if(personal){personal.id='daily-personal-result';$('#daily-detail').parentElement.before(personal);}
  setTimeout(()=>{
   $('#chooser').hidden=true;$('#intro').hidden=true;$('#result').hidden=false;document.querySelector('main').classList.add('result-view');
@@ -1218,9 +1218,9 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <button id="topic-change" type="button">주제 다시 고르기</button>
   </section>
 </section>
-<script src="js/spread-reading.js?v=20261222-2215"></script><script src="js/moon-credit.js?v=2208"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=2208"></script><script src="js/benchmark-intro-wallet.js?v=pager1222"></script>
+<script src="js/spread-reading.js?v=20261222-2215"></script><script src="js/moon-credit.js?v=2217"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=2208"></script><script src="js/benchmark-intro-wallet.js?v=pager1222"></script>
 <link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=uniform108">
-<script src="js/tarot-deep.js?v=2208"></script><script src="js/chunk-text.js?v=4"></script>
+<script src="js/tarot-deep.js?v=2217"></script><script src="js/chunk-text.js?v=4"></script>
 
 
 <script>
