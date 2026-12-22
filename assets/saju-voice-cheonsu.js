@@ -165,7 +165,7 @@
 
   V.summary = function (f) {
     var out = [];
-    out.push(who(f) + ' 님의 사주 네 기둥을 긴 강의 물길처럼 펼쳐 보았어요. ' + f.calInput + ' 기준이며, ' + (f.timeUnknown ? '태어난 시각은 모르는 채로 ' : f.rawTimeLabel + '에 ') + (f.placeName ? f.placeName + '에서 ' : '') + '태어나신 ' + (f.sex ? f.sex + '분' : '분') + '이지요. 기둥은 ' + pillarTxt(f) + '으로 놓여 있어요.');
+    out.push(who(f) + '의 사주 네 기둥을 긴 강의 물길처럼 펼쳐 보았어요. ' + f.calInput + ' 기준이며, ' + (f.timeUnknown ? '태어난 시각은 모르는 채로 ' : f.rawTimeLabel + '에 ') + (f.placeName ? f.placeName + '에서 ' : '') + '태어나신 ' + (f.sex ? f.sex + '분' : '분') + '이지요. 기둥은 ' + pillarTxt(f) + '으로 놓여 있어요.');
     if (f.boundary) out.push(f.placeName + ' 출생이라 평균태양시로 ' + f.adj.time + '이 되었어요. ' + f.boundary.branch + '시 시작 ' + f.boundary.boundaryLabel + '에서 ' + f.boundary.minutes + '분 ' + (f.boundary.side === 'before' ? '앞' : '뒤') + '이라 시주가 물길의 갈림길에 서 있어요. 기록된 시각을 한 번 더 돌아보세요.');
     else if (f.timeUnknown) out.push('시각을 모르시니 시주는 비워 두고, 년·월·일 세 기둥으로 물길을 보았어요.');
     out.push(CORE[f.dayStem]);

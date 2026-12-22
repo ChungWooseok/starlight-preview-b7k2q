@@ -44,6 +44,16 @@
   function eul(word) { return josa(word, '을', '를'); } // 을/를
   function ieyo(word) { return josa(word, '이에요', '예요'); } // 이에요/예요
 
+  // A customer may type "홍길동 님" or "홍길동님" in the name field.
+  // The report supplies the courtesy suffix itself; preserve the actual recipient name.
+  function normalizeRecipientName(value) {
+    var name=String(value||'').trim();
+    var spaced=name.replace(/(?:\s+님(?:\s*님)*|님{2,})$/u,'').trim();
+    if(spaced!==name)return spaced||name;
+    if(/^[가-힣]{4,}님$/u.test(name)||/^[가-힣]{3}님$/u.test(name))return name.slice(0,-1);
+    return name;
+  }
+
   function buildFacts(inp) {
     var engine = global.SajuEngine;
     if (!engine) throw new Error('사주 계산 엔진을 불러오지 못했습니다.');
@@ -225,7 +235,7 @@
     var calInput = (cal === 'lunar' ? '음력 ' : '양력 ') + y + '년 ' + m + '월 ' + d + '일';
     var birthYear = (r.sajuYear || y);
     return {
-      name: String(inp.name || '').trim(),
+      name: normalizeRecipientName(inp.name),
       sex: sex, sexShort: sex === '남성' ? '남' : sex === '여성' ? '여' : '',
       cal: cal === 'lunar' ? '음력' : '양력', calInput: calInput, solarLabel: '양력 ' + solarLabel,
       solar: solar, raw: { y: y, m: m, d: d, hh: hh, mi: mi },

@@ -218,3 +218,20 @@ test('Home prioritizes all six unchanged portraits and delays the next intro dow
  assert.match(html,/allPortraitsReady\.then\(\(\) => \{/);
  assert.equal(new Set([...html.matchAll(/assets\/intro1222\/\d\d-[a-z]+\.mp4/g)].map(x=>x[0])).size,6);
 });
+
+test('Personal question blocks use dark readable ink on white paper in all tarot modes',()=>{
+ const vm=require('node:vm');
+ const createElement=tag=>({tag,children:[],style:{values:{},setProperty(k,v,p){this.values[k]=[v,p];}},append(...xs){this.children.push(...xs);}});
+ const ctx={window:{},document:{createElement}};
+ vm.runInNewContext(read('tarot/js/spread-reading.js'),ctx);
+ const p={recognized:true,title:'애정',question:'좋아하는 사람이 나를 싫어해요',body:'첫 문단\n\n둘째 문단',action:'마음을 돌보세요.'};
+ const sec=ctx.window.StarlightSpread.questionBlock(p);
+ assert.equal(sec.children.length,5);
+ assert.deepEqual(sec.style.values['background-color'],['#ffffff','important']);
+ for(const el of [sec,...sec.children]){
+  const expected=el.tag==='h3'?'#171717':'#404040';
+  assert.deepEqual(el.style.values.color,[expected,'important']);
+  assert.deepEqual(el.style.values['-webkit-text-fill-color'],[expected,'important']);
+ }
+ assert.match(read('tarot/index.html'),/spread-reading\.js\?v=20261222-2314-contrast/);
+});

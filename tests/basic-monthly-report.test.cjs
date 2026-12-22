@@ -226,3 +226,16 @@ test('Contact details and consent are entered once, scoped to an opaque draft, a
  assert.match(pay,/agreeTerms: checkout.agreeTerms/);
  assert.match(pay,/if \(!birth \|\| \(paymentReady && !checkout\)\)/);
 });
+
+test('Recipient courtesy suffix appears once in summary, title, and daily reading',()=>{
+ for(const teacher of TEACHERS)for(const name of ['이름검수 님','이름검수님','이름검수 님님','이름검수']){
+  const facts=w.SajuReading.buildFacts({...births[0],name,cal:'solar',place:'서울'});
+  assert.equal(facts.name,'이름검수');
+  const local=w.SajuReading.buildReading(facts,teacher);assert.doesNotMatch(local.summary.join(' '),/님\s*님/);
+  const day=w.SajuReading.buildDaily(facts,teacher,'2026-12-22T14:00:00Z','');assert.match(day.sections[0].text,/^이름검수 님,/);
+  const html=read('result.html'),a=html.indexOf('    function normalizeReading('),b=html.indexOf('    var orderId',a);
+  const normalize=new Function('window',html.slice(a,b)+';return normalizeReading;')(w);
+  const out=normalize({summary:['이름검수 님님의 사주']},facts,teacher,'basic','');
+  assert.equal(out.summary[0],'이름검수 님의 사주');
+ }
+});

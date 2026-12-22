@@ -898,13 +898,13 @@
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
-  <script src="assets/saju-reading.js?v=daily-name1222"></script>
+  <script src="assets/saju-reading.js?v=recipient-name1222"></script>
   <script src="assets/saju-personal.js"></script>
   <script src="assets/saju-voice-wolha.js"></script>
   <script src="assets/saju-voice-cheongun.js"></script>
   <script src="assets/saju-voice-wolhyang.js"></script>
   <script src="assets/saju-voice-taesan.js"></script>
-  <script src="assets/saju-voice-cheonsu.js"></script>
+  <script src="assets/saju-voice-cheonsu.js?v=recipient-name1222"></script>
   <script src="assets/saju-voice-cheongi.js"></script>
   <script src="assets/voice-player.js"></script>
   <script>  (function () {
@@ -1047,7 +1047,12 @@
       try { fallback = window.SajuReading ? window.SajuReading.buildReading(facts, tid) : null; } catch (e) { fallback = null; }
       var base = fallback || { summary: [], personality: {}, work: {}, relation: {}, health: {}, monthsIntro: [], months: [], closing: [] };
       function arr(v, fb) {
-        return Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string' && x.trim(); }) : (Array.isArray(fb) ? fb : []);
+        var items=Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string' && x.trim(); }) : (Array.isArray(fb) ? fb : []);
+        if(!facts.name)return items;
+        // Server-generated summaries may already include the duplicated polite suffix.
+        return items.map(function(x){
+          return x.split(facts.name).map(function(part,i){return i?part.replace(/^(?:\s*님){2,}/,' 님'):part;}).join(facts.name);
+        });
       }
       function obj(o, k) { return (o && o[k] && typeof o[k] === 'object') ? o[k] : {}; }
       var pers = obj(raw, 'personality'), work = obj(raw, 'work'), rel = obj(raw, 'relation'), health = obj(raw, 'health');
