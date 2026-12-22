@@ -474,7 +474,36 @@
   .hero-foot { margin-top: 4px; font-size: 10px; }
 }
 </style>
-<link rel="stylesheet" href="assets/site-unify-1120.css?v=3"><link rel="stylesheet" href="hero1222.css?v=space1222-restored"></head>
+<link rel="stylesheet" href="assets/site-unify-1120.css?v=3"><link rel="stylesheet" href="hero1222.css?v=space1222-restored">
+<style id="tarot-gem-1222">
+/* Only the single CTA beneath "질문 하나를 마음속에 올려두세요". */
+#tarot .tarot-actions{margin-top:clamp(27px,3vw,38px);display:flex;justify-content:center}
+#tarot .tarot-actions .tarot-gem{
+ position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+ display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,18px);
+ width:100%;max-width:430px;min-height:88px;padding:18px 26px;
+ border:1px solid #ddc5fa;border-radius:16px;
+ color:#fff!important;font-size:clamp(23px,2.55vw,31px)!important;font-weight:800!important;
+ letter-spacing:-.035em;line-height:1.25;text-align:center;text-decoration:none;
+ background:
+  linear-gradient(138deg,rgba(247,222,255,.37) 0%,rgba(247,222,255,.04) 22%,transparent 23%,transparent 77%,rgba(202,154,255,.18) 78%,transparent 100%),
+  linear-gradient(42deg,rgba(205,155,255,.24) 0%,transparent 25%,transparent 73%,rgba(235,206,255,.22) 74%,transparent 100%),
+  linear-gradient(180deg,#9f79d1 0%,#7850b3 35%,#63358e 53%,#4c247c 100%)!important;
+ box-shadow:0 8px 0 #32204b,0 15px 23px rgba(19,8,38,.50),inset 0 2px 3px #f3e2ff,inset 0 -3px 4px rgba(35,10,57,.57),inset 0 0 0 3px rgba(221,188,255,.25);
+ text-shadow:0 2px 4px #351849,0 0 8px rgba(240,209,255,.26);
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease
+}
+#tarot .tarot-actions .tarot-gem::before{content:"";position:absolute;z-index:-1;inset:5px 8px 44%;border-radius:11px 11px 25px 25px;background:linear-gradient(180deg,rgba(255,255,255,.46),rgba(255,255,255,.04));pointer-events:none}
+#tarot .tarot-actions .tarot-gem::after{content:"";position:absolute;inset:-80% auto -80% -45%;width:25%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);pointer-events:none;transition:translate .65s ease}
+#tarot .tarot-gem:hover,#tarot .tarot-gem:focus-visible{filter:brightness(1.14);transform:translateY(-3px);box-shadow:0 10px 0 #32204b,0 18px 26px rgba(19,8,38,.55),inset 0 2px 3px #f3e2ff,inset 0 -3px 4px rgba(35,10,57,.57)}
+#tarot .tarot-gem:hover::after,#tarot .tarot-gem:focus-visible::after{translate:620% 0}
+#tarot .tarot-gem:focus-visible{outline:3px solid #fff0b7;outline-offset:5px}
+#tarot .tarot-gem:active{transform:translateY(5px);box-shadow:0 3px 0 #32204b,0 5px 10px rgba(19,8,38,.48),inset 0 2px 3px #f3e2ff}
+#tarot .tarot-gem span{font-size:1.12em;line-height:1}
+@media(max-width:640px){#tarot .tarot-actions .tarot-gem{min-height:76px;padding:15px 14px;font-size:clamp(22px,6.2vw,26px)!important;border-radius:13px}}
+@media(prefers-reduced-motion:reduce){#tarot .tarot-gem,#tarot .tarot-gem::after{transition:none!important}}
+</style>
+</head>
 <body id="top">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 별빛 타로</div>
@@ -590,7 +619,7 @@
             <p class="section-kicker">별빛타로</p>
             <h2 id="tarot-title">질문 하나를<br>마음속에 올려두세요</h2>
             <p>별빛 타로는 복잡한 준비 없이 시작할 수 있도록, 고민의 주제를 고르고 카드의 메시지를 만나는 흐름으로 안내합니다.</p>
-            <div class="tarot-actions"><a class="button button-gold" href="tarot/index.html">별빛타로 시작 <span aria-hidden="true">→</span></a></div>
+            <div class="tarot-actions"><a class="button tarot-gem" href="tarot/index.html">별빛타로 시작 <span aria-hidden="true">→</span></a></div>
           </div>
           <div class="tarot-steps" aria-label="별빛 타로 이용 흐름">
             <div class="tarot-step"><span class="step-no">01</span><div><span class="step-title">지금 궁금한 주제 고르기</span><span class="step-copy">마음, 관계, 일처럼 궁금한 방향을 정리합니다.</span></div></div>
