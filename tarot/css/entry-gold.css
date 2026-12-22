@@ -2,13 +2,13 @@
 :is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide)::before,:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide)::after{content:none!important}
 :is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments{inset:10px;--scroll:clamp(72px,23vw,112px)}
 :is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments i{
-  width:var(--scroll);height:auto;aspect-ratio:243/326;background:url('../marks/M019.png') 1.77% 3.61% / 379.01% auto no-repeat!important;mask:none!important;opacity:1;filter:url("#m019gold")!important;clip-path:polygon(0 10%,13% 10%,13% 0,100% 0,100% 17%,64% 17%,64% 27%,46% 27%,46% 39%,33% 39%,33% 100%,0 100%)
+  width:var(--scroll);height:auto;aspect-ratio:243/326;background:url('../marks/M019.webp') 1.77% 3.61% / 379.01% auto no-repeat!important;mask:none!important;opacity:1;filter:url("#m019gold")!important;clip-path:polygon(0 10%,13% 10%,13% 0,100% 0,100% 17%,64% 17%,64% 27%,46% 27%,46% 39%,33% 39%,33% 100%,0 100%)
 }
 :is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments i:nth-child(2){transform:scaleX(-1)}
 :is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments i:nth-child(3){transform:scaleY(-1)}
 :is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments i:nth-child(4){transform:scale(-1)}
 :is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments .edge-motif{display:none!important}
-:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments .vp-entry-band{width:min(190px,calc(100% - 2 * var(--scroll) - 10px));height:auto;aspect-ratio:370/70;background:url("../marks/M019.png") 49% 2.44% / 248.92% auto no-repeat;filter:url("#m019gold");opacity:1}
+:is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments .vp-entry-band{width:min(190px,calc(100% - 2 * var(--scroll) - 10px));height:auto;aspect-ratio:370/70;background:url("../marks/M019.webp") 49% 2.44% / 248.92% auto no-repeat;filter:url("#m019gold");opacity:1}
 :is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments .vp-entry-band-top{top:calc(var(--scroll) * .19 - 15px)}
 :is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments .vp-entry-band-bottom{bottom:calc(var(--scroll) * .19 - 15px);transform:translateX(-50%) scaleY(-1)}
 :is(#starlight-main,#reading-topics,#lumina,#card-guide):is(#starlight-main.tarot-page,#reading-topics,#lumina.paid-entry-view,#card-guide) .entry-ornaments .vp-entry-vband{top:calc(var(--scroll) * 1.342 + 12px);bottom:calc(var(--scroll) * 1.342 + 12px);width:7px;background-size:7px auto}
@@ -29,7 +29,7 @@ body:has(#starlight-main.entry-view) .saju-home-back{margin-bottom:28px!importan
 .m019-title::before,.m019-title::after,
 .m019-title strong::before,.m019-title strong::after{
   content:"";position:absolute;width:36%;aspect-ratio:187.2/165;
-  background:url("../marks/M019.png") 26.85% 44.4% / 492% auto no-repeat;
+  background:url("../marks/M019.webp") 26.85% 44.4% / 492% auto no-repeat;
   pointer-events:none;filter:url("#m019gold");
 }
 .m019-title::before,.m019-title::after{top:0;clip-path:polygon(0 0,97% 0,97% 32%,46% 32%,46% 50%,0 50%)}

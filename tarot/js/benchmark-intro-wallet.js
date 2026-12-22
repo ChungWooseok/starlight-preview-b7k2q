@@ -47,7 +47,7 @@
     '<li><b>1</b><span>마음에 둔 일 떠올리기</span></li>' +
     '<li><b>2</b><span>카드 한 장 고르기</span></li>' +
     '<li><b>3</b><span>풀이와 오늘 할 일 보기</span></li></ol>' +
-    '<p class="bm-trust">시험판 · 실제 결제나 청구 없음 · 이름과 연락처는 받지 않아요</p>';
+    '<p class="bm-trust">별빛 충전 100별빛 = 10,000원 · 정기결제 아님</p>';
   const route = $('starlight-route');
   (route || intro).insertAdjacentElement(route ? 'beforebegin' : 'afterend', hello);
 
@@ -185,7 +185,7 @@
       if (bal) rows.push(['내 잔액', bal + '별빛']);
       if (rest) rows.push(['풀이 뒤 남는 별빛', rest + '별빛']);
       rows.push(['정기결제', '아니에요']);
-      rows.push(['실제 청구·환불', '시험판이라 없어요']);
+      rows.push(['충전 단가', '100별빛 = 10,000원']);
       if (/버튼을 눌러야 차감/.test(s)) rows.push(['차감 시점', '버튼을 누를 때만']);
       box.innerHTML = rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('');
       box.hidden = false;
@@ -194,7 +194,7 @@
     sum();
   }
   const tagNotes = () => Array.from(document.querySelectorAll('#lumina p,#lumina small,#lumina div,#lumina output')).forEach(e => {
-    if (!e.children.length && /^(검토용입니다|가입 혜택 \d+별빛을 받았어요|실제 카카오 가입은)/.test((e.textContent || '').trim())) e.classList.add('bm-note');
+    if (!e.children.length && /^(충전 기준:|첫 방문 혜택 \d+별빛을 받았어요)/.test((e.textContent || '').trim())) e.classList.add('bm-note');
   });
   tagNotes();
   const lum = lumina;
@@ -209,7 +209,7 @@
     menu.innerHTML = '<h2>어떤 풀이가 있나요</h2>' +
       '<p class="bm-menu-sub">마음에 걸리는 주제를 누르면 바로 시작해요.</p><div class="bm-kinds">' +
       kinds.map(k => '<button type="button" data-k="' + k[0] + '"><b>' + k[1] + '</b><span>' + k[2] + '</span></button>').join('') + '</div>' +
-      '<ul class="bm-price"><li><b>3장 풀이</b><span><em>150별빛</em> · 자리별 풀이 3개</span></li><li><b>5장 스페셜</b><span><em>250별빛</em> · 자리별 풀이 5개</span></li><li><b>오늘의 타로</b><span><em>무료 한 장</em> · 다시 뽑기 가능</span></li></ul>' +
+      '<ul class="bm-price"><li><b>3장 풀이</b><span><em>150별빛</em> · 자리별 풀이 3개</span></li><li><b>5장 스페셜</b><span><em>250별빛</em> · 자리별 풀이 5개</span></li><li><b>오늘의 타로</b><span><em>한 장</em> · 다시 뽑기 가능</span></li></ul>' +
       '<a class="bm-saju" href="../index.html"><span class="bm-saju-ask">내 사주도 보고 싶다면</span><strong class="bm-saju-name">사주도사 →</strong></a>';
     nav.insertAdjacentElement('afterend', menu);
     menu.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
@@ -282,7 +282,7 @@
     while((n=w.nextNode())){var e=n.parentElement;if(!e||seen.has(e)||!n.textContent.trim())continue;seen.add(e);
       if(e.closest('svg,script,style,#lum-pick-go,#lum-primary,#checkout-approve,#credit-success-read,.bm-track,.lum-pick-card em,#lum-card-pager button'))continue;
       var cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;
-      if(pale(cs.color)||pale(cs.webkitTextFillColor)||/^\s*시험판/.test(n.textContent)){e.style.setProperty('color','#fff','important');e.style.setProperty('-webkit-text-fill-color','#fff','important');}}
+      if(pale(cs.color)||pale(cs.webkitTextFillColor)||/^\s*별빛 충전 100별빛/.test(n.textContent)){e.style.setProperty('color','#fff','important');e.style.setProperty('-webkit-text-fill-color','#fff','important');}}
   }
   function sched(){if(pending)return;pending=true;setTimeout(run,120);}
   new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});

@@ -1,20 +1,21 @@
-/* 사주도사 흐름 저장 도우미 (2026-12-18)
+/* 사주도사 흐름 저장 도우미 (2026-12-22 v4 실전 준비본)
    teacher.html → saju.html → pay.html → result.html 사이에서
    선택한 도사·풀이(plan)와 입력한 생년월일시를 잇고,
+   결제 화면에서 만든 주문(주문번호·열람 토큰)을 보관하며,
    결과지를 이 브라우저의 내 보관함(localStorage 'sajudosa_archive_v1')에 저장한다. */
 (function () {
   'use strict';
 
   var FLOW_KEY = 'sajudosa_flow_v1';
   var ARCHIVE_KEY = 'sajudosa_archive_v1';
-  var PAYMENT_KEY = 'sajudosa_test_payment_v1';
+  var PENDING_KEY = 'sajudosa_pending_order_v1';
   var MAX_ARCHIVE = 30;
   var DRAFT_KEY = 'sajudosa_order_drafts_v1';
   var DRAFT_TTL = 2 * 60 * 60 * 1000;
 
   var PLANS = {
-    basic: { key: 'basic', name: '기본 풀이', price: 9900, priceText: '무료', detail: '총평 · 성향과 기질 · 일과 재물 · 관계와 인연' },
-    premium: { key: 'premium', name: '종합 풀이', price: 24900, priceText: '무료', detail: '기본 풀이 전부 + 월별 흐름 · 신년운세 · 질문 답장' }
+    basic: { key: 'basic', name: '기본 풀이', price: 9900, priceText: '9,900원', detail: '총평 · 성향과 기질 · 일과 재물 · 관계와 인연' },
+    premium: { key: 'premium', name: '종합 풀이', price: 24900, priceText: '24,900원', detail: '기본 풀이 전부 + 월별 흐름 · 신년운세 · 질문 답장' }
   };
 
   function teacherExists(id) {
@@ -84,7 +85,8 @@
         y: String(info.y), m: String(info.m), d: String(info.d), time: String(info.time || ''),
         sex: info.sex === 'female' ? 'female' : (info.sex === 'male' ? 'male' : ''),
         place: String(info.place || '').slice(0, 60),
-        lon: info.lon == null ? '' : String(info.lon)
+        lon: info.lon == null ? '' : String(info.lon),
+        question: String(info.question || '').replace(/\s+/g, ' ').trim().slice(0, 200)
       }};
       sessionStorage.setItem(DRAFT_KEY, JSON.stringify([draft].concat(readOrderDrafts()).slice(0, 16)));
       return ref;
@@ -144,6 +146,10 @@
       sex: item.sex === 'female' ? 'female' : (item.sex === 'male' ? 'male' : ''),
       place: item.place ? String(item.place).slice(0, 60) : '',
       lon: (item.lon === null || item.lon === undefined) ? '' : String(item.lon),
+      question: item.question ? String(item.question).replace(/\s+/g, ' ').trim().slice(0, 200) : '',
+      orderId: item.orderId ? String(item.orderId) : '',
+      orderNo: item.orderNo ? String(item.orderNo) : '',
+      token: item.token ? String(item.token) : '',
       savedAt: Date.now()
     };
     var existing = readArchive();
@@ -177,7 +183,9 @@
     return matches.length === 1 ? matches[0] : null;
   }
   function itemQuery(item) {
-    return birthQuery(item.teacher, item.plan, null, { ref: archiveRef(item) });
+    var extra = { ref: archiveRef(item) };
+    if (item && item.orderId && item.token) { extra.order = item.orderId; extra.token = item.token; }
+    return birthQuery(item.teacher, item.plan, null, extra);
   }
 
   function formatWhen(ts) {
@@ -193,17 +201,32 @@
     return s;
   }
 
-  function recordTestPayment(info) {
+  /* 결제 화면(pay.html)에서 만든 주문을 이 브라우저에 잠시 기억한다.
+     새로고침하거나 결제를 마치고 돌아왔을 때 주문번호·열람 토큰을 다시 찾기 위한 것이다. */
+  function savePendingOrder(info) {
     info = info || {};
     var rec = {
+      orderId: String(info.orderId || ''),
+      orderNo: String(info.orderNo || ''),
+      token: String(info.token || ''),
       teacher: normTeacher(info.teacher) || 'wolhyang',
       plan: normPlan(info.plan) || 'basic',
-      amount: planInfo(info.plan).price,
-      createdAt: Date.now()
+      name: String(info.name || '').slice(0, 40),
+      email: String(info.email || '').slice(0, 120),
+      amount: Number(info.amount) || 0,
+      savedAt: Date.now()
     };
-    return writePair(PAYMENT_KEY, rec);
+    if (!rec.orderId || !rec.token) return null;
+    return writePair(PENDING_KEY, rec);
   }
-  function getLastTestPayment() { return readPair(PAYMENT_KEY); }
+  function getPendingOrder() {
+    var rec = readPair(PENDING_KEY);
+    return (rec && rec.orderId && rec.token) ? rec : null;
+  }
+  function clearPendingOrder() {
+    try { localStorage.removeItem(PENDING_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
+  }
 
   window.SajuFlow = {
     PLANS: PLANS,
@@ -223,7 +246,8 @@
     itemQuery: itemQuery,
     formatWhen: formatWhen,
     birthLabel: birthLabel,
-    recordTestPayment: recordTestPayment,
-    getLastTestPayment: getLastTestPayment
+    savePendingOrder: savePendingOrder,
+    getPendingOrder: getPendingOrder,
+    clearPendingOrder: clearPendingOrder
   };
 })();

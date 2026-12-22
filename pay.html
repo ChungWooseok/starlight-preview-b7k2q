@@ -1,1 +1,536 @@
-<meta charset=utf-8><meta http-equiv=refresh content="0;url=index.html"><a href=index.html>무료 풀이</a>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#393239">
+  <meta name="description" content="사주도사 결제 화면입니다. 도사와 풀이 가격을 확인하고 KG이니시스 결제로 진행합니다.">
+  <title>결제 안내 | 사주도사</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/legal.css?v=checks10">
+  <style>
+    :root{--night:#393239;--ink:#1b2234;--paper:#f8f3e9;--cream:#fffaf1;--gold:#d8b66a;--gold-light:#f2dda8;--red:#a8282f;--muted:#6f6757;--font-title:"Noto Serif KR","본명조","Nanum Myeongjo",Batang,"AppleMyungjo",serif;--font-body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--serif:var(--font-title);--sans:var(--font-body)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}
+    .preview-note{padding:6px 12px;background:#e7d8b5;color:#443719;text-align:center;font-size:12px;letter-spacing:.04em}
+    .site-header{position:sticky;top:0;z-index:10;background:rgba(57,50,57,.97);color:var(--cream)}
+    .header-inner{max-width:900px;height:64px;margin:auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:9px}.mark{width:38px;height:38px;flex:0 0 auto;padding:0;display:grid;place-items:center}.mark img{display:block;width:100%;height:100%;object-fit:contain}.brand-name{font:600 19px var(--serif)}
+    .home-link{color:var(--gold-light);font-size:12px}
+    .wrap{width:min(100% - 28px,560px);margin:0 auto}
+    .head{padding:26px 0 4px;background:var(--night);color:var(--cream)}
+    .head-card{padding:24px 21px;border:1px solid rgba(216,182,106,.68);border-radius:16px;background:radial-gradient(ellipse at 85% 0%,rgba(216,182,106,.13),transparent 38%),linear-gradient(135deg,#172442,#2f292f)}
+    .kicker{margin:0 0 8px;color:var(--gold-light);font-size:12px;font-weight:750;letter-spacing:.12em}
+    .head h1{margin:0;font:600 30px/1.35 var(--serif);letter-spacing:-.04em}
+    .head p{margin:10px 0 0;color:rgba(255,250,241,.8);font-size:15px;line-height:1.8}
+    .body{padding:20px 0 54px}
+    .sheet{padding:20px;border:1px solid rgba(51,43,32,.16);border-radius:14px;background:var(--cream);box-shadow:0 12px 30px rgba(26,25,22,.07)}
+    .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid rgba(51,43,32,.12)}
+    .row:first-child{padding-top:0}
+    .row dt{color:var(--muted);font-size:15px;margin:0;flex:0 0 auto}
+    .row dd{margin:0;font-size:17px;font-weight:750;text-align:right}
+    .row.total{border-bottom:0;padding-bottom:0}
+    .row.total dt{color:var(--ink);font-size:16px}
+    .row.total dd{color:var(--red);font-size:28px;font-weight:800;letter-spacing:-.02em}
+    #rowBirth{font-size:13.5px;font-weight:700;line-height:1.6;max-width:66%;word-break:keep-all}
+    .agree-box{margin:16px 0 0;padding:15px 14px;border:1px solid rgba(223,234,246,.32);border-radius:12px;background:rgba(10,22,40,.36);min-width:0}
+    .agree-box legend{margin:0 0 4px;padding:0;color:#ffe07a;font-size:14px;font-weight:800}
+    .agree-row{display:flex;align-items:flex-start;gap:10px;margin-top:9px;padding:10px 11px;border:1px solid rgba(223,234,246,.26);border-radius:9px;background:rgba(16,32,56,.55);cursor:pointer}
+    .agree-row input[type=checkbox]{flex:0 0 auto;width:22px;height:22px;margin:1px 0 0;accent-color:#ffd400;cursor:pointer}
+    .agree-copy{color:#f1f6fc;font-size:13.5px;line-height:1.65;word-break:keep-all}
+    .agree-copy b{color:#fff;font-weight:800}
+    .agree-copy a{color:#ffe07a;font-weight:750;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    .agree-copy small{display:block;margin-top:2px;color:#c5d5e8;font-size:11.5px;line-height:1.6}
+    .agree-status{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#fde8e6;color:#8b1f25;font-size:13px;font-weight:750;line-height:1.6}
+    .agree-status[hidden]{display:none}
+    .pay-btn{margin-top:16px;width:100%;min-height:58px;border:2px solid #d4a922;border-radius:10px;background:var(--saju-strong-yellow,#ffd400);color:#111;font-size:16px;font-weight:800;cursor:pointer;line-height:1.35;word-break:keep-all}
+    .pay-btn:active{transform:translateY(1px)}
+    .pay-note{margin:12px 0 0;padding:13px 14px;border-left:3px solid var(--gold);background:#f2ecdf;color:#5f5745;font-size:14px;line-height:1.8}
+    .pay-note strong{color:#3f3a2d}
+    .next{margin-top:16px;display:grid;gap:9px}
+    .next a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;border:1px solid rgba(51,43,32,.18);border-radius:10px;background:#fffdf8;font-size:15px;font-weight:750}
+    .next a span{color:#8a7440;font-size:13px;font-weight:700;text-align:right}
+    .next a.demo{border-style:dashed;border-color:rgba(168,40,47,.4);color:#7c2b31}
+    .foot{margin:18px 0 0;color:#6f6757;font-size:13px;line-height:1.8}
+    .precheck{margin-top:16px;padding:18px 19px;border:1px solid rgba(141,106,28,.34);border-radius:12px;background:#f6efe0}
+    .precheck h2{margin:0 0 10px;color:#5f4a17;font:700 17px/1.4 var(--serif);letter-spacing:-.02em}
+    .precheck ul{margin:0;padding:0;list-style:none}
+    .precheck li{position:relative;padding:9px 0 9px 18px;border-top:1px dashed rgba(51,43,32,.18);color:#4d473a;font-size:14px;line-height:1.8;word-break:keep-all}
+    .precheck li:first-child{border-top:0;padding-top:0}
+    .precheck li::before{content:"·";position:absolute;left:4px;top:9px;color:#8a7440;font-weight:800}
+    .precheck li:first-child::before{top:0}
+    .precheck b{color:#3f3a2d}
+    .precheck a{color:#7c2b31;font-weight:750;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    .precheck-links{margin:11px 0 0;padding-top:11px;border-top:1px solid rgba(51,43,32,.16);color:#6f6757;font-size:13px;line-height:1.8}
+    .precheck-links a{color:#7c2b31;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+    /* 주문 확인 창 */
+    .confirm-layer{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,17,34,.68);backdrop-filter:blur(3px)}
+    .confirm-layer[hidden]{display:none}
+    .confirm-card{width:min(100%,420px);max-height:calc(100vh - 36px);overflow:auto;padding:22px 20px 18px;border:1px solid #d4a922;border-radius:16px;background:#fffaf1;color:#1b2234;box-shadow:0 22px 60px rgba(0,0,0,.38)}
+    .confirm-kicker{margin:0 0 5px;color:#8d6a1c;font-size:11px;font-weight:800;letter-spacing:.14em}
+    .confirm-card h2{margin:0 0 13px;color:#393239;font:800 21px/1.4 var(--serif);letter-spacing:-.02em}
+    .confirm-sum{margin:0 0 12px;padding:4px 14px;border:1px solid rgba(51,43,32,.15);border-radius:10px;background:#f8f1e1}
+    .confirm-sum div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(51,43,32,.1);font-size:14px}
+    .confirm-sum div:last-child{border-bottom:0}
+    .confirm-sum dt{color:#6f6757;margin:0}
+    .confirm-sum dd{margin:0;font-weight:800;text-align:right}
+    .confirm-sum div:last-child dd{color:#a8282f;font-size:19px}
+    .confirm-note{margin:0 0 9px;padding:10px 12px;border-left:3px solid #d4a922;background:#f6efe0;color:#4d473a;font-size:13px;line-height:1.75;word-break:keep-all}
+    .confirm-note b{color:#3f3a2d}
+    .confirm-next{margin:0 0 14px;color:#3f4b60;font-size:13px;font-weight:750;line-height:1.7;word-break:keep-all}
+    .confirm-actions{display:grid;grid-template-columns:1fr 1.55fr;gap:9px}
+    .confirm-actions button{min-height:50px;border-radius:9px;font:800 14px/1.35 var(--sans);cursor:pointer;word-break:keep-all}
+    .btn-cancel{border:1px solid rgba(51,43,32,.25);background:#fffdf8;color:#4d473a}
+    .btn-ok{border:2px solid #d4a922;background:#ffd400;color:#111}
+  /* 통일 액자: 금테 + 긴 매듭 모서리 + 직각 + 아래 그림자 */
+main.body{background:#f8f3e9!important}
+.head-card,.sheet{position:relative;background:#393239!important;border:2px solid #d8b66a!important;border-radius:0!important;box-shadow:0 0 0 6px rgba(216,182,106,.07),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 32px -8px rgba(0,0,0,.9),0 12px 18px rgba(0,0,0,.55)!important}
+.head-card{padding:56px clamp(24px,5vw,44px)!important;margin:10px 0}
+.sheet{padding:62px clamp(22px,5vw,40px) 54px!important;margin-top:34px}
+.sj-k{position:absolute;width:clamp(46px,11vw,64px);height:clamp(46px,11vw,64px);background:#d8b66a;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;pointer-events:none;z-index:3}
+.sj-k1{left:5px;top:5px;transform:scaleX(-1)}.sj-k2{right:5px;top:5px}.sj-k3{left:5px;bottom:5px;transform:scale(-1,-1)}.sj-k4{right:5px;bottom:5px;transform:scaleY(-1)}.agree-box legend{float:left;width:100%;box-sizing:border-box;padding:6px 0 14px!important;margin:0 0 4px;text-align:center;font:800 clamp(20px,5vw,24px)/1.3 var(--serif,serif)!important;color:#ffd400!important}.agree-box legend+*{clear:both}.agree-box{padding-top:18px!important}
+/* 위 진청색 구역이 흰 바탕으로 뚝 잘리지 않게 서서히 밝아지는 그라데이션 + 사이 빈 곳에 팔각 문양 */
+section.head{padding-bottom:190px!important;background:linear-gradient(180deg,#393239 0,#393239 calc(100% - 170px),rgb(76,69,75) calc(100% - 145px),rgb(105,98,101) calc(100% - 120px),rgb(143,137,136) calc(100% - 95px),rgb(172,166,163) calc(100% - 70px),rgb(210,204,198) calc(100% - 45px),rgb(238,231,220) calc(100% - 22px),#f8f3e9 100%)!important}
+main.body{padding-top:8px!important}
+.oct-gap{width:58px;height:58px;margin:0 auto 60px;background:#d8b262;-webkit-mask:url(assets/octagon-mark.png) center/contain no-repeat;mask:url(assets/octagon-mark.png) center/contain no-repeat;opacity:.9}
+.sheet{margin-top:0!important}.agree-all{margin:6px 0 20px!important;padding:16px 18px!important;border:2px solid #ffd400!important;background:rgba(255,212,0,.1)!important}.agree-all b{font-size:20px!important;color:#ffd400!important}.agree-all small{font-size:14px!important}.agree-all input{width:26px;height:26px}
+.sheet{margin-bottom:0!important}.oct-gap.after-sheet{margin:78px auto 70px!important}.next{margin-top:0!important}</style>
+  <link rel="stylesheet" href="assets/saju-wordmark.css">
+  <link rel="stylesheet" href="assets/saju-layout.css?v=mark-35d24bf">
+  <style id="strong-price">
+    .row.total #rowAmount{color:var(--saju-strong-yellow)}
+  /* 통일 액자: 금테 + 긴 매듭 모서리 + 직각 + 아래 그림자 */
+main.body{background:#f8f3e9!important}
+.head-card,.sheet{position:relative;background:#393239!important;border:2px solid #d8b66a!important;border-radius:0!important;box-shadow:0 0 0 6px rgba(216,182,106,.07),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 32px -8px rgba(0,0,0,.9),0 12px 18px rgba(0,0,0,.55)!important}
+.head-card{padding:56px clamp(24px,5vw,44px)!important;margin:10px 0}
+.sheet{padding:62px clamp(22px,5vw,40px) 54px!important;margin-top:34px}
+.sj-k{position:absolute;width:clamp(46px,11vw,64px);height:clamp(46px,11vw,64px);background:#d8b66a;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;pointer-events:none;z-index:3}
+.sj-k1{left:5px;top:5px;transform:scaleX(-1)}.sj-k2{right:5px;top:5px}.sj-k3{left:5px;bottom:5px;transform:scale(-1,-1)}.sj-k4{right:5px;bottom:5px;transform:scaleY(-1)}.agree-box legend{float:left;width:100%;box-sizing:border-box;padding:6px 0 14px!important;margin:0 0 4px;text-align:center;font:800 clamp(20px,5vw,24px)/1.3 var(--serif,serif)!important;color:#ffd400!important}.agree-box legend+*{clear:both}.agree-box{padding-top:18px!important}
+/* 위 진청색 구역이 흰 바탕으로 뚝 잘리지 않게 서서히 밝아지는 그라데이션 + 사이 빈 곳에 팔각 문양 */
+section.head{padding-bottom:190px!important;background:linear-gradient(180deg,#393239 0,#393239 calc(100% - 170px),rgb(76,69,75) calc(100% - 145px),rgb(105,98,101) calc(100% - 120px),rgb(143,137,136) calc(100% - 95px),rgb(172,166,163) calc(100% - 70px),rgb(210,204,198) calc(100% - 45px),rgb(238,231,220) calc(100% - 22px),#f8f3e9 100%)!important}
+main.body{padding-top:8px!important}
+.oct-gap{width:58px;height:58px;margin:0 auto 60px;background:#d8b262;-webkit-mask:url(assets/octagon-mark.png) center/contain no-repeat;mask:url(assets/octagon-mark.png) center/contain no-repeat;opacity:.9}
+.sheet{margin-top:0!important}.agree-all{margin:6px 0 20px!important;padding:16px 18px!important;border:2px solid #ffd400!important;background:rgba(255,212,0,.1)!important}.agree-all b{font-size:20px!important;color:#ffd400!important}.agree-all small{font-size:14px!important}.agree-all input{width:26px;height:26px}
+.sheet{margin-bottom:0!important}.oct-gap.after-sheet{margin:78px auto 70px!important}.next{margin-top:0!important}</style>
+  <style id="pay-lower-blue">
+    main.body{background:#dfeaf6}
+    main.body .sheet{background:#4a424a;color:#f1f6fc}
+    main.body .sheet .row{border-bottom-color:rgba(223,234,246,.24)}
+    main.body .sheet .row dt{color:#dbe6f3}
+    main.body .sheet .row dd span{color:#dbe6f3!important}
+  /* 통일 액자: 금테 + 긴 매듭 모서리 + 직각 + 아래 그림자 */
+main.body{background:#f8f3e9!important}
+.head-card,.sheet{position:relative;background:#393239!important;border:2px solid #d8b66a!important;border-radius:0!important;box-shadow:0 0 0 6px rgba(216,182,106,.07),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 32px -8px rgba(0,0,0,.9),0 12px 18px rgba(0,0,0,.55)!important}
+.head-card{padding:56px clamp(24px,5vw,44px)!important;margin:10px 0}
+.sheet{padding:62px clamp(22px,5vw,40px) 54px!important;margin-top:34px}
+.sj-k{position:absolute;width:clamp(46px,11vw,64px);height:clamp(46px,11vw,64px);background:#d8b66a;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;pointer-events:none;z-index:3}
+.sj-k1{left:5px;top:5px;transform:scaleX(-1)}.sj-k2{right:5px;top:5px}.sj-k3{left:5px;bottom:5px;transform:scale(-1,-1)}.sj-k4{right:5px;bottom:5px;transform:scaleY(-1)}.agree-box legend{float:left;width:100%;box-sizing:border-box;padding:6px 0 14px!important;margin:0 0 4px;text-align:center;font:800 clamp(20px,5vw,24px)/1.3 var(--serif,serif)!important;color:#ffd400!important}.agree-box legend+*{clear:both}.agree-box{padding-top:18px!important}
+/* 위 진청색 구역이 흰 바탕으로 뚝 잘리지 않게 서서히 밝아지는 그라데이션 + 사이 빈 곳에 팔각 문양 */
+section.head{padding-bottom:190px!important;background:linear-gradient(180deg,#393239 0,#393239 calc(100% - 170px),rgb(76,69,75) calc(100% - 145px),rgb(105,98,101) calc(100% - 120px),rgb(143,137,136) calc(100% - 95px),rgb(172,166,163) calc(100% - 70px),rgb(210,204,198) calc(100% - 45px),rgb(238,231,220) calc(100% - 22px),#f8f3e9 100%)!important}
+main.body{padding-top:8px!important}
+.oct-gap{width:58px;height:58px;margin:0 auto 60px;background:#d8b262;-webkit-mask:url(assets/octagon-mark.png) center/contain no-repeat;mask:url(assets/octagon-mark.png) center/contain no-repeat;opacity:.9}
+.sheet{margin-top:0!important}.agree-all{margin:6px 0 20px!important;padding:16px 18px!important;border:2px solid #ffd400!important;background:rgba(255,212,0,.1)!important}.agree-all b{font-size:20px!important;color:#ffd400!important}.agree-all small{font-size:14px!important}.agree-all input{width:26px;height:26px}
+.sheet{margin-bottom:0!important}.oct-gap.after-sheet{margin:78px auto 70px!important}.next{margin-top:0!important}</style>
+<style id="unified-gold-frame">/* 기준 액자(우석님 그림 2026-12-18): 얇고 매끈한 금 띠 + 안쪽 가는 선 + 아래 깊은 그림자 — 전 페이지 통일, 둥글게 */
+.head-card{border:0!important;border-radius:3px!important;box-shadow:inset 0 0 0 22px #393239,inset 0 0 0 24.2px rgb(179,153,112),0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
+.sheet{border:0!important;border-radius:3px!important;box-shadow:inset 0 0 0 22px #393239,inset 0 0 0 24.2px rgb(179,153,112),0 0 0 1px #fff6d4,0 0 1px 3px #b17a20,0 0 1px 5px #dca93e,0 0 2px 7px #fde58f,0 0 1px 9px #e8bd52,0 0 1px 11px #a8721c,8px 18px 16px -2px rgba(10,8,4,.6),3px 8px 9px rgba(10,8,4,.4)!important;overflow:visible}
+.sj-k{display:none!important}.agree-all{margin:6px 0 20px!important;padding:16px 18px!important;border:2px solid #ffd400!important;background:rgba(255,212,0,.1)!important}.agree-all b{font-size:20px!important;color:#ffd400!important}.agree-all small{font-size:14px!important}.agree-all input{width:26px;height:26px}
+.sheet{margin-bottom:0!important}.oct-gap.after-sheet{margin:78px auto 70px!important}.next{margin-top:0!important}
+.sj-k{display:block!important;width:48px!important;height:48px!important;background:#c9ab7a!important;opacity:.85;-webkit-mask:url(assets/knot-corner-long.png) center/contain no-repeat;mask:url(assets/knot-corner-long.png) center/contain no-repeat;z-index:3}.sj-k1{left:22px!important;top:22px!important}.sj-k2{right:22px!important;top:22px!important}.sj-k3{left:22px!important;bottom:22px!important}.sj-k4{right:22px!important;bottom:22px!important}.form-card .sj-k{background:#7a6a4a!important}</style>
+<style>
+#agreeBox > legend {color:#fff !important}
+#agreeBox .agree-row {
+  align-items:center;gap:10px;
+  padding:10px 11px !important;margin:9px 0 0 !important;
+}
+#agreeBox .agree-all {
+  border:1px solid rgba(223,234,246,.42) !important;
+  background:rgba(16,32,56,.55) !important;
+}
+#agreeBox .agree-row > input[type=checkbox] {
+  appearance:none;display:grid;place-content:center;overflow:visible;
+  flex:0 0 17px;width:17px;height:17px;
+  margin:0;padding:0;
+  border:1.5px solid #a48c79;border-radius:2px;background:#fff;
+}
+#agreeBox .agree-row > input[type=checkbox]:checked {
+  background:var(--saju-strong-yellow,#ffd400);border-color:#805d2c;
+}
+#agreeBox .agree-row > input[type=checkbox]:checked::after {
+  content:"";display:block;width:23px;height:13px;box-sizing:border-box;
+  border:solid #b91522;border-width:0 0 4px 4px;
+  transform:translate(3px,-3px) rotate(-46deg);
+}
+#agreeBox .agree-copy :is(b,a,small) {color:#fff}
+#agreeBox .agree-all .agree-copy b {color:var(--saju-strong-yellow,#ffd400) !important}
+</style>
+<style>
+    .legal-brand.legal-brand--lockup {
+      display: grid;
+      width: fit-content;
+      grid-template-columns: var(--saju-footer-mark-size) auto;
+      grid-template-rows: auto auto;
+      column-gap: 8px;
+      row-gap: 2px;
+      align-items: center;
+    }
+    .legal-brand--lockup .saju-footer-mark {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      transform: none;
+    }
+    .legal-brand--lockup .saju-footer-name {
+      grid-column: 2;
+      align-self: end;
+    }
+    .legal-brand--lockup .saju-footer-domain {
+      grid-column: 2;
+      align-self: start;
+      width: 100%;
+      min-width:0;
+      display:flex;
+      justify-content:space-between;
+      color: inherit;
+      font: 400 11.5px/1.15 var(--font-title, "Noto Serif KR", serif);
+      text-decoration: none;
+    }
+    .legal-brand--lockup .saju-footer-domain:hover,
+    .legal-brand--lockup .saju-footer-domain:focus-visible { text-decoration: underline; }
+</style>
+<style id="fix-pay-links-rows">
+/* 결제 화면: 환불·약관 링크 흰색 + 항목 이름과 내용 가깝게 */
+.precheck{background:#1b2234!important;border:1px solid #d8b66a!important}
+.precheck h2{color:#ffe07a!important}
+.precheck li{color:#f1f6fc!important;border-top-color:rgba(255,255,255,.22)!important}
+.precheck li::before{color:#ffe07a!important}
+.precheck b{color:#fff!important}
+.precheck a,.precheck-links a{color:#fff!important}
+.precheck-links{color:#dbe6f3!important;border-top-color:rgba(255,255,255,.22)!important}
+.sheet .row{justify-content:center!important;gap:14px!important}
+.sheet .row dt{flex:0 0 76px!important}
+.sheet .row dd{flex:0 0 calc(100% - 90px - 2*clamp(10px,3%,60px))!important;width:calc(100% - 90px - 2*clamp(10px,3%,60px))!important;text-align:left!important}
+.head-card,.head-card *{text-align:center!important}.head-card p,.head-card h1,.head-card .kicker{margin-left:auto!important;margin-right:auto!important}.head-card{padding-top:46px!important}html body section.head{padding-top:46px!important;padding-bottom:72px!important}html body .oct-gap:not(.after-sheet){margin-bottom:90px!important}.sheet .row{padding:8px 0!important;min-height:50px!important;align-items:center!important}.sheet .row:first-child{padding-top:8px!important}.sheet .row.total{padding-bottom:8px!important}.sheet .row dd span{font-size:11.5px!important;line-height:1.45!important}.sheet .row dd{line-height:1.4!important}html body .wrap{width:min(100% - 24px,780px)!important}html body .site-header{background:#393239!important;background-image:none!important}html body section.head{background-color:#393239!important}html body #rowBirth{font-size:17px!important;font-weight:750!important;line-height:1.4!important;max-width:none!important;margin:0!important;padding:0!important;text-align:left!important}html body .sheet .merged-head{position:static!important;background:none!important;box-shadow:none!important;border:0!important;margin:0 0 6px!important;padding:6px 0 18px!important;border-bottom:1px solid rgba(216,182,106,.35)!important}html body main.body{padding-top:36px!important}html body .merged-head p,html body .merged-head h1{word-break:keep-all!important}html body .sheet .agree-box{padding-left:14px!important;padding-right:14px!important}html body .sheet{padding:43px 49px 49px!important}</style><link rel="stylesheet" href="assets/checkmarks.css?v=10"><link rel="stylesheet" href="assets/site-unify-1120.css?v=3"><style id="v4-order-css">
+  .orderer-box{margin:16px 0 0;padding:18px 14px 14px;border:1px solid rgba(216,182,106,.6);border-radius:12px;background:rgba(10,22,40,.42);min-width:0}
+  .orderer-box legend{float:left;width:100%;box-sizing:border-box;padding:4px 0 14px;margin:0;text-align:center;font:800 clamp(20px,5vw,24px)/1.3 var(--serif,serif);color:#ffd400}
+  .orderer-box legend+*{clear:both}
+  .orderer-field{display:grid;gap:5px;margin-top:10px}
+  .orderer-field label{color:#f1f6fc;font-size:13.5px;font-weight:750}
+  .orderer-field .req{color:#ffd400;font-weight:700}
+  .orderer-field input{width:100%;min-height:46px;padding:10px 12px;border:1px solid rgba(223,234,246,.42);border-radius:9px;background:#fffaf1;color:#1b2234;font-size:16px}
+  .orderer-field input:focus{outline:3px solid #ffd400;outline-offset:1px}
+  .orderer-field small{color:#c5d5e8;font-size:12px;line-height:1.6}
+  .order-msg{margin:12px 0 0;padding:11px 13px;border-radius:9px;background:#fde8e6;color:#8b1f25;font-size:13.5px;font-weight:750;line-height:1.65;word-break:keep-all}
+  .order-msg[hidden]{display:none}
+  .order-msg b{font-weight:800}
+</style></head>
+<body>
+  <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 결제</div>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="사주도사 홈"><span class="mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span><span class="brand-copy"><span class="brand-name"><b class="saju-wordmark">사주도사</b></span><span class="brand-domain" aria-hidden="true"><span>사</span><span>주</span><span>도</span><span>사</span><span>.com</span></span></span></a><a class="home-link" href="archive.html">내 보관함</a></div></header>
+
+  
+
+  <main class="body"><div class="wrap">
+    <div class="sheet">
+<div class="head-card merged-head"><p class="kicker">결제 안내</p><h1 id="payTitle">도사와 가격을 확인해 주세요</h1><p id="paySub">고르신 도사와 풀이 가격입니다. 아래에서 주문자 정보를 적고 약관에 동의하시면 결제로 이어집니다.</p></div>
+      <dl style="margin:0">
+        <div class="row"><dt>도사</dt><dd id="rowTeacher">—</dd></div>
+        <div class="row"><dt>풀이</dt><dd id="rowPlan">—</dd></div>
+        <div class="row"><dt>사주 정보</dt><dd id="rowBirth">—</dd></div>
+        <div class="row"><dt>결제 수단</dt><dd>KG이니시스 <span style="font-weight:400;font-size:13px">(신용카드 · 간편결제)</span></dd></div>
+        <div class="row total"><dt>결제 금액</dt><dd id="rowAmount">—</dd></div>
+      </dl>
+
+      <fieldset class="orderer-box" id="ordererBox">
+        <legend>주문자 정보</legend>
+        <div class="orderer-field">
+          <label for="orderName">이름 <span class="req">(필수)</span></label>
+          <input id="orderName" name="orderName" type="text" maxlength="40" autocomplete="name" placeholder="결과지에 표시할 이름">
+        </div>
+        <div class="orderer-field">
+          <label for="orderEmail">이메일 <span class="req">(필수)</span></label>
+          <input id="orderEmail" name="orderEmail" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="예: name@example.com">
+          <small>결과지 열람 링크와 영수증 안내를 이 주소로 보내 드립니다.</small>
+        </div>
+        <div class="orderer-field">
+          <label for="orderPhone">휴대전화 <span class="req">(선택)</span></label>
+          <input id="orderPhone" name="orderPhone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="예: 010-1234-5678">
+          <small>결제 확인과 결과 안내에만 씁니다.</small>
+        </div>
+      </fieldset>
+
+      <fieldset class="agree-box" id="agreeBox">
+        <legend>약관 동의 (필수)</legend>
+        <label class="agree-row agree-all"><input type="checkbox" id="agreeAll"><span class="agree-copy"><b>전체 동의</b><small>한 번만 누르면 아래 항목에 모두 체크됩니다.</small></span></label>
+        <label class="agree-row"><input type="checkbox" id="agreeTerms"><span class="agree-copy"><b>이용약관 및 환불 규정에 동의합니다.</b> <a href="policy.html#terms" target="_blank" rel="noopener">이용약관</a> · <a href="policy.html#refund" target="_blank" rel="noopener">환불 규정</a><small>맞춤형 디지털 콘텐츠라 결과지를 받은 뒤에는 단순 변심으로 환불되지 않습니다.</small></span></label>
+        <label class="agree-row"><input type="checkbox" id="agreePrivacy"><span class="agree-copy"><b>개인정보 수집·이용에 동의합니다.</b> <a href="policy.html#privacy" target="_blank" rel="noopener">내용 보기</a><small>입력한 정보는 풀이 생성·결과 발송·주문 처리에만 쓰입니다.</small></span></label>
+        <label class="agree-row"><input type="checkbox" id="agreeAd"><span class="agree-copy"><b>매달 운세와 할인 소식을 메일로 받겠습니다. (선택)</b><small>동의하지 않으셔도 주문과 이용에 제한이 없습니다.</small></span></label>
+      </fieldset>
+      <p class="agree-status" id="agreeStatus" role="alert" hidden>약관 동의와 주문자 정보를 다시 확인해 주세요.</p>
+
+      <button class="pay-btn" id="payBtn" type="button">결제하기 →</button>
+      <p class="order-msg" id="orderMsg" role="alert" hidden></p>
+      <p class="pay-note"><strong>결제는 KG이니시스로 진행됩니다.</strong> 결제가 확인되면 결과지가 화면에 열리고, 적어 두신 이메일로 결과 안내를 보내 드립니다. 사주 정보를 아직 넣지 않으셨다면 먼저 입력 화면으로 안내합니다.</p>
+    </div>
+
+    <div class="next">
+      <a href="saju.html" id="inputLink">사주 정보 먼저 입력하기 <span>이름·생년월일·태어난 때 →</span></a>
+      <a href="archive.html">내 보관함 보기 <span>저장된 결과지 다시 열기 →</span></a>
+    </div>
+
+    <div class="precheck">
+      <h2>결제 전에 꼭 확인해 주세요</h2>
+      <ul>
+        <li><b>맞춤형 디지털 콘텐츠입니다.</b> 결과지를 보내 드린 뒤에는 단순 변심이나 해석에 대한 불만족으로 환불되지 않습니다. <a href="policy.html#refund">환불 기준 보기</a></li>
+        <li><b>적으신 정보가 풀이의 바탕입니다.</b> 생년월일과 태어난 시가 사실과 같아야 하며, 잘못 적은 경우 결과지를 받은 날부터 7일 안에 1회 다시 만들어 드립니다. <a href="policy.html#terms-7">이용약관 제7조 보기</a></li>
+        <li>풀이는 명리·타로 해석에 바탕을 둔 <b>참고 자료</b>이며, 미래를 확정하거나 보장하지 않습니다.</li>
+      </ul>
+      <p class="precheck-links">전문 보기: <a href="policy.html#terms">이용약관</a> · <a href="policy.html#privacy">개인정보처리방침</a> · <a href="policy.html#refund">환불 및 청약철회 규정</a></p>
+    </div>
+    <p class="foot">사주도사 · 기본 풀이 9,900원 · 종합 풀이 24,900원. 결제는 KG이니시스로 진행됩니다.</p>
+  </div></main>
+
+  <div class="confirm-layer" id="confirmLayer" hidden>
+    <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <p class="confirm-kicker">주문 확인</p>
+      <h2 id="confirmTitle">결제를 진행할까요?</h2>
+      <dl class="confirm-sum">
+        <div><dt>도사</dt><dd id="confirmTeacher">—</dd></div>
+        <div><dt>풀이</dt><dd id="confirmPlan">—</dd></div>
+        <div><dt>금액</dt><dd id="confirmAmount">—</dd></div>
+      </dl>
+      <p class="confirm-note"><b>맞춤형 디지털 콘텐츠입니다.</b> 결제가 확인되면 결과지가 화면에 열리고, 결과지를 보낸 뒤에는 단순 변심으로 환불되지 않습니다.</p>
+      <p class="confirm-next" id="confirmNext"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-cancel" id="confirmCancel">취소</button>
+        <button type="button" class="btn-ok" id="confirmOk">동의하고 결제하기</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="legal-bar">
+    <div class="legal-inner">
+      <div class="legal-brand legal-brand--lockup"><img class="saju-footer-mark" src="assets/emblem-sajudosa.png" alt="" width="20" height="20"><b class="saju-wordmark saju-footer-name">사주도사</b><a class="saju-footer-domain" href="index.html" aria-label="사주도사.com"><span aria-hidden="true">사</span><span aria-hidden="true">주</span><span aria-hidden="true">도</span><span aria-hidden="true">사</span><span aria-hidden="true">.com</span></a></div>
+      <nav class="legal-links" aria-label="약관과 고객센터">
+        <a href="support.html">고객센터</a><span class="bar" aria-hidden="true">|</span>
+        <a href="policy.html#terms">이용약관</a><span class="bar" aria-hidden="true">|</span>
+        <a href="policy.html#privacy">개인정보처리방침</a><span class="bar" aria-hidden="true">|</span>
+        <a href="policy.html#refund">환불 및 청약철회</a>
+      </nav>
+      <p class="biz-line"><b>알랑가</b>대표 정우석<br>사업자등록번호 712-45-01141<br>통신판매업 신고 제2024-용담2동-056호<br>제주특별자치도 제주시 용연길 2-2, 303호<br>tonghapbiz@gmail.com</p>
+      <p class="legal-copy">사주도사는 명리·타로 해석에 바탕을 둔 참고 자료를 드립니다. 미래를 확정하거나 보장하지 않습니다.</p>
+    </div>
+  </footer>
+
+  <script src="teachers.js"></script>
+  <script src="assets/saju-config.js"></script>
+  <script src="assets/saju-api.js"></script>
+  <script src="assets/saju-flow.js?v=20261222-v4"></script>
+  <script src="assets/saju-data.js"></script>
+  <script src="assets/saju-engine.js"></script>
+  <script src="assets/saju-places.js"></script>
+  <script src="assets/saju-reading.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var params = new URLSearchParams(location.search);
+    var $ = function (id) { return document.getElementById(id); };
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    var flowState = window.SajuFlow
+      ? window.SajuFlow.resolve(params)
+      : { teacherId: params.get('teacher') || 'wolhyang', plan: params.get('plan') === 'premium' ? 'premium' : 'basic' };
+    var teacherId = flowState.teacherId || 'wolhyang';
+    var plan = flowState.plan === 'premium' ? 'premium' : 'basic';
+    var teacher = (window.SAJUBOSAL_TEACHERS || {})[teacherId];
+    var PLANS = window.SajuFlow ? window.SajuFlow.PLANS : { basic: { name: '기본 풀이', price: 9900, priceText: '9,900원' }, premium: { name: '종합 풀이', price: 24900, priceText: '24,900원' } };
+    var chosen = PLANS[plan];
+    var draft = params.get('draft');
+    function orderBirth() { return window.SajuFlow ? window.SajuFlow.getOrderBirth(draft, teacherId, plan) : null; }
+    var birth = orderBirth();
+    var confirmOk = $('confirmOk');
+    var confirming = false;
+
+    $('rowTeacher').textContent = teacher ? teacher.name + '(' + teacher.hanja + ')' : '도사 미선택';
+    $('rowPlan').textContent = chosen.name;
+    $('rowAmount').textContent = chosen.priceText;
+    $('rowBirth').textContent = birth
+      ? (birth.name ? birth.name + ' 님 · ' : '손님 · ') + window.SajuFlow.birthLabel(birth)
+      : '아직 입력 전 — 사주 정보를 먼저 입력해 주세요';
+    $('payTitle').textContent = teacher ? teacher.name + ' · ' + chosen.name : chosen.name;
+    $('paySub').textContent = teacher
+      ? teacher.role + ' — 아래에서 주문자 정보를 적고 약관에 동의하시면 KG이니시스 결제로 이어집니다.'
+      : '도사를 고르면 이 자리에 도사 이름과 가격이 함께 나옵니다.';
+    $('inputLink').href = 'saju.html?teacher=' + encodeURIComponent(teacherId) + '&plan=' + plan + '&v=order1219b';
+    $('payBtn').textContent = '결제하기 · ' + chosen.priceText + ' →';
+    document.title = (teacher ? teacher.name + ' · ' : '') + chosen.name + ' 결제 안내 | 사주도사';
+    if (birth && birth.name) $('orderName').value = birth.name;
+
+    var agreeIds = ['agreeTerms', 'agreePrivacy'];
+    var agreeStatus = $('agreeStatus');
+    var layer = $('confirmLayer');
+    var msgBox = $('orderMsg');
+    function showMessage(html) { msgBox.innerHTML = html; msgBox.hidden = false; }
+    function clearMessage() { msgBox.hidden = true; msgBox.textContent = ''; }
+
+    function validate() {
+      var name = $('orderName').value.trim();
+      var email = $('orderEmail').value.trim();
+      var phone = $('orderPhone').value.trim();
+      if (!name) return { ok: false, field: 'orderName', message: '주문자 이름을 적어 주세요.' };
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, field: 'orderEmail', message: '결과지를 받으실 이메일 주소를 정확히 적어 주세요.' };
+      if (phone && !/^[0-9+\-() ]{8,20}$/.test(phone)) return { ok: false, field: 'orderPhone', message: '휴대전화 번호를 다시 확인해 주세요.' };
+      if (!agreeIds.every(function (id) { return $(id).checked; })) return { ok: false, agreement: true, field: 'agreeTerms', message: '이용약관·환불 규정과 개인정보 수집·이용에 동의해 주세요.' };
+      return { ok: true };
+    }
+    function openConfirm() {
+      clearMessage();
+      var v = validate();
+      if (!v.ok) {
+        if (v.agreement) agreeStatus.hidden = false;
+        else showMessage(esc(v.message));
+        var f = $(v.field);
+        if (f) { f.focus(); try { f.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }
+        return;
+      }
+      agreeStatus.hidden = true;
+      $('confirmTeacher').textContent = teacher ? teacher.name + '(' + teacher.hanja + ')' : '도사 미선택';
+      $('confirmPlan').textContent = chosen.name;
+      $('confirmAmount').textContent = chosen.priceText;
+      birth = orderBirth();
+      $('confirmNext').textContent = birth
+        ? '아래 버튼을 누르면 KG이니시스 결제 창이 열립니다. 결제가 확인되면 결과지가 바로 열립니다.'
+        : '사주 정보를 아직 넣지 않았습니다. 버튼을 누르면 사주 정보 입력 화면으로 먼저 이동합니다.';
+      layer.hidden = false;
+      confirmOk.focus();
+    }
+    function closeConfirm() {
+      layer.hidden = true;
+      $('payBtn').focus();
+    }
+    $('payBtn').addEventListener('click', openConfirm);
+    $('confirmCancel').addEventListener('click', closeConfirm);
+    layer.addEventListener('click', function (event) { if (event.target === layer) closeConfirm(); });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !layer.hidden) closeConfirm(); });
+    window.addEventListener('pageshow', function () {
+      confirming = false;
+      confirmOk.disabled = false;
+      layer.hidden = true;
+    });
+
+    confirmOk.addEventListener('click', function () {
+      if (confirming) return;
+      clearMessage();
+      birth = orderBirth();
+      if (!birth) {
+        layer.hidden = true;
+        location.assign('saju.html?teacher=' + encodeURIComponent(teacherId) + '&plan=' + plan + '&v=order1219b');
+        return;
+      }
+      if (!window.SajuApi || !window.SajuApi.configured()) {
+        layer.hidden = true;
+        showMessage('결제 서버 주소가 아직 설정되지 않았습니다. <b>assets/saju-config.js</b>의 <b>apiBase</b>에 Supabase 프로젝트 주소를 넣으면 결제가 열립니다.');
+        return;
+      }
+      confirming = true;
+      confirmOk.disabled = true;
+      var name = $('orderName').value.trim();
+      var email = $('orderEmail').value.trim();
+      var phone = $('orderPhone').value.trim();
+      var chart = null;
+      try {
+        if (window.SajuReading && window.SajuApi.buildChartDigest) {
+          var facts = window.SajuReading.buildFacts({ name: birth.name || name, cal: birth.cal, y: birth.y, m: birth.m, d: birth.d, time: birth.time, sex: birth.sex, place: birth.place, lon: birth.lon });
+          chart = window.SajuApi.buildChartDigest(facts, { question: birth.question || '' });
+        }
+      } catch (e) { chart = null; }
+      var payload = {
+        teacher: teacherId,
+        plan: plan,
+        name: name,
+        email: email,
+        phone: phone,
+        agreeTerms: $('agreeTerms').checked,
+        agreePrivacy: $('agreePrivacy').checked,
+        agreeAd: $('agreeAd').checked,
+        birth: {
+          name: birth.name || '',
+          cal: birth.cal === 'lunar' ? 'lunar' : 'solar',
+          y: birth.y, m: birth.m, d: birth.d,
+          time: birth.time || '',
+          sex: birth.sex || '',
+          place: birth.place || '',
+          lon: (birth.lon === undefined || birth.lon === null) ? '' : birth.lon,
+          question: birth.question || '',
+          chart: chart
+        }
+      };
+      window.SajuApi.post('create-order', payload, { timeout: 30000 }).then(function (res) {
+        if (!res.ok || !res.data || !res.data.order) {
+          confirming = false;
+          confirmOk.disabled = false;
+          layer.hidden = true;
+          var m = (res.data && (res.data.message || res.data.error)) || (res.status === 0 ? '결제 서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.' : '주문을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+          showMessage(esc(m));
+          return;
+        }
+        var order = res.data.order;
+        var payment = res.data.payment || {};
+        try {
+          window.SajuFlow.savePendingOrder({ orderId: order.id, orderNo: order.orderNo, token: order.token, teacher: teacherId, plan: plan, name: name, email: email, amount: order.amount });
+        } catch (e) {}
+        if (payment.mode === 'stdpay' && payment.fields) {
+          startInicis(payment);
+        } else if (payment.mode === 'redirect' && payment.url) {
+          location.assign(payment.url);
+        } else {
+          confirming = false;
+          confirmOk.disabled = false;
+          layer.hidden = true;
+          showMessage('KG이니시스 결제 설정이 서버에 아직 준비되지 않았습니다. 관리자가 Supabase 함수 환경변수(INICIS_MID · INICIS_SIGN_KEY)를 넣으면 결제 창이 열립니다.');
+        }
+      });
+    });
+
+    function startInicis(payment) {
+      var form = document.createElement('form');
+      form.id = 'INIStdPayRequest';
+      form.method = 'POST';
+      form.acceptCharset = 'UTF-8';
+      Object.keys(payment.fields).forEach(function (k) {
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = k;
+        input.value = String(payment.fields[k] == null ? '' : payment.fields[k]);
+        form.appendChild(input);
+      });
+      document.body.appendChild(form);
+      function launch() {
+        try { window.INIStdPay.pay('INIStdPayRequest'); }
+        catch (err) {
+          confirming = false; confirmOk.disabled = false; layer.hidden = true;
+          showMessage('결제 창을 열지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+        }
+      }
+      var src = (window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.stdpayJs) || 'https://stdpay.inicis.com/stdjs/INIStdPay.js';
+      if (window.INIStdPay) { launch(); return; }
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = launch;
+      s.onerror = function () {
+        confirming = false; confirmOk.disabled = false; layer.hidden = true;
+        showMessage('KG이니시스 결제 모듈을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+      };
+      document.head.appendChild(s);
+    }
+
+    if (params.get('canceled') === '1') showMessage('결제가 취소되었습니다. 다시 시도하시면 됩니다.');
+  })();
+  </script>
+<script>document.querySelectorAll('.head-card,.sheet').forEach(function(e){for(var i=1;i<=4;i++){var k=document.createElement('i');k.className='sj-k sj-k'+i;e.appendChild(k)}})</script>
+<script>(function(){var m=document.querySelector('main.body');var w=m&&m.querySelector('.wrap');if(w){}})()</script>
+<script>(function(){var a=document.getElementById('agreeAll');if(!a)return;var ids=['agreeTerms','agreePrivacy','agreeAd'].map(function(i){return document.getElementById(i)});function fire(e){e.dispatchEvent(new Event('change',{bubbles:true}));e.dispatchEvent(new Event('input',{bubbles:true}))}a.addEventListener('change',function(){var wanted=a.checked;ids.forEach(function(e){if(e.checked!==wanted){e.checked=wanted;fire(e)}});a.checked=ids.every(function(x){return x.checked})});ids.forEach(function(e){e.addEventListener('change',function(){a.checked=ids.every(function(x){return x.checked})})})})()</script>
+<script>(function(){var nx=document.querySelector('.next');if(nx){var o=document.createElement('div');o.className='oct-gap after-sheet';o.setAttribute('aria-hidden','true');nx.parentNode.insertBefore(o,nx)}})()</script>
+</body>
+</html>

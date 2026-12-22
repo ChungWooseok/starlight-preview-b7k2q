@@ -20,4 +20,4 @@
 .mobile-nav .nav-icon :is(img,svg){display:block;width:100%;height:100%;object-fit:contain}
 }
 /* Visible diameter at 400px: flower 390x386, moon 351x352. */
-:is(.saju-footer-name,.nav-icon) img[src$="moon-tarot.png"]{scale:1.104;transform-origin:center}
+:is(.saju-footer-name,.nav-icon) img[src$="moon-tarot.webp"]{scale:1.104;transform-origin:center}

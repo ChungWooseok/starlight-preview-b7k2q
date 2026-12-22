@@ -214,7 +214,7 @@ section.form-wrap {
 .footer-brand.paired-brand .saju-footer-mark{
   transform:none;
 }
-.paired-brand img[src$="moon-tarot.png"]{scale:1.104;transform-origin:center}
+.paired-brand img[src$="moon-tarot.webp"]{scale:1.104;transform-origin:center}
 .legal-brand.legal-brand--lockup .saju-footer-domain{
   contain:inline-size;width:100%;min-width:0;box-sizing:border-box;
   font-size:calc(var(--saju-footer-brand-size) * .52);letter-spacing:0;
@@ -238,9 +238,3 @@ html body .site-header .brand .brand-copy > .brand-domain{font-size:9.88px!impor
 
 /* header-solid: 머리글 배경을 불투명 #393239 로 통일(밑 배경과 미세한 색 차이 제거, 전 페이지 공통) */
 html body .site-header{background:#393239!important;background-image:none!important}
-
-/* Reserve one line for the full premium price. */
-main.body .sheet .row.total:has(#rowAmount){container-type:inline-size;gap:clamp(4px,2vw,14px)!important}
-main.body .sheet .row.total:has(#rowAmount) dt{flex:0 0 auto!important;white-space:nowrap;font-size:min(16px,8cqi)!important}
-main.body .sheet .row.total #rowAmount{flex:0 0 auto!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;font-size:min(28px,12cqi)!important}
-#confirmAmount{white-space:nowrap;font-size:clamp(16px,5vw,22px)}

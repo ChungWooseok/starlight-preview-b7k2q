@@ -144,6 +144,15 @@
     margin-right: auto !important;
     text-align: center !important;
   }
+  /* v4.1: inline <style id="wallet-grouped"> 의 margin:0!important 가 같은 우선순위로 먼저 걸려 본문 상자가 왼쪽으로 60px 치우쳤다.
+     :not([hidden]) 까지 붙여 같은 우선순위로 뒤에서 이기게 하고, 본문·충전 안내를 680px 가운데 정렬한다. */
+  html body #lumina.paid-entry-view #lum-order :is(#lum-detail, #lum-fiat):not([hidden]) {
+    width: 100% !important;
+    max-width: 680px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
   html body #lumina.paid-entry-view #lum-order #lum-primary {
     width: min(100%, 520px) !important;
     max-width: 520px !important;

@@ -7,7 +7,7 @@
  justify-content:center;
  border:0!important;border-radius:clamp(10px,4vw,22px)!important;
  padding:clamp(33px,13vw,81px) var(--intro-pad)!important;
- background:#2a102e url(../img/entry-card-velvet.png) center / contain no-repeat!important;
+ background:#2a102e url(../img/entry-card-velvet.webp) center / contain no-repeat!important;
  box-shadow:0 6px 0 #210f22,0 13px 24px #260f3063!important;
 }
 #starlight-main.entry-view:before,#starlight-main.entry-view:after{display:none!important}

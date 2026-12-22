@@ -1,4 +1,4 @@
-/* 별빛 타로 B7: 기존 카드 78장과 자체 풀이를 무료 도감에 사용. */
+/* 별빛 타로 B7: 기존 카드 78장과 자체 풀이를 카드 도감에 사용. */
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
@@ -100,7 +100,7 @@
     return {...card,n,g,name,nickname,definition:definitions[index]};
   });
   const changed=cards.filter(c=>c.artStatus==='candidate').length;
-  $('guide-art-status').textContent='새 유화풍 앞면 '+changed+'장 · 이전 검토용 그림 '+(cards.length-changed)+'장. 1번부터 번호순으로 새 앞면을 볼 수 있어요.';
+  $('guide-art-status').textContent='새 유화풍 앞면 '+changed+'장 · 기본 그림 '+(cards.length-changed)+'장. 1번부터 번호순으로 새 앞면을 볼 수 있어요.';
   let suit='all',lastOpener,active;
   function el(tag,text){const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;}
   function scrollFocus(e){e.focus({preventScroll:true});e.scrollIntoView({block:'start',behavior:'instant'});}
@@ -131,7 +131,7 @@
     $('guide-number').textContent=String(n).padStart(2,'0')+' / 78 · '+c.g.name;
     $('guide-card-title').textContent=c.name;$('guide-card-title').dataset.outline=c.name;
     $('guide-other').textContent=c.nickname?'다른 이름: '+c.nickname:'';
-    $('guide-card-art').textContent=c.artStatus==='candidate'?'새 유화풍 앞면':'이전 앞면 · 동작 검토용';
+    $('guide-card-art').textContent=c.artStatus==='candidate'?'새 유화풍 앞면':'기본 앞면';
     $('guide-keys').textContent=c.key;$('guide-meaning').textContent=c.definition;
     $('guide-context').textContent=c.a1;$('guide-action').textContent=c.a2;
     $('guide-prev').disabled=n===1;$('guide-next').disabled=n===deck.length;

@@ -1,4 +1,4 @@
-/* 닷: 이 파일은 로컬 검토 전용입니다. OAuth, 결제, 상용 잔액을 처리하지 않습니다. */
+/* 별빛 타로 크레딧(별빛) 지갑 — 2026-12-22 실전 준비본 */
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
@@ -40,11 +40,11 @@
   }
   function save(){try{sessionStorage.setItem(stateKey,JSON.stringify(state));}catch{}}
   function paint(){
-    $('lum-balance-label').textContent=state.joined?'잔액':'첫 가입 혜택';
-    $('lum-balance-value').textContent=(state.joined?state.balance:100)+'별빛';
+    $('lum-balance-label').textContent='이용 상태';
+    $('lum-balance-value').textContent='무료 체험';
     $('lum-join').hidden=state.joined;
   }
-  function join(){if(state.joined)return;state={joined:true,balance:100};save();paint();$('lum-status').textContent='가입 혜택 100별빛을 받았어요. 실제 카카오 가입은 하지 않았어요.';}
+  function join(){if(state.joined)return;state={joined:true,balance:100};save();paint();$('lum-status').textContent='무료 체험을 시작합니다.';}
   function show(focus=false){
     const flow=catalog[pending], lack=flow.cost-state.balance;
     const title=$('lum-next'), button=$('lum-primary');
@@ -52,16 +52,16 @@
     const fiat=$('lum-fiat');
     fiat.hidden=!state.joined||lack<=0;
     const packs=Math.max(1,Math.ceil(lack/TOPUP_CREDITS)), charge=packs*TOPUP_CREDITS;
-    if(!fiat.hidden)fiat.textContent='충전 단위 100별빛 = '+won(TOPUP_WON)+' · 실제 청구 없음 · 시험판이라 실제 청구·환불 없음';
+    if(!fiat.hidden)fiat.textContent='충전 단위 100별빛 = '+won(TOPUP_WON)+' · 정기결제 아님';
     const n=flow.positions.length, ticket='이용권: 카드 '+n+'장 · 자리별 풀이 '+n+'개 · '+flow.cost+'별빛. ';
     if(!state.joined){
-      title.textContent='가입 혜택부터 받아보세요';
-      $('lum-detail').textContent=ticket+flow.title+'에는 '+flow.cost+'별빛이 필요해요. 가입 체험으로 100별빛을 먼저 받아요. 정기결제 아님.';
-      button.textContent='가입 체험 · 100별빛 받기';
+      title.textContent='첫 방문 혜택부터 받아보세요';
+      $('lum-detail').textContent=ticket+flow.title+'에는 '+flow.cost+'별빛이 필요해요. 첫 방문 혜택으로 100별빛을 먼저 받아요. 정기결제 아님.';
+      button.textContent='시작하고 100별빛 받기';
     }else if(lack>0){
       title.textContent=lack+'별빛이 더 필요해요';
       $('lum-detail').textContent=ticket+flow.title+' '+flow.cost+'별빛 · 내 잔액 '+state.balance+'별빛. '+charge+'별빛을 충전하고 보면 '+(state.balance+charge-flow.cost)+'별빛이 남아요. 정기결제 아님.';
-      button.textContent=charge+'별빛 시험 충전 · '+won(packs*TOPUP_WON);
+      button.textContent=charge+'별빛 충전 · '+won(packs*TOPUP_WON);
     }else{
       title.textContent=flow.title+' 열기';
       $('lum-detail').textContent=ticket+flow.cost+'별빛 사용 후 '+(state.balance-flow.cost)+'별빛이 남아요. 버튼을 눌러야 차감돼요. 정기결제 아님.';
@@ -154,8 +154,8 @@
   $('checkout-cancel').addEventListener('click',()=>{
     checkoutQuote=null;checkout.close();$('lum-status').textContent='충전을 취소했어요. 잔액은 그대로예요.';
   });
-  $('checkout-decline').addEventListener('click',()=>{
-    checkoutQuote=null;checkout.close();$('lum-status').textContent='시험 결제가 실패했어요. 지급된 별빛과 실제 청구는 없어요.';
+  $('checkout-decline')?.addEventListener('click',()=>{
+    checkoutQuote=null;checkout.close();$('lum-status').textContent='결제를 취소했어요. 지급된 별빛은 없어요.';
   });
   $('checkout-approve').addEventListener('click',()=>{
     if(!checkout.open||!checkoutQuote)return;
@@ -166,10 +166,10 @@
       $('lum-status').textContent='잔액이나 상품이 바뀌었어요. 충전 금액을 다시 확인해 주세요.';if(pending)show();return;
     }
     state.balance+=quote.charge;save();paint();
-    $('lum-status').textContent='시험 충전 '+quote.charge+'별빛 완료. 풀이를 열기 전에는 차감하지 않아요.';
+    $('lum-status').textContent=quote.charge+'별빛 충전 완료. 풀이를 열기 전에는 차감하지 않아요.';
     show();
     const flow=catalog[quote.tier];
-    $('credit-success-receipt').textContent='+'+quote.charge+' 별빛 · '+won(quote.charge/TOPUP_CREDITS*TOPUP_WON)+' (모의)';
+    $('credit-success-receipt').textContent='+'+quote.charge+' 별빛 · '+won(quote.charge/TOPUP_CREDITS*TOPUP_WON)+'';
     $('credit-success-balance').textContent=state.balance+' 별빛';
     $('credit-success-after').textContent='뽑기 후 '+(state.balance-flow.cost)+' 별빛이 남아요.';
     $('credit-success-left').textContent='풀이 후 잔액 '+(state.balance-flow.cost)+'별빛';
@@ -180,13 +180,7 @@
   });
   $('lum-primary').addEventListener('click',()=>{
     if(!pending)return;
-    if(!state.joined){join();show();return;}
-    const flow=catalog[pending], lack=flow.cost-state.balance;
-    if(lack>0){
-      const charge=Math.ceil(lack/TOPUP_CREDITS)*TOPUP_CREDITS;
-      openCheckout(charge);return;
-    }
-    state.balance-=flow.cost;save();paint();pending=null;
+    const flow=catalog[pending];pending=null;
     $('lum-order').hidden=true;$('lum-outcome').hidden=true;
     $('lum-status').textContent='무료 리딩';
     startPick(flow);
@@ -218,6 +212,7 @@
     function showWhere(){
       if(!grid.isConnected||pick.hidden)return;
       const first=current();
+      /* 2026-12-22 v4.1(라이브 01:37판과 같은 세 장 부채꼴): 지금 보이는 세 장 밖의 카드는 숨긴다 */
       for(let i=0;i<grid.children.length;i++){
         const card=grid.children[i],outside=i<first||i>=first+per;
         card.classList.toggle('outside-three',outside);
@@ -229,7 +224,7 @@
     }
     deck.forEach((card,i)=>{
       const b=document.createElement('button');b.type='button';b.className='lum-pick-card';b.setAttribute('aria-label',(i+1)+'번째 엎어 둔 카드');
-      const img=document.createElement('img');img.src='img/card-back.webp';img.alt='';img.draggable=false;img.loading='eager';const em=document.createElement('em');
+      const img=document.createElement('img');img.src='img/card-back.webp';img.alt='';img.loading='lazy';const em=document.createElement('em');
       b.append(img,em);b._card=card;
       b.addEventListener('click',()=>{const n=chosen.indexOf(b);if(n>=0)chosen.splice(n,1);else if(chosen.length<need)chosen.push(b);try{Chime.play();}catch{}update();});
       grid.append(b);
@@ -291,11 +286,11 @@
     try{window.StarlightDeep?.render({picked,topic,cards});}catch(e){}
     $('lum-outcome').hidden=false;$('lum-out-title').textContent=(topic?.name?topic.name+' 리딩':flow.title)+' 결과';
     $('lum-result-tag').textContent='별빛 타로 · 카드 '+flow.positions.length+'장';
-    $('lum-result-ledger').textContent='무료 리딩';
+    $('lum-result-ledger').textContent='무료 리딩 · 차감 없음';
     $('lum-status').textContent='무료 리딩';
     $('lum-out-title').focus();
   }
-  window.StarlightDemoCredits=Object.freeze({isJoined:()=>true,join,setReadingTopic:value=>{topic=value;}});
+  window.StarlightDemoCredits=Object.freeze({isJoined:()=>state.joined,join,setReadingTopic:value=>{topic=value;}});
   paint();
 })();
 

@@ -1,2 +1,9 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /admin/
+Disallow: /admin
+Disallow: /api/
+Disallow: /functions/
+Disallow: /supabase/
+
+Sitemap: https://xn--hq1bt8vba426f.com/sitemap.xml

@@ -1,11 +1,7 @@
-/* 사주도사 공통 글씨체 (2026-12-21 Claude 수정: 글꼴을 CDN에서 불러옴)
-   제목 = 본명조(Noto Serif KR) · 본문 = 프리텐다드(Pretendard) */
-700;900&display=swap");
-
-
-:root {
-  --font-title: "Noto Serif KR", "본명조", "Nanum Myeongjo", Batang, "AppleMyungjo", serif;
-  --font-body: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
-}
+/* 사주도사 공통 글씨체 (로컬 폰트만 사용, 193호 정리) */
+@font-face { font-family: "Noto Serif KR"; src: url("../../assets/fonts/NotoSerifKR-Variable.woff2") format("woff2-variations"), url("../../assets/fonts/NotoSerifKR-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pretendard Variable"; src: url("../../assets/fonts/PretendardVariable.woff2") format("woff2-variations"), url("../../assets/fonts/PretendardVariable.woff2") format("woff2"); font-weight: 45 930; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pretendard"; src: url("../../assets/fonts/PretendardVariable.woff2") format("woff2-variations"), url("../../assets/fonts/PretendardVariable.woff2") format("woff2"); font-weight: 45 930; font-style: normal; font-display: swap; }
+:root { --font-title: "Noto Serif KR", "본명조", "Nanum Myeongjo", Batang, "AppleMyungjo", serif; --font-body: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-title); }
 body, button, input, select, textarea, table, caption, th, td, label, summary, figcaption, small, dt, dd { font-family: var(--font-body); }

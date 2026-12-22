@@ -19,7 +19,7 @@
   background:none!important;transform:none!important;border-radius:inherit;
   border:solid transparent;
   border-width:var(--edge-cap) var(--edge-side);
-  border-image:url('../img/entry-card-velvet.png') 510 340 510 340 / var(--edge-cap) var(--edge-side) / 0 stretch;
+  border-image:url('../img/entry-card-velvet.webp') 510 340 510 340 / var(--edge-cap) var(--edge-side) / 0 stretch;
 }
 #starlight-main.entry-view .tarot-entry {width:100%;max-width:440px;gap:14px;margin:27px auto 0}
 #starlight-main.entry-view .entry-paid {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -57,7 +57,7 @@ body:has(#starlight-main.entry-view) .tarot-shell{margin-top:24px;padding-bottom
 #starlight-main.entry-view .entry-ornaments{display:block;position:absolute;inset:14px;z-index:-1;pointer-events:none}
 .entry-ornaments i{
   position:absolute;width:clamp(65px,20vw,99px);aspect-ratio:.76;
-  background-image:url('../img/entry-card-velvet.png');
+  background-image:url('../img/entry-card-velvet.webp');
   background-size:clamp(224px,62vw,330px) auto;background-repeat:no-repeat;
   --shift:-8px;
 }
@@ -83,7 +83,7 @@ body:has(#starlight-main.entry-view) .tarot-shell{
 .entry-ornaments i:nth-child(n+3){--fade-y:to top}
 /* Preserve the original moon band and the leaf scrolls BETWEEN the corners. */
 .entry-ornaments .edge-motif{
- position:absolute;display:block;background-image:url('../img/entry-card-velvet.png');
+ position:absolute;display:block;background-image:url('../img/entry-card-velvet.webp');
  background-repeat:no-repeat;background-size:300px auto;
 }
 .entry-ornaments .edge-top,.entry-ornaments .edge-bottom{
@@ -680,7 +680,7 @@ html:has(#lumina.paid-entry-view),body:has(#lumina.paid-entry-view) {background:
 #credit-success #credit-success-later{margin-top:12px}
 #credit-success .credit-success-scrollwork{filter:url(#credit-gold-cutout)}
 
-/* 오늘의 타로: 무료 풀이와 리딩의 주제/가격 화면을 분리합니다. */
+/* 오늘의 타로: 한 장 풀이와 리딩의 주제/가격 화면을 분리합니다. */
 body{isolation:isolate}
 .starlight-sky{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 42% 15%,#42254c,#1d1028 78%)}
 .starlight-sky i{
@@ -795,7 +795,7 @@ body{isolation:isolate}
 #reading-topics .topic-kicker{color:#ead6f2}
 #reading-topics :is(#topic-grid,.topic-options) button:is(:hover,:focus-visible) :is(b,span){color:#211519;opacity:1}
 
-/* 03:33 마감 기준: 무료 풀이의 큰 카드명, 둥근 입체 금테. */
+/* 03:33 마감 기준: 한 장 풀이의 큰 카드명, 둥근 입체 금테. */
 #starlight-main.daily-design.result-view #reading{
  border:4px solid #f4c45d!important;border-radius:clamp(22px,5vw,31px)!important;
  background:radial-gradient(ellipse at 50% 0,#503057aa 0%,transparent 66%),linear-gradient(163deg,#39223e,#2a192e 75%)!important;
