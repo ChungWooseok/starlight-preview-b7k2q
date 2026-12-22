@@ -47,7 +47,7 @@
     '<li><b>1</b><span>마음에 둔 일 떠올리기</span></li>' +
     '<li><b>2</b><span>카드 한 장 고르기</span></li>' +
     '<li><b>3</b><span>풀이와 오늘 할 일 보기</span></li></ol>' +
-    '<p class="bm-trust">별빛 충전 100별빛 = 10,000원 · 정기결제 아님</p>';
+    '<p class="bm-trust">현재 무료 이용 · 결제나 별빛 차감 없음</p>';
   const route = $('starlight-route');
   (route || intro).insertAdjacentElement(route ? 'beforebegin' : 'afterend', hello);
 
@@ -209,7 +209,7 @@
     menu.innerHTML = '<h2>어떤 풀이가 있나요</h2>' +
       '<p class="bm-menu-sub">마음에 걸리는 주제를 누르면 바로 시작해요.</p><div class="bm-kinds">' +
       kinds.map(k => '<button type="button" data-k="' + k[0] + '"><b>' + k[1] + '</b><span>' + k[2] + '</span></button>').join('') + '</div>' +
-      '<ul class="bm-price"><li><b>3장 풀이</b><span><em>150별빛</em> · 자리별 풀이 3개</span></li><li><b>5장 스페셜</b><span><em>250별빛</em> · 자리별 풀이 5개</span></li><li><b>오늘의 타로</b><span><em>한 장</em> · 다시 뽑기 가능</span></li></ul>' +
+      '<ul class="bm-price"><li><b>3장 풀이</b><span><em>무료</em> · 자리별 풀이 3개</span></li><li><b>5장 스페셜</b><span><em>무료</em> · 자리별 풀이 5개</span></li><li><b>오늘의 타로</b><span><em>한 장</em> · 다시 뽑기 가능</span></li></ul>' +
       '<a class="bm-saju" href="../index.html"><span class="bm-saju-ask">내 사주도 보고 싶다면</span><strong class="bm-saju-name">사주도사 →</strong></a>';
     nav.insertAdjacentElement('afterend', menu);
     menu.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
