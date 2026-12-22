@@ -84,10 +84,11 @@
   $('lum-card-prev').addEventListener('click',()=>showResultPage(resultPage-1,true));
   $('lum-card-next').addEventListener('click',()=>showResultPage(resultPage+1,true));
   function reveal(flow,chosen){
-    const available=cards.slice(), picked=[], info=[];
+    const available=cards.filter(c=>!chosen?.includes(c)), picked=flow.positions.map((_,i)=>chosen?.[i]||available.splice(Math.floor(Math.random()*available.length),1)[0]), info=[];
+    const interpretation=window.StarlightSpread.interpret(cards,picked,topic?.id);
     const area=$('lum-spread');area.replaceChildren();
     flow.positions.forEach((label,i)=>{
-      const c=chosen?.[i]||available.splice(Math.floor(Math.random()*available.length),1)[0];picked.push(c);
+      const c=picked[i], reading=interpretation.positions[i];
       const row=document.createElement('article'), img=document.createElement('img'), box=document.createElement('div'), pos=document.createElement('b'), title=document.createElement('strong'), p=document.createElement('p');
       row.tabIndex=-1;img.src=c.img;img.alt=c.name+' 카드';pos.textContent=String(i+1).padStart(2,'0')+' · '+label;title.textContent=c.name;
       const key=document.createElement('span');key.className='lum-result-keys';key.textContent=c.key;
@@ -99,49 +100,21 @@
         String(copy||'').split(/(?<=[.!?。])\s+/).filter(Boolean).forEach(s=>{const line=document.createElement('p');line.className='lum-chunk';line.textContent=s;part.append(line);});
         return part;
       }
-      const slot=flow.positions.length===3&&i===2?4:i;
-      const adapted=paragraph('의미 · '+(topic?.name||'오늘')+' · '+label,(detail?.[2]||c.a1)+' '+(topic?.notes?.[slot]||guidance[slot]));
-      const action=paragraph('오늘 할 일',detail?.[3]||c.a2);
+      const adapted=paragraph((topic?.name||'오늘')+' · '+label,reading.body);
+      const action=paragraph('오늘 할 일',reading.action);
       const why=document.createElement('details');why.className='lum-why';
       const whyHead=document.createElement('summary');whyHead.textContent='이렇게 읽은 이유';
       const whyBase=document.createElement('p');whyBase.textContent='카드의 기본 뜻: '+(detail?.[1]||c.a1);
       const whyKey=document.createElement('p');whyKey.textContent=window.StarlightDeep?.question(cardIndex)||c.key;
       why.append(whyHead,whyBase,whyKey);
-      info.push({label,action:detail?.[3]||c.a2});
+      info.push({label,action:reading.action});
       const ref=document.createElement('button');ref.type='button';ref.className='guide-inline';ref.dataset.guideCard=String(cards.indexOf(c)+1);ref.textContent='카드 뜻을 도감에서 보기';
       box.append(pos,title,key,adapted,action,why,ref);row.append(img,box);area.append(row);
     });
-    const firstKey=s=>String(s||'').split(/[,，·、]/)[0].trim(), first=picked[0], last=picked[picked.length-1];
-    const ro=w=>{const ch=String(w).replace(/[^가-힣]+$/,'').slice(-1).charCodeAt(0)-0xAC00;if(isNaN(ch)||ch<0||ch>11171)return '으로';const j=ch%28;return (j===0||j===8)?'로':'으로';};
-    $('lum-summary-lead').textContent='이번 '+picked.length+'장은 「'+first.name+'」에서 시작해 「'+last.name+'」'+ro(last.name)+' 이어집니다.';
-    $('lum-summary-flow').textContent=window.StarlightDeep?.together(cards,picked)||firstKey(first.key)+'에서 '+firstKey(last.key)+ro(firstKey(last.key))+' 옮겨가는 흐름입니다.';
-    // The headline is an integrated reflection on the chosen topic and cards,
-    // rather than repeating just one line from the final card.
-    // A short, practical headline: the obstacle card and the final action card
-    // independently select guidance for the reader's actual topic.
-    const themeCases={
-      love:[
-        ['만남이 자꾸 어긋난다면 연락 횟수보다 서로 부담 없이 만날 수 있는 시간을 먼저 맞춰 보세요.','서운한 감정을 감추고 괜찮다고 말하면 상대는 마음을 이해하기 어려워요.','상대의 짧은 답장을 마음이 식었다는 증거로 단정하지 마세요.','한쪽만 연락하고 약속을 잡는 관계라면 두 사람 모두 노력하고 있는지 살펴보세요.'],
-        ['먼저 만나자고 제안하고, 상대가 편한 날짜를 직접 골라 주는지도 살펴보세요.','서운했던 일 한 가지와 바라는 행동 한 가지를 차분하게 말해 보세요.','마음에 걸린 말은 “내가 이런 뜻으로 들었는데 맞아?”라고 직접 확인하세요.','연락과 만남의 빈도를 서로 합의하고 내 일상도 유지하세요.']],
-      work:[
-        ['일이 밀려 있다면 이번 주 마감이 꼭 필요한 업무 세 가지와 나중으로 미뤄도 되는 업무를 구분하세요.','요즘 일이 싫어진 이유가 업무 자체인지, 함께 일하는 사람이나 환경 때문인지 구별하세요.','중요한 업무의 목표·완료 기준·마감일을 서로 다르게 이해하고 있지 않은지 확인하세요.','새로운 일을 맡기 전 현재 업무에 쓸 수 있는 시간과 지원이 있는지 확인하세요.'],
-        ['새로운 직무를 고민한다면 이번 주 관심 있는 채용 공고 두 건을 찾아 업무 내용과 요구 역량을 비교하고, 부족한 기술 하나부터 준비하세요.','일주일 동안 가장 지친 업무와 만족스러웠던 업무를 한 가지씩 기록해 부서 이동이나 이직 판단의 기준으로 삼으세요.','상사나 동료와 진행 중인 업무 하나의 완료 기준과 마감일을 오늘 확인해 보세요.','이직을 고민 중이라면 현재와 새 직장의 급여·출퇴근·근무시간을 비교하고 실제 채용 조건을 확인한 뒤 결정하세요.']],
-      money:[
-        ['급하게 큰돈을 벌려는 계획이 있다면 지금의 월 소득에서 필수생활비가 먼저 확보되는지 확인하세요.','기분이 답답할 때의 충동구매가 반복되는지 최근 일주일 내역을 돌아보세요.','정기결제와 수수료처럼 자동으로 나가는 금액부터 확인해 보세요.','수입이 불규칙하다면 매달 반드시 내야 하는 고정비부터 정리하세요.'],
-        ['이번 주에는 사용하지 않는 구독 하나를 정리하고 절약된 금액을 비상금으로 따로 두세요.','장바구니에 넣은 비필수 상품은 하루 기다렸다가 필요한지 다시 확인하세요.','계좌 내역에서 생활비·고정비·선택 지출을 나눠 지난달에 줄일 수 있었던 항목을 찾아보세요.','큰 지출을 결정하기 전에 비상금과 한 달 필수생활비를 남겨 둘 수 있는지 확인하세요.']],
-      business:[
-        ['할 일이 많다면 고객이 실제로 구매까지 이어지는 한 가지 경로부터 완성하세요.','고객의 반응이 기대보다 적다면 내가 하고 싶은 이야기만 전달하고 있지 않은지 살펴보세요.','방문은 많은데 주문이 적다면 가격 안내·신청·결제 단계 중 어디서 이탈하는지 확인하세요.','새 상품이나 광고를 시작하기 전에 건당 원가와 감당할 수 있는 운영 시간을 확인하세요.'],
-        ['새로운 아이디어는 우선 작은 상품 한 개로 시험하고 구매 의사가 있는 고객 반응을 확인하세요.','최근 고객 후기나 문의에서 반복되는 불편 한 가지를 찾아 이번 주 개선하세요.','기간을 정해 방문수·주문수·문의수를 기록하면 어느 단계가 실제로 개선됐는지 확인할 수 있어요.','건당 매출에서 결제 수수료와 제작비를 뺀 금액을 계산하고 무리 없이 운영할 규모를 정하세요.']],
-      health:[
-        ['해야 할 일이 쌓인 날에도 휴식이 마지막 순서로 밀리지 않도록 오늘 일정을 살펴보세요.','지친 이유를 의지 부족으로 받아들이지 말고 언제 가장 피곤하고 불편한지 알아차려 보세요.','몸의 불편함이 계속된다면 혼자 원인을 추측하지 말고 의료 전문가와 상의하세요.','밤늦게까지 이어지는 일정이 반복된다면 수면과 식사 시간이 부족하지 않은지 살펴보세요.'],
-        ['오늘은 부담이 없는 범위에서 가볍게 움직이거나 잠깐 바깥 공기를 쐬며 쉬어 보세요.','지금 가장 힘든 일 한 가지를 미루거나 도움을 요청해 휴식 시간을 확보해 보세요.','불편한 증상이 있다면 시작 시기·지속 시간·악화되는 조건을 메모해 진료 때 전달하세요.','오늘은 식사와 잠드는 시간을 먼저 정하고 그 시간을 다른 일정에 내주지 마세요.']],
-      relationship:[
-        ['주변 사람들의 부탁에 모두 답하다 보면 내 시간을 지키기 어려워질 수 있어요.','괜찮다고 말했지만 마음에 남은 서운함이 있는 관계를 돌아보세요.','다른 사람에게 전해 들은 말을 사실이라고 단정하기 전에 직접 들은 내용과 구별하세요.','가까운 사람에게도 혼자 쉬는 시간과 거절할 권리가 필요해요.'],
-        ['고마웠던 사람에게 먼저 연락해 구체적으로 감사한 일을 말해 보세요.','서운했던 상황을 비난하지 말고 그때 어떤 기분이었다고 표현해 보세요.','오해가 있는 상대에게 “나는 이렇게 이해했는데 맞아?”라고 한 번 더 물어보세요.','다음 부탁을 받으면 바로 승낙하지 말고 일정을 확인한 뒤 가능한 범위를 알려 주세요.']]
-    };
-    const cardLens=c=>{const idx=cards.indexOf(c);return idx<0?2:idx<22?[0,0,2,1,3,3,1,0,1,2,0,2,2,3,3,1,2,1,2,0,2,3][idx]:Math.min(3,Math.floor((idx-22)/14));};
-    const theme=themeCases[topic?.id]||themeCases.relationship;
-    $('lum-summary-core').textContent=[theme[0][cardLens(picked[1])],theme[1][cardLens(last)]].join(' ');
+    // Approved revision 2026-12-22 21:37: actual card positions + selected topic, not catalogue definitions.
+    $('lum-summary-core').textContent=interpretation.core;
+    $('lum-summary-lead').textContent=interpretation.lead;
+    $('lum-summary-flow').textContent=interpretation.flow;
     const list=$('lum-summary-positions');list.replaceChildren();
     picked.forEach((c,i)=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=String(i+1).padStart(2,'0')+' · '+info[i].label;li.append(b,' — '+c.name);list.append(li);});
     $('lum-summary').hidden=false;

@@ -4,11 +4,11 @@
   "changePolicy": "Do not update this baseline merely to make CI green. Change a pinned section only when the owner explicitly requests it; verify on the live site and then update only the corresponding pin.",
   "pins": [
     {
-      "label": "핵심 한마디 승인 문안",
+      "label": "핵심 한마디·전체 흐름 (12/22 21:37 수정 지시)",
       "file": "tarot/js/moon-credit.js",
-      "start": "    const themeCases={",
+      "start": "    // Approved revision 2026-12-22 21:37:",
       "end": "    const list=$('lum-summary-positions');",
-      "fingerprint": "7cdb7b8990099330"
+      "fingerprint": "3e8aa80c1418b659"
     },
     {
       "label": "마지막 조언 승인 문안",
@@ -72,6 +72,20 @@
       "start": "<style id=\"tarot-gem-1222\">",
       "end": "</style>",
       "fingerprint": "24591abe71014783"
+    },
+    {
+      "label": "78장·6분야 종합 타로 문안",
+      "file": "tarot/js/spread-reading.js",
+      "start": "const CARDS=",
+      "end": "window.StarlightSpread=",
+      "fingerprint": "cd7922fe6f949c03"
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-12-22 21:37 KST",
+      "author": "우석 님 요청 / 닷 구현",
+      "reason": "도감식 반복을 카드별 상태·막힘·해결 방향과 분야별 실천으로 바꾸라는 직접 지시. 이전 핵심문안 핀만 교체. 마지막 조언·기존 디자인 핀 유지."
     }
   ]
 }

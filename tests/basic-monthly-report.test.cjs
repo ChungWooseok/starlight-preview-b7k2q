@@ -1,0 +1,68 @@
+/* 2026-12-22: basic includes 12 meaningful monthly summaries; detailed premium unchanged.
+   node --test tests/basic-monthly-report.test.cjs */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const ROOT = path.join(__dirname,'..');
+const read = p => fs.readFileSync(path.join(ROOT,p),'utf8');
+const TEACHERS = ['wolha','cheongun','wolhyang','taesan','cheonsu','cheongi'];
+const w = {};
+const ctx = vm.createContext({window:w});
+for (const p of ['saju-data.js','saju-engine.js','saju-reading.js', ...TEACHERS.map(t=>'saju-voice-'+t+'.js')])
+  vm.runInContext(read('assets/'+p),ctx,{filename:p});
+function el(tag,cls,txt) {
+  return {tag,cls:cls||'',textContent:txt||'',dataset:{},hidden:true,children:[],classList:{add:()=>{}},appendChild(x){this.children.push(x);}};
+}
+function render(facts,teacherId,hasPremium,reading) {
+  const html=read('result.html');
+  const script=html.slice(html.indexOf('    // Basic: include all twelve'),html.indexOf('    /* ── 2027 한눈에 보기 ── */'));
+  const nodes={};
+  const $=id=>nodes[id]||(nodes[id]=el('section'));
+  new Function('window','document','$','facts','teacherId','hasPremium','reading','appendParas','clear','paragraphOrnament','h',script)
+    (w,{createTextNode:t=>el('#text','',t)},$,facts,teacherId,hasPremium,reading,(target,items)=>items.forEach(t=>target.appendChild(el('p','',t))),target=>{target.children=[]},()=>el('mark'),el);
+  return nodes;
+}
+const births=[{y:1988,m:7,d:26,time:'09:30',sex:'male',lon:126.978},{y:1965,m:12,d:29,time:'00:30',sex:'female',lon:126.5},{y:1994,m:1,d:12,time:'',sex:'male',lon:129.1},{y:2000,m:2,d:29,time:'23:10',sex:'female',lon:127.5},{y:1974,m:8,d:6,time:'13:45',sex:'male',lon:126.9}];
+for (const birth of births) for(const teacherId of TEACHERS) test(teacherId+' '+birth.y+' basic & premium months',()=>{
+  const facts=w.SajuReading.buildFacts({...birth,name:'가상',cal:'solar',place:'가상'});
+  assert.equal(facts.months.length,12);
+  const reading=w.SajuReading.buildReading(facts,teacherId);
+  // Deliberately supply a forged partial premium reading to basic; only facts-derived text may display.
+  const irrelevant={...reading,months:[{m:8,tone:'care',title:'RAW PREMIUM',paras:['DO NOT SHOW'],advice:'DO NOT SHOW'}]};
+  const basic=render(facts,teacherId,false,irrelevant),premium=render(facts,teacherId,true,reading);
+  const cards=x=>x.monthsList.children.map(p=>p.children[1]);
+  const bc=cards(basic),pc=cards(premium);
+  assert.equal(basic.chapMonths.hidden,false);
+  assert.equal(basic.monthsWave.hidden,false);
+  assert.ok(!basic.chapGlance||basic.chapGlance.hidden);
+  assert.equal(premium.chapGlance.hidden,false);
+  assert.equal(bc.length,12); assert.equal(pc.length,12);
+  bc.forEach((card,i)=>{
+    const p=pc[i],m=reading.months[i];
+    assert.equal(+card.dataset.month,i+1);
+    assert.equal(+p.dataset.month,i+1);
+    assert.equal(card.cls,p.cls);
+    assert.match(card.cls,new RegExp('tone-'+facts.months[i].tone));
+    assert.equal(card.children[0].children[0].textContent,m.title);
+    assert.equal(card.children[1].textContent,m.paras[2]);
+    assert.ok(card.children[1].textContent.length>=25);
+    assert.equal(card.children.length,3);
+    assert.deepEqual(p.children.slice(1,-1).map(x=>x.textContent),Array.from(m.paras));
+    assert.ok(card.children[2].cls.includes('month-advice-quote'));
+    assert.equal(card.children[2].children[0].children[1].textContent,m.advice);
+  });
+});
+test('unchanged production verification gate and matching plan text',()=>{
+  const result=read('result.html');
+  assert.match(result,/if \(!orderId \|\| !token\)/);
+  assert.match(result,/SajuApi\.post\('reading', \{ orderId: orderId, token: token \}/);
+  assert.match(result,/window\.SAJU_CONFIG\.inicis\.enabled === false/);
+  assert.ok(result.indexOf("if (!hasPremium) return;")<result.indexOf("    /* ── 2027 한눈에 보기 ── */"));
+  for(const p of ['teacher.html','saju.html','assets/saju-flow.js']) {
+    const a=read(p);
+    assert.match(a,/월별 핵심 운세/);assert.match(a,/월별 상세 풀이/);
+    assert.match(a,/9,900원/);assert.match(a,/24,900원/);
+  }
+});

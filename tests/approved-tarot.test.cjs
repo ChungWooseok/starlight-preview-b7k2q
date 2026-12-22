@@ -14,8 +14,12 @@ test('Do not restore the discarded generic advice or last card copy',()=>{
  assert.ok(!moon.includes("const core=String(info[info.length-1].action"));
  assert.ok(!moon.includes("기대하는 결과와 지금의 여건을 구별하고"));
  assert.ok(!deep.includes("큰 결정은 실제 사정과 숫자를 확인한 뒤에 하세요."));
- assert.match(moon,/theme\[0\]\[cardLens\(picked\[1\]\)\]/);
- assert.match(moon,/theme\[1\]\[cardLens\(last\)\]/);
+ assert.match(moon,/StarlightSpread\.interpret\(cards,picked,topic\?\.id\)/);
+ assert.match(moon,/lum-summary-core'\)\.textContent=interpretation\.core/);
+ assert.match(moon,/lum-summary-flow'\)\.textContent=interpretation\.flow/);
+ assert.ok(!moon.includes('const themeCases='));
+ assert.ok(!moon.includes("detail?.[2]||c.a1"));
+ assert.match(deep,/StarlightSpread\.month\(cards,c,id\)/);
 });
 test('Only one saju link and a simple two-button pager in tarot results',()=>{
  const html=read('tarot/index.html'),bm=read('tarot/js/benchmark-intro-wallet.js');
@@ -59,4 +63,32 @@ test('Daily card back and one-card emphasis retain the approved colors',()=>{
  assert.match(colors,/filter:url\(#sapphire-ink\) drop-shadow/);
  assert.match(colors,/-webkit-text-fill-color:#ffd400!important/);
  assert.match(html,/daily-readings\.js\?v=/);
+});
+
+test('Integrated spread uses exact card and position with six topic dimensions, not catalogue questions',()=>{
+ const vm=require('node:vm'),ctx={window:{}};
+ vm.runInNewContext(read('tarot/js/daily-readings.js'),ctx);
+ vm.runInNewContext(read('tarot/js/spread-reading.js'),ctx);
+ const deck=ctx.window.StarlightDailyReadings.map((r,i)=>({name:r[0],id:i}));
+ const engine=ctx.window.StarlightSpread, topics=['love','work','money','business','health','relationship'];
+ const unique=new Set();
+ for(const topic of topics)for(let i=0;i<78;i++){
+  for(const n of [3,5]){
+   const cards=Array.from({length:n},(_,j)=>deck[(i+j*17)%78]);
+   const res=engine.interpret(deck,cards,topic);
+   assert.equal(res.positions.length,n);
+   assert.ok(res.core.length>=70 && res.flow.length>=100);
+   assert.notEqual(res.core,res.flow);
+   assert.doesNotMatch(res.core+res.flow,/undefined|카드의 기본 뜻|무슨 뜻이에요/);
+   assert.ok(cards.every(c=>!res.core.includes('「'+c.name+'」')));
+   unique.add(topic+n+res.core);
+  }
+  const month=engine.month(deck,deck[i],topic);
+  assert.ok(month.body.length>=70 && month.action.length>=20);
+ }
+ assert.equal(unique.size,936);
+ const two=engine.interpret(deck,[deck[38],deck[51],deck[64]],'work');
+ assert.match(two.core,/결정하길 기다리면 교착 상태/);
+ assert.match(two.flow,/두 선택 앞에서/);
+ assert.notEqual(two.core,engine.interpret(deck,[deck[38],deck[51],deck[64]],'love').core);
 });

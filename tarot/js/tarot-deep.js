@@ -169,18 +169,8 @@
       '다음 부탁에 바로 답하기 어렵다면 “일정 보고 저녁까지 알려 줄게”라고 시간을 정해 보세요. 약속한 때에 답하는 경험이 쌓이면 서로 기다리는 부담도 줄어들어요.']
   };
   const question = (i)=>questions[i] || '';
-  const focus = [
-    '작게 시도해 보는 일','마음이 움직인 이유를 살피는 일','사실과 짐작을 구별하는 일','시간과 여건을 확인하는 일'
-  ];
   const lens = i=>i<22?[0,0,2,1,3,3,1,0,1,2,0,2,2,3,3,1,2,1,2,0,2,3][i]:Math.floor((i-22)/14);
-  function together(cards,picked){
-    const [a,b,x,y]=picked,z=picked.at(-1), f=c=>lens(cards.indexOf(c));
-    const bridge=f(a)===f(b)
-      ? '두 장 모두 '+focus[f(a)]+'에 시선이 머물러요. 평소에 도움이 되던 방식도 지나치면 걸림돌이 될 수 있어요.'
-      : '「'+a.name+'」에서 눈에 띄는 건 '+focus[f(a)]+'이에요. 그런데 두 번째 카드 「'+b.name+'」에서는 '+focus[f(b)]+'도 필요해 보여요.';
-    const choice=picked.length===5?' 「'+x.name+'」의 열쇠말 ‘'+firstKey(x.key)+'’부터 떠올린 뒤 「'+y.name+'」의 조언을 따르면 무엇이 달라질지 비교해 보세요.':'';
-    return bridge+choice+' 마지막 「'+z.name+'」의 조언을 적용할 때는 이 질문을 기준으로 삼아 보세요. '+question(cards.indexOf(z));
-  }
+  function together(cards,picked,key){return window.StarlightSpread.interpret(cards,picked,key).flow;}
   function render({ picked, topic, cards }) {
     const out = document.getElementById('lum-outcome'); if (!out) return;
     let box = document.getElementById('lum-deep');
@@ -207,17 +197,15 @@
     sec1.append(heading);
     sec1.classList.add('topic-panel');
     sec1.append(el('h3', 'lum-deep-title', T.title));
-    T.parts.forEach(([title, lead], i) => {
-      const c = picked[picked.length===3?[0,1,2,1,2][i]:i], r = readingOf(cards, c);
-      const part = el('section', 'lum-deep-part');
-      part.append(el('h4', null, title + ' · ' + c.name));
-      const short = picked.length===3 && i>=3;
-      const opening = short ? (i===3?'앞서 막힘을 보여 준 두 번째 카드로 돌아가 볼게요. ':'세 번째 카드의 조언을 일상에 옮겨 볼게요. ')+lead : r.symbol;
-      part.append(el('p', null, opening));
-      part.append(el('p', null, scenes[id][i]));
-      if(!short && i<picked.length-1) part.append(el('p',null,question(cards.indexOf(c))));
-      if(i===4) part.append(el('p',null,question(cards.indexOf(c))));
-      if (i) addCrest(sec1, ['205543','205624','205842','205713'][(i-1)%4]);
+    const selectedSlots=picked.length===3?[0,1,4]:[0,1,2,3,4];
+    selectedSlots.forEach((slot,i) => {
+      const title=T.parts[slot][0], c=picked[i], r=window.StarlightSpread.practical(cards,c,id,i);
+      const part=el('section','lum-deep-part');
+      part.append(el('h4',null,title),el('p',null,r.body));
+      // A real-life example is guidance in addition to the position's actual reading.
+      part.append(el('p',null,scenes[id][slot]));
+      if(i===selectedSlots.length-1)part.append(el('p',null,r.action));
+      if(i)addCrest(sec1,['205543','205624','205842','205713'][(i-1)%4]);
       sec1.append(part);
     });
     box.append(sec1);
@@ -228,18 +216,16 @@
     for (let m = 1; m <= 12; m++) { const [c] = rest.splice(Math.floor(Math.random() * rest.length), 1); months.push(c); }
     const sec2 = el('div', 'lum-deep-card');
     sec2.append(el('h3', 'lum-deep-title', Y + '년 ' + (topic?.name || '오늘의') + ' 흐름 · 1월~12월'));
-    sec2.append(el('p', 'lum-deep-lead', '고른 카드 다음으로 열두 장을 한 장씩 더 펼쳐, 달마다 ' + word + '의 흐름을 읽었어요. 상반기는 「' + months[0].name + '」에서 「' + months[5].name + '」까지, 하반기는 「' + months[6].name + '」에서 「' + months[11].name + '」까지 이어집니다.'));
+    sec2.append(el('p','lum-deep-lead','고른 카드와는 별도로 열두 장을 더 펼쳤어요. 달마다 선택하신 분야에서 살펴볼 일과 실생활에서 적용할 행동을 차례로 정리했습니다.'));
     // 1→2월부터 11→12월까지. 원본은 문양보관함1219에 보존.
     const monthMarks = ['205624','205738','205842','205543','205713','210010','205927','205659','210042','205957','205644'];
     months.forEach((c, i) => {
       if (i) addCrest(sec2, monthMarks[i-1]);
-      const r = readingOf(cards, c);
-      const part = el('section', 'lum-deep-part lum-month');
-      part.append(el('h4', null, (i + 1) + '월 · ' + c.name + ' · ' + firstKey(c.key)));
-      part.append(el('p', null, (i + 1) + '월에는 ‘' + firstKey(c.key) + '’의 기운이 ' + word + '에 들어와요. ' + r.symbol));
-      part.append(el('p', null, r.detail));
-      part.append(el('p',null,question(cards.indexOf(c))));
-      part.append(el('p', null, '이달에 할 일: ' + r.action));
+      const r=window.StarlightSpread.month(cards,c,id);
+      const part=el('section','lum-deep-part lum-month');
+      part.append(el('h4',null,(i+1)+'월 · '+c.name));
+      part.append(el('p',null,r.body));
+      part.append(el('p',null,'이달에 할 일: '+r.action));
       sec2.append(part);
     });
     const closingByTopic={

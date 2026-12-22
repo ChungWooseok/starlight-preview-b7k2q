@@ -1326,8 +1326,8 @@
     /* ── 서버 풀이의 심층 장 + 고민 질문 답장 ── */
     (function renderPersonal() {
       var host = $('personalExtras');
-      var baseNo = hasPremium ? 7 : 5;
-      var extras = reading.personalExtras || [];
+      var baseNo = hasPremium ? 7 : 6;
+      var extras = hasPremium ? (reading.personalExtras || []) : [];
       extras.forEach(function (ex, i) {
         var sec = h('section', 'chap chap-personal');
         sec.id = 'chapPersonal' + (i + 1);
@@ -1354,15 +1354,32 @@
     })();
     appendParas($('closingParas'), reading.closing);
     document.querySelector('main.page > .gold-frame').after($('closing'), $('disclaimer'));
-    if (!hasPremium) return;
-
+    // Basic: include all twelve personalized monthly summaries. This runs only after
+    // the existing verified-order (or explicit sample) gate above; premium content stays separate.
     $('monthsWave').hidden = false;
     $('chapMonths').hidden = false;
-    $('chapGlance').hidden = false;
-    appendParas($('monthsIntro'), reading.monthsIntro);
+    var monthsForDisplay;
+    if (hasPremium) {
+      appendParas($('monthsIntro'), reading.monthsIntro);
+      monthsForDisplay = reading.months || [];
+    } else {
+      var basicVoice = window.SajuReading.pickVoice(teacherId);
+      var formal = ['cheongun', 'taesan', 'cheongi'].indexOf(teacherId) >= 0;
+      appendParas($('monthsIntro'), [formal
+        ? '2027년의 열두 달을 명식과 월별 십성의 흐름에서 간결하게 정리했습니다. 한 달마다 주어진 과제를 살피고 한 줄 조언을 생활에 참고하십시오. 월의 경계는 절기를 기준으로 읽습니다.'
+        : '2027년의 열두 달을 손님의 사주와 월별 십성의 흐름에 맞추어 간결하게 풀었어요. 달마다 달라지는 과제를 살피고 한 줄 조언을 생활에 참고하세요. 월의 경계는 절기를 기준으로 읽어요.']);
+      // The calculated facts and each selected teacher's approved month voice are authoritative.
+      // Never expose raw premium monthly text to a basic order, and never change the calculated tone.
+      monthsForDisplay = facts.months.map(function (m) {
+        var v = basicVoice.month(facts, m);
+        return { m: m.m, title: v.title || (m.m + '월 · ' + window.SajuReading.gzLabel(m.gz)),
+          tone: m.tone, toneLabel: m.toneLabel, badge: v.badge || m.toneLabel,
+          paras: [v.paras[2]], advice: v.advice };
+      });
+    }
     var monthsList = $('monthsList');
     clear(monthsList);
-    (reading.months || []).forEach(function (mo) {
+    monthsForDisplay.forEach(function (mo) {
       var panel = h('div', 'month-panel');
       var mark = paragraphOrnament();
       mark.classList.add('month-round-mark');
@@ -1385,6 +1402,9 @@
       panel.appendChild(card);
       monthsList.appendChild(panel);
     });
+
+    if (!hasPremium) return;
+    $('chapGlance').hidden = false;
 
     /* ── 2027 한눈에 보기 ── */
     try {
