@@ -421,11 +421,11 @@ html body #payBtn:active{transform:translateY(4px)}
       $('confirmAmount').textContent = chosen.priceText;
       birth = orderBirth();
       $('confirmNext').textContent = !paymentReady
-        ? '지금은 주문 내용을 확인하는 화면입니다. 실제 결제나 주문 접수는 발생하지 않습니다.'
+        ? '지금은 주문 확인 후 가상 손님의 시험 결과지를 볼 수 있습니다. 실제 결제·주문 접수·메일 전송은 발생하지 않습니다.'
         : birth
           ? '아래 버튼을 누르면 KG이니시스 결제 창이 열립니다. 결제가 확인되면 결과지가 바로 열립니다.'
           : '사주 정보를 아직 넣지 않았습니다. 버튼을 누르면 사주 정보 입력 화면으로 먼저 이동합니다.';
-      confirmOk.textContent = paymentReady ? '동의하고 결제하기' : '확인 완료 (청구 없음)';
+      confirmOk.textContent = paymentReady ? '동의하고 결제하기' : '시험 결과지 보기';
       layer.hidden = false;
       confirmOk.focus();
     }
@@ -446,7 +446,14 @@ html body #payBtn:active{transform:translateY(4px)}
     confirmOk.addEventListener('click', function () {
       if (confirming) return;
       clearMessage();
-      if (!window.SAJU_CONFIG || !window.SAJU_CONFIG.inicis || window.SAJU_CONFIG.inicis.enabled !== true) { layer.hidden = true; showMessage('주문 내용을 확인했습니다. 현재 실제 결제나 주문 접수는 발생하지 않았습니다.'); return; }
+      if (!window.SAJU_CONFIG || !window.SAJU_CONFIG.inicis || window.SAJU_CONFIG.inicis.enabled !== true) {
+        layer.hidden = true;
+        if (window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false) {
+          // Separate synthetic sample; never create or mark an order paid in this path.
+          location.assign('result.html?preview=sample&teacher=' + encodeURIComponent(teacherId) + '&plan=' + encodeURIComponent(plan) + '&v=sample1222');
+        } else { showMessage('결제 연결 설정을 확인할 수 없습니다. 실제 결제나 주문 접수는 발생하지 않았습니다.'); }
+        return;
+      }
       birth = orderBirth();
       if (!birth) {
         layer.hidden = true;
