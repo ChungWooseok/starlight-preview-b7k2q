@@ -115,18 +115,7 @@ function questionBlock(p){
  const sec=document.createElement('section');sec.className='personal-question-result';
  const h=document.createElement('h3');h.textContent=p.recognized?'내 질문에 대한 풀이 · '+p.title:'내 질문에 대한 참고 풀이';
  const q=document.createElement('p');q.className='personal-question-copy';q.textContent='질문: '+p.question;
- sec.append(h,q);String(p.body).split(/\n\n+/).filter(Boolean).forEach(copy=>{const b=document.createElement('p');b.textContent=copy;sec.append(b);});if(p.action){const a=document.createElement('p');a.textContent=p.action;sec.append(a);}
- // The paper result frame is white on all three reading modes. Protect both color and
- // WebKit text fill from inherited purple-page white typography, including mobile.
- sec.style.setProperty('background-color','#ffffff','important');
- [sec,...sec.children].forEach(el=>{
-   const ink=el===h?'#171717':'#404040';
-   el.style.setProperty('color',ink,'important');
-   el.style.setProperty('-webkit-text-fill-color',ink,'important');
-   el.style.setProperty('-webkit-text-stroke','0','important');
-   el.style.setProperty('text-shadow','none','important');
- });
- return sec;
+ sec.append(h,q);String(p.body).split(/\n\n+/).filter(Boolean).forEach(copy=>{const b=document.createElement('p');b.textContent=copy;sec.append(b);});if(p.action){const a=document.createElement('p');a.textContent=p.action;sec.append(a);}return sec;
 }
 function getTopic(key){return TOPICS[key]||TOPICS.relationship}
 function row(cards,c,reversed=false){
@@ -208,5 +197,17 @@ function daily(cards,c,reversed=false,question=''){
  };
 }
 function distinctParagraphs(a){return [...new Set(a)].filter(Boolean);}
-window.StarlightSpread=Object.freeze({interpret,practical,month,daily,orientation,directionName,questionField,questionBlock,composeHangul,enableKoreanQuestion,rejectionMonth});
+window.StarlightSpread=Object.freeze({interpret,practical,month,daily,orientation,directionName,questionField,questionBlock:function(p){
+ const sec=questionBlock(p);if(!sec)return null;
+ // White paper result theme: protect dark ink from inherited light text.
+ sec.style.setProperty('background-color','#ffffff','important');
+ [sec,...sec.children].forEach(el=>{
+   const ink=el===sec.children[0]?'#171717':'#404040';
+   el.style.setProperty('color',ink,'important');
+   el.style.setProperty('-webkit-text-fill-color',ink,'important');
+   el.style.setProperty('-webkit-text-stroke','0','important');
+   el.style.setProperty('text-shadow','none','important');
+ });
+ return sec;
+},composeHangul,enableKoreanQuestion,rejectionMonth});
 })();
