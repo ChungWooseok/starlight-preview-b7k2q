@@ -818,7 +818,38 @@ html body main #sajuForm.form-card{padding-bottom:clamp(96px,10vw,128px)!importa
 #sajuForm .reading-plan-option:has(input:checked) .premium-includes{color:#79181e!important}
 html body #sajuForm #sajuSubmit{font-size:clamp(20px,2.5vw,26px)!important;font-weight:800!important;min-height:64px!important;line-height:1.35!important;padding:12px 10px!important}
 @media(max-width:520px){#sajuForm .reading-plan-benefits > b.premium-includes{font-size:clamp(20px,5.4vw,23px)!important}html body #sajuForm #sajuSubmit{min-height:60px!important;font-size:20px!important}}
-</style></head>
+</style><style id="saju-submit-glass-1222">
+html body #sajuForm #sajuSubmit{
+ --glass-base:linear-gradient(102deg,#f7c62a 0%,#ffdc3d 56%,#efb51d 100%);
+ --glass-gloss:linear-gradient(180deg,rgba(255,253,223,.95) 0%,rgba(255,247,181,.62) 34%,rgba(255,246,164,.18) 100%);
+ --glass-edge:#bd8c0f;--glass-ink:#18140b;--glass-text-shadow:0 1px 1px rgba(255,255,229,.42);
+ position:relative!important;isolation:isolate;overflow:hidden!important;display:flex!important;align-items:center;justify-content:center;gap:10px;
+ min-height:80px!important;padding:16px 24px!important;border:1px solid var(--glass-edge)!important;border-radius:999px!important;
+ background:var(--glass-base)!important;color:var(--glass-ink)!important;text-shadow:var(--glass-text-shadow)!important;
+ box-shadow:0 12px 10px -5px rgba(25,16,5,.58),0 20px 18px -11px rgba(25,16,5,.50),inset 0 1px 1px rgba(255,255,255,.82),inset 0 -2px 5px rgba(30,15,5,.20)!important;
+ transition:transform .2s ease,filter .2s ease;
+}
+html body #sajuForm:has(input[name="readingPlan"][value="basic"]:checked) #sajuSubmit{
+ --glass-base:linear-gradient(102deg,#3259d3 0%,#1766ca 56%,#0869b5 100%);
+ --glass-gloss:linear-gradient(180deg,rgba(244,250,255,.90) 0%,rgba(216,237,255,.57) 34%,rgba(202,226,255,.18) 100%);
+ --glass-edge:#1456be;--glass-ink:#fff;--glass-text-shadow:0 1px 3px rgba(4,35,105,.78)
+}
+html body #sajuForm:has(input[name="readingPlan"][value="premium"]:checked) #sajuSubmit{
+ --glass-base:linear-gradient(102deg,#d92744 0%,#c91138 56%,#b7052a 100%);
+ --glass-gloss:linear-gradient(180deg,rgba(255,244,247,.90) 0%,rgba(255,216,226,.57) 34%,rgba(255,202,218,.18) 100%);
+ --glass-edge:#bd1538;--glass-ink:#fff;--glass-text-shadow:0 1px 3px rgba(100,0,20,.70)
+}
+html body #sajuForm #sajuSubmit::before{content:"";position:absolute;z-index:-1;inset:2px 2px 50%;border-radius:999px 999px 0 0;background:var(--glass-gloss);pointer-events:none}
+html body #sajuForm #sajuSubmit::after{content:"";position:absolute;inset:-80% auto -80% -45%;width:25%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);pointer-events:none;transition:translate .65s ease}
+html body #sajuForm #sajuSubmit:not(:disabled):is(:hover,:focus-visible){filter:brightness(1.10);transform:translateY(-2px)}
+html body #sajuForm #sajuSubmit:not(:disabled):is(:hover,:focus-visible)::after{translate:620% 0}
+html body #sajuForm #sajuSubmit:focus-visible{outline:3px solid #b49a72;outline-offset:4px}
+html body #sajuForm #sajuSubmit:not(:disabled):active{transform:translateY(4px)}
+html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
+@media(max-width:520px){html body #sajuForm #sajuSubmit{min-height:72px!important;padding:14px 10px!important}}
+@media(prefers-reduced-motion:reduce){#sajuSubmit,#sajuSubmit::after{transition:none!important}}
+</style>
+</head>
 <body>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 사주 입력</div>
   <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="사주도사 홈"><span class="mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span><span class="brand-copy"><span class="brand-name"><b class="saju-wordmark">사주도사</b></span><span class="brand-domain" aria-hidden="true"><span aria-hidden="true">사</span><span aria-hidden="true">주</span><span aria-hidden="true">도</span><span aria-hidden="true">사</span><span aria-hidden="true">.com</span></span></span></a><a class="return-link" id="returnLink" href="index.html#teachers">도사 소개로 돌아가기</a></div></header>
