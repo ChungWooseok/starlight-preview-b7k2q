@@ -1047,9 +1047,11 @@
       raw = raw || {};
       var fallback = null;
       try { fallback = window.SajuReading ? window.SajuReading.buildReading(facts, tid) : null; } catch (e) { fallback = null; }
+      var isClaude = raw.source === 'anthropic-report-v1';
       var base = fallback || { summary: [], personality: {}, work: {}, relation: {}, health: {}, monthsIntro: [], months: [], closing: [] };
       function arr(v, fb) {
         var items=Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string' && x.trim(); }) : (Array.isArray(fb) ? fb : []);
+        if(isClaude)items=items.map(function(x){return x.split('[고객님]').join(facts.name ? facts.name+' 님' : '손님');});
         if(!facts.name)return items;
         // Server-generated summaries may already include the duplicated polite suffix.
         return items.map(function(x){
@@ -1073,7 +1075,8 @@
         months: [],
         closing: arr(raw.closing, base.closing),
         personalExtras: [],
-        question: null
+        question: null,
+        isClaude: isClaude
       };
       var TONES = { good: 1, steady: 1, care: 1 };
       var TONE_LABELS = { good: '힘을 쓰기 좋은 달', steady: '무난히 흐르는 달', care: '조심하며 가는 달' };
@@ -1104,15 +1107,15 @@
       if (raw.question && typeof raw.question === 'object' && arr(raw.question.paras, []).length) {
         out.question = { quote: String(raw.question.quote || ''), paras: arr(raw.question.paras, []) };
       }
-      if (window.SajuReading && typeof window.SajuReading.buildClosing === 'function') {
+      if (!isClaude && window.SajuReading && typeof window.SajuReading.buildClosing === 'function') {
         out.closing = window.SajuReading.buildClosing(facts, tid, planKey, out.months);
       }
-      if (window.SajuReading && typeof window.SajuReading.buildRelationship === 'function') {
+      if (!isClaude && window.SajuReading && typeof window.SajuReading.buildRelationship === 'function') {
         out.relation = window.SajuReading.buildRelationship(facts, tid, planKey);
       }
       // Closing must answer the actual question, not the unrelated yearly template.
       var questionText = String(submittedQuestion || '').replace(/\s+/g,' ').trim().slice(0,200);
-      if (questionText && window.SajuReading && typeof window.SajuReading.buildQuestionReply === 'function') {
+      if (!isClaude && questionText && window.SajuReading && typeof window.SajuReading.buildQuestionReply === 'function') {
         var reply = window.SajuReading.buildQuestionReply(facts, tid, questionText);
         if (reply) {
           if (Array.isArray(reply.closing) && reply.closing.length) out.closing = reply.closing;
@@ -1188,7 +1191,7 @@
       var facts;
       try { facts = window.SajuReading.buildFacts(inp); }
       catch (err) { showGate('error', '명식을 계산하지 못했습니다. 고객센터로 주문번호와 함께 알려 주세요.'); return; }
-      serverReading = normalizeReading(readingFromServer, facts, teacherId, plan, inp.question);
+      // Keep the verified raw result; normalize exactly once below, so extras and source are not discarded.
       $('paywallGate').hidden = true;
       $('resultContent').hidden = false;
       if (sampleMode) { $('sampleNotice').hidden = false; $('printAction').hidden = true; document.querySelector('.topbar').textContent = '사주도사 · 결과지 미리보기'; }
@@ -1376,7 +1379,7 @@
     (function renderPersonal() {
       var host = $('personalExtras');
       var baseNo = hasPremium ? 7 : 6;
-      var extras = hasPremium ? (reading.personalExtras || []) : [];
+      var extras = (hasPremium || reading.isClaude) ? (reading.personalExtras || []) : [];
       extras.forEach(function (ex, i) {
         var sec = h('section', 'chap chap-personal');
         sec.id = 'chapPersonal' + (i + 1);
@@ -1388,7 +1391,7 @@
       var qNo = baseNo + extras.length + 1;
       $('chapQuestionNo').textContent = qNo + '.';
       var qBox = $('chapQuestion');
-      if (hasPremium && reading.question && (reading.question.paras || []).length) {
+      if ((hasPremium || reading.isClaude) && reading.question && (reading.question.paras || []).length) {
         qBox.hidden = false;
         $('questionQuote').hidden = false;
         $('questionQuote').textContent = '질문 · ' + (reading.question.quote || inp.question || '');
@@ -1405,6 +1408,7 @@
     // 명식에 맞춘 '이어 읽는 이야기' 장 (assets/saju-story.js)
     (function () {
       var host = $('storyChapters'); if (!host || !window.SajuStory) return;
+      if (reading.isClaude) { clear(host); return; } // Real Claude story is already in the verified report.
       clear(host);
       window.SajuStory.build(facts, plan).forEach(function (s) {
         var sec = h('section', 'chap chap-story'); sec.appendChild(h('h2', '', s.title));
@@ -1417,7 +1421,13 @@
     $('monthsWave').hidden = false;
     $('chapMonths').hidden = false;
     var monthsForDisplay;
-    if (hasPremium) {
+    if (reading.isClaude && reading.months && reading.months.length===12) {
+      appendParas($('monthsIntro'), reading.monthsIntro);
+      monthsForDisplay=reading.months.map(function(mo,i){
+        var calculated=facts.months[i];
+        return Object.assign({},mo,{m:calculated.m,tone:calculated.tone,toneLabel:calculated.toneLabel,badge:calculated.toneLabel});
+      });
+    } else if (hasPremium) {
       appendParas($('monthsIntro'), reading.monthsIntro);
       monthsForDisplay = reading.months || [];
     } else {
