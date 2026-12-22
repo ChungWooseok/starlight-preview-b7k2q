@@ -898,7 +898,7 @@
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
-  <script src="assets/saju-reading.js?v=question1222"></script>
+  <script src="assets/saju-reading.js?v=daily-name1222"></script>
   <script src="assets/saju-personal.js"></script>
   <script src="assets/saju-voice-wolha.js"></script>
   <script src="assets/saju-voice-cheongun.js"></script>
@@ -1329,7 +1329,7 @@
     (facts.engineNotes || []).forEach(function (n) { notes.appendChild(h('p', 'note-box', n)); });
 
     /* ── 풀이 7장 ── */
-    var dailyFortune = window.SajuReading.buildDaily(facts, teacherId);
+    var dailyFortune = window.SajuReading.buildDaily(facts, teacherId, undefined, inp.question);
     $('dailyDate').textContent = dailyFortune.date + ' · ' + dailyFortune.gz + '일 · 한국 표준시 기준';
     dailyFortune.sections.forEach(function(section){
       $('dailyFortune').appendChild(h('h3','subhead',section.title));

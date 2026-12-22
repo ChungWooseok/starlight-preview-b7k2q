@@ -752,6 +752,19 @@ html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden])
  font-size:13px!important;line-height:1.7!important;font-weight:600!important;word-break:keep-all!important;white-space:normal!important;text-decoration:none;
 }
 @media(max-width:560px){html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden]),#moneyChip){font-size:12px!important;min-height:44px!important}}
+</style><style id="saju-entry-frame-chip-20261222">
+/* Keep all controls inside the inner gold knot frame, even on direct visits and narrow phones. */
+html body main > section.hero > .hero-card.wrap{
+ padding:clamp(52px,10vw,92px) clamp(38px,6vw,62px)!important;
+ aspect-ratio:auto!important;min-height:min(calc((100vw - 32px)*297/210),1074.86px)!important;
+ justify-content:space-evenly!important;gap:12px;
+}
+html body main > section.hero > .hero-card.wrap > :is(.kicker,h1,span.teacher-chip,a.teacher-chip,.hero-copy){
+ position:static!important;inset:auto!important;margin:0 auto!important;flex:none;
+}
+html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden]),#moneyChip){
+ width:min(100%,400px)!important;max-width:100%!important;
+}
 </style><style id="reading-plan-benefits-20261222">
 #sajuForm .reading-plan-option{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;align-content:start;align-items:start;gap:5px 8px;padding:18px 12px 20px;text-align:center;min-height:220px}
 #sajuForm .reading-plan-option > input{grid-column:1;grid-row:1;align-self:center}
@@ -982,7 +995,7 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
     const profiles = window.SAJUBOSAL_TEACHERS || {};
     const params = new URLSearchParams(location.search);
     const flowState = window.SajuFlow ? window.SajuFlow.resolve(params) : { teacherId: params.get('teacher'), plan: params.get('plan') === 'premium' ? 'premium' : 'basic' };
-    const teacherId = flowState.teacherId;
+    const teacherId = flowState.teacherId || 'wolhyang'; // Match the existing default used at submission, including a direct visit.
     const explicitPlan = params.get('plan');
     const initialPlan = explicitPlan === 'basic' || explicitPlan === 'premium' ? explicitPlan : '';
     const teacher = profiles[teacherId];

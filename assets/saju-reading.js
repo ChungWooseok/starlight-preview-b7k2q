@@ -378,7 +378,7 @@
     var k = new Date(dt.getTime() + 9 * 3600000);
     return {y:k.getUTCFullYear(),m:k.getUTCMonth()+1,d:k.getUTCDate()};
   }
-  function buildDaily(f, teacherId, now) {
+  function buildDaily(f, teacherId, now, question) {
     var d=kstDay(now), engine=global.SajuEngine;
     var gz=engine.dayGapja(d.y,d.m,d.d), stemGod=engine.tenGod(f.dayStem,gz.charAt(0)), branchGod=engine.tenGod(f.dayStem,JI_MAIN[gz.charAt(1)]);
     var inf={
@@ -395,15 +395,23 @@
     };
     var a=inf[stemGod], b=inf[branchGod];
     if (!a || !b) throw new Error('오늘의 십성을 계산하지 못했습니다.');
-    var p={
-      wolha:['손님의 마음부터 차분히 살펴봐요.','보면 좋아요.','한번 해 보세요.'],
-      cheongun:['오늘은 실제 행동으로 하루의 방향을 잡으십시오.','하는 것이 좋습니다.','실천하십시오.'],
-      wolhyang:['오늘은 손님 살림과 마음을 함께 챙겨 보세요.','해 두면 좋아요.','해 보세요.'],
-      taesan:['하루의 힘을 어디에 쓸지 분명히 하십시오.','하는 것이 좋습니다.','실행해 보십시오.'],
-      cheonsu:['하루하루가 모여 복이 된답니다.','해 두면 마음이 편하답니다.','잊지 말고 해 보세요.'],
-      cheongi:['오늘의 일진을 자신의 명식에 비추어 살펴보겠습니다.','하는 것이 좋습니다.','실천해 보십시오.']
-    }[teacherId]||['오늘의 흐름을 살펴봐요.','하면 좋아요.','해 보세요.'];
     var formal=['cheongun','taesan','cheongi'].indexOf(teacherId)>=0;
+    var who=f.name?f.name+' 님':'손님';
+    // Personalize the daily introduction using the same submitted question as the main report.
+    var reply=buildQuestionReply(f,teacherId,question);
+    var focus={
+      '마음이 거절된 인연':['좋아하는 사람에게 마음이 받아들여지지 않아 속상하실 텐데요. 오늘은 상대의 마음을 바꾸려 하기보다 거절로 받은 상처를 돌보는 데 힘을 쓰세요.','상대가 싫다는 뜻을 분명히 밝혔다면 오늘은 연락하거나 찾아가지 말고 그 결정을 존중하세요. 아직 직접 들은 말이 아니라면 속마음을 단정하지 마세요.'],
+      '헤어진 인연과 재회':['헤어진 인연 때문에 마음이 흔들릴 수 있어요. 오늘은 다시 만나고 싶은 이유와 헤어지게 된 이유를 차분히 구분해 보세요.','재회를 바라더라도 상대가 연락을 원하지 않으면 그 의사를 존중하세요.'],
+      '애정과 인연':['좋아하는 사람과 마음이 통하기를 바라고 계시군요. 오늘은 막연한 기대보다 서로 편안하게 주고받은 연락과 대화를 살펴보세요.','상대의 뜻을 추측하기보다 편안한 대화로 확인하고, 일방적으로 관계를 서두르지 마세요.'],
+      '건강과 몸의 문제':['몸과 마음의 불편함이 고민이라면 오늘은 증상과 생활 변화를 기록하고 필요한 진료를 받는 데 우선순위를 두세요.'],
+      '사업과 경영':['사업 고민을 안고 계시군요. 오늘은 매출에서 실제 비용을 빼고 손에 남는 금액을 확인한 뒤 가장 시급한 개선점을 하나 정하세요.'],
+      '일과 진로':['일과 진로가 고민이라면 오늘은 바꾸고 싶은 조건을 구체적으로 적고, 실행할 수 있는 준비를 하나 끝내세요.'],
+      '돈과 재물':['금전 걱정이 있으시군요. 오늘은 예정된 수입과 지출, 꼭 남겨야 할 생활비를 먼저 확인하고 급한 거래를 피하세요.'],
+      '가족과 인간관계':['가까운 사람과의 관계가 고민이라면 오늘은 마음이 상했던 구체적인 행동과 바라는 변화를 따로 정리해 보세요.']
+    }[reply&&reply.topic];
+    var intro={wolha:'오늘은 작은 목표부터 시작해 봐요. ',cheongun:'오늘 할 일의 우선순위를 정하십시오. ',wolhyang:'오늘은 눈앞의 일 하나부터 끝내 보세요. ',taesan:'오늘 힘을 쏟을 목표를 정하십시오. ',cheonsu:'오늘은 미뤄 둔 일부터 하나씩 풀어 봐요. ',cheongi:'오늘의 계획을 구체적인 행동으로 옮기십시오. '}[teacherId]||'오늘은 ';
+    var opening=who+', '+(focus?focus[0]:intro+directive(a[2]));
+    var loveOpening=focus&&focus[1]?focus[1]+' ':'';
     var branchElement=ELEM[gz.charAt(1)], directions={목:'동쪽',화:'남쪽',토:'중앙',금:'서쪽',수:'북쪽'};
     // 방위는 전통 오행의 상징만 표시하며, 실제 이동·재난·건강 판단과 연결하지 않는다.
     function directive(x){
@@ -412,8 +420,8 @@
       return x.replace(/기$/,'')+(formal?'십시오.':'세요.');
     }
     var sections=[
-      {title:'총운',text:p[0]+' '+d.m+'월 '+d.d+'일 '+gz+' 일진은 '+f.dayStem+' 일간에게 '+stemGod+'·'+branchGod+'의 관계로 풀이됩니다. 전통 명리에서는 각각 ‘'+a[0]+'’, ‘'+b[0]+'’이라는 뜻을 참고해요. '+(formal?'오전에 오늘 반드시 해낼 일 하나를 정하고, 저녁에는 실제로 해낸 결과를 살피십시오.':'오전에 오늘 반드시 해낼 일 하나를 정하고, 저녁에는 실제로 해낸 결과를 살펴보세요.')},
-      {title:'애정운',text:'오늘의 '+branchGod+' 기운은 가까운 관계를 살피는 단서입니다. '+directive(b[1])+' 새로운 만남이든 오래된 관계든 상대가 실제로 보여 주는 말과 행동을 함께 보'+(formal?'십시오.':'세요.')},
+      {title:'총운',text:opening+' '+d.m+'월 '+d.d+'일 '+gz+' 일진은 '+f.dayStem+' 일간에게 '+stemGod+'·'+branchGod+'의 관계로 풀이됩니다. 전통 명리에서는 각각 ‘'+a[0]+'’, ‘'+b[0]+'’이라는 뜻을 참고해요. '+(focus?'':(formal?'저녁에는 실제로 해낸 결과를 살피십시오.':'저녁에는 실제로 해낸 결과를 살펴보세요.'))},
+      {title:'애정운',text:loveOpening+'오늘의 '+branchGod+' 기운은 가까운 관계를 살피는 전통적 단서입니다. '+(loveOpening?'다만 명식만으로 상대의 마음을 확정할 수는 없습니다.':directive(b[1])+' 새로운 만남이든 오래된 관계든 상대가 실제로 보여 주는 말과 행동을 함께 보'+(formal?'십시오.':'세요.'))},
       {title:'소망운',text:'기다리는 결과를 운에만 맡기기보다 오늘 할 수 있는 일에 힘을 써 보'+(formal?'십시오.':'세요.')+' '+directive(a[2])+' 저녁에 끝낸 일을 한 줄로 남기면 내일 이어갈 일이 분명해집니다.'},
       {title:'사업운',text:'일이나 사업에서는 '+branchGod+'의 기운을 구체적인 행동으로 연결해 볼 수 있는 날입니다. '+directive(b[3])+' 사업을 하지 않는 분이라면 직장 또는 자신이 맡은 일에 같은 기준을 적용할 수 있습니다.'},
       {title:'방위운',text:'오늘 지지 '+gz.charAt(1)+'의 오행 '+branchElement+'('+EL_HANJA[branchElement]+')에 대응하는 전통 상징 방위는 '+directions[branchElement]+'입니다. 이는 명리의 상징적 참고일 뿐 안전이나 행운을 보장하는 방향이 아닙니다. 실제 이동은 교통·기상·안전 안내를 기준으로 결정'+(formal?'하십시오.':'하세요.')},

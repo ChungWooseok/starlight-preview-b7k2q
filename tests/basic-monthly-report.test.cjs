@@ -103,7 +103,7 @@ test('Daily saju: actual Korean date rollover, six domains, both plans and six t
   cases.add(today.sections[0].text);
  }
  assert.ok(cases.size>=6);
- const html=read('result.html');const begin=html.indexOf('    var dailyFortune = window.SajuReading.buildDaily(facts, teacherId);'),end=html.indexOf("    $('chapDaily').hidden = false;",begin);
+ const html=read('result.html');const begin=html.indexOf('    var dailyFortune = window.SajuReading.buildDaily(facts, teacherId, undefined, inp.question);'),end=html.indexOf("    $('chapDaily').hidden = false;",begin);
  assert.ok(begin>0&&end>begin);
  assert.ok(html.indexOf('id="chapDaily"')<html.indexOf('id="chapSummary"'));
  assert.ok(begin<html.indexOf("    var hasPremium = plan === 'premium';",begin));
@@ -162,4 +162,32 @@ test('Temporary preview draft keeps exact reading recipient, birth and question 
  assert.equal(call('local',false,ref).hit.birth.name,'주문자검수');assert.equal(call('sample',false,'').hit,'preview_missing');
  assert.equal(call('local',false,'invalid').hit,'preview_missing');assert.equal(call('local',true,ref).ret,'server-gate');
  assert.equal(call('local',false,ref,'order','token').ret,'server-gate');
+});
+
+test('Daily total addresses the actual recipient and prioritizes the submitted concern',()=>{
+ const q='내가 좋아하는 그 여자는 나를 싫어해요';
+ for(const teacherId of TEACHERS)for(const birth of births){
+  const facts=w.SajuReading.buildFacts({...birth,name:'이름검수',cal:'solar',place:'서울'});
+  const result=w.SajuReading.buildDaily(facts,teacherId,'2026-12-22T13:55:00Z',q);
+  assert.match(result.sections[0].text,/^이름검수 님,/);
+  assert.match(result.sections[0].text,/좋아하는 사람.*거절/);
+  assert.match(result.sections[1].text,/싫다는 뜻.*존중/);
+  assert.doesNotMatch(result.sections[0].text,/손님|살림과 마음/);
+  assert.doesNotMatch(result.sections[1].text,/만남을 제안|먼저 연락/);
+  assert.equal(result.sections.length,6);
+  const other=w.SajuReading.buildDaily(facts,teacherId,'2026-12-22T13:55:00Z','사업 매출이 걱정됩니다');
+  assert.match(other.sections[0].text,/^이름검수 님, 사업 고민/);
+  const plain=w.SajuReading.buildDaily(facts,teacherId,'2026-12-22T13:55:00Z','');
+  assert.match(plain.sections[0].text,/^이름검수 님,/);
+  const anonymous=w.SajuReading.buildDaily({...facts,name:''},teacherId,'2026-12-22T13:55:00Z','');
+  assert.match(anonymous.sections[0].text,/^손님,/);
+ }
+});
+
+test('Direct saju entry uses the same displayed default teacher as the submitted order, and chips remain in the frame',()=>{
+ const html=read('saju.html');
+ assert.match(html,/const teacherId = flowState\.teacherId \|\| 'wolhyang'/);
+ assert.match(html,/portrait\.src = teacher\.portrait/);
+ assert.match(html,/id="saju-entry-frame-chip-20261222"[\s\S]*?position:static!important;inset:auto!important/);
+ assert.match(html,/id="saju-entry-frame-chip-20261222"[\s\S]*?width:min\(100%,400px\)!important/);
 });
