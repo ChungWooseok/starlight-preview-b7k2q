@@ -420,7 +420,7 @@ html body main section.wrap.section .price-grid{grid-template-columns:minmax(0,1
             const label = card.querySelector('.plan-pick-label');
             if (label) label.textContent = (card.dataset.plan === 'premium' ? '종합' : '기본') + (on ? ' 풀이 선택됨' : ' 풀이 선택');
           });
-          sajuLink.href = `saju.html?teacher=${encodeURIComponent(id)}&plan=${currentPlan}&v=order1219b`;
+          sajuLink.href = `saju.html?teacher=${encodeURIComponent(id)}&v=plan-choice1222`;
           payLink.href = `pay.html?teacher=${encodeURIComponent(id)}&plan=${currentPlan}&v=order1219b`;
           document.querySelectorAll('.price-go').forEach(a => {
             a.href = `pay.html?teacher=${encodeURIComponent(id)}&plan=${a.dataset.plan}&v=order1219b`;

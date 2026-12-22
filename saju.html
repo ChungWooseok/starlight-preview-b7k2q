@@ -732,12 +732,25 @@ html body #sajuForm .wp-step:focus-visible{outline:3px solid #ba8d3b; outline-of
 html body #sajuForm .wp-step:disabled{opacity:.38; filter:grayscale(.6); cursor:default; box-shadow:none;}
 html body #sajuForm .wp-field.is-disabled .wp-step{opacity:.38; filter:grayscale(.6); pointer-events:none;}
 @media (min-width:520px){ html body #sajuForm .wp-step{height:34px;} html body #sajuForm .wp-step svg{width:16px; height:16px;} }
-</style><link rel="stylesheet" href="assets/site-unify-1120.css?v=3"></head>
+</style><link rel="stylesheet" href="assets/site-unify-1120.css?v=3"><style id="reading-plan-choice-20261222">
+#sajuForm .reading-plan-select{width:min(100%,620px);margin:30px auto 26px;padding:0;border:0;min-width:0;text-align:center;color:#594134}
+#sajuForm .reading-plan-select legend{font:700 23px/1.45 var(--serif,"Noto Serif KR",serif);color:#594134;padding:0;margin:0 auto}
+#sajuForm #readingPlanHelp{margin:8px 0 14px;font-size:14px;line-height:1.5;color:#594134;text-align:center}
+#sajuForm .reading-plan-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#sajuForm .reading-plan-option{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:84px;padding:12px 8px;border:2px solid #8a6c50;background:#fffaf1;border-radius:0;color:#594134;cursor:pointer;box-sizing:border-box}
+#sajuForm .reading-plan-option input{appearance:auto!important;position:static!important;width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;margin:0!important;accent-color:#a52b24;flex:none;opacity:1!important}
+#sajuForm .reading-plan-option span{display:flex;flex-direction:column;gap:5px;align-items:center;line-height:1.25}
+#sajuForm .reading-plan-option b{font-size:16px;font-weight:700;white-space:nowrap}
+#sajuForm .reading-plan-option strong{font-size:18px;font-weight:800;white-space:nowrap}
+#sajuForm .reading-plan-option:has(input:checked){background:#ffd400;border-color:#8a6c50;color:#111}
+#sajuForm .reading-plan-option:focus-within{outline:2px solid #8a6c50;outline-offset:3px}
+@media(max-width:400px){#sajuForm .reading-plan-options{gap:8px}#sajuForm .reading-plan-option{gap:5px;padding:10px 4px}#sajuForm .reading-plan-option b{font-size:14px}#sajuForm .reading-plan-option strong{font-size:16px}}
+</style></head>
 <body>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 사주 입력</div>
   <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="사주도사 홈"><span class="mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span><span class="brand-copy"><span class="brand-name"><b class="saju-wordmark">사주도사</b></span><span class="brand-domain" aria-hidden="true"><span aria-hidden="true">사</span><span aria-hidden="true">주</span><span aria-hidden="true">도</span><span aria-hidden="true">사</span><span aria-hidden="true">.com</span></span></span></a><a class="return-link" id="returnLink" href="index.html#teachers">도사 소개로 돌아가기</a></div></header>
   <main>
-    <section class="hero"><div class="hero-card wrap"><p class="kicker">SAJU READING · BEGIN WITH YOUR BIRTH INFO</p><h1 id="pageTitle">태어난 때의 흐름을 살펴볼 준비</h1><p class="hero-copy">이름과 생년월일시, 출생 지역을 넣으면 명식표와 여섯 도사의 2027년 풀이가 담긴 결과지로 이어집니다.</p><span class="teacher-chip" id="teacherChip" hidden></span><a class="teacher-chip" id="planChip" href="#" hidden></a><a class="teacher-chip" id="moneyChip" href="money/index.html">금전 전문 도사 · 투자 체질 사주(6유형) 보기 →</a></div></section>
+    <section class="hero"><div class="hero-card wrap"><p class="kicker">SAJU READING · BEGIN WITH YOUR BIRTH INFO</p><h1 id="pageTitle">태어난 때의 흐름을 살펴볼 준비</h1><p class="hero-copy">이름과 생년월일시, 출생 지역을 넣으면 명식표와 여섯 도사의 2027년 풀이가 담긴 결과지로 이어집니다.</p><span class="teacher-chip" id="teacherChip" hidden></span><a class="teacher-chip" id="moneyChip" href="money/index.html">금전 전문 도사 · 투자 체질 사주(6유형) 보기 →</a></div></section>
     <section class="wrap form-wrap"><form class="form-card" id="sajuForm" novalidate aria-labelledby="sajuFormTitle">
       <h2 class="saju-form-title" id="sajuFormTitle">사주 입력</h2>
       <div class="field name-entry"><label for="nameField">이름</label><input id="nameField" lang="ko" inputmode="text" name="name" type="text" maxlength="20" autocomplete="name" aria-label="이름 (선택)" aria-describedby="nameHelp" placeholder="예: 홍길동"><p class="field-hint" id="nameHelp">비워 두면 결과지에 ‘손님’으로 표시됩니다.</p></div>
@@ -828,6 +841,14 @@ html body #sajuForm .wp-field.is-disabled .wp-step{opacity:.38; filter:grayscale
         <textarea id="questionField" name="question" maxlength="200" rows="2" placeholder="지금 가장 궁금한 고민을 한두 문장으로 적어 주세요. 예: 내년에 이직을 해도 될까요?"></textarea>
         <p class="field-hint" id="questionHelp">적어 주시면 종합 풀이 끝에 도사님의 질문 답장이 함께 붙습니다.</p>
       </div>
+      <fieldset class="reading-plan-select" id="readingPlanSelect" aria-describedby="readingPlanHelp">
+        <legend>풀이 선택</legend>
+        <p id="readingPlanHelp">원하시는 풀이를 선택해 주세요.</p>
+        <div class="reading-plan-options">
+          <label class="reading-plan-option"><input type="radio" name="readingPlan" value="basic" required><span><b>기본 풀이</b><strong>9,900원</strong></span></label>
+          <label class="reading-plan-option"><input type="radio" name="readingPlan" value="premium" required><span><b>종합 풀이</b><strong>24,900원</strong></span></label>
+        </div>
+      </fieldset>
       <p class="status" id="paidNotice" style="margin-block:0 14px;line-height:1.2" hidden></p>
       <button class="submit" id="sajuSubmit" type="submit">사주 풀이 신청하고 결제하기 <span aria-hidden="true">→</span></button><p class="status" id="formStatus" role="status" hidden></p><p class="next-step" id="nextStep" hidden><a id="resultStep" href="result.html">2027 신년운세 결과지 보기 →</a></p><p class="next-step" id="payStepWrap" hidden><a id="payStep" href="pay.html">결제 화면으로 이동 →</a></p><p class="note">입력한 정보는 풀이를 만들고 결과지를 보내는 데만 쓰며, 결제 화면에서 주문을 만들 때 저장됩니다. 생년월일시는 이 브라우저에서 명식으로 계산해 결과지에 담습니다.</p>
     </form></section>
@@ -858,8 +879,8 @@ html body #sajuForm .wp-field.is-disabled .wp-step{opacity:.38; filter:grayscale
     const params = new URLSearchParams(location.search);
     const flowState = window.SajuFlow ? window.SajuFlow.resolve(params) : { teacherId: params.get('teacher'), plan: params.get('plan') === 'premium' ? 'premium' : 'basic' };
     const teacherId = flowState.teacherId;
-    const plan = flowState.plan === 'premium' ? 'premium' : 'basic';
-    const planInfo = window.SajuFlow ? window.SajuFlow.planInfo(plan) : { key: plan, name: plan === 'premium' ? '종합 풀이' : '기본 풀이', priceText: plan === 'premium' ? '24,900원' : '9,900원' };
+    const explicitPlan = params.get('plan');
+    const initialPlan = explicitPlan === 'basic' || explicitPlan === 'premium' ? explicitPlan : '';
     const teacher = profiles[teacherId];
     if (teacher) {
       document.title = `${teacher.name}와 사주 시작 | 사주도사`;
@@ -878,13 +899,7 @@ html body #sajuForm .wp-field.is-disabled .wp-step{opacity:.38; filter:grayscale
       back.href = `teacher.html?teacher=${encodeURIComponent(teacherId)}&v=order1219b`;
       back.textContent = `${teacher.name} 소개로 돌아가기`;
     }
-    const planChip = document.getElementById('planChip');
-    if (planChip) {
-      planChip.hidden = false;
-      planChip.textContent = `선택한 풀이: ${planInfo.name} · ${planInfo.priceText}${teacherId ? ' · 바꾸기' : ''}`;
-      planChip.href = teacherId ? `teacher.html?teacher=${encodeURIComponent(teacherId)}&v=order1219b` : 'index.html#teachers';
-      planChip.setAttribute('aria-label', `선택한 풀이 ${planInfo.name} ${planInfo.priceText}. 풀이 바꾸기`);
-    }
+    if (initialPlan) document.querySelector('input[name="readingPlan"][value="'+initialPlan+'"]').checked = true;
     const submitBtn = document.getElementById('sajuSubmit');
 
     const placeField = document.getElementById('birthPlace');
@@ -1019,6 +1034,14 @@ html body #sajuForm .wp-field.is-disabled .wp-step{opacity:.38; filter:grayscale
       const placeHit = lookupPlace();
       const questionEl = document.getElementById('questionField');
       const question = questionEl ? questionEl.value.replace(/\s+/g, ' ').trim().slice(0, 200) : '';
+
+      const plan = form.elements.readingPlan.value;
+      if (plan !== 'basic' && plan !== 'premium') {
+        status.hidden = false;
+        status.textContent = '기본 풀이 또는 종합 풀이 중 하나를 선택해 주세요.';
+        document.querySelector('input[name="readingPlan"]').focus();
+        return;
+      }
 
       const query = new URLSearchParams();
       query.set('v', 'order1219b');
