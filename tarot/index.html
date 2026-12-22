@@ -557,7 +557,16 @@ html body #lumina #lum-pick .lum-pick-grid .lum-pick-card.outside-three{opacity:
 #lum-pick-prev{justify-self:end}#lum-pick-next{justify-self:start}
 html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img[src$="card-back.webp"],html body #starlight-main img[src$="card-back.webp"],html body .bm-shuffle .bm-fan i{filter:url(#sapphire-ink)!important}
 </style>
-</head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
+<style id="tarot-personal-1222">
+.tarot-question{display:block;max-width:560px;width:100%;margin:18px auto 24px;text-align:left;color:#fff2df;position:relative;z-index:2;padding:0 12px;box-sizing:border-box}
+.tarot-question>span{display:block;font-size:clamp(18px,4.6vw,22px);font-weight:700;margin-bottom:9px}
+.tarot-question textarea{display:block;width:100%;min-height:78px;resize:vertical;border:1.5px solid #c5a675;border-radius:12px;background:#fff8ea;color:#392a3e;padding:12px;font:inherit;font-size:17px;line-height:1.5;text-align:left;box-sizing:border-box}
+.tarot-question textarea::placeholder{color:#726673}.tarot-question small{display:block;margin-top:7px;font-size:14px;line-height:1.6}
+.personal-question-result{text-align:left;margin:24px auto;padding:20px 16px;border:1px solid #b99762;border-radius:12px;background:#281938;color:#fff4e5;max-width:100%;overflow-wrap:anywhere}
+.personal-question-result h3{font-size:clamp(19px,5vw,25px);color:#ffe29c;margin:0 0 15px}.personal-question-result p{font-size:17px;line-height:1.7;margin:10px 0}.personal-question-copy{font-weight:700}
+.turn .face.reversed-card{transform:rotateY(180deg) rotateZ(180deg)!important}
+#lum-spread img.reversed-card{transform:rotate(180deg)!important}
+</style></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
 <filter id="sapphire-ink" color-interpolation-filters="sRGB">
  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -9 9 0 0" result="violet"/>
  <feColorMatrix in="SourceGraphic" type="matrix" values=".18 0 0 0 0  0 .25 .72 0 0  0 0 2.05 0 0  0 0 0 1 0" result="blue"/>
@@ -919,17 +928,22 @@ function pick(ix,b){
  if(!reduce())starField('rise',148);
  const c=deck[ix], face=$('#face');face.src=c.img;face.alt=c.name+' 카드';
  $('#daily-guide').dataset.guideCard=String(ix+1);$('#name').textContent=c.name;$('#daily-art-status').textContent=c.artStatus==='candidate'?'새 유화풍 앞면':'기본 앞면';$('#key').textContent=c.key;const exhibit=window.StarlightDailyReadings[ix];
- const expanded=window.StarlightSpread.daily(deck,c);
- $('#daily-symbol').textContent=exhibit[1];
+ const reversed=window.StarlightSpread.orientation();
+ const expanded=window.StarlightSpread.daily(deck,c,reversed,$('#daily-personal-input')?.value||'');
+ face.classList.toggle('reversed-card',reversed);face.alt=c.name+' '+window.StarlightSpread.directionName(reversed)+' 카드';
+ $('#name').textContent=c.name+' · '+window.StarlightSpread.directionName(reversed);
+ if(reversed)$('#key').textContent='역방향 해석';
+ $('#daily-symbol').textContent=reversed?'뒤집혀 나타난 카드는 그 힘이 막히거나 균형이 흐트러진 측면을 살피는 계기입니다.':exhibit[1];
  $('#words').textContent=expanded.headline;
  const box=$('#daily-detail');box.replaceChildren();
- [...expanded.overall,...String(exhibit[2]||'').split(/(?<=[.!?。])\s+/)].filter(Boolean).forEach(s=>{const p=document.createElement('p');p.className='daily-chunk';p.textContent=s;box.append(p);});
+ [...expanded.overall,...(reversed?[]:String(exhibit[2]||'').split(/(?<=[.!?。])\s+/))].filter(Boolean).forEach(s=>{const p=document.createElement('p');p.className='daily-chunk';p.textContent=s;box.append(p);});
  const domains=$('#daily-domains');domains.replaceChildren();
  expanded.domains.forEach((item,j)=>{
    const section=document.createElement('section'),heading=document.createElement('h3');heading.id='daily-domain-'+j;heading.textContent=item.title;section.setAttribute('aria-labelledby',heading.id);section.append(heading);
    item.paragraphs.forEach(copy=>{const p=document.createElement('p');p.className='daily-chunk';p.textContent=copy;section.append(p);});domains.append(section);
  });
- $('#daily-action').textContent=exhibit[3];
+ $('#daily-action').textContent=reversed?expanded.action:exhibit[3];
+ $('#daily-personal-result')?.remove();const personal=window.StarlightSpread.questionBlock(expanded.personal);if(personal){personal.id='daily-personal-result';$('#daily-detail').parentElement.before(personal);}
  setTimeout(()=>{
   $('#chooser').hidden=true;$('#intro').hidden=true;$('#result').hidden=false;document.querySelector('main').classList.add('result-view');
   requestAnimationFrame(()=>requestAnimationFrame(()=>$('#turn').classList.add('open')));
@@ -1204,9 +1218,9 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <button id="topic-change" type="button">주제 다시 고르기</button>
   </section>
 </section>
-<script src="js/spread-reading.js?v=20261222-2148"></script><script src="js/moon-credit.js?v=2141"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20"></script><script src="js/benchmark-intro-wallet.js?v=pager1222"></script>
+<script src="js/spread-reading.js?v=20261222-2208"></script><script src="js/moon-credit.js?v=2208"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=2208"></script><script src="js/benchmark-intro-wallet.js?v=pager1222"></script>
 <link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=uniform108">
-<script src="js/tarot-deep.js?v=2141"></script><script src="js/chunk-text.js?v=4"></script>
+<script src="js/tarot-deep.js?v=2208"></script><script src="js/chunk-text.js?v=4"></script>
 
 
 <script>
