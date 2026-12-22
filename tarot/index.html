@@ -1192,7 +1192,7 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <button id="topic-change" type="button">주제 다시 고르기</button>
   </section>
 </section>
-<script src="js/moon-credit.js?v=quote1222c"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20"></script><script src="js/benchmark-intro-wallet.js?v=free1222"></script>
+<script src="js/moon-credit.js?v=core1222d"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20"></script><script src="js/benchmark-intro-wallet.js?v=pager1222"></script>
 <link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=uniform108">
 <script src="js/tarot-deep.js?v=closing1222"></script><script src="js/chunk-text.js?v=4"></script>
 
@@ -1353,6 +1353,32 @@ html body #starlight-main.daily-design.result-view #reading .daily-divider{backg
  html body :is(#lumina#lumina#lumina#lumina#lumina#lumina,#starlight-main#starlight-main#starlight-main#starlight-main#starlight-main#starlight-main,#card-guide#card-guide#card-guide#card-guide#card-guide#card-guide) :is(button.guide-inline,button.guide-result,button.bm-n3,#guide-close,#guide-back,#guide-prev,#guide-next,#guide-filters button):is(:hover,:focus-visible,:active,[aria-pressed="true"]) :is(b,span){color:#17120b!important;-webkit-text-fill-color:#17120b!important;background:transparent!important;text-shadow:none!important}
  html body :is(#lumina#lumina#lumina#lumina#lumina#lumina,#starlight-main#starlight-main#starlight-main#starlight-main#starlight-main#starlight-main,#card-guide#card-guide#card-guide#card-guide#card-guide#card-guide) :is(button.guide-inline,button.guide-result,button.bm-n3,#guide-close,#guide-back,#guide-prev,#guide-next,#guide-filters button)::before,
  html body :is(#lumina#lumina#lumina#lumina#lumina#lumina,#starlight-main#starlight-main#starlight-main#starlight-main#starlight-main#starlight-main,#card-guide#card-guide#card-guide#card-guide#card-guide#card-guide) :is(button.guide-inline,button.guide-result,button.bm-n3,#guide-close,#guide-back,#guide-prev,#guide-next,#guide-filters button)::after{content:none!important}
+}
+</style>
+<style id="tarot-simple-card-pager-1222">
+@layer review109{
+ html body #lumina#lumina#lumina#lumina#lumina#lumina .bm-track{display:none!important}
+ html body #lumina#lumina#lumina#lumina#lumina#lumina #lum-card-pager:not([hidden]){
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  gap:clamp(9px,3vw,20px)!important;align-items:center;box-sizing:border-box;
+  width:min(100%,520px)!important;margin:30px auto 44px!important;padding:0!important;
+  background:none!important;border:none!important;box-shadow:none!important
+ }
+ html body #lumina#lumina#lumina#lumina#lumina#lumina #lum-card-pager #lum-card-page{
+  min-width:0!important;width:auto!important;height:auto!important;padding:0 4px!important;margin:0!important;
+  background:none!important;border:none!important;box-shadow:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-align:center!important;font-size:clamp(16px,4.6vw,20px)!important;font-weight:800!important;white-space:nowrap
+ }
+ html body #lumina#lumina#lumina#lumina#lumina#lumina #lum-card-pager :is(#lum-card-prev,#lum-card-next){
+  width:100%!important;min-width:0!important;min-height:52px!important;height:52px!important;padding:7px 5px!important;
+  background:#3b2347!important;border:1px solid #b49a72!important;border-radius:9px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  box-shadow:none!important;text-shadow:none!important;transform:none!important;translate:none!important;
+  font-size:clamp(15px,4.3vw,19px)!important;font-weight:800!important;white-space:nowrap
+ }
+ html body #lumina#lumina#lumina#lumina#lumina#lumina #lum-card-pager :is(#lum-card-prev,#lum-card-next):enabled:is(:hover,:focus-visible,:active){
+  background:#ffd400!important;color:#17120b!important;-webkit-text-fill-color:#17120b!important;box-shadow:none!important
+ }
+ html body #lumina#lumina#lumina#lumina#lumina#lumina #lum-card-pager :is(#lum-card-prev,#lum-card-next):disabled{opacity:.46!important}
 }
 </style>
 </body></html>
