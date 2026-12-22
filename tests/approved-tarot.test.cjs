@@ -235,3 +235,12 @@ test('Personal question blocks use dark readable ink on white paper in all tarot
  }
  assert.match(read('tarot/index.html'),/spread-reading\.js\?v=20261222-2314-contrast/);
 });
+
+test('Approved Claude story file and storyChapters host stay in site deployments',()=>{
+ const html=read('result.html'),story=read('assets/saju-story.js');
+ assert.match(html,/id="storyChapters"/);
+ assert.match(html,/assets\/saju-story\.js\?v=/);
+ assert.match(html,/window\.SajuStory\.build\(facts, plan\)/);
+ assert.match(story,/global\.SajuStory\s*=\s*\{\s*build:\s*build/);
+ assert.ok(story.length>1000,'Story source must not be removed or replaced with an empty stub');
+});
