@@ -874,7 +874,7 @@
       </div>
     </div>
 
-    <p id="sampleNotice" hidden role="status" style="margin:24px auto;text-align:center;color:#69564a;font-weight:600;font-size:14px">시험용 가상 결과 · 실제 결제 및 발행 없음</p>
+    <p id="sampleNotice" hidden role="status" style="margin:24px auto;text-align:center;color:#69564a;font-weight:600;font-size:14px">시험 결과지 · 실제 결제 및 발행 없음</p>
     <p class="cross"><a href="tarot/index.html">✦ 별빛 타로도 보기</a></p>
     <p class="back"><a href="archive.html">▣ 내 보관함에서 다시 보기</a></p>
     <p class="back"><a href="index.html">← 첫 화면 두 문으로 돌아가기</a></p>
@@ -893,12 +893,12 @@
   <script src="teachers.js"></script>
   <script src="assets/saju-config.js"></script>
   <script src="assets/saju-api.js"></script>
-  <script src="assets/saju-flow.js?v=20261222-v4"></script>
+  <script src="assets/saju-flow.js?v=20261222-name-link"></script>
 <script src="assets/saju-extra.js?v=2"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
-  <script src="assets/saju-reading.js?v=daily1222"></script>
+  <script src="assets/saju-reading.js?v=question1222"></script>
   <script src="assets/saju-personal.js"></script>
   <script src="assets/saju-voice-wolha.js"></script>
   <script src="assets/saju-voice-cheongun.js"></script>
@@ -986,7 +986,13 @@
         return;
       }
       actions.hidden = false;
-      if (kind === 'missing') {
+      if (kind === 'preview_missing') {
+        title.textContent = '사주 정보를 먼저 입력해 주세요';
+        text.textContent = '이번 입력을 이 브라우저에서 찾지 못했습니다. 이름과 생년월일시를 입력한 뒤 다시 확인해 주세요.';
+        var inputQ = new URLSearchParams({teacher:teacherId || 'wolhyang',plan:plan || 'basic',v:'name-link1222'});
+        pay.textContent = '사주 정보 입력 →'; pay.href = 'saju.html?' + inputQ.toString(); pay.hidden = false;
+        sub.hidden = true;
+      } else if (kind === 'missing') {
         title.textContent = '결제 확인이 필요합니다';
         text.textContent = '결과지는 결제가 확인된 주문에서만 열립니다. 도사와 풀이를 고르고 결제를 마치면 결과지가 바로 열립니다.';
         pay.textContent = '결제 화면으로 가기 →'; pay.href = payLinkHref(); pay.hidden = false;
@@ -1035,7 +1041,7 @@
       document.title = title.textContent + ' | 사주도사';
     }
 
-    function normalizeReading(raw, facts, tid, planKey) {
+    function normalizeReading(raw, facts, tid, planKey, submittedQuestion) {
       raw = raw || {};
       var fallback = null;
       try { fallback = window.SajuReading ? window.SajuReading.buildReading(facts, tid) : null; } catch (e) { fallback = null; }
@@ -1097,18 +1103,37 @@
       if (window.SajuReading && typeof window.SajuReading.buildRelationship === 'function') {
         out.relation = window.SajuReading.buildRelationship(facts, tid, planKey);
       }
+      // Closing must answer the actual question, not the unrelated yearly template.
+      var questionText = String(submittedQuestion || '').replace(/\s+/g,' ').trim().slice(0,200);
+      if (questionText && window.SajuReading && typeof window.SajuReading.buildQuestionReply === 'function') {
+        var reply = window.SajuReading.buildQuestionReply(facts, tid, questionText);
+        if (reply) {
+          if (Array.isArray(reply.closing) && reply.closing.length) out.closing = reply.closing;
+          if (planKey === 'premium') {
+            var serverQuote = out.question ? String(out.question.quote || '').replace(/\s+/g,' ').trim() : '';
+            // Keep a substantial server answer only if it explicitly corresponds to the submitted question.
+            if (!out.question || serverQuote !== questionText || out.question.paras.join(' ').length < 200) {
+              out.question = {quote:questionText,paras:reply.paras || []};
+            }
+          }
+        }
+      }
       return out;
     }
 
     var orderId = params.get('order') || params.get('orderId') || '';
     var token = params.get('token') || '';
-    // A separate, non-personalized sample mode is available only while real payment is explicitly off.
-    // It reads no customer data, queries no server, creates no order, and never saves to the archive.
-    if (params.get('preview') === 'sample' && !orderId && !token && window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false) {
+    // Local rehearsal only when PG explicitly disabled. Requires this tab's exact,
+    // unexpired draft. No names or birth information in the address; no paid order,
+    // no archive, no server request, no certificate issuance.
+    var previewKind = params.get('preview');
+    if ((previewKind === 'local' || previewKind === 'sample') && !orderId && !token && window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false) {
+      teacherId = Object.hasOwn(teachers, params.get('teacher')) ? params.get('teacher') : 'wolhyang';
+      plan = params.get('plan') === 'premium' ? 'premium' : 'basic';
+      var previewBirth = previewKind === 'local' && window.SajuFlow ? window.SajuFlow.getOrderBirth(params.get('draft'),teacherId,plan) : null;
+      if (!previewBirth) { showGate('preview_missing'); return; }
       sampleMode = true;
-      var sampleTeacher = Object.hasOwn(teachers, params.get('teacher')) ? params.get('teacher') : 'wolhyang';
-      var samplePlan = params.get('plan') === 'basic' ? 'basic' : 'premium';
-      renderVerified({id:'sample-local',orderNo:'시험용 예시',teacher:sampleTeacher,plan:samplePlan,birth:{name:'가상 손님',cal:'solar',y:1988,m:7,d:26,time:'09:30',sex:'male',place:'서울특별시',lon:'',question:''}}, {});
+      renderVerified({id:'local-preview',orderNo:'미리보기',teacher:teacherId,plan:plan,birth:previewBirth}, {});
       return;
     }
     if (!orderId || !token) {
@@ -1156,10 +1181,10 @@
       var facts;
       try { facts = window.SajuReading.buildFacts(inp); }
       catch (err) { showGate('error', '명식을 계산하지 못했습니다. 고객센터로 주문번호와 함께 알려 주세요.'); return; }
-      serverReading = normalizeReading(readingFromServer, facts, teacherId, plan);
+      serverReading = normalizeReading(readingFromServer, facts, teacherId, plan, inp.question);
       $('paywallGate').hidden = true;
       $('resultContent').hidden = false;
-      if (sampleMode) { $('sampleNotice').hidden = false; $('printAction').hidden = true; document.querySelector('.topbar').textContent = '사주도사 · 시험용 결과지 (가상 손님)'; }
+      if (sampleMode) { $('sampleNotice').hidden = false; $('printAction').hidden = true; document.querySelector('.topbar').textContent = '사주도사 · 결과지 미리보기'; }
 
     /* 도사 관련 화면 먼저 채우기 */
     var teacherName = teacher.name.replace(/\s*\([^)]*\)\s*$/, '').trim();
@@ -1200,11 +1225,11 @@
       showGate('error', '명식을 계산하지 못했습니다. 고객센터로 주문번호와 함께 알려 주세요.');
       return;
     }
-    reading = normalizeReading(serverReading, facts, teacherId, plan);
+    reading = normalizeReading(serverReading, facts, teacherId, plan, inp.question);
     var hasPremium = plan === 'premium';
 
-    if (facts.name && $('guestName')) { $('guestName').textContent = facts.name + ' 님의 사주풀이'; $('guestName').hidden = false; }
-    document.title = teacher.name + ' · ' + (sampleMode ? '시험용 예시 · ' : (facts.name ? facts.name + ' 님 ' : '')) + '2027 신년운세 결과지 | 사주도사';
+    if ($('guestName')) { $('guestName').textContent = (facts.name ? facts.name + ' 님의' : '손님의') + ' 사주풀이'; $('guestName').hidden = false; }
+    document.title = teacher.name + ' · ' + (sampleMode ? '미리보기 · ' : (facts.name ? facts.name + ' 님 ' : '')) + '2027 신년운세 결과지 | 사주도사';
     var issuedAt = (orderCtx && (orderCtx.issued_at || orderCtx.paid_at)) ? Date.parse(orderCtx.issued_at || orderCtx.paid_at) : Date.now();
     if (!sampleMode && window.SajuFlow) {
       window.SajuFlow.saveFlow(teacherId, plan);
@@ -1226,7 +1251,7 @@
     function issuedPart(type) { return issuedParts.find(function(p) { return p.type === type; }).value; }
     var issueYear = issuedPart('year'), issueMonth = issuedPart('month'), issueDay = issuedPart('day');
     $('certificateDate').dateTime = issueYear + '-' + issueMonth.padStart(2, '0') + '-' + issueDay.padStart(2, '0');
-    $('certificateDate').textContent = (sampleMode ? '시험용 예시 · ' : '') + issueYear + '년 ' + issueMonth + '월 ' + issueDay + '일';
+    $('certificateDate').textContent = (sampleMode ? '미리보기 · ' : '') + issueYear + '년 ' + issueMonth + '월 ' + issueDay + '일';
 
     /* ── 명식표 ── */
     var birthLine = (facts.name ? facts.name + ' 님 · ' : '') + facts.calInput;

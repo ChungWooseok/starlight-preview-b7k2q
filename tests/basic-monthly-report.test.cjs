@@ -108,3 +108,58 @@ test('Daily saju: actual Korean date rollover, six domains, both plans and six t
  assert.ok(html.indexOf('id="chapDaily"')<html.indexOf('id="chapSummary"'));
  assert.ok(begin<html.indexOf("    var hasPremium = plan === 'premium';",begin));
 });
+
+test('Question reply and certificate use submitted concern with actual calculated facts',()=>{
+ const html=read('result.html'),a=html.indexOf('    function normalizeReading('),b=html.indexOf('    var orderId',a);
+ const normalize=new Function('window',html.slice(a,b)+';return normalizeReading;')(w);
+ const q='내가 좋아하는 여자가 나를 싫어해요';
+ const voices=new Set();
+ for(const birth of births)for(const teacher of TEACHERS){
+  const facts=w.SajuReading.buildFacts({...birth,name:'연동검수',cal:'solar',place:'가상'});
+  const reply=w.SajuReading.buildQuestionReply(facts,teacher,q);
+  assert.equal(reply.recognized,true);assert.equal(reply.topic,'마음이 거절된 인연');
+  assert.ok(reply.paras.length>=4);assert.ok(reply.closing.length===3);
+  assert.match(reply.paras[1],new RegExp(facts.pillarRows.find(x=>x.key==='day').branchGod));
+  const basic=normalize({},facts,teacher,'basic',q),premium=normalize({question:{quote:'다른 질문',paras:['무관한 답변']}},facts,teacher,'premium',q);
+  assert.equal(premium.question.quote,q);assert.ok(premium.question.paras.join(' ').length>350);
+  for(const out of [basic,premium]){
+   assert.match(out.closing.join(' '),/연동검수 님/);assert.match(out.closing.join(' '),/거절/);
+   assert.match(out.closing.join(' '),/존중/);assert.doesNotMatch(out.closing.join(' '),/살림과 기운|가족을 위한다는 마음/);
+  }
+  assert.deepEqual(Array.from(normalize({},facts,teacher,'basic','').closing),Array.from(w.SajuReading.buildClosing(facts,teacher,'basic',[])));
+  voices.add(reply.closing[0]);
+ }
+ assert.ok(voices.size>=6);
+});
+test('Temporary preview draft keeps exact reading recipient, birth and question without order or archive',()=>{
+ const mem=new Map(),local=new Map();
+ const st=m=>({getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)});
+ let n=0;const win={SAJUBOSAL_TEACHERS:{wolhyang:{},taesan:{}},crypto:{getRandomValues(bytes){bytes.fill(++n);return bytes;}}};
+ vm.runInNewContext(read('assets/saju-flow.js'),{window:win,sessionStorage:st(mem),localStorage:st(local),URLSearchParams});
+ const F=win.SajuFlow;
+ const original={teacher:'wolhyang',name:'연동검수',cal:'lunar',y:1990,m:4,d:15,time:'07:20',sex:'male',place:'제주도',lon:126.53,question:'내가 좋아하는 여자가 나를 싫어해요'};
+ let draft=F.saveOrderBirth(original,'premium'), ref=F.savePreviewBirth(draft,'wolhyang','premium','주문자검수');
+ assert.ok(ref&&ref!==draft);const data=F.getOrderBirth(ref,'wolhyang','premium');
+ assert.equal(data.name,'연동검수');assert.equal(data.cal,'lunar');assert.equal(data.y,'1990');assert.equal(data.m,'4');assert.equal(data.d,'15');assert.equal(data.time,'07:20');assert.equal(data.place,'제주도');assert.equal(data.question,original.question);
+ assert.equal(F.getOrderBirth(ref,'taesan','premium'),null);
+ assert.equal(F.getOrderBirth(ref,'wolhyang','basic'),null);
+ assert.equal(F.savePreviewBirth('wrong','wolhyang','premium','주문자검수'),null);
+ draft=F.saveOrderBirth({...original,name:''},'basic');ref=F.savePreviewBirth(draft,'wolhyang','basic','주문자검수');
+ assert.equal(F.getOrderBirth(ref,'wolhyang','basic').name,'주문자검수');
+ const prefill=F.saveNamePrefill('주문자검수','wolhyang','basic');assert.equal(F.takeNamePrefill(prefill,'taesan','basic'),'');
+ assert.equal(F.takeNamePrefill(prefill,'wolhyang','basic'),'주문자검수');assert.equal(F.takeNamePrefill(prefill,'wolhyang','basic'),'');
+ assert.equal(local.size,0);assert.equal(F.getArchive().length,0);assert.equal(F.getPendingOrder(),null);
+ const pay=read('pay.html'),saju=read('saju.html'),result=read('result.html');
+ assert.doesNotMatch(pay+result,/가상 손님/);assert.match(pay,/preview:'local',teacher:teacherId,plan:plan,draft:previewRef/);
+ assert.match(saju,/takeNamePrefill\(params\.get\('prefill'\),teacherId,initialPlan\)/);
+ assert.match(result,/if \(!previewBirth\) \{ showGate\('preview_missing'\); return; \}/);
+ assert.match(result,/if \(!sampleMode && window\.SajuFlow\)/);
+ const start=result.indexOf("    var previewKind = params.get('preview');"),end=result.indexOf('    if (!orderId || !token)',start);
+ const invoke=new Function('window','params','teachers','renderVerified','showGate','orderId','token','var sampleMode=false,teacherId=null,plan=null;'+result.slice(start,end)+';return "server-gate";');
+ const call=(kind,enabled,ref,order='',token='')=>{
+  let hit=null;const ret=invoke({SAJU_CONFIG:{inicis:{enabled}},SajuFlow:F},new URLSearchParams({preview:kind,teacher:'wolhyang',plan:'basic',draft:ref}),win.SAJUBOSAL_TEACHERS,x=>hit=x,gate=>hit=gate,order,token);return {hit,ret};
+ };
+ assert.equal(call('local',false,ref).hit.birth.name,'주문자검수');assert.equal(call('sample',false,'').hit,'preview_missing');
+ assert.equal(call('local',false,'invalid').hit,'preview_missing');assert.equal(call('local',true,ref).ret,'server-gate');
+ assert.equal(call('local',false,ref,'order','token').ret,'server-gate');
+});

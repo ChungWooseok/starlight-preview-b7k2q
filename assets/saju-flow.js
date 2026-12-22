@@ -11,6 +11,7 @@
   var PENDING_KEY = 'sajudosa_pending_order_v1';
   var MAX_ARCHIVE = 30;
   var DRAFT_KEY = 'sajudosa_order_drafts_v1';
+  var PREFILL_KEY = 'sajudosa_order_name_prefill_v1';
   var DRAFT_TTL = 2 * 60 * 60 * 1000;
 
   var PLANS = {
@@ -98,6 +99,35 @@
       return x.ref === ref && x.teacher === teacher && x.plan === plan;
     });
     return draft ? draft.birth : null;
+  }
+
+  // 주문자 이름을 먼저 적은 경우에만 같은 탭에서 이름 칸으로 전달한다.
+  // 참조번호만 URL에 쓰며, 다른 주문/도사/상품에는 섞이지 않는다.
+  function saveNamePrefill(name, teacher, plan) {
+    teacher = normTeacher(teacher); plan = normPlan(plan);
+    name = String(name || '').trim().slice(0, 40);
+    if (!name || !teacher || !plan) return null;
+    try {
+      var ref = newArchiveRef();
+      sessionStorage.setItem(PREFILL_KEY, JSON.stringify({ref:ref,name:name,teacher:teacher,plan:plan,expiresAt:Date.now()+DRAFT_TTL}));
+      return ref;
+    } catch(e) { return null; }
+  }
+  function takeNamePrefill(ref, teacher, plan) {
+    if (!ref) return '';
+    try {
+      var x = parse(sessionStorage.getItem(PREFILL_KEY));
+      if (!x || x.ref!==ref || x.teacher!==teacher || x.plan!==plan || !(x.expiresAt>Date.now())) return '';
+      sessionStorage.removeItem(PREFILL_KEY);
+      return String(x.name || '').slice(0,40);
+    } catch(e) { return ''; }
+  }
+  function savePreviewBirth(draftRef, teacher, plan, buyerName) {
+    var birth = getOrderBirth(draftRef, teacher, plan);
+    if (!birth) return null;
+    // Reading recipient's explicit name takes precedence over the orderer's name.
+    // New temporary reference; no server order, payment, email or archive creation.
+    return saveOrderBirth(Object.assign({},birth,{teacher:teacher,name:birth.name || String(buyerName || '').trim().slice(0,40)}),plan);
   }
 
   function isBirthValid(b) {
@@ -237,6 +267,9 @@
     resolve: resolve,
     saveOrderBirth: saveOrderBirth,
     getOrderBirth: getOrderBirth,
+    saveNamePrefill: saveNamePrefill,
+    takeNamePrefill: takeNamePrefill,
+    savePreviewBirth: savePreviewBirth,
     birthQuery: birthQuery,
     getArchive: readArchive,
     findArchive: findArchive,
