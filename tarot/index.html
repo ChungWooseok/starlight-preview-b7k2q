@@ -1419,12 +1419,12 @@ html body .bm-shuffle:has(.bm-fan){
 html body :is(.bm-shuffle,#lum-pick .pick-intro) .bm-fan{
   --shuffle-card-w:clamp(108px,min(25vw,23svh),150px);
   width:min(100%,420px)!important;
-  height:calc(var(--shuffle-card-w)*1.6 + 38px)!important;
+  height:calc(var(--shuffle-card-w)*1.6 + 70px)!important;
   flex:0 0 auto;transform:none!important;
 }
 html body :is(.bm-shuffle,#lum-pick .pick-intro) .bm-fan i{
   width:var(--shuffle-card-w)!important;height:calc(var(--shuffle-card-w)*1.6)!important;
-  margin-left:calc(var(--shuffle-card-w)*-.5)!important;
+  margin-left:calc(var(--shuffle-card-w)*-.5)!important;bottom:32px!important;
 }
 @media(max-height:620px){
   html body .bm-shuffle:has(.bm-fan){gap:16px;padding-block:18px}
