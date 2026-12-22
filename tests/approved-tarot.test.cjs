@@ -38,7 +38,7 @@ test('Purchase safety remains independent of visual changes',()=>{
  assert.match(pay,/id="payBtn"[^>]*>확인<\/button>/);
  const teacher=read('teacher.html');
  assert.equal((teacher.match(/9,900원/g)||[]).length,1);
- assert.equal((teacher.match(/24,900원/g)||[]).length,1);
+ assert.equal((teacher.match(/30,000원/g)||[]).length,1);
 });
 
 /* 2026-12-22 20:58 KST: daily actions are explicit, card-specific and never taken from a generic fallback. */
