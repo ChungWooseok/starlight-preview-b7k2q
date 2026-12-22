@@ -92,3 +92,23 @@ test('Integrated spread uses exact card and position with six topic dimensions, 
  assert.match(two.flow,/두 선택 앞에서/);
  assert.notEqual(two.core,engine.interpret(deck,[deck[38],deck[51],deck[64]],'love').core);
 });
+
+test('Daily tarot has an overall reading plus five practical domains for every card',()=>{
+ const vm=require('node:vm'),ctx={window:{}};
+ vm.runInNewContext(read('tarot/js/daily-readings.js'),ctx);
+ vm.runInNewContext(read('tarot/js/spread-reading.js'),ctx);
+ const cards=ctx.window.StarlightDailyReadings.map((r,i)=>({name:r[0],id:i}));
+ const unique=new Set();
+ for(const c of cards){
+  const r=ctx.window.StarlightSpread.daily(cards,c);
+  assert.equal(r.overall.length,2);
+  assert.equal(r.domains.length,5);
+  assert.deepEqual(Array.from(r.domains,d=>d.title),['애정·인간관계운','직장·학업운','금전운','사업·활동운','건강·휴식운']);
+  assert.ok(r.domains.every(d=>d.paragraphs.length>=2 && d.paragraphs.every(p=>p.trim().length>20)),c.name);
+  unique.add(r.headline);
+ }
+ assert.equal(unique.size,78);
+ assert.match(read('tarot/index.html'),/StarlightSpread\.daily\(deck,c\)/);
+});
+// Keep the basic 9,900 won monthly-card entitlement protected by this existing workflow.
+require('./basic-monthly-report.test.cjs');

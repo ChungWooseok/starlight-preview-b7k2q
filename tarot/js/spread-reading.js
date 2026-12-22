@@ -43,5 +43,21 @@ function month(cards,c,key){
   const t=getTopic(key),r=row(cards,c);
   return {body:distinct([context(t,r),r[2],r[3]]),action:action(t,r)};
 }
-window.StarlightSpread=Object.freeze({interpret,practical,month});
+const STUDY=["공부 중이라면 새로운 단원을 욕심내지 말고 오늘 첫 페이지나 문제 한 개를 직접 풀어 보세요.","공부 중이라면 익숙한 공책이나 문제 풀이법으로 부족한 부분 한 가지를 연습하세요.","학습 중 이해되지 않는 개념은 막연히 어려워하지 말고 선생님에게 한 가지 질문으로 만들어 물어보세요.","공부 시간을 무리하게 늘리기보다 식사와 쉬는 시간도 함께 정하세요.","여러 과제 중 오늘 꼭 끝낼 하나만 고르고 나머지의 마감일을 확인하세요.","공부하는 친구와 막힌 문제 한 개를 함께 설명하며 서로의 이해도를 확인하세요.","피곤해서 내용이 들어오지 않는다면 잠시 쉬었다가 오늘 복습할 분량을 줄이세요.","공부 방법이 맞지 않는다면 기존 방법을 버티기보다 같은 내용을 다른 방식으로 한 번 설명해 보세요.","여러 과목이 밀렸다면 마감일과 난이도를 비교해 먼저 할 한 과목을 정하세요.","학습 시간을 짧게 나눠 오늘 계획한 분량만 완성하고 내일의 복습 시간을 잡아 두세요.","최근 제대로 이해한 개념 하나를 설명해 보고 자신의 발전를 인정하세요.","실수한 문제 하나를 골라 어디서 막혔는지 확인하고 같은 유형을 한 번 더 풀어 보세요.","조별 과제가 있다면 진행 방향부터 합의하고 각자 맡은 부분의 역할을 확인하세요.","성적이 바로 오르지 않아도 지난주보다 잘 풀리는 문제를 하나 찾아 공부 방법을 점검하세요."];
+function daily(cards,c){
+ const r=row(cards,c), k=KEYS.indexOf(r[0]);
+ const block=(title,id,extra=[])=>({title,paragraphs:distinctParagraphs([context(TOPICS[id],r),action(TOPICS[id],r),...extra])});
+ return {
+  headline:r[3],overall:[r[1],r[2]],
+  domains:[
+   block('애정·인간관계운','love',[action(TOPICS.relationship,r)]),
+   block('직장·학업운','work',[STUDY[k]]),
+   block('금전운','money'),
+   block('사업·활동운','business'),
+   block('건강·휴식운','health')
+  ]
+ };
+}
+function distinctParagraphs(a){return [...new Set(a)].filter(Boolean);}
+window.StarlightSpread=Object.freeze({interpret,practical,month,daily});
 })();
