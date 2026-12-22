@@ -1411,6 +1411,25 @@ html body #starlight-main.daily-design.result-view #reading .daily-divider{backg
  html body #card-guide#card-guide#card-guide #guide-saju-cta:is(:hover,:focus-visible,:active){filter:brightness(1.07)!important;outline:2px solid #ffe49c;outline-offset:3px}
 }
 </style>
+<style id="tarot-shuffle-larger-cards-1222">
+/* Shuffle preview: make the actual cards larger, retaining the original fan and motion. */
+html body .bm-shuffle:has(.bm-fan){
+  overflow-y:auto;justify-content:safe center;gap:22px;
+}
+html body :is(.bm-shuffle,#lum-pick .pick-intro) .bm-fan{
+  --shuffle-card-w:clamp(108px,min(25vw,23svh),150px);
+  width:min(100%,420px)!important;
+  height:calc(var(--shuffle-card-w)*1.6 + 38px)!important;
+  flex:0 0 auto;transform:none!important;
+}
+html body :is(.bm-shuffle,#lum-pick .pick-intro) .bm-fan i{
+  width:var(--shuffle-card-w)!important;height:calc(var(--shuffle-card-w)*1.6)!important;
+  margin-left:calc(var(--shuffle-card-w)*-.5)!important;
+}
+@media(max-height:620px){
+  html body .bm-shuffle:has(.bm-fan){gap:16px;padding-block:18px}
+}
+</style>
 </body></html>
 
 
