@@ -14,7 +14,7 @@
  * (자세한 내용: supabase/DEPLOY.md)
  */
 window.SAJU_CONFIG = Object.assign({
-  apiBase: '',
+  apiBase: 'https://hbexmjvvfirvixpgfght.supabase.co',
   supportEmail: 'tonghapbiz@gmail.com',
   inicis: { enabled: false, stdpayJs: 'https://stdpay.inicis.com/stdjs/INIStdPay.js' }
 }, window.SAJU_CONFIG || {});
