@@ -115,8 +115,20 @@
     const ro=w=>{const ch=String(w).replace(/[^가-힣]+$/,'').slice(-1).charCodeAt(0)-0xAC00;if(isNaN(ch)||ch<0||ch>11171)return '으로';const j=ch%28;return (j===0||j===8)?'로':'으로';};
     $('lum-summary-lead').textContent='이번 '+picked.length+'장은 「'+first.name+'」에서 시작해 「'+last.name+'」'+ro(last.name)+' 이어집니다.';
     $('lum-summary-flow').textContent=window.StarlightDeep?.together(cards,picked)||firstKey(first.key)+'에서 '+firstKey(last.key)+ro(firstKey(last.key))+' 옮겨가는 흐름입니다.';
-    const core=String(info[info.length-1].action||'').split(/(?<=[.!?。])\s/)[0];
-    $('lum-summary-core').textContent=core;
+    // The headline is an integrated reflection on the chosen topic and cards,
+    // rather than repeating just one line from the final card.
+    const coreThemes={
+      love:['사랑에서 가장 중요한 건 상대의 마음을 맞히는 것이 아니라, 내 마음을 존중하면서 서로의 뜻을 확인하는 일이에요.','지금 느낀 감정과 상대에게 실제로 확인한 말을 나누어 살펴보세요.'],
+      work:['일과 진로에서는 조급하게 결과를 정하려 하기보다 내가 바꿀 수 있는 일부터 살피는 것이 중요해요.','기대하는 결과와 지금의 여건을 구별하고, 다음에 할 수 있는 일을 하나 골라 보세요.'],
+      money:['돈의 흐름이 불안할수록 막연한 기대보다 내 손에 있는 숫자와 선택을 기준으로 삼으세요.','지금 지켜야 할 생활비와 미뤄도 되는 지출을 구분해 보세요.'],
+      business:['사업의 방향을 바꿀 때는 기대와 현실을 함께 바라보고 작은 시도로 가능성을 확인하는 것이 중요해요.','고객에게 필요한 일과 내가 감당할 수 있는 비용을 함께 살펴보세요.'],
+      health:['지친 마음과 몸을 억지로 몰아붙이지 마세요. 지금 필요한 쉼을 알아차리는 것부터 변화가 시작돼요.','오늘의 생활에서 지킬 수 있는 휴식이나 돌봄을 하나 골라 보세요.'],
+      relationship:['좋은 관계는 무조건 맞추는 데서 생기는 것이 아니라, 서로의 한계와 바람을 존중하는 데서 시작해요.','상대의 의도를 단정하지 말고 내가 원하는 거리와 말을 차분히 정리해 보세요.']
+    };
+    const theme=coreThemes[topic?.id]||['지금 마음에 남은 일을 서둘러 판단하기보다, 내가 바꿀 수 있는 부분부터 살펴보세요.','오늘 무리 없이 옮길 수 있는 한 가지를 골라 보세요.'];
+    const action=String(info.at(-1)?.action||'').trim();
+    const cardBridge='처음 「'+first.name+'」의 ‘'+firstKey(first.key)+'’, 마지막 「'+last.name+'」의 ‘'+firstKey(last.key)+'’를 함께 떠올려 보세요.';
+    $('lum-summary-core').textContent=[theme[0],cardBridge,theme[1],action].filter(Boolean).join(' ');
     const list=$('lum-summary-positions');list.replaceChildren();
     picked.forEach((c,i)=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=String(i+1).padStart(2,'0')+' · '+info[i].label;li.append(b,' — '+c.name);list.append(li);});
     $('lum-summary').hidden=false;
