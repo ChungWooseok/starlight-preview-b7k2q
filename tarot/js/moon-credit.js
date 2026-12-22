@@ -122,7 +122,7 @@
     const personal=window.StarlightSpread.questionBlock(interpretation.personal);if(personal){personal.id='lum-personal-question';$('lum-summary').prepend(personal);}
     $('lum-summary').hidden=false;
     showResultPage(0);
-    return {picked,directions};
+    return {picked,directions,personal:interpretation.personal,positions:interpretation.positions};
   }
   $('lum-join').addEventListener('click',()=>{join();if(pending)show(true);else $('lumina').querySelector('[data-tier]').focus();});
   $('lumina').querySelectorAll('[data-tier]').forEach(b=>b.addEventListener('click',()=>{origin=b;pending=null;$('lum-order').hidden=true;startPick(catalog[b.dataset.tier]);}));
@@ -292,8 +292,8 @@
     pick.append(h,questionField,count,wrap,where,go);update();grid.scrollLeft=34*stride();showWhere();requestAnimationFrame(showWhere);setTimeout(showWhere,120);h.focus();
   }
   function openResult(flow,chosenCards,question){
-    const {picked,directions}=reveal(flow,chosenCards,question);
-    try{window.StarlightDeep?.render({picked,topic,cards,directions});}catch(e){}
+    const {picked,directions,personal,positions}=reveal(flow,chosenCards,question);
+    try{window.StarlightDeep?.render({picked,topic,cards,directions,personal,positions});}catch(e){}
     $('lum-outcome').hidden=false;$('lum-out-title').textContent=(topic?.name?topic.name+' 리딩':flow.title)+' 결과';
     $('lum-result-tag').textContent='별빛 타로 · 카드 '+flow.positions.length+'장';
     $('lum-result-ledger').textContent='무료 리딩 · 차감 없음';

@@ -171,7 +171,7 @@
   const question = (i)=>questions[i] || '';
   const lens = i=>i<22?[0,0,2,1,3,3,1,0,1,2,0,2,2,3,3,1,2,1,2,0,2,3][i]:Math.floor((i-22)/14);
   function together(cards,picked,key){return window.StarlightSpread.interpret(cards,picked,key).flow;}
-  function render({ picked, topic, cards, directions=[] }) {
+  function render({ picked, topic, cards, directions=[], personal=null, positions=[] }) {
     const out = document.getElementById('lum-outcome'); if (!out) return;
     let box = document.getElementById('lum-deep');
     if (!box) { box = el('section'); box.id = 'lum-deep'; const pager = document.getElementById('lum-card-pager'); (pager || document.getElementById('lum-spread')).after(box); }
@@ -199,12 +199,12 @@
     sec1.append(el('h3', 'lum-deep-title', T.title));
     const selectedSlots=picked.length===3?[0,1,4]:[0,1,2,3,4];
     selectedSlots.forEach((slot,i) => {
-      const title=T.parts[slot][0], c=picked[i], r=window.StarlightSpread.practical(cards,c,id,i,!!directions[i]);
+      const title=T.parts[slot][0], c=picked[i], r=personal?.rejection&&positions[i]?positions[i]:window.StarlightSpread.practical(cards,c,id,i,!!directions[i]);
       const part=el('section','lum-deep-part');
       part.append(el('h4',null,title),el('p',null,r.body));
       // A real-life example is guidance in addition to the position's actual reading.
-      part.append(el('p',null,scenes[id][slot]));
-      if(i===selectedSlots.length-1)part.append(el('p',null,r.action));
+      if(!personal?.rejection)part.append(el('p',null,scenes[id][slot]));
+      if(personal?.rejection||i===selectedSlots.length-1)part.append(el('p',null,r.action));
       if(i)addCrest(sec1,['205543','205624','205842','205713'][(i-1)%4]);
       sec1.append(part);
     });
@@ -216,13 +216,13 @@
     for (let m = 1; m <= 12; m++) { const [c] = rest.splice(Math.floor(Math.random() * rest.length), 1); months.push(c); }
     const sec2 = el('div', 'lum-deep-card');
     sec2.append(el('h3', 'lum-deep-title', Y + '년 ' + (topic?.name || '오늘의') + ' 흐름 · 1월~12월'));
-    sec2.append(el('p','lum-deep-lead','고른 카드와는 별도로 열두 장을 더 펼쳤어요. 달마다 선택하신 분야에서 살펴볼 일과 실생활에서 적용할 행동을 차례로 정리했습니다.'));
+    sec2.append(el('p','lum-deep-lead',personal?.rejection?'이 열두 달은 특정 상대가 마음을 바꾸거나 돌아올 시기가 아니라 내 마음을 회복하고 서로 존중하는 인연으로 나아갈 참고 조언입니다.':'고른 카드와는 별도로 열두 장을 더 펼쳤어요. 달마다 선택하신 분야에서 살펴볼 일과 실생활에서 적용할 행동을 차례로 정리했습니다.'));
     // 1→2월부터 11→12월까지. 원본은 문양보관함1219에 보존.
     const monthMarks = ['205624','205738','205842','205543','205713','210010','205927','205659','210042','205957','205644'];
     months.forEach((c, i) => {
       if (i) addCrest(sec2, monthMarks[i-1]);
       const reversed=window.StarlightSpread.orientation();
-      const r=window.StarlightSpread.month(cards,c,id,reversed);
+      const r=personal?.rejection?window.StarlightSpread.rejectionMonth(cards,c,reversed):window.StarlightSpread.month(cards,c,id,reversed);
       const part=el('section','lum-deep-part lum-month');
       part.append(el('h4',null,(i+1)+'월 · '+c.name+' · '+window.StarlightSpread.directionName(reversed)));
       part.append(el('p',null,r.body));
@@ -262,7 +262,7 @@
         '부탁을 들어줄 수 있는 범위와 내 시간을 지킬 기준을 분명히 정해 보세요.']]
     };
     const closing=closingByTopic[id], lastLens=lens(cards.indexOf(picked.at(-1)));
-    sec2.append(el('p','lum-deep-note',closing[0]+' '+closing[1][Number.isInteger(lastLens)&&lastLens>=0&&lastLens<4?lastLens:0]));
+    sec2.append(el('p','lum-deep-note',personal?.rejection?personal.takeaway:closing[0]+' '+closing[1][Number.isInteger(lastLens)&&lastLens>=0&&lastLens<4?lastLens:0]));
     box.append(sec2);
   }
   window.StarlightDeep = Object.freeze({ render, question, together });

@@ -154,3 +154,53 @@ test('Specific questions change guidance without claiming predictive certainty; 
  assert.match(moon,/lum-personal-input/);assert.match(moon,/questionField.querySelector\('textarea'\).value/);
  assert.match(moon,/directionName\(directions\[i\]\)/);
 });
+
+test('Korean question input composes 2-set keyboard typing and respects native IME, editing, paste',()=>{
+ const vm=require('node:vm'),ctx={window:{},Event:class{constructor(type){this.type=type;}}};
+ vm.runInNewContext(read('tarot/js/spread-reading.js'),ctx);
+ const E=ctx.window.StarlightSpread;
+ for(const [keys,expected] of [['dkssudgktpdy','안녕하세요'],['gksrmf','한글'],['rhk','과'],['dnjf','월'],['rkqtdl','값이'],['rkT','갔'],['gksrmf 123!','한글 123!'],['dlwlr','이직'],['gksrmf whgdkdy','한글 좋아요']]){
+  assert.equal(E.composeHangul(keys),expected);
+ }
+ class Field{
+  constructor(){this.value='';this.selectionStart=0;this.selectionEnd=0;this.maxLength=160;this.listeners={};}
+  addEventListener(k,f){(this.listeners[k]||=[]).push(f);}
+  dispatchEvent(e){for(const f of this.listeners[e.type]||[])f(e);}
+  event(type,props={}){let e={type,...props,preventDefault(){this.prevented=true}};this.dispatchEvent(e);return e;}
+  setRangeText(text,start,end){this.value=this.value.slice(0,start)+text+this.value.slice(end);this.selectionStart=this.selectionEnd=start+text.length;}
+  focus(){}
+  setAttribute(k,v){this[k]=v;}
+  type(key,extras={}){const e=this.event('keydown',{key,...extras});if(!e.prevented&&key.length===1&&!extras.isComposing&&!extras.ctrlKey&&!extras.metaKey){this.setRangeText(key,this.selectionStart,this.selectionEnd);this.event('input');}return e;}
+ }
+ const field=new Field(),toggle=new Field();E.enableKoreanQuestion(field,toggle);
+ for(const key of 'gksrmf')field.type(key);
+ assert.equal(field.value,'한글');
+ field.type('Backspace');assert.equal(field.value,'한그');
+ field.type('f');assert.equal(field.value,'한글');
+ field.type(' ');field.type('r');field.type('k');field.type('Shift');field.type('T');assert.equal(field.value,'한글 갔');
+ field.event('compositionstart');assert.equal(field.type('r',{isComposing:true}).prevented,undefined);field.setRangeText('다',field.selectionStart,field.selectionEnd);field.event('compositionend');assert.equal(field.value,'한글 갔다');
+ field.event('input');field.setRangeText(' ABC',field.selectionStart,field.selectionEnd);field.event('input');assert.equal(field.value,'한글 갔다 ABC');
+ toggle.event('click');field.type('x');assert.equal(field.value,'한글 갔다 ABCx');
+ toggle.event('click');field.selectionStart=0;field.selectionEnd=2;for(const k of 'dkssud')field.type(k);assert.equal(field.value,'안녕 갔다 ABCx');
+ field.event('blur');field.selectionStart=field.selectionEnd=field.value.length;
+ let event=field.event('beforeinput',{inputType:'insertText',data:'r',cancelable:true});assert.equal(event.prevented,true);
+ event=field.event('beforeinput',{inputType:'insertText',data:'k',cancelable:true});assert.equal(event.prevented,true);assert.ok(field.value.endsWith('가'));
+});
+
+test('Explicit romantic rejection is interpreted as rejection, not an invitation to pursue',()=>{
+ const vm=require('node:vm'),ctx={window:{}};
+ vm.runInNewContext(read('tarot/js/spread-reading.js'),ctx);
+ const E=ctx.window.StarlightSpread,deck=Array.from({length:78},(_,i)=>({name:'card-'+i}));
+ for(const question of ['내가 좋아하는 그 여자가 날 싫어 해요','좋아하는 사람이 나를 싫어해요','고백했는데 거절당했어요','상대가 연락하지 말라고 해요']){
+  for(let i=0;i<78;i++)for(const n of [3,5]){
+   const picked=Array.from({length:n},(_,j)=>deck[(i+j*17)%78]),r=E.interpret(deck,picked,'love',picked.map((_,j)=>j%2===0),question);
+   assert.equal(r.personal.title,'짝사랑과 거절');assert.match(r.personal.body,/선택을 받아들이고/);
+   assert.match(r.personal.body,/카드로 확정할 수는 없습니다/);assert.match(r.core,/가치/);
+   assert.doesNotMatch([r.personal.body,r.personal.action,r.core,r.flow,...r.positions.flatMap(p=>[p.body,p.action])].join(' '),/계속 자료를 모으며|실제 연습|만남 제안을 건네|연락을 먼저 한 번|상대의 마음을 얻기 위한/);
+  }
+ }
+ const r=E.daily(deck,deck[71],true,'좋아하는 여자가 나를 싫어해요');
+ assert.equal(r.personal.title,'짝사랑과 거절');assert.match(r.action,/연락과 SNS 확인을 쉬어/);
+ const d=read('tarot/js/tarot-deep.js');assert.match(d,/personal\?\.rejection\?window\.StarlightSpread\.rejectionMonth/);
+ assert.match(d,/personal\?\.rejection\?personal\.takeaway/);
+});

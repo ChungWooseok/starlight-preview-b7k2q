@@ -17,25 +17,105 @@ function questionIntent(question,key){
  if(!q)return null;
  const matches=INTENTS.filter(x=>new RegExp(x[1],'i').test(q));
  const safety=matches.find(x=>x[2]==='안전이 먼저'||x[2]==='건강에 관한 걱정');
+ const rejection=/싫어\s*(?:하|해|요|하는|한다)|거절|관심\s*(?:이\s*)?없|만나기\s*싫|연락\s*하지\s*말|차였/.test(q) && (key==='love'||/좋아|여자|남자|상대|연애|사랑|고백|짝사랑|나를|날|재회/.test(q));
+ if(rejection&&!safety)return {
+  recognized:true,key:'love',title:'짝사랑과 거절',question:q,rejection:true,
+  body:'좋아하는 사람이 나를 싫어한다고 느끼면, 마음을 주지 말았어야 했나 싶을 만큼 속상하실 거예요. 하지만 그 사람이 나를 좋아하지 않는다는 것과 내가 사랑받을 가치가 없다는 것은 전혀 다른 이야기예요.\n\n그 사람이 직접 싫다고 말했거나 만나기를 거절했다면, 지금은 마음을 얻으려 노력할 때가 아니라 그 선택을 받아들이고 자신을 지킬 때입니다. 계속 연락하거나 잘해 주며 마음을 바꾸려 하면 상대에게 부담이 될 수 있어요. 아직 직접 들은 말이 아니라 표정이나 태도에서 느낀 것이라면, 그 사람의 속마음을 카드로 확정할 수는 없습니다. 명확한 거절이 없고 서로 대화할 수 있는 상황에서만 한 번 조심스럽게 확인하고, 거리를 원하거나 답하지 않는다면 더 묻지 마세요.',
+  action:'오늘은 상대의 반응을 기다리며 하루를 보내지 말고 연락과 SNS 확인을 쉬어 보세요. 믿을 만한 사람과 속마음을 나누거나 혼자 즐기던 일에 한 시간을 써 보세요. 상대의 마음을 바꾸는 것이 목표가 아니라, 내 마음을 회복하는 것이 첫걸음입니다.',
+  takeaway:'누군가의 마음을 얻지 못했다고 내 가치까지 작아지는 것은 아니에요. 나를 원하지 않는 사람을 붙들기보다, 나를 반기는 관계에 마음을 남겨 두세요.'
+ };
  const m=safety||matches.find(x=>x[0]===key)||matches[0];
  return m?{recognized:true,key:m[0],title:m[2],body:m[3],action:m[4],safety:!!safety,question:q}:{recognized:false,key:key||'relationship',title:'적어 주신 고민',question:q,body:'이 질문의 세부 상황을 자동으로 판단하기에는 아직 정보가 부족해요. 아래 카드와 선택한 분야의 풀이를 참고해 실제로 확인할 수 있는 조건부터 살펴보세요.',action:''};
 }
 function orientation(){return Math.random()<0.5;}
 function directionName(reversed){return reversed?'역방향':'정방향';}
+// 2026-12-22 22:15 KST, 닷: 한국어 질문 입력. Windows IME 자체를 강제하지 않고,
+// 영문 모드에서도 실제 두벌식 키의 글자를 조합한다. 기본 IME·붙여넣기·숫자·문장부호는 그대로.
+const KO_KEYS={q:'ㅂ',w:'ㅈ',e:'ㄷ',r:'ㄱ',t:'ㅅ',y:'ㅛ',u:'ㅕ',i:'ㅑ',o:'ㅐ',p:'ㅔ',a:'ㅁ',s:'ㄴ',d:'ㅇ',f:'ㄹ',g:'ㅎ',h:'ㅗ',j:'ㅓ',k:'ㅏ',l:'ㅣ',z:'ㅋ',x:'ㅌ',c:'ㅊ',v:'ㅍ',b:'ㅠ',n:'ㅜ',m:'ㅡ',Q:'ㅃ',W:'ㅉ',E:'ㄸ',R:'ㄲ',T:'ㅆ',O:'ㅒ',P:'ㅖ'};
+const KO_L=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
+const KO_V=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'];
+const KO_T=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+const KO_VPAIR={'ㅗㅏ':'ㅘ','ㅗㅐ':'ㅙ','ㅗㅣ':'ㅚ','ㅜㅓ':'ㅝ','ㅜㅔ':'ㅞ','ㅜㅣ':'ㅟ','ㅡㅣ':'ㅢ'};
+const KO_TPAIR={'ㄱㅅ':'ㄳ','ㄴㅈ':'ㄵ','ㄴㅎ':'ㄶ','ㄹㄱ':'ㄺ','ㄹㅁ':'ㄻ','ㄹㅂ':'ㄼ','ㄹㅅ':'ㄽ','ㄹㅌ':'ㄾ','ㄹㅍ':'ㄿ','ㄹㅎ':'ㅀ','ㅂㅅ':'ㅄ'};
+const KO_TSPLIT=Object.fromEntries(Object.entries(KO_TPAIR).map(([k,v])=>[v,[...k]]));
+function composeHangul(keys){
+ let result='',l='',v='',t='';
+ function flush(){if(l&&v){result+=String.fromCharCode(0xac00+(KO_L.indexOf(l)*21+KO_V.indexOf(v))*28+KO_T.indexOf(t));}
+ else result+=l||v; l=v=t='';}
+ for(const key of keys){
+  const j=KO_KEYS[key]||KO_KEYS[key.toLowerCase()];
+  if(!j){flush();result+=key;continue;}
+  if(KO_V.includes(j)){
+   if(t){const pair=KO_TSPLIT[t],next=pair?pair[1]:t;t=pair?pair[0]:'';flush();l=next;v=j;}
+   else if(!v)v=j;
+   else if(KO_VPAIR[v+j])v=KO_VPAIR[v+j];
+   else{flush();v=j;}
+  }else{
+   if(l&&v&&!t&&KO_T.includes(j))t=j;
+   else if(l&&v&&t&&KO_TPAIR[t+j])t=KO_TPAIR[t+j];
+   else{flush();l=j;}
+  }
+ }
+ flush();return result;
+}
+function enableKoreanQuestion(input,toggle){
+ let enabled=true,raw='',start=0,end=0,rendering=false,nativeCompose=false;
+ const reset=()=>{raw='';start=end=0;};
+ function atEnd(){return input.selectionStart===end&&input.selectionEnd===end&&input.value.slice(start,end)===composeHangul(raw);}
+ function render(next){
+  const text=composeHangul(next),cut=input.value.length-(end-start)+text.length;
+  if(cut>input.maxLength)return false;
+  rendering=true;
+  input.setRangeText(text,start,end,'end');end=start+text.length;raw=next;
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+  rendering=false;
+  return true;
+ }
+ input.addEventListener('compositionstart',()=>{nativeCompose=true;reset();});
+ input.addEventListener('compositionend',()=>{nativeCompose=false;reset();});
+ input.addEventListener('input',()=>{if(!rendering)reset();});
+ input.addEventListener('blur',()=>{nativeCompose=false;reset();});
+ input.addEventListener('pointerdown',reset);
+ input.addEventListener('beforeinput',e=>{
+  if(!enabled||nativeCompose||e.isComposing||!e.cancelable)return;
+  if(e.inputType==='deleteContentBackward'&&raw&&atEnd()){e.preventDefault();render(raw.slice(0,-1));return;}
+  if(e.inputType==='insertText'&&/^[a-zA-Z]$/.test(e.data||'')){
+   if(!raw||!atEnd()){reset();start=input.selectionStart;end=input.selectionEnd;}
+   e.preventDefault();render(raw+e.data);
+  }
+ });
+ input.addEventListener('keydown',e=>{
+  if(!enabled||nativeCompose||e.isComposing||e.keyCode===229||e.ctrlKey||e.metaKey||e.altKey){reset();return;}
+  if(e.key==='Shift')return;
+  if(e.key==='Backspace'&&raw&&atEnd()){e.preventDefault();render(raw.slice(0,-1));return;}
+  if(/^[a-zA-Z]$/.test(e.key)){
+   if(!raw||!atEnd()){reset();start=input.selectionStart;end=input.selectionEnd;}
+   e.preventDefault();render(raw+e.key);return;
+  }
+  // 방향 이동, 공백, 숫자, 편집 키는 브라우저가 원래대로 처리한다.
+  reset();
+ });
+ toggle.addEventListener('click',()=>{
+  enabled=!enabled;reset();toggle.setAttribute('aria-pressed',String(enabled));
+  toggle.textContent=enabled?'한글 자동 입력 켜짐':'한글 자동 입력 꺼짐';
+  input.focus({preventScroll:true});
+ });
+}
 function questionField(id,example){
- const label=document.createElement('label');label.className='tarot-question';label.htmlFor=id;
- const title=document.createElement('span');title.textContent='어떤 고민이 있으세요? (선택)';
- const input=document.createElement('textarea');input.id=id;input.rows=2;input.maxLength=160;input.placeholder=example||'예: 지금 직장을 옮겨도 괜찮을까요?';input.autocomplete='off';input.setAttribute('aria-describedby',id+'-help');
- const help=document.createElement('small');help.id=id+'-help';help.textContent='적어 주신 고민의 주요 상황을 풀이에 반영해요. 이름·연락처는 쓰지 마세요. 빈칸으로 두어도 됩니다.';
- label.append(title,input,help);return label;
+ const field=document.createElement('div');field.className='tarot-question';field.lang='ko';
+ const title=document.createElement('label');title.htmlFor=id;title.textContent='어떤 고민이 있으세요? (선택)';title.style.cssText='display:block;font-size:clamp(18px,4.6vw,22px);font-weight:700;margin-bottom:9px';
+ const input=document.createElement('textarea');input.id=id;input.lang='ko';input.inputMode='text';input.autocapitalize='off';input.spellcheck=false;input.rows=2;input.maxLength=160;input.placeholder=example||'예: 지금 직장을 옮겨도 괜찮을까요?';input.autocomplete='off';input.setAttribute('aria-describedby',id+'-help');
+ const help=document.createElement('small');help.id=id+'-help';help.textContent='한글로 바로 써 보세요. 고민은 적지 않아도 됩니다. 이름·연락처는 쓰지 마세요.';
+ const toggle=document.createElement('button');toggle.type='button';toggle.textContent='한글 자동 입력 켜짐';toggle.title='영어로 입력해야 할 때 누르세요. 기기 자체의 한/영 키는 그대로 작동합니다.';toggle.setAttribute('aria-pressed','true');toggle.style.cssText='display:inline-block;margin:6px 0 0;padding:5px 10px;font-size:14px;font-weight:500;border:1px solid #c5a675;border-radius:7px;background:transparent;color:#fff2df';
+ enableKoreanQuestion(input,toggle);
+ field.append(title,input,help,toggle);return field;
 }
 function questionBlock(p){
  if(!p)return null;
  const sec=document.createElement('section');sec.className='personal-question-result';
  const h=document.createElement('h3');h.textContent=p.recognized?'내 질문에 대한 풀이 · '+p.title:'내 질문에 대한 참고 풀이';
  const q=document.createElement('p');q.className='personal-question-copy';q.textContent='질문: '+p.question;
- const b=document.createElement('p');b.textContent=p.body;
- sec.append(h,q,b);if(p.action){const a=document.createElement('p');a.textContent=p.action;sec.append(a);}return sec;
+ sec.append(h,q);String(p.body).split(/\n\n+/).filter(Boolean).forEach(copy=>{const b=document.createElement('p');b.textContent=copy;sec.append(b);});if(p.action){const a=document.createElement('p');a.textContent=p.action;sec.append(a);}return sec;
 }
 function getTopic(key){return TOPICS[key]||TOPICS.relationship}
 function row(cards,c,reversed=false){
@@ -46,11 +126,35 @@ function row(cards,c,reversed=false){
 function context(t,r){return t[KEYS.indexOf(r[0])][0]}
 function action(t,r){return t[KEYS.indexOf(r[0])][1]}
 function distinct(a){return [...new Set(a)].filter(Boolean).join(' ')}
+// 같은 카드도 고객 질문에 맞게 읽는다. 거절 문제에서는 상대의 의도를 알아맞히거나 추구를 권하지 않는다.
+const REJECTION_LENS={
+ start:['새로운 경험을 열어 갈 힘이 아직 남아 있어요.','그 사람에게 새로운 기회를 요구하기보다 나에게 새로운 일상을 만들어 주세요.'],
+ skill:['지금까지의 정성과 능력이 한 사람의 인정으로만 평가될 필요는 없어요.','상대를 설득하는 데 썼던 힘을 내가 잘하고 좋아하는 일로 옮겨 보세요.'],
+ clarity:['상대의 명확한 말이나 행동과 내가 두려움으로 상상한 것을 나누어 보라는 흐름이에요.','거절을 이미 확인했다면 다른 뜻을 찾으려 하지 말고 그 말을 존중하세요.'],
+ care:['애정을 주는 만큼 자기 마음도 돌봐야 한다는 흐름이에요.','상대가 편하도록 거리를 두면서 자신에게도 다정하게 대해 주세요.'],
+ limits:['서로의 의사와 경계를 존중해야 할 때라는 흐름이에요.','상대가 싫다는 뜻을 밝혔다면 추가 연락과 만남 제안을 하지 마세요.'],
+ connection:['사랑은 한쪽의 열정만으로 완성되기 어렵다는 점을 보여줘요.','서로 기꺼이 시간을 내고 마음을 주고받는 관계를 기준으로 삼으세요.'],
+ rest:['감정을 바로 해결하려 들기보다 잠시 쉬어야 한다는 흐름이에요.','연락과 SNS 확인을 오늘 하루 멈추고 충분히 쉬세요.'],
+ change:['지금의 관계에 매달리기보다 다른 방향으로 마음을 옮길 여지가 있음을 보여줘요.','그 사람과 관련된 습관 하나를 줄이고 내가 좋아하는 일을 다시 시작하세요.'],
+ choice:['상대의 마음을 바꿀 수 있는지보다 내가 어떤 관계를 선택할지가 중요해 보여요.','상대의 마음이 내 선택에 달려 있다고 생각하지 말고 내 생활의 방향을 정하세요.'],
+ stability:['한 사람의 반응에 따라 하루가 흔들리지 않도록 생활을 되찾으라는 흐름이에요.','식사, 수면, 일정을 먼저 챙기고 가까운 사람과 약속을 잡아 보세요.'],
+ hope:['실망을 겪어도 내 매력과 미래까지 부정할 이유는 없다는 흐름이에요.','나를 존중하고 반기는 사람들과 편안한 시간을 보내세요.'],
+ loss:['이루어지지 않은 마음을 애써 괜찮은 척하지 않아도 된다는 흐름이에요.','속상함을 인정하되 지나간 관계를 돌이키려 무리하지 마세요.'],
+ conflict:['서운함을 풀고 싶은 마음과 상대의 선택을 받아들여야 하는 현실이 부딪힐 수 있어요.','감정을 상대에게 쏟아내지 말고 내 마음을 글로 적거나 믿는 사람과 나누세요.'],
+ patience:['마음을 정리하는 데는 시간이 걸린다는 흐름이에요.','상대가 돌아올 때까지 기다리는 것이 아니라 나 스스로 회복할 시간을 주세요.']
+};
+function rejectionReading(r,personal,reversed){
+ const lenses=r.map(x=>REJECTION_LENS[x[0]]),a=lenses[0],b=lenses[1],z=lenses.at(-1);
+ personal.body+='\n\n카드의 흐름을 함께 보면, '+a[0]+' '+b[0]+' '+z[1]+' 이 해석은 상대의 마음을 대신 아는 것이 아니라 내 마음을 어떻게 돌볼지에 대한 조언이에요.';
+ return {core:personal.takeaway,lead:a[0],flow:distinct([b[0],...lenses.slice(2,-1).map(x=>x[0]),z[1]]),personal,key:'love',
+  positions:lenses.map((x,i)=>({body:x[0],action:x[1],reversed:!!reversed[i]}))};
+}
 function interpret(cards,picked,key,reversed=[],question=''){
   if(![3,5].includes(picked.length)||new Set(picked).size!==picked.length)throw new Error('Invalid spread');
   const personal=questionIntent(question,key),t=getTopic(key), r=picked.map((c,i)=>row(cards,c,!!reversed[i])), a=r[0], b=r[1], z=r.at(-1);
+  if(personal?.rejection)return rejectionReading(r,personal,reversed);
   // The core answers what matters now, what is blocking it, and what to do.
-  const core=personal?.recognized?distinct([personal.safety?personal.action:b[2],personal.safety?'':personal.action]):distinct([b[2],action(t,z)]);
+  const core=personal?.recognized?personal.action:distinct([b[2],action(t,z)]);
   const lead=distinct([a[1],context(t,a)]);
   const themes={start:'새로운 시도',skill:'이미 가진 역량',clarity:'사실 확인',care:'마음과 돌봄',limits:'책임의 경계',connection:'주고받는 관계',rest:'쉬어갈 시간',change:'변화와 정리',choice:'선택 기준',stability:'생활의 안정',hope:'자신감과 회복',loss:'지나간 아쉬움',conflict:'의견 충돌',patience:'기다림과 점검'};
   const bridge=a[0]===b[0]?'첫 카드와 두 번째 카드가 모두 '+themes[a[0]]+'의 문제를 짚고 있어요. 같은 문제가 되풀이되는지 살펴보는 것이 중요해요.':'첫 카드는 '+themes[a[0]]+'에 주목하고, 두 번째 카드는 '+themes[b[0]]+'에서 풀리지 않는 부분을 짚어요. 두 가지를 함께 살펴야 다음 방향이 보입니다.';
@@ -58,7 +162,7 @@ function interpret(cards,picked,key,reversed=[],question=''){
   if(r.length===5)turns.push('미처 보지 못한 가능성을 보면, '+r[2][1]+' '+context(t,r[2]), '다른 선택의 관점에서는 '+r[3][2]+' '+action(t,r[3]));
   // Do not mechanically repeat card names or glossary keywords.
   const flow=distinct([...turns,'마지막 카드는 '+themes[z[0]]+'을 중심으로 방향을 제시해요. '+context(t,z),action(t,z)]);
-  if(personal?.recognized&&!personal.safety)personal.body=distinct([personal.body,a[1],b[2],'마지막 카드가 가리키는 방향을 이 고민에 적용하면, '+action(t,z)]);
+  if(personal?.recognized&&!personal.safety){const qt=getTopic(personal.key);personal.body=distinct([personal.body,'카드의 흐름을 이 고민에 비춰 보면, '+context(qt,a),context(qt,b),action(qt,z)]);}
   return {core,lead,flow,personal,key:key,
     positions:r.map((x,i)=>{
       const last=i===r.length-1;
@@ -75,15 +179,16 @@ function month(cards,c,key,reversed=false){
   const t=getTopic(key),r=row(cards,c,reversed);
   return {body:distinct([context(t,r),r[2],action(t,r)]),action:action(t,r)};
 }
+function rejectionMonth(cards,c,reversed=false){const r=row(cards,c,reversed),lens=REJECTION_LENS[r[0]];return {body:lens[0],action:lens[1]};}
 const STUDY=["공부 중이라면 새로운 단원을 욕심내지 말고 오늘 첫 페이지나 문제 한 개를 직접 풀어 보세요.","공부 중이라면 익숙한 공책이나 문제 풀이법으로 부족한 부분 한 가지를 연습하세요.","학습 중 이해되지 않는 개념은 막연히 어려워하지 말고 선생님에게 한 가지 질문으로 만들어 물어보세요.","공부 시간을 무리하게 늘리기보다 식사와 쉬는 시간도 함께 정하세요.","여러 과제 중 오늘 꼭 끝낼 하나만 고르고 나머지의 마감일을 확인하세요.","공부하는 친구와 막힌 문제 한 개를 함께 설명하며 서로의 이해도를 확인하세요.","피곤해서 내용이 들어오지 않는다면 잠시 쉬었다가 오늘 복습할 분량을 줄이세요.","공부 방법이 맞지 않는다면 기존 방법을 버티기보다 같은 내용을 다른 방식으로 한 번 설명해 보세요.","여러 과목이 밀렸다면 마감일과 난이도를 비교해 먼저 할 한 과목을 정하세요.","학습 시간을 짧게 나눠 오늘 계획한 분량만 완성하고 내일의 복습 시간을 잡아 두세요.","최근 제대로 이해한 개념 하나를 설명해 보고 자신의 발전를 인정하세요.","실수한 문제 하나를 골라 어디서 막혔는지 확인하고 같은 유형을 한 번 더 풀어 보세요.","조별 과제가 있다면 진행 방향부터 합의하고 각자 맡은 부분의 역할을 확인하세요.","성적이 바로 오르지 않아도 지난주보다 잘 풀리는 문제를 하나 찾아 공부 방법을 점검하세요."];
 function daily(cards,c,reversed=false,question=''){
  const r=row(cards,c,reversed), k=KEYS.indexOf(r[0]), personal=questionIntent(question);
  const block=(title,id,extra=[])=>({title,paragraphs:distinctParagraphs([context(TOPICS[id],r),action(TOPICS[id],r),...extra])});
- if(personal?.recognized&&!personal.safety){personal.body=distinct([personal.body,r[1],r[2]]);personal.action=distinct([personal.action,r[3]]);}
+ if(personal?.rejection){const lens=REJECTION_LENS[r[0]];personal.body+='\n\n오늘의 카드가 마음에 전하는 조언은, '+lens[0]+' '+lens[1];}else if(personal?.recognized&&!personal.safety){const qt=getTopic(personal.key);personal.body=distinct([personal.body,context(qt,r)]);personal.action=distinct([personal.action,action(qt,r)]);}
  return {
-  headline:reversed&&cards.indexOf(c)===48?'다른 사람을 이해하는 마음만큼, 내 마음을 지키는 일도 사랑입니다.':r[3],overall:[r[1],r[2]],action:r[3],personal,
+  headline:personal?.rejection?personal.takeaway:reversed&&cards.indexOf(c)===48?'다른 사람을 이해하는 마음만큼, 내 마음을 지키는 일도 사랑입니다.':r[3],overall:[r[1],r[2]],action:personal?.rejection?personal.action:r[3],personal,
   domains:[
-   block('애정·인간관계운','love',[action(TOPICS.relationship,r)]),
+   personal?.rejection?{title:'애정·인간관계운',paragraphs:[REJECTION_LENS[r[0]][0],REJECTION_LENS[r[0]][1]]}:block('애정·인간관계운','love',[action(TOPICS.relationship,r)]),
    block('직장·학업운','work',[STUDY[k]]),
    block('금전운','money'),
    block('사업·활동운','business'),
@@ -92,5 +197,5 @@ function daily(cards,c,reversed=false,question=''){
  };
 }
 function distinctParagraphs(a){return [...new Set(a)].filter(Boolean);}
-window.StarlightSpread=Object.freeze({interpret,practical,month,daily,orientation,directionName,questionField,questionBlock});
+window.StarlightSpread=Object.freeze({interpret,practical,month,daily,orientation,directionName,questionField,questionBlock,composeHangul,enableKoreanQuestion,rejectionMonth});
 })();
