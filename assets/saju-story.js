@@ -201,5 +201,12 @@
     return out;
   }
 
+  // 다른 장과 같은 첫 글자 들여쓰기
+  if (global.document && global.document.head) {
+    var css = global.document.createElement('style');
+    css.textContent = '.chap-story p{text-indent:1em;word-break:keep-all}';
+    global.document.head.appendChild(css);
+  }
+
   global.SajuStory = { build: build };
 })(window);
