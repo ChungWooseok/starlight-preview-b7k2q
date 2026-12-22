@@ -262,3 +262,24 @@ test('Checkout display and saved birth use the same honorific-free name',()=>{
  assert.match(pay,/name:window.SajuReading.normalizeRecipientName\(b.name\)/);
  assert.equal(w.SajuReading.normalizeRecipientName('이름검수 님'),'이름검수');
 });
+
+test('Paid Claude narrative preserves full generated relationship, personalized name and 12 monthly paragraphs in basic',()=>{
+ const html=read('result.html'),a=html.indexOf('    function normalizeReading('),b=html.indexOf('    var orderId',a);
+ const normalize=new Function('window',html.slice(a,b)+';return normalizeReading;')(w);
+ const facts=w.SajuReading.buildFacts({...births[0],name:'이름검수',cal:'solar',place:'서울'});
+ const base=w.SajuReading.buildReading(facts,'cheonsu');
+ const raw={...base,source:'anthropic-report-v1',summary:['[고객님], 여는 이야기'],relation:{paras:['[고객님], 생성된 관계 본문'],tips:['생성 관계 조언']},closing:['[고객님], 생성된 마지막 이야기'],extras:[{title:'이야기',paras:['추가 설명','실제 조언']}],question:{quote:'고민검수',paras:['질문 답변 첫 문단','질문 답변 둘째 문단']}};
+ const result=normalize(raw,facts,'cheonsu','basic','고민검수');
+ assert.equal(result.isClaude,true);assert.equal(result.summary[0],'이름검수 님, 여는 이야기');
+ assert.equal(result.relation.paras[0],'이름검수 님, 생성된 관계 본문');assert.equal(result.closing[0],'이름검수 님, 생성된 마지막 이야기');
+ assert.equal(result.personalExtras.length,1);assert.equal(result.question.paras.length,2);
+ const rendered=render(facts,'cheonsu',false,result);
+ assert.equal(rendered.monthsList.children.length,12);assert.ok(rendered.monthsList.children.every(p=>p.children[1].children.length>=5));
+ assert.match(html,/\(hasPremium \|\| reading.isClaude\) \? \(reading.personalExtras/);
+});
+
+test('Verified result is normalized once, preserving generated extras',()=>{
+ const html=read('result.html');
+ assert.doesNotMatch(html,/serverReading = normalizeReading\(readingFromServer/);
+ assert.match(html,/reading = normalizeReading\(serverReading, facts, teacherId, plan, inp.question\)/);
+});
