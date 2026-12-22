@@ -35,3 +35,28 @@ test('Purchase safety remains independent of visual changes',()=>{
  assert.equal((teacher.match(/9,900원/g)||[]).length,1);
  assert.equal((teacher.match(/24,900원/g)||[]).length,1);
 });
+
+/* 2026-12-22 20:58 KST: daily actions are explicit, card-specific and never taken from a generic fallback. */
+test('All 78 daily action lines are distinct, concrete-length, and retain the corrected Four of Cups advice',()=>{
+ const vm=require('node:vm'),ctx={window:{}};
+ vm.runInNewContext(read('tarot/js/daily-readings.js'),ctx);
+ const rows=ctx.window.StarlightDailyReadings;
+ assert.equal(rows.length,78);
+ assert.equal(new Set(rows.map(r=>r[0])).size,78);
+ assert.equal(new Set(rows.map(r=>r[3])).size,78);
+ for(const row of rows){
+  assert.equal(row.length,4);
+  assert.ok(row[3].trim().length>=36, row[0]+' action is too short');
+  assert.ok(!/관심이 안 가는 제안 하나에 즉답|내일 다시 볼 시간을 적어/.test(row[3]),row[0]+' vague discarded advice');
+ }
+ const four=rows.find(r=>r[0]==='컵 네 개');
+ assert.match(four[3],/좋아했던 음악 한 곡/);
+ assert.match(four[3],/집 앞을 10분/);
+});
+test('Daily card back and one-card emphasis retain the approved colors',()=>{
+ const html=read('tarot/index.html');
+ const colors=section(html,'<style id="tarot-approved-blue-back-yellow-one-1222">','</style>');
+ assert.match(colors,/filter:url\(#sapphire-ink\) drop-shadow/);
+ assert.match(colors,/-webkit-text-fill-color:#ffd400!important/);
+ assert.match(html,/daily-readings\.js\?v=/);
+});
