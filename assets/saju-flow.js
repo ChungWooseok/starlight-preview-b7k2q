@@ -84,7 +84,8 @@
         y: String(info.y), m: String(info.m), d: String(info.d), time: String(info.time || ''),
         sex: info.sex === 'female' ? 'female' : (info.sex === 'male' ? 'male' : ''),
         place: String(info.place || '').slice(0, 60),
-        lon: info.lon == null ? '' : String(info.lon)
+        lon: info.lon == null ? '' : String(info.lon),
+        question: String(info.question || '').replace(/\s+/g, ' ').trim().slice(0, 200)
       }};
       sessionStorage.setItem(DRAFT_KEY, JSON.stringify([draft].concat(readOrderDrafts()).slice(0, 16)));
       return ref;
@@ -129,7 +130,7 @@
   }
   function archiveId(item) {
     return ['teacher', 'plan', 'name', 'cal', 'y', 'm', 'd', 'time', 'sex', 'place', 'lon']
-      .map(function (k) { return String(item[k] || ''); }).join('|');
+      .map(function (k) { return String(item[k] || ''); }).join('|') + (item.question ? '|q:' + String(item.question).replace(/\s+/g, ' ').trim().slice(0, 200) : '');
   }
   function saveArchive(item) {
     if (!isBirthValid(item)) return null;
@@ -144,6 +145,7 @@
       sex: item.sex === 'female' ? 'female' : (item.sex === 'male' ? 'male' : ''),
       place: item.place ? String(item.place).slice(0, 60) : '',
       lon: (item.lon === null || item.lon === undefined) ? '' : String(item.lon),
+      question: String(item.question || '').replace(/\s+/g, ' ').trim().slice(0, 200),
       savedAt: Date.now()
     };
     var existing = readArchive();
@@ -227,3 +229,4 @@
     getLastTestPayment: getLastTestPayment
   };
 })();
+
