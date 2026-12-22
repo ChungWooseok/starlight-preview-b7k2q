@@ -319,6 +319,18 @@ html body main section.wrap.section .price-grid .price .price-go:is(:hover,:focu
 html body main section.wrap.section .price-grid .price .price-go:focus-visible{outline:3px solid #ffcad9;outline-offset:4px}
 html body main section.wrap.section .price-grid .price .price-go:active{transform:translateY(4px)!important;box-shadow:0 5px 6px -2px rgba(25,10,15,.68),inset 0 2px 3px rgba(120,0,20,.35)!important}
 @media(prefers-reduced-motion:reduce){.price-go,.price-go::after{transition:none!important}}
+
+/* Basic and premium use the same rounded glass geometry; only their color differs. */
+html body main section.wrap.section .price-grid .price[data-plan="basic"] .price-go{
+ border-color:#1456be!important;background:linear-gradient(102deg,#3259d3 0%,#1766ca 56%,#0869b5 100%)!important;
+ text-shadow:0 1px 3px rgba(4,35,105,.78)!important;
+ box-shadow:0 12px 10px -5px rgba(15,20,35,.58),0 20px 18px -11px rgba(15,20,35,.50),inset 0 1px 1px rgba(222,239,255,.82),inset 0 -2px 5px rgba(8,40,111,.20)!important
+}
+html body main section.wrap.section .price-grid .price[data-plan="basic"] .price-go::before{
+ background:linear-gradient(180deg,rgba(244,250,255,.90) 0%,rgba(216,237,255,.57) 34%,rgba(202,226,255,.18) 100%)
+}
+html body main section.wrap.section .price-grid .price[data-plan="basic"] .price-go:focus-visible{outline-color:#c5e5ff}
+html body main section.wrap.section .price-grid .price[data-plan="basic"] .price-go:active{box-shadow:0 5px 6px -2px rgba(15,20,35,.68),inset 0 2px 3px rgba(8,40,120,.35)!important}
 </style></head>
 <body>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 도사 소개</div>
