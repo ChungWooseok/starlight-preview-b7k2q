@@ -250,7 +250,7 @@ html body #payBtn:active{transform:translateY(4px)}
 
   <main class="body"><div class="wrap">
     <div class="sheet">
-<div class="head-card merged-head"><p class="kicker">결제 안내</p><h1 id="payTitle">도사와 가격을 확인해 주세요</h1><p id="paySub">고르신 도사와 풀이 가격입니다. 아래에서 주문자 정보를 적고 약관에 동의하시면 결제로 이어집니다.</p></div>
+<div class="head-card merged-head"><p class="kicker">결제 안내</p><h1 id="payTitle">결제를 진행하시겠습니까?</h1><p id="paySub">입력하신 정보로 결제를 진행합니다.</p></div>
       <dl style="margin:0">
         <div class="row"><dt>도사</dt><dd id="rowTeacher">—</dd></div>
         <div class="row"><dt>풀이</dt><dd id="rowPlan">—</dd></div>
@@ -259,72 +259,12 @@ html body #payBtn:active{transform:translateY(4px)}
         <div class="row total"><dt>결제 금액</dt><dd id="rowAmount">—</dd></div>
       </dl>
 
-      <fieldset class="orderer-box" id="ordererBox">
-        <legend>주문자 정보</legend>
-        <div class="orderer-field">
-          <label for="orderName">이름 <span class="req">(필수)</span></label>
-          <input id="orderName" name="orderName" type="text" lang="ko" inputmode="text" autocapitalize="off" spellcheck="false" maxlength="40" autocomplete="name" placeholder="결과지에 표시할 이름"><button type="button" data-name-language-switch="orderName" aria-pressed="false" style="margin:5px 0 0;padding:3px 0;align-self:flex-end;background:none;border:0;color:inherit;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer">영문 이름 입력</button>
-        </div>
-        <div class="orderer-field">
-          <label for="orderEmail">이메일 <span class="req">(필수)</span></label>
-          <input id="orderEmail" name="orderEmail" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="예: name@example.com">
-          <small>결과지 열람 링크와 영수증 안내를 이 주소로 보내 드립니다.</small>
-        </div>
-        <div class="orderer-field">
-          <label for="orderPhone">휴대전화 <span class="req">(선택)</span></label>
-          <input id="orderPhone" name="orderPhone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="예: 010-1234-5678">
-          <small>결제 확인과 결과 안내에만 씁니다.</small>
-        </div>
-      </fieldset>
-
-      <fieldset class="agree-box" id="agreeBox">
-        <legend>약관 동의 (필수)</legend>
-        <label class="agree-row agree-all"><input type="checkbox" id="agreeAll"><span class="agree-copy"><b>전체 동의</b><small>한 번만 누르면 아래 항목에 모두 체크됩니다.</small></span></label>
-        <label class="agree-row"><input type="checkbox" id="agreeTerms"><span class="agree-copy"><b>이용약관 및 환불 규정에 동의합니다.</b> <a href="policy.html#terms" target="_blank" rel="noopener">이용약관</a> · <a href="policy.html#refund" target="_blank" rel="noopener">환불 규정</a><small>맞춤형 디지털 콘텐츠라 결과지를 받은 뒤에는 단순 변심으로 환불되지 않습니다.</small></span></label>
-        <label class="agree-row"><input type="checkbox" id="agreePrivacy"><span class="agree-copy"><b>개인정보 수집·이용에 동의합니다.</b> <a href="policy.html#privacy" target="_blank" rel="noopener">내용 보기</a><small>입력한 정보는 풀이 생성·결과 발송·주문 처리에만 쓰입니다.</small></span></label>
-        <label class="agree-row"><input type="checkbox" id="agreeAd"><span class="agree-copy"><b>매달 운세와 할인 소식을 메일로 받겠습니다. (선택)</b><small>동의하지 않으셔도 주문과 이용에 제한이 없습니다.</small></span></label>
-      </fieldset>
-      <p class="agree-status" id="agreeStatus" role="alert" hidden>약관 동의와 주문자 정보를 다시 확인해 주세요.</p>
-
       <button class="pay-btn" id="payBtn" type="button" data-plan="basic">확인</button>
       <p class="order-msg" id="orderMsg" role="alert" hidden></p>
-      <p class="pay-note"><strong>결제는 KG이니시스로 진행됩니다.</strong> 결제가 확인되면 결과지가 화면에 열리고, 적어 두신 이메일로 결과 안내를 보내 드립니다. 사주 정보를 아직 넣지 않으셨다면 먼저 입력 화면으로 안내합니다.</p>
+      <p class="pay-note"><strong>결제는 KG이니시스로 진행됩니다.</strong> 결제가 확인되면 결과지가 화면에 열리고, 적어 두신 이메일로 결과 안내를 보내 드립니다. 확인을 누르면 결제 창이 열립니다. 맞춤형 디지털 결과지 발급 후에는 <a href="policy.html#refund">환불 규정</a>이 적용됩니다.</p>
     </div>
 
-    <div class="next">
-      <a href="saju.html" id="inputLink">사주 정보 먼저 입력하기 <span>이름·생년월일·태어난 때 →</span></a>
-      <a href="archive.html">내 보관함 보기 <span>저장된 결과지 다시 열기 →</span></a>
-    </div>
-
-    <div class="precheck">
-      <h2>결제 전에 꼭 확인해 주세요</h2>
-      <ul>
-        <li><b>맞춤형 디지털 콘텐츠입니다.</b> 결과지를 보내 드린 뒤에는 단순 변심이나 해석에 대한 불만족으로 환불되지 않습니다. <a href="policy.html#refund">환불 기준 보기</a></li>
-        <li><b>적으신 정보가 풀이의 바탕입니다.</b> 생년월일과 태어난 시가 사실과 같아야 하며, 잘못 적은 경우 결과지를 받은 날부터 7일 안에 1회 다시 만들어 드립니다. <a href="policy.html#terms-7">이용약관 제7조 보기</a></li>
-        <li>풀이는 명리·타로 해석에 바탕을 둔 <b>참고 자료</b>이며, 미래를 확정하거나 보장하지 않습니다.</li>
-      </ul>
-      <p class="precheck-links">전문 보기: <a href="policy.html#terms">이용약관</a> · <a href="policy.html#privacy">개인정보처리방침</a> · <a href="policy.html#refund">환불 및 청약철회 규정</a></p>
-    </div>
-    <p class="foot">사주도사 · 기본 풀이 9,900원 · 종합 풀이 24,900원. 결제는 KG이니시스로 진행됩니다.</p>
   </div></main>
-
-  <div class="confirm-layer" id="confirmLayer" hidden>
-    <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-      <p class="confirm-kicker">주문 확인</p>
-      <h2 id="confirmTitle">결제를 진행할까요?</h2>
-      <dl class="confirm-sum">
-        <div><dt>도사</dt><dd id="confirmTeacher">—</dd></div>
-        <div><dt>풀이</dt><dd id="confirmPlan">—</dd></div>
-        <div><dt>금액</dt><dd id="confirmAmount">—</dd></div>
-      </dl>
-      <p class="confirm-note"><b>맞춤형 디지털 콘텐츠입니다.</b> 결제가 확인되면 결과지가 화면에 열리고, 결과지를 보낸 뒤에는 단순 변심으로 환불되지 않습니다.</p>
-      <p class="confirm-next" id="confirmNext"></p>
-      <div class="confirm-actions">
-        <button type="button" class="btn-cancel" id="confirmCancel">취소</button>
-        <button type="button" class="btn-ok" id="confirmOk">동의하고 결제하기</button>
-      </div>
-    </div>
-  </div>
 
   <footer class="legal-bar">
     <div class="legal-inner">
@@ -343,7 +283,7 @@ html body #payBtn:active{transform:translateY(4px)}
   <script src="teachers.js"></script>
   <script src="assets/saju-config.js"></script>
   <script src="assets/saju-api.js"></script>
-  <script src="assets/saju-flow.js?v=20261222-name-link"></script>
+  <script src="assets/saju-flow.js?v=20261222-checkout-once"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
@@ -369,7 +309,14 @@ html body #payBtn:active{transform:translateY(4px)}
     var draft = params.get('draft');
     function orderBirth() { return window.SajuFlow ? window.SajuFlow.getOrderBirth(draft, teacherId, plan) : null; }
     var birth = orderBirth();
-    var confirmOk = $('confirmOk');
+    var checkout = window.SajuFlow && window.SajuFlow.getOrderCheckout && window.SajuFlow.getOrderCheckout(draft, teacherId, plan);
+    var paymentReady = !!(window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === true);
+    // A bare or expired checkout link is not an order. Always start with birth information.
+    if (!birth || (paymentReady && !checkout)) {
+      location.replace('saju.html?' + new URLSearchParams({teacher:teacherId,plan:plan,v:'checkout1222'}).toString());
+      return;
+    }
+    var payBtn = $('payBtn');
     var confirming = false;
 
     $('rowTeacher').textContent = teacher ? teacher.name + '(' + teacher.hanja + ')' : '도사 미선택';
@@ -378,115 +325,78 @@ html body #payBtn:active{transform:translateY(4px)}
     $('rowBirth').textContent = birth
       ? (birth.name ? birth.name + ' 님 · ' : '손님 · ') + window.SajuFlow.birthLabel(birth)
       : '아직 입력 전 — 사주 정보를 먼저 입력해 주세요';
-    $('payTitle').textContent = teacher ? teacher.name + ' · ' + chosen.name : chosen.name;
-    $('paySub').textContent = teacher
-      ? teacher.role + (window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false ? ' — 주문자와 사주 정보를 확인해 주세요.' : ' — 아래에서 주문자 정보를 적고 약관에 동의하시면 KG이니시스 결제로 이어집니다.')
-      : '도사를 고르면 이 자리에 도사 이름과 가격이 함께 나옵니다.';
-    $('inputLink').href = 'saju.html?teacher=' + encodeURIComponent(teacherId) + '&plan=' + plan + '&v=order1219b';
-    $('payBtn').dataset.plan = plan;
-    document.title = (teacher ? teacher.name + ' · ' : '') + chosen.name + ' 결제 안내 | 사주도사';
-    if (birth && birth.name) $('orderName').value = birth.name;
-
-    var agreeIds = ['agreeTerms', 'agreePrivacy'];
-    var agreeStatus = $('agreeStatus');
-    var layer = $('confirmLayer');
+    $('payTitle').textContent = '결제를 진행하시겠습니까?';
+    $('paySub').textContent = '정보 입력이 완료되었습니다. 결제 금액을 확인해 주세요.';
+    payBtn.dataset.plan = plan;
+    document.title = (teacher ? teacher.name + ' · ' : '') + chosen.name + ' 결제 확인 | 사주도사';
+    if (window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false) {
+      payBtn.textContent = '시험 결과지 보기';
+      document.querySelector('.pay-note').textContent = '실제 결제·주문 접수·메일 발송 없이 결과지를 확인합니다.';
+    }
     var msgBox = $('orderMsg');
     function showMessage(html) { msgBox.innerHTML = html; msgBox.hidden = false; }
     function clearMessage() { msgBox.hidden = true; msgBox.textContent = ''; }
 
     function validate() {
-      var name = $('orderName').value.trim();
-      var email = $('orderEmail').value.trim();
-      var phone = $('orderPhone').value.trim();
-      if (!name) return { ok: false, field: 'orderName', message: '주문자 이름을 적어 주세요.' };
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, field: 'orderEmail', message: '결과지를 받으실 이메일 주소를 정확히 적어 주세요.' };
-      if (phone && !/^[0-9+\-() ]{8,20}$/.test(phone)) return { ok: false, field: 'orderPhone', message: '휴대전화 번호를 다시 확인해 주세요.' };
-      if (!agreeIds.every(function (id) { return $(id).checked; })) return { ok: false, agreement: true, field: 'agreeTerms', message: '이용약관·환불 규정과 개인정보 수집·이용에 동의해 주세요.' };
-      return { ok: true };
+      if (!birth || !checkout || !birth.name) return {ok:false,message:'결제에 필요한 이름과 주문 정보를 확인해 주세요.'};
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(checkout.email)) return {ok:false,message:'결과지를 받을 이메일 주소를 확인해 주세요.'};
+      if (checkout.phone && !/^[0-9+\-() ]{8,20}$/.test(checkout.phone)) return {ok:false,message:'휴대전화 번호를 확인해 주세요.'};
+      if (checkout.agreeTerms !== true || checkout.agreePrivacy !== true) return {ok:false,message:'필수 약관에 동의해 주세요.'};
+      return {ok:true};
     }
     function goToBirth() {
-      var q = new URLSearchParams({teacher:teacherId,plan:plan,v:'name-link1222'});
-      var ref = window.SajuFlow && window.SajuFlow.saveNamePrefill($('orderName').value,teacherId,plan);
+      var q = new URLSearchParams({teacher:teacherId,plan:plan,v:'checkout1222'});
+      var ref = birth && window.SajuFlow && window.SajuFlow.saveNamePrefill(birth.name,teacherId,plan);
       if (ref) q.set('prefill',ref);
-      location.assign('saju.html?' + q.toString());
+      location.replace('saju.html?' + q.toString());
     }
-    $('inputLink').addEventListener('click',function(event){
-      event.preventDefault();goToBirth();
+    window.addEventListener('pageshow', function () {
+      confirming = false;
+      payBtn.disabled = false;
     });
-    function openConfirm() {
+    // One button after the buyer's details and payment amount; no intermediate redirect dialog.
+    payBtn.addEventListener('click', function () {
+      if (confirming) return;
       clearMessage();
-      var paymentReady = !!(window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === true);
-      // Disabled PG: same-tab local preview of this order's entered birth, never a payment or issued order.
-      // Real checkout still requires validation and a server-verified payment.
+      birth = orderBirth();
+      if (!birth) { goToBirth(); return; }
       var sampleOnly = !!(window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false);
       var v = sampleOnly ? { ok: true } : validate();
       if (!v.ok) {
-        if (v.agreement) agreeStatus.hidden = false;
-        else showMessage(esc(v.message));
-        var f = $(v.field);
-        if (f) { f.focus(); try { f.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }
+        showMessage(esc(v.message)+' <button type="button" id="fixCheckout">정보 수정</button>');
+        $('fixCheckout').addEventListener('click',goToBirth);
         return;
       }
-      agreeStatus.hidden = true;
-      $('confirmTeacher').textContent = teacher ? teacher.name + '(' + teacher.hanja + ')' : '도사 미선택';
-      $('confirmPlan').textContent = chosen.name;
-      $('confirmAmount').textContent = chosen.priceText;
-      birth = orderBirth();
-      $('confirmNext').textContent = !paymentReady
-        ? (birth ? '입력하신 사주 정보로 결과지를 미리 볼 수 있습니다. 실제 결제·주문 접수·메일 전송은 발생하지 않습니다.' : '사주 정보를 아직 넣지 않았습니다. 먼저 생년월일시를 적어 주세요.')
-        : birth
-          ? '아래 버튼을 누르면 KG이니시스 결제 창이 열립니다. 결제가 확인되면 결과지가 바로 열립니다.'
-          : '사주 정보를 아직 넣지 않았습니다. 버튼을 누르면 사주 정보 입력 화면으로 먼저 이동합니다.';
-      confirmOk.textContent = !birth ? '사주 정보 입력' : paymentReady ? '동의하고 결제하기' : '시험 결과지 보기';
-      layer.hidden = false;
-      confirmOk.focus();
-    }
-    function closeConfirm() {
-      layer.hidden = true;
-      $('payBtn').focus();
-    }
-    $('payBtn').addEventListener('click', openConfirm);
-    $('confirmCancel').addEventListener('click', closeConfirm);
-    layer.addEventListener('click', function (event) { if (event.target === layer) closeConfirm(); });
-    document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !layer.hidden) closeConfirm(); });
-    window.addEventListener('pageshow', function () {
-      confirming = false;
-      confirmOk.disabled = false;
-      layer.hidden = true;
-    });
-
-    confirmOk.addEventListener('click', function () {
-      if (confirming) return;
-      clearMessage();
       if (!window.SAJU_CONFIG || !window.SAJU_CONFIG.inicis || window.SAJU_CONFIG.inicis.enabled !== true) {
-        layer.hidden = true;
+        
         if (window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false) {
           // No synthetic guest. The current draft in THIS TAB is required.
           birth = orderBirth();
           if (!birth) { goToBirth(); return; }
-          var previewRef = window.SajuFlow && window.SajuFlow.savePreviewBirth(draft,teacherId,plan,$('orderName').value);
+          var previewRef = window.SajuFlow && window.SajuFlow.savePreviewBirth(draft,teacherId,plan,birth.name);
           if (!previewRef) { showMessage('이번 사주 정보를 브라우저에 저장하지 못했습니다. 다시 입력해 주세요.'); return; }
           var q = new URLSearchParams({preview:'local',teacher:teacherId,plan:plan,draft:previewRef,v:'name-link1222'});
+          confirming = true; payBtn.disabled = true;
           location.assign('result.html?' + q.toString());
         } else { showMessage('결제 연결 설정을 확인할 수 없습니다. 실제 결제나 주문 접수는 발생하지 않았습니다.'); }
         return;
       }
       birth = orderBirth();
       if (!birth) {
-        layer.hidden = true;
+        
         goToBirth();
         return;
       }
       if (!window.SajuApi || !window.SajuApi.configured()) {
-        layer.hidden = true;
+        
         showMessage('결제 서비스 준비 중입니다. 현재 실제 청구가 발생하지 않습니다.');
         return;
       }
       confirming = true;
-      confirmOk.disabled = true;
-      var name = $('orderName').value.trim();
-      var email = $('orderEmail').value.trim();
-      var phone = $('orderPhone').value.trim();
+      payBtn.disabled = true;
+      var name = birth.name;
+      var email = checkout.email;
+      var phone = checkout.phone;
       var chart = null;
       try {
         if (window.SajuReading && window.SajuApi.buildChartDigest) {
@@ -500,9 +410,9 @@ html body #payBtn:active{transform:translateY(4px)}
         name: name,
         email: email,
         phone: phone,
-        agreeTerms: $('agreeTerms').checked,
-        agreePrivacy: $('agreePrivacy').checked,
-        agreeAd: $('agreeAd').checked,
+        agreeTerms: checkout.agreeTerms,
+        agreePrivacy: checkout.agreePrivacy,
+        agreeAd: checkout.agreeAd,
         birth: {
           name: birth.name || '',
           cal: birth.cal === 'lunar' ? 'lunar' : 'solar',
@@ -518,8 +428,8 @@ html body #payBtn:active{transform:translateY(4px)}
       window.SajuApi.post('create-order', payload, { timeout: 30000 }).then(function (res) {
         if (!res.ok || !res.data || !res.data.order) {
           confirming = false;
-          confirmOk.disabled = false;
-          layer.hidden = true;
+          payBtn.disabled = false;
+          
           var m = (res.data && (res.data.message || res.data.error)) || (res.status === 0 ? '결제 서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.' : '주문을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
           showMessage(esc(m));
           return;
@@ -535,8 +445,8 @@ html body #payBtn:active{transform:translateY(4px)}
           location.assign(payment.url);
         } else {
           confirming = false;
-          confirmOk.disabled = false;
-          layer.hidden = true;
+          payBtn.disabled = false;
+          
           showMessage('KG이니시스 결제 설정이 서버에 아직 준비되지 않았습니다. 관리자가 Supabase 함수 환경변수(INICIS_MID · INICIS_SIGN_KEY)를 넣으면 결제 창이 열립니다.');
         }
       });
@@ -558,7 +468,7 @@ html body #payBtn:active{transform:translateY(4px)}
       function launch() {
         try { window.INIStdPay.pay('INIStdPayRequest'); }
         catch (err) {
-          confirming = false; confirmOk.disabled = false; layer.hidden = true;
+          confirming = false; payBtn.disabled = false; 
           showMessage('결제 창을 열지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
         }
       }
@@ -568,7 +478,7 @@ html body #payBtn:active{transform:translateY(4px)}
       s.src = src;
       s.onload = launch;
       s.onerror = function () {
-        confirming = false; confirmOk.disabled = false; layer.hidden = true;
+        confirming = false; payBtn.disabled = false; 
         showMessage('KG이니시스 결제 모듈을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
       };
       document.head.appendChild(s);
@@ -579,7 +489,6 @@ html body #payBtn:active{transform:translateY(4px)}
   </script>
 <script>document.querySelectorAll('.head-card,.sheet').forEach(function(e){for(var i=1;i<=4;i++){var k=document.createElement('i');k.className='sj-k sj-k'+i;e.appendChild(k)}})</script>
 <script>(function(){var m=document.querySelector('main.body');var w=m&&m.querySelector('.wrap');if(w){}})()</script>
-<script>(function(){var a=document.getElementById('agreeAll');if(!a)return;var ids=['agreeTerms','agreePrivacy','agreeAd'].map(function(i){return document.getElementById(i)});function fire(e){e.dispatchEvent(new Event('change',{bubbles:true}));e.dispatchEvent(new Event('input',{bubbles:true}))}a.addEventListener('change',function(){var wanted=a.checked;ids.forEach(function(e){if(e.checked!==wanted){e.checked=wanted;fire(e)}});a.checked=ids.every(function(x){return x.checked})});ids.forEach(function(e){e.addEventListener('change',function(){a.checked=ids.every(function(x){return x.checked})})})})()</script>
 <script>(function(){var nx=document.querySelector('.next');if(nx){var o=document.createElement('div');o.className='oct-gap after-sheet';o.setAttribute('aria-hidden','true');nx.parentNode.insertBefore(o,nx)}})()</script>
 <script src="assets/saju-name-input.js?v=hangul1222"></script>
 </body>

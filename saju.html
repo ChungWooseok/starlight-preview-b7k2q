@@ -765,6 +765,13 @@ html body main > section.hero > .hero-card.wrap > :is(.kicker,h1,span.teacher-ch
 html body main > section.hero > .hero-card.wrap > :is(#teacherChip:not([hidden]),#moneyChip){
  width:min(100%,400px)!important;max-width:100%!important;
 }
+</style><style id="checkout-contact-once-1222">
+html body #sajuForm .contact-entry{width:min(100%,var(--form-inner-width,100%));margin:0 auto 20px}
+html body #sajuForm .contact-entry label{color:#493735;font:800 clamp(18px,4vw,23px)/1.5 var(--serif);text-align:center;margin-bottom:8px}
+html body #sajuForm .contact-entry label span{font-size:.65em;font-weight:600}
+html body #sajuForm .contact-entry input{display:block;box-sizing:border-box;width:100%;height:54px;border:4px solid #765442;border-radius:8px;background:#fff6c5;color:#302720;text-align:center;font-size:clamp(16px,4vw,21px);font-weight:650;padding:8px;outline-offset:3px}
+html body #sajuForm .contact-entry input::placeholder{color:#8d837b}
+html body #sajuForm .contact-entry .field-hint{text-align:center}
 </style><style id="reading-plan-benefits-20261222">
 #sajuForm .reading-plan-option{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;align-content:start;align-items:start;gap:5px 8px;padding:18px 12px 20px;text-align:center;min-height:220px}
 #sajuForm .reading-plan-option > input{grid-column:1;grid-row:1;align-self:center}
@@ -943,6 +950,15 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
         </div>
         <p class="field-hint" id="placePreview" aria-live="polite"></p>
       </div>
+      <div class="field contact-entry">
+        <label for="orderEmail">이메일 <span id="emailNeed">(실제 결제 시 필수)</span></label>
+        <input id="orderEmail" name="orderEmail" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="예: name@example.com">
+        <p class="field-hint">결과지 열람 링크와 영수증 안내를 받을 주소입니다.</p>
+      </div>
+      <div class="field contact-entry">
+        <label for="orderPhone">휴대전화 <span>(선택)</span></label>
+        <input id="orderPhone" name="orderPhone" type="tel" maxlength="13" autocomplete="tel" inputmode="tel" placeholder="예: 010-1234-5678">
+      </div>
       <span class="birth-consent-mark" aria-hidden="true"></span>
       <fieldset class="consent" id="sajuConsent">
         <legend>약관과 개인정보 동의</legend>
@@ -986,7 +1002,7 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
   <script src="teachers.js"></script>
   <script src="assets/saju-config.js"></script>
   <script src="assets/saju-api.js"></script>
-  <script src="assets/saju-flow.js?v=20261222-name-link"></script>
+  <script src="assets/saju-flow.js?v=20261222-checkout-once"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
@@ -1020,6 +1036,18 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
     const initialBuyerName = window.SajuFlow && window.SajuFlow.takeNamePrefill(params.get('prefill'),teacherId,initialPlan);
     if (initialBuyerName && !document.getElementById('nameField').value) document.getElementById('nameField').value = initialBuyerName;
     const submitBtn = document.getElementById('sajuSubmit');
+    const emailField = document.getElementById('orderEmail'), phoneField = document.getElementById('orderPhone');
+    const livePayment = () => !!(window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === true);
+    if (livePayment()) {
+      document.getElementById('emailNeed').textContent = '(필수)';
+      document.getElementById('nameField').setAttribute('aria-label','이름 (필수)');
+      document.getElementById('nameHelp').textContent = '결제와 결과지에 같은 이름을 사용합니다.';
+    }
+    phoneField.addEventListener('input',()=>{
+      const d=phoneField.value.replace(/\D/g,'').slice(0,11);
+      phoneField.value=d.length<=3?d:d.length<=7?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+    });
+    [emailField,phoneField,document.getElementById('nameField')].forEach(el=>el.addEventListener('input',()=>el.setCustomValidity('')));
 
     const placeField = document.getElementById('birthPlace');
     const placePreview = document.getElementById('placePreview');
@@ -1133,6 +1161,11 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
       }
       if (!invalid && !document.getElementById('agreePrivacy').checked) invalid = [document.getElementById('agreePrivacy'), '개인정보 수집·이용에 동의해 주세요.'];
       if (!invalid && !document.getElementById('agreeTerms').checked) invalid = [document.getElementById('agreeTerms'), '이용약관 및 환불 규정에 동의해 주세요.'];
+      const nameInput = document.getElementById('nameField');
+      const email = emailField.value.trim(), phone = phoneField.value.trim();
+      if (!invalid && livePayment() && !nameInput.value.trim()) invalid = [nameInput,'결제에 사용할 이름을 입력해 주세요.'];
+      if (!invalid && (livePayment() || email) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) invalid = [emailField,'결과지를 받을 이메일 주소를 정확히 입력해 주세요.'];
+      if (!invalid && phone && !/^01[016789]-\d{3,4}-\d{4}$/.test(phone)) invalid = [phoneField,'휴대전화 번호를 다시 확인해 주세요.'];
       if (invalid) {
         status.hidden = false;
         status.textContent = invalid[1];
@@ -1163,7 +1196,7 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
       }
 
       const query = new URLSearchParams();
-      query.set('v', 'order1219b');
+      query.set('v', 'checkout1222');
       query.set('teacher', teacherId || 'wolhyang');
       query.set('plan', plan);
 
@@ -1185,7 +1218,8 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
         (facts.boundaryNote ? ` · ${facts.boundaryNote}` : '');
       const chosenTeacher = teacherId || 'wolhyang';
       const birthInfo = { teacher: chosenTeacher, name, cal: calValue, y: year, m: month, d: day, time: time24, sex: gender, place, lon: placeHit ? placeHit.lon : '', question };
-      const draft = window.SajuFlow && window.SajuFlow.saveOrderBirth(birthInfo, plan);
+      const checkout = {email,phone,agreePrivacy:document.getElementById('agreePrivacy').checked,agreeTerms:document.getElementById('agreeTerms').checked,agreeAd:document.getElementById('agreeAd').checked};
+      const draft = window.SajuFlow && window.SajuFlow.saveOrderBirth(birthInfo, plan, checkout);
       if (!draft) {
         status.textContent = '이 브라우저에서 이번 입력을 임시로 저장하지 못했습니다. 브라우저 저장 설정을 확인한 뒤 다시 시도해 주세요.';
         nextStep.hidden = true;

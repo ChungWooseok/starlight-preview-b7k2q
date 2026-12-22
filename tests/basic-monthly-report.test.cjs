@@ -191,3 +191,38 @@ test('Direct saju entry uses the same displayed default teacher as the submitted
  assert.match(html,/id="saju-entry-frame-chip-20261222"[\s\S]*?position:static!important;inset:auto!important/);
  assert.match(html,/id="saju-entry-frame-chip-20261222"[\s\S]*?width:min\(100%,400px\)!important/);
 });
+
+test('Single checkout path: all teacher price links go to birth first; valid drafts go straight to preview or verified payment',()=>{
+ const pay=read('pay.html'),saju=read('saju.html'),teacher=read('teacher.html');
+ assert.match(teacher,/a\.href = `saju\.html\?teacher=\$\{encodeURIComponent\(id\)\}&plan=\$\{plan\}&v=checkout1222`/);
+ assert.doesNotMatch(teacher,/href="pay\.html\?teacher=/);
+ assert.doesNotMatch(pay,/id="confirmLayer"|id="inputLink"|id="confirmOk"|function openConfirm/);
+ assert.match(pay,/if \(!birth \|\| \(paymentReady && !checkout\)\) \{[\s\S]*?location\.replace\('saju\.html\?'/);
+ assert.match(saju,/query\.set\('draft', draft\)/);
+ assert.match(pay,/payBtn\.addEventListener\('click', function \(\) \{[\s\S]*?birth = orderBirth\(\);[\s\S]*?if \(!birth\) \{ goToBirth\(\); return; \}/);
+ assert.match(pay,/sampleOnly \? \{ ok: true \} : validate\(\)/);
+ assert.match(pay,/window\.SAJU_CONFIG\.inicis\.enabled === false[\s\S]*?savePreviewBirth\(draft,teacherId,plan/);
+ assert.match(pay,/window\.SajuApi\.post\('create-order', payload/);
+});
+
+test('Contact details and consent are entered once, scoped to an opaque draft, and never copied into a reading preview',()=>{
+ const mem=new Map(),local=new Map(),st=m=>({getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)});
+ let n=0;const win={SAJUBOSAL_TEACHERS:{wolhyang:{},cheonsu:{}},crypto:{getRandomValues(bytes){bytes.fill(++n);return bytes;}}};
+ vm.runInNewContext(read('assets/saju-flow.js'),{window:win,sessionStorage:st(mem),localStorage:st(local),URLSearchParams});
+ const F=win.SajuFlow, data={teacher:'cheonsu',name:'확인검수',y:1989,m:7,d:26,cal:'solar',sex:'male',time:'09:30',place:'서울',question:'고민검수'}, contact={email:'qa@example.invalid',phone:'010-1234-5678',agreePrivacy:true,agreeTerms:true,agreeAd:false};
+ const ref=F.saveOrderBirth(data,'basic',contact);
+ assert.equal(F.getOrderCheckout(ref,'cheonsu','basic').email,contact.email);
+ assert.equal(F.getOrderCheckout(ref,'cheonsu','basic').agreePrivacy,true);
+ assert.equal(F.getOrderCheckout(ref,'cheonsu','basic').agreeAd,false);
+ assert.equal(F.getOrderCheckout(ref,'wolhyang','basic'),null);assert.equal(F.getOrderCheckout(ref,'cheonsu','premium'),null);
+ assert.equal(F.getOrderBirth(ref,'cheonsu','basic').email,undefined);
+ const preview=F.savePreviewBirth(ref,'cheonsu','basic',data.name);
+ assert.equal(F.getOrderCheckout(preview,'cheonsu','basic'),null);
+ assert.equal(local.size,0);
+ const pay=read('pay.html'),saju=read('saju.html');
+ assert.doesNotMatch(pay,/id="ordererBox"|id="agreeBox"|id="orderName"|id="orderEmail"|id="orderPhone"/);
+ assert.match(saju,/id="orderEmail"/);assert.match(saju,/id="orderPhone"/);
+ assert.match(saju,/saveOrderBirth\(birthInfo, plan, checkout\)/);
+ assert.match(pay,/agreeTerms: checkout.agreeTerms/);
+ assert.match(pay,/if \(!birth \|\| \(paymentReady && !checkout\)\)/);
+});

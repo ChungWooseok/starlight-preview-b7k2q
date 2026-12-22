@@ -75,7 +75,7 @@
 
   /* 새 주문은 이전 주문과 같은 도사·상품이어도 이전 입력을 가져오지 않는다.
      입력 화면에서 만든 이번 주문의 링크만 같은 탭에서 이어진다. */
-  function saveOrderBirth(info, plan) {
+  function saveOrderBirth(info, plan, checkout) {
     var teacher = normTeacher(info && info.teacher);
     plan = normPlan(plan);
     if (!teacher || !plan || !isBirthValid(info)) return null;
@@ -89,6 +89,13 @@
         lon: info.lon == null ? '' : String(info.lon),
         question: String(info.question || '').replace(/\s+/g, ' ').trim().slice(0, 200)
       }};
+      if (checkout) draft.checkout = {
+        email: String(checkout.email || '').trim().slice(0,120),
+        phone: String(checkout.phone || '').trim().slice(0,20),
+        agreeTerms: checkout.agreeTerms === true,
+        agreePrivacy: checkout.agreePrivacy === true,
+        agreeAd: checkout.agreeAd === true
+      };
       sessionStorage.setItem(DRAFT_KEY, JSON.stringify([draft].concat(readOrderDrafts()).slice(0, 16)));
       return ref;
     } catch (e) { return null; }
@@ -99,6 +106,14 @@
       return x.ref === ref && x.teacher === teacher && x.plan === plan;
     });
     return draft ? draft.birth : null;
+  }
+
+  function getOrderCheckout(ref, teacher, plan) {
+    if (!ref || !teacher || !plan) return null;
+    var draft = readOrderDrafts().find(function (x) {
+      return x.ref === ref && x.teacher === teacher && x.plan === plan;
+    });
+    return draft && draft.checkout ? Object.assign({}, draft.checkout) : null;
   }
 
   // 주문자 이름을 먼저 적은 경우에만 같은 탭에서 이름 칸으로 전달한다.
@@ -267,6 +282,7 @@
     resolve: resolve,
     saveOrderBirth: saveOrderBirth,
     getOrderBirth: getOrderBirth,
+    getOrderCheckout: getOrderCheckout,
     saveNamePrefill: saveNamePrefill,
     takeNamePrefill: takeNamePrefill,
     savePreviewBirth: savePreviewBirth,

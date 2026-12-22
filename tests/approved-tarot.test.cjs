@@ -33,7 +33,8 @@ test('Only one saju link and a simple two-button pager in tarot results',()=>{
 test('Purchase safety remains independent of visual changes',()=>{
  const pay=read('pay.html');
  assert.match(pay,/enabled !== true/);
- assert.match(pay,/동의하고 결제하기/);
+ assert.match(pay,/sampleOnly \? \{ ok: true \} : validate\(\)/);
+ assert.doesNotMatch(pay,/id="confirmLayer"/);
  assert.match(pay,/id="payBtn"[^>]*>확인<\/button>/);
  const teacher=read('teacher.html');
  assert.equal((teacher.match(/9,900원/g)||[]).length,1);
