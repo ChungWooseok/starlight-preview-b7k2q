@@ -800,6 +800,14 @@ html body #sajuForm .reading-plan-heading > input[type=radio]:checked::after{
 #sajuForm .reading-plan-benefits > span{font-size:clamp(21px,2.6vw,27px)!important}
 #sajuForm .reading-plan-option > .reading-plan-benefits{gap:10px!important;margin-top:20px!important}
 @media(max-width:520px){#sajuForm .reading-plan-benefits > :is(b,span){font-size:clamp(20px,5.4vw,23px)!important}}
+</style><style id="reading-plan-polish-20261222">
+html body main #sajuForm.form-card{padding-bottom:clamp(96px,10vw,128px)!important}
+#sajuForm #questionField{min-height:112px!important;max-height:280px!important}
+#sajuForm .reading-plan-option{border-radius:10px!important;background:#f0e2d0!important;box-shadow:0 4px 9px rgba(89,65,52,.10);overflow:visible!important}
+#sajuForm .reading-plan-option:has(input:checked){background:#ffd400!important;color:#111!important}
+#sajuForm .reading-plan-option > .reading-plan-benefits{align-items:flex-start!important;text-align:left!important}
+#sajuForm .reading-plan-benefits > :is(b,span){text-align:left!important}
+#sajuForm .reading-plan-benefits > span{width:100%;box-sizing:border-box}
 </style></head>
 <body>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 사주 입력</div>
@@ -1400,7 +1408,7 @@ html body #sajuForm .reading-plan-heading > input[type=radio]:checked::after{
   if (q) {
     var grow = function(){
       q.style.height = 'auto';
-      q.style.height = Math.min(Math.max(q.scrollHeight + 8, 210), 540) + 'px';
+      q.style.height = Math.min(Math.max(q.scrollHeight + 8, 112), 280) + 'px';
     };
     q.addEventListener('input', grow);
     grow();
