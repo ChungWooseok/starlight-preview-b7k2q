@@ -675,7 +675,27 @@
   .paywall-gate .gate-actions[hidden]{display:none}
   .paywall-gate .gate-sub{font-size:12.5px;color:#7a6c50;margin:0}
   .paywall-gate .gate-sub[hidden]{display:none}
-</style></head>
+</style><style id="saju-important-tips-quote-1222">
+/* 승인된 타로 중요 문장과 같은 따옴표·가로선 디자인. */
+.important-tips-quote{
+  position:relative;box-sizing:border-box;isolation:isolate;
+  margin:clamp(84px,10vw,112px) auto clamp(84px,10vw,112px);
+  padding:clamp(18px,4vw,28px) 0;
+  border-top:1.5px solid #a48e68;border-bottom:1.5px solid #a48e68;
+}
+.important-tips-quote::before,.important-tips-quote::after{
+  position:absolute;z-index:1;display:block;line-height:.77;
+  font-family:Georgia,"Times New Roman",serif;font-weight:700;
+  font-size:clamp(68px,13vw,96px);color:#9a7944;
+  pointer-events:none;text-indent:0;
+}
+.important-tips-quote::before{content:"“";left:0;bottom:calc(100% + 4px)}
+.important-tips-quote::after{content:"”";right:0;top:calc(100% + 9px)}
+.important-tips-quote .subhead{margin:0 0 12px}
+.important-tips-quote .tips{margin:0}
+@media print{.important-tips-quote{break-inside:avoid}}
+</style>
+</head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
     <defs><filter id="reportFlowerInk" color-interpolation-filters="sRGB">
@@ -758,22 +778,28 @@
             <section class="chap" id="chapWork">
               <h2><span class="no no-arabic">3.</span> 일과 재물</h2>
               <div id="workParas"></div>
-              <h3 class="subhead">챙길 것</h3>
-              <ul class="tips" id="workTips"></ul>
+              <div class="important-tips-quote">
+                <h3 class="subhead">챙길 것</h3>
+                <ul class="tips" id="workTips"></ul>
+              </div>
             </section>
 
             <section class="chap" id="chapRelation">
               <h2><span class="no no-arabic">4.</span> 관계와 인연</h2>
               <div id="relationParas"></div>
-              <h3 class="subhead">챙길 것</h3>
-              <ul class="tips" id="relationTips"></ul>
+              <div class="important-tips-quote">
+                <h3 class="subhead">챙길 것</h3>
+                <ul class="tips" id="relationTips"></ul>
+              </div>
             </section>
 
             <section class="chap" id="chapHealth">
               <h2><span class="no no-arabic">5.</span> 건강과 생활</h2>
               <div id="healthParas"></div>
-              <h3 class="subhead">챙길 것</h3>
-              <ul class="tips" id="healthTips"></ul>
+              <div class="important-tips-quote">
+                <h3 class="subhead">챙길 것</h3>
+                <ul class="tips" id="healthTips"></ul>
+              </div>
             </section>
 
             <div class="chapter-gold-divider chapter-gold-divider--wave" id="monthsWave" aria-hidden="true" hidden>
@@ -1289,7 +1315,7 @@
       $(id).querySelectorAll('h3.subhead').forEach(function(heading){
         var small = paragraphOrnament();
         small.classList.add('strength-mark');
-        heading.before(small);
+        if (!heading.closest('.important-tips-quote')) heading.before(small);
       });
     });
     /* ── 서버 풀이의 심층 장 + 고민 질문 답장 ── */
