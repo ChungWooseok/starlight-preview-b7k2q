@@ -38,7 +38,7 @@
   const short = d => d.slice(5).replace('-', '/');
   const todayKst = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
   function dataOrders() { return (window.ADMIN_DATA && Array.isArray(window.ADMIN_DATA.orders)) ? window.ADMIN_DATA.orders : []; }
-  function catalog() { return (window.ADMIN_DATA && Array.isArray(window.ADMIN_DATA.products)) ? window.ADMIN_DATA.products : [{ sku: 'basic', label: '기본 풀이', price: 9900 }, { sku: 'premium', label: '종합 풀이', price: 24900 }]; }
+  function catalog() { return (window.ADMIN_DATA && Array.isArray(window.ADMIN_DATA.products)) ? window.ADMIN_DATA.products : [{ sku: 'basic', label: '기본 풀이', price: 9900 }, { sku: 'premium', label: '종합 풀이', price: 30000 }]; }
   function svg(tag, attrs, txt) {
     const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
     for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
