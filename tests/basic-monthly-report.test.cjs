@@ -66,3 +66,21 @@ test('unchanged production verification gate and matching plan text',()=>{
     assert.match(a,/9,900원/);assert.match(a,/24,900원/);
   }
 });
+
+test('Love reading uses calculated day-branch relationship, differentiated plans and actual 2027 months',()=>{
+ const voices=new Set();
+ for(const birth of births)for(const teacher of TEACHERS){
+  const facts=w.SajuReading.buildFacts({...birth,name:'가상',cal:'solar',place:'가상'});
+  const basic=w.SajuReading.buildRelationship(facts,teacher,'basic'), premium=w.SajuReading.buildRelationship(facts,teacher,'premium');
+  assert.equal(basic.paras.length,3);assert.equal(premium.paras.length,6);
+  assert.ok(basic.paras.join('').length>400);assert.ok(premium.paras.join('').length>800);
+  const god=facts.pillarRows.find(x=>x.key==='day').branchGod;
+  assert.ok(basic.paras[0].includes(god));assert.match(basic.paras[2],/2027년/);
+  assert.doesNotMatch(premium.paras.join(' '),/undefined|NaN|79%|30대 초반\(2034년\)/);
+  assert.match(premium.paras.at(-1),/궁합/);
+  if(facts.timeUnknown)assert.match(premium.paras.at(-1),/시주 해석은 유보/);
+  voices.add(basic.paras[0]);
+ }
+ assert.ok(voices.size>=TEACHERS.length);
+ const html=read('result.html');assert.match(html,/out\.relation = window\.SajuReading\.buildRelationship\(facts, tid, planKey\)/);
+});

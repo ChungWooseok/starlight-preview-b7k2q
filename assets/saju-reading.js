@@ -301,6 +301,76 @@
     return [first,second,emphasis];
   }
 
+  // 관계 해석: 일지의 십성을 중심으로 생활상의 관계 패턴을 읽는다.
+  // 상대의 생년월일이 없으므로 궁합 점수·외모·직업·결혼 확정 예측은 하지 않는다.
+  function buildRelationship(f, teacherId, planKey) {
+    var formal = ['cheongun','taesan','cheongi'].indexOf(teacherId) >= 0;
+    var voice = pickVoice(teacherId);
+    var prev = voice && voice.relation(f) || {paras:[],tips:[]};
+    var row = (f.pillarRows || []).filter(function(r){return r.key==='day';})[0] || {};
+    var god = row.branchGod || '';
+    // 같은 십성도 장점, 관계에서 반복되는 갈등, 서로 보완할 행동이 다르다.
+    var pattern = {
+      비견:['서로를 동등한 사람으로 대하고 취향과 생활의 독립성을 지키려는 마음','사랑한다는 이유로 한쪽이 모든 결정을 대신하거나 일정을 통제할 때 마음이 멀어질 수 있어요. 반대로 자기 의견만 고집하면 둘이 같은 문제로 오래 부딪힐 수 있어요.','자기 생활이 있으면서 중요한 약속은 함께 정하는 사람','둘 중 하나가 늘 양보해야 한다고 여기거나 상대를 이겨야 마음이 놓이는 태도','주말 계획이나 가족행사에서 각자의 의견을 하나씩 낸 뒤 합의할 부분과 자유롭게 할 부분을 나누세요.'],
+      겁재:['함께 움직이며 활력을 얻되 서로의 자율성과 몫을 중요하게 여기는 마음','가까워질수록 시간과 돈의 경계가 흐려지거나 주변 사람과 비교하는 일이 서운함을 만들 수 있어요.','친구나 가족을 존중하되 둘 사이 약속도 분명하게 지키는 사람','사랑을 증명하라며 돈과 시간을 무리하게 요구하거나 질투를 부추기는 태도','공동 지출과 개인 지출 범위를 먼저 정하고 서로의 친구 관계를 존중하는 기준을 합의하세요.'],
+      식신:['함께 먹고 이야기하고 돌보는 일상에서 애정을 확인하는 마음','배려를 말보다 행동으로 보여 주지만 상대가 이를 당연하게 받아들이면 혼자 지치기 쉬워요.','평범한 일상을 즐기고 돌봄을 서로 주고받는 사람','한쪽만 돌봐야 하거나 배려에 감사하지 않는 태도','함께 식사하거나 산책할 시간을 정하고 오늘 고마웠던 행동을 구체적으로 한 가지씩 말하세요.'],
+      상관:['마음을 솔직히 표현하고 대화의 생기를 중요하게 여기는 마음','상대의 모순을 빠르게 알아차리더라도 날카로운 말로 지적하면 중요한 속마음은 전해지지 않을 수 있어요.','솔직한 대화를 좋아하면서 의견 차이를 공격으로 받지 않는 사람','감정을 비웃거나 반대로 모욕적인 말을 솔직함이라고 포장하는 태도','불만이 생기면 상대 성격을 평가하지 말고 어떤 행동에서 어떤 느낌을 받았는지 한 문장씩 전하세요.'],
+      편재:['새로운 경험을 함께 나누고 서로에게 넉넉하려는 마음','좋은 인상을 주려 무리한 선물이나 일정을 잡거나 여러 사람에게 에너지를 나누면 정작 가까운 사람이 소외될 수 있어요.','새로운 경험을 좋아하면서 일상적인 약속과 비용도 책임지는 사람','값비싼 선물이나 과한 지출로만 마음을 확인하려는 태도','데이트 비용과 일정에 상한을 정하고 화려한 계획보다 한 사람과 꾸준히 시간을 보내세요.'],
+      정재:['꾸준한 연락과 책임 있는 생활에서 안정을 느끼는 마음','말보다 실제 약속을 중시하지만 불확실한 상황에서 상대를 지나치게 확인하면 신뢰보다 부담이 커질 수 있어요.','작은 약속을 지키며 경제생활과 미래 계획을 솔직히 나누는 사람','반복해서 약속을 어기거나 돈 문제를 숨기는 태도','함께 쓰는 돈, 혼자 쓸 시간, 연락이 어려울 때의 기준을 차분히 정하세요.'],
+      편관:['믿음직한 태도와 결단력을 중시하는 마음','책임감 있는 사람에게 끌릴 수 있지만 강한 태도와 통제하는 태도를 혼동하지 않는 것이 중요해요.','결정할 때 책임을 지면서 상대의 거절과 경계를 존중하는 사람','두려움이나 의무감으로 관계를 유지하도록 압박하는 태도','상대가 제안하는 큰 결정에 동의하기 전 내 생각과 조건을 먼저 설명하고 거절할 자유가 있는지 살피세요.'],
+      정관:['예의와 신뢰, 공개적으로 책임지는 관계를 중시하는 마음','관계가 안정되어야 마음이 놓이지만 체면이나 역할에 맞추느라 실제 감정을 삼키면 서운함이 누적될 수 있어요.','예의를 지키고 말한 약속을 성실히 이행하며 감정도 나누는 사람','겉으로 보이는 형식만 중시하고 속마음은 무시하는 태도','가족이나 주변의 기대보다 둘이 원하는 관계를 먼저 이야기하고 중요한 약속은 함께 정하세요.'],
+      편인:['혼자 생각을 정리할 여유와 깊은 이해를 중요하게 여기는 마음','감정이 복잡할 때 혼자만의 시간이 필요할 수 있지만 설명 없이 연락을 끊으면 상대는 거절당했다고 느낄 수 있어요.','혼자 쉴 시간을 존중하면서 진지한 이야기도 피하지 않는 사람','즉각적인 연락을 강요하거나 침묵으로 상대를 벌주는 태도','시간이 필요할 때 언제 다시 연락할지 함께 알리고 혼자 내린 결론을 사실과 구분하세요.'],
+      정인:['안심하고 기댈 수 있는 따뜻한 말과 돌봄을 중요하게 여기는 마음','상대의 배려에서 안정을 얻지만 상대가 내 마음을 알아서 읽어 주리라 기대하면 오해가 커질 수 있어요.','상대의 기분을 들어 주고 자기 감정도 솔직히 표현하는 사람','보호한다는 이유로 상대의 선택을 대신하거나 의존을 강요하는 태도','위로가 필요한 날에는 해결책을 원하는지 이야기를 들어 주기를 원하는지 구체적으로 밝히세요.']
+    }[god];
+    if (!pattern) return prev;
+    function tone(t) {
+      if (!formal) return t;
+      return t.replace(/있어요\./g,'있습니다.').replace(/중요해요\./g,'중요합니다.').replace(/쉬워요\./g,'쉽습니다.').replace(/세요\./g,'십시오.');
+    }
+    var profile = {
+      wolha:'마음이 편안한 관계인지부터 찬찬히 살펴봐요.',
+      cheongun:'호감보다 실제 행동으로 관계의 방향을 판단하십시오.',
+      wolhyang:'좋은 인연은 손님 혼자 애써서 만드는 것이 아니에요.',
+      taesan:'함께 걸어갈 사람이란 서로의 몫을 지켜 주는 사람입니다.',
+      cheonsu:'오래 마음을 나누려면 손님 자신도 돌봄을 받아야 한답니다.',
+      cheongi:'명식의 이치는 인연의 방향을 살피는 단서일 뿐입니다.'
+    }[teacherId] || '서로의 마음을 살피는 것이 좋은 인연의 출발이에요.';
+    var primary = f.sex === '남성' ? ['정재','편재'] : f.sex === '여성' ? ['정관','편관'] : ['정재','편재','정관','편관'];
+    var cautions = f.sex === '남성' ? ['겁재'] : f.sex === '여성' ? ['상관'] : [];
+    var ranked = (f.months || []).map(function(m){
+      return {m:m, s:(primary.indexOf(m.stemGod)>=0?2:0)+(primary.indexOf(m.branchGod)>=0?1:0)-(cautions.indexOf(m.stemGod)>=0?2:0)-(cautions.indexOf(m.branchGod)>=0?1:0)};
+    });
+    function pick(sign){
+      return ranked.filter(function(x){return x.s*sign>0;}).sort(function(a,b){return sign*(b.s-a.s)||a.m.m-b.m.m;}).slice(0,2).sort(function(a,b){return a.m.m-b.m.m;});
+    }
+    function describe(xs, positive) {
+      return xs.map(function(x){
+        var m=x.m, gods=[m.stemGod,m.branchGod].filter(function(g,i,a){return a.indexOf(g)===i && (positive?primary:cautions).indexOf(g)>=0;});
+        return m.m+'월('+gods.join('·')+', '+m.startName+' 무렵부터)';
+      }).join(', ');
+    }
+    var good=pick(1), care=pick(-1);
+    var paras=[
+      profile+' 일주 '+f.P.day+'에서 가까운 관계를 읽는 일지의 십성은 '+god+'입니다. 전통 명리에서는 이를 '+pattern[0]+'으로 해석합니다. '+tone(pattern[1]),
+      '마음이 잘 맞는 상대와의 관계에서는 '+pattern[2]+'에게 편안함을 느낄 수 있습니다. 여기서 중요한 것은 특정 띠나 외모가 아니라 실제로 서로의 생활과 감정을 존중하는 행동입니다. '+pattern[3]+'가 반복된다면 운세와 별개로 관계의 경계를 살펴야 합니다.',
+      '2027년의 인연 흐름에서 '+(good.length?describe(good,true)+'에는 관계를 살펴볼 전통적인 십성 신호가 비교적 두드러집니다. 새로운 만남을 원한다면 관심사가 같은 모임이나 소개에 참여하고, 이미 인연이 있다면 둘만의 시간을 마련해 보세요.':'뚜렷한 인연 십성이 두드러지는 달은 없지만 새로운 만남을 포기할 이유는 없습니다. 꾸준히 교류할 수 있는 자리를 마련해 보세요.')+' '+(care.length?describe(care,false)+'에는 말이나 약속에서 오해가 없는지 한 번 더 확인하세요.':'특정 달에 갈등이 생긴다고 단정할 근거는 없습니다.') 
+    ];
+    if(planKey==='premium'){
+      var annual=f.year2027||{};
+      var recognized=[annual.stemGod,annual.branchGod].filter(function(g,i,a){return g&&a.indexOf(g)===i;});
+      var yearNote=recognized.length?'2027년 '+annual.gz+' 세운의 십성은 '+recognized.join('·')+'입니다. ':'';
+      var strengthText={
+        strong:'명식에서 자신을 돕거나 같은 기운이 상대적으로 많습니다. 애정에서도 주도권을 혼자 쥐기보다 상대에게 먼저 무엇을 원하는지 묻는 연습이 도움이 됩니다.',
+        balanced:'기운의 균형이 비교적 좋은 편입니다. 서로 원하는 것을 조율해 생활의 리듬을 만드는 데 시간을 쓰되, 매번 양보만 하는 것은 아닌지 점검하세요.',
+        weak:'명식에서 밖으로 쓰이는 기운이 상대적으로 많습니다. 관계를 유지하려 혼자 힘을 쓰고 있지는 않은지 살피고, 피곤한 날에는 부탁하거나 쉬어도 됩니다.'
+      }[f.strength]||'관계에서 서로의 에너지와 책임이 균형을 이루는지 확인하세요.';
+      paras.push(yearNote+tone(strengthText)+' '+tone(pattern[4]));
+      paras.push(tone('새 인연이라면 첫 만남에서 결혼 여부를 서두르지 말고 서로의 생활습관과 약속을 지키는 모습부터 확인하세요. 연인이 있다면 연락 빈도, 경제생활, 가족에게 허용할 경계에서 반복되는 갈등 하나를 골라 함께 해결하세요. 오래된 관계라면 함께하는 일뿐 아니라 각자의 휴식 시간을 존중하는지 살피세요.'));
+      paras.push('상대방의 사주 정보가 없으므로 실제 두 사람의 궁합, 특정 나이의 결혼 및 배우자의 얼굴·직업은 판단할 수 없습니다. '+(f.dwCur?'2027년은 '+f.dwCur.from+'부터 '+f.dwCur.to+'까지의 '+f.dwCur.gapja+' 대운에 속하지만, 대운만으로 혼인 시기를 확정하지 않습니다. ':'')+(f.timeUnknown?'출생시각 미상으로 시주 해석은 유보합니다.':''));
+    }
+    return {paras:paras.map(tone),tips:[tone(pattern[4]),tone('말보다 약속을 지키는 행동을 확인하고, 상대를 바꾸기보다 두 사람이 함께 지킬 기준을 만드세요.')],};
+  }
+
   function buildReading(f, teacherId) {
     var voice = pickVoice(teacherId);
     if (!voice) throw new Error('도사 말투를 불러오지 못했습니다.');
@@ -313,7 +383,7 @@
       summary: voice.summary(f) || [],
       personality: voice.personality(f) || { top: [], bottom: [], strengths: [], cautions: [] },
       work: voice.work(f) || { paras: [], tips: [] },
-      relation: voice.relation(f) || { paras: [], tips: [] },
+      relation: buildRelationship(f, teacherId, 'basic'),
       health: voice.health(f) || { paras: [], tips: [] },
       monthsIntro: voice.monthIntro(f) || [],
       months: monthsOut,
@@ -322,7 +392,7 @@
   }
 
   global.SajuReading = {
-    buildFacts: buildFacts, buildReading: buildReading, buildClosing: buildClosing, pickVoice: pickVoice,
+    buildFacts: buildFacts, buildReading: buildReading, buildClosing: buildClosing, buildRelationship: buildRelationship, pickVoice: pickVoice,
     yearGz: yearGz, hanjaOf: hanjaOf, gzLabel: gzLabel, rel: rel, josa: josa, hae: hae, eul: eul, ieyo: ieyo,
     CAN: CAN, JI: JI, HANJA_CAN: HANJA_CAN, HANJA_JI: HANJA_JI, ELEM: ELEM, EL_ORDER: EL_ORDER,
     EL_WORD: EL_WORD, EL_HANJA: EL_HANJA, SEASON: SEASON, TONE_LABEL: TONE_LABEL, REL_WORD: REL_WORD, GOD_GROUP: GOD_GROUP

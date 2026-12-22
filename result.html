@@ -892,7 +892,7 @@
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
-  <script src="assets/saju-reading.js?v=closing1222"></script>
+  <script src="assets/saju-reading.js?v=relation1222"></script>
   <script src="assets/saju-personal.js"></script>
   <script src="assets/saju-voice-wolha.js"></script>
   <script src="assets/saju-voice-cheongun.js"></script>
@@ -1087,6 +1087,9 @@
       }
       if (window.SajuReading && typeof window.SajuReading.buildClosing === 'function') {
         out.closing = window.SajuReading.buildClosing(facts, tid, planKey, out.months);
+      }
+      if (window.SajuReading && typeof window.SajuReading.buildRelationship === 'function') {
+        out.relation = window.SajuReading.buildRelationship(facts, tid, planKey);
       }
       return out;
     }
