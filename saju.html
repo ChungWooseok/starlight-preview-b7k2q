@@ -739,7 +739,15 @@ html body #sajuForm .wp-step:focus-visible{outline:3px solid #ba8d3b; outline-of
 html body #sajuForm .wp-step:disabled{opacity:.38; filter:grayscale(.6); cursor:default; box-shadow:none;}
 html body #sajuForm .wp-field.is-disabled .wp-step{opacity:.38; filter:grayscale(.6); pointer-events:none;}
 @media (min-width:520px){ html body #sajuForm .wp-step{height:34px;} html body #sajuForm .wp-step svg{width:16px; height:16px;} }
-</style><link rel="stylesheet" href="assets/site-unify-1120.css?v=3"><style id="reading-plan-choice-20261222">
+</style><link rel="stylesheet" href="assets/site-unify-1120.css?v=3"><style id="compact-birth-clock-1223">
+/* Shrink the time drum, not the digits or 46px item pitch. */
+html body #sajuForm #wpTimeRow{max-width:250px!important;gap:14px!important;}
+html body #sajuForm #wpTimeRow .wp-frame{height:100px!important;}
+html body #sajuForm #wpTimeRow .wp-drum{height:96px!important;padding:25px 0!important;}
+html body #sajuForm #wpTimeRow .wp-field{gap:4px!important;}
+html body #sajuForm .birth-time-box .wp-hint{margin-top:5px!important;line-height:1.4!important;}
+@media(max-width:520px){html body #sajuForm #wpTimeRow{max-width:220px!important;gap:12px!important;}}
+</style><style id="reading-plan-choice-20261222">
 #sajuForm .reading-plan-select{width:min(100%,620px);margin:30px auto 26px;padding:0;border:0;min-width:0;text-align:center;color:#594134}
 #sajuForm .reading-plan-select legend{font:700 23px/1.45 var(--serif,"Noto Serif KR",serif);color:#594134;padding:0;margin:0 auto}
 #sajuForm #readingPlanHelp{margin:8px 0 14px;font-size:14px;line-height:1.5;color:#594134;text-align:center}
@@ -932,7 +940,7 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
           <input type="hidden" id="birthMinute" name="birthMinute" value="30">
         </div>
         <label class="check-line birth-unknown" for="unknownTime"><input id="unknownTime" type="checkbox"><span>정확한 시간을 몰라요</span></label>
-        <p class="wp-hint">숫자를 위아래로 밀거나 ▲▼ 버튼·마우스 휠·드래그로 돌려 고르세요. 월·일·시·분은 끝에서 처음으로 이어집니다.</p>
+        <p class="wp-hint">숫자를 밀거나 ▲▼로 고르세요. 월·일·시·분은 끝에서 처음으로 이어집니다.</p>
       </fieldset>
       </div>
       <div class="birth-choices">

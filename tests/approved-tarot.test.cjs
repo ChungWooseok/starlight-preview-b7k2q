@@ -339,3 +339,13 @@ test('A plan selected on the teacher price screen is retained without a repeated
  assert.match(html,/const plan = initialPlan \|\| form\.elements\.readingPlan\.value;/);
  assert.match(html,/#readingPlanSelect\[hidden\]\{display:none!important\}/);
 });
+
+test('Time input is compact without breaking the cyclic 46px wheel selection',()=>{
+ const html=read('saju.html'),style=section(html,'<style id="compact-birth-clock-1223">','</style>');
+ assert.match(style,/#wpTimeRow \.wp-frame\{height:100px!important/);
+ assert.match(style,/#wpTimeRow \.wp-drum\{height:96px!important;padding:25px 0!important/);
+ assert.equal((96-46)/2,25);
+ assert.match(html,/var ITEM_H = 46;/);
+ assert.doesNotMatch(style,/\.wp-item\{/);
+ assert.match(html,/#readingPlanSelect\[hidden\]/);
+});
