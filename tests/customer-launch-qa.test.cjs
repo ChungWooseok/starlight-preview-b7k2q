@@ -40,8 +40,8 @@ test('Birth values begin unselected and missing inputs are rejected, unknown tim
  assert.match(m,/<div class="teacher-grid"[^>]*>\s*<button[^>]*data-t="taesan"/);
 });
 test('Free tarot and optional phone are consistent, catalogue contains no production labels',()=>{
- assert.match(read('support.html'),/모두 무료이며 별빛 차감이 없습니다/);
- assert.match(read('policy.html'),/모두 무료이며 별빛이 차감되지 않습니다/);
+ assert.match(read('support.html'),/모두 무료이며 포인트 차감이 없습니다/);
+ assert.match(read('policy.html'),/모두 무료이며 포인트가 차감되지 않습니다/);
  assert.match(read('policy.html'),/휴대전화번호\(적은 경우\)/);
  assert.match(read('tarot/index.html'),/가입 없이 바로 볼 수 있어요/);
  assert.doesNotMatch(read('tarot/js/card-guide.js'),/새 유화풍 앞면|1번부터 번호순/);
@@ -76,4 +76,13 @@ test('Unconnected checkout copy is honest and investment result cannot offer Tae
  assert.match(s,/previewReady \? '미리보기로 확인하기 →' : '결제 준비 중'/);
  assert.match(m,/rec\.teacher==='taesan'\?'':'<p class="cta-desc">기본 풀이 · 9,900원<\/p>'/);
  assert.doesNotMatch(m,/id="btn-pay-basic"|id="btn-pay-premium"/);
+});
+
+test('Tarot rebrand preserves routes, storage keys, prices, and the free reading gate',()=>{
+ for(const f of ['index.html','policy.html','result.html','support.html','tarot.html','teacher.html','tarot/index.html','tarot/js/moon-credit.js','tarot/js/benchmark-intro.js','tarot/js/benchmark-intro-wallet.js','tarot/js/tarot-deep.js','tarot/saju/js/benchmark-saju.js']){
+  const src=read(f);assert.doesNotMatch(src,/별빛\s*타로|STARLIGHT/,f);
+ }
+ const t=read('tarot/index.html');assert.match(t,/<title>사주도사 타로<\/title>/);assert.match(t,/<strong>사주도사 타로<\/strong><span>TAROT<\/span>/);
+ const m=read('tarot/js/moon-credit.js');assert.match(m,/sajubosal-demo-starlight-b4/);assert.match(m,/무료 리딩 · 차감 없음/);assert.match(m,/포인트/);
+ assert.match(read('money/index.html'),/class="moneyhome" href="..\/index.html"[^>]*><img[^>]*>사주도사<\/a>/);
 });

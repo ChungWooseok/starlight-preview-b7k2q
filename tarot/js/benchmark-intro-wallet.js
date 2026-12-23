@@ -2,8 +2,8 @@
   var h=document.getElementById('starlight-title'); if(!h||h.querySelector('.bm-gold3d'))return;
   var NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');
   s.setAttribute('class','bm-gold3d');s.setAttribute('viewBox','0 0 440 96');s.setAttribute('aria-hidden','true');s.setAttribute('shape-rendering','geometricPrecision');s.setAttribute('text-rendering','geometricPrecision');
-  var A='x="220" y="66" text-anchor="middle" font-family="StarlightTitle,\'Noto Serif KR\',Batang,serif" font-weight="900" font-size="62" letter-spacing="9"';
-  var T='<text '+A+'>별빛 타로</text>';
+  var A='x="220" y="66" text-anchor="middle" font-family="StarlightTitle,\'Noto Serif KR\',Batang,serif" font-weight="900" font-size="48" letter-spacing="3"';
+  var T='<text '+A+'>사주도사 타로</text>';
   s.innerHTML='<defs><linearGradient id="bmgf" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="72"><stop offset="0" stop-color="#fff0a6"/><stop offset=".42" stop-color="#f7c332"/><stop offset=".5" stop-color="#d9981a"/><stop offset=".78" stop-color="#f0b524"/><stop offset="1" stop-color="#b8780a"/></linearGradient>'
    +'<filter id="bmsh" filterUnits="userSpaceOnUse" x="-20" y="-20" width="500" height="140"><feGaussianBlur stdDeviation="2.6"/></filter></defs>'
    +'<g filter="url(#bmsh)" transform="translate(3,5)" fill="#000" opacity=".7">'+T+'</g>'
@@ -53,7 +53,7 @@
       for (let i = 0; i < 9; i++) cards += '<i style="--i:' + i + '"></i>';
       o.innerHTML =
         '<div class="bm-fan" aria-hidden="true">' + cards + '</div>' +
-        '<p class="bm-say"><span class="bm-guide-name">별빛타로</span>제가 카드를 섞을게요.<br>편안하게 숨을 한 번 내쉬고, 마음에 둔 일을 천천히 떠올려 보세요.</p>' +
+        '<p class="bm-say"><span class="bm-guide-name">사주도사 타로</span>제가 카드를 섞을게요.<br>편안하게 숨을 한 번 내쉬고, 마음에 둔 일을 천천히 떠올려 보세요.</p>' +
         '<button type="button" class="bm-skip">카드 '+count+'장 고르기</button>';
       voice=voiceBtn('voice/shuffle-jiyoung.mp3',()=>{},()=>{
         voice.stop();
@@ -126,7 +126,7 @@
     chooser.insertAdjacentElement('beforebegin', bar);
   }
   /* 카드별 위치는 결과 본문에 표시하고, 하단은 이전/다음과 현재 장 번호만 남긴다. */
-  /* 6. 결제 전 한 화면 요약 (닷·큐 일치 4번: 사용 별빛·잔액·남는 별빛·정기결제·취소 조건) */
+  /* 6. 결제 전 한 화면 요약 (닷·큐 일치 4번: 사용 포인트·잔액·남는 포인트·정기결제·취소 조건) */
   const detail = $('lum-detail'), order = $('lum-order');
   if (detail && order) {
     const box = document.createElement('table');
@@ -136,15 +136,15 @@
     const num = (re, s) => { const m = s.match(re); return m ? m[1] : null; };
     const sum = () => {
       const s = detail.textContent || '';
-      const cards = num(/카드 (\d)장/, s), cost = num(/자리별 풀이 \d개 · (\d+)별빛/, s);
+      const cards = num(/카드 (\d)장/, s), cost = num(/자리별 풀이 \d개 · (\d+)포인트/, s);
       if (!cards || !cost) { box.hidden = true; return; }
-      const bal = num(/내 잔액 (\d+)별빛/, s);
-      const rest = num(/(\d+)별빛이 남아요/, s);
-      const rows = [['풀이', '카드 ' + cards + '장 · 자리별 풀이 ' + cards + '개'], ['사용 별빛', cost + '별빛']];
-      if (bal) rows.push(['내 잔액', bal + '별빛']);
-      if (rest) rows.push(['풀이 뒤 남는 별빛', rest + '별빛']);
+      const bal = num(/내 잔액 (\d+)포인트/, s);
+      const rest = num(/(\d+)포인트가 남아요/, s);
+      const rows = [['풀이', '카드 ' + cards + '장 · 자리별 풀이 ' + cards + '개'], ['사용 포인트', cost + '포인트']];
+      if (bal) rows.push(['내 잔액', bal + '포인트']);
+      if (rest) rows.push(['풀이 뒤 남는 포인트', rest + '포인트']);
       rows.push(['정기결제', '아니에요']);
-      rows.push(['충전 단가', '100별빛 = 10,000원']);
+      rows.push(['충전 단가', '100포인트 = 10,000원']);
       if (/버튼을 눌러야 차감/.test(s)) rows.push(['차감 시점', '버튼을 누를 때만']);
       box.innerHTML = rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('');
       box.hidden = false;
@@ -153,7 +153,7 @@
     sum();
   }
   const tagNotes = () => Array.from(document.querySelectorAll('#lumina p,#lumina small,#lumina div,#lumina output')).forEach(e => {
-    if (!e.children.length && /^(충전 기준:|첫 방문 혜택 \d+별빛을 받았어요)/.test((e.textContent || '').trim())) e.classList.add('bm-note');
+    if (!e.children.length && /^(충전 기준:|첫 방문 혜택 \d+포인트를 받았어요)/.test((e.textContent || '').trim())) e.classList.add('bm-note');
   });
   tagNotes();
   const lum = lumina;
@@ -241,7 +241,7 @@
     while((n=w.nextNode())){var e=n.parentElement;if(!e||seen.has(e)||!n.textContent.trim())continue;seen.add(e);
       if(e.closest('svg,script,style,#lum-pick-go,#lum-primary,#checkout-approve,#credit-success-read,.bm-track,.lum-pick-card em,#lum-card-pager button'))continue;
       var cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;
-      if(pale(cs.color)||pale(cs.webkitTextFillColor)||/^\s*별빛 충전 100별빛/.test(n.textContent)){e.style.setProperty('color','#fff','important');e.style.setProperty('-webkit-text-fill-color','#fff','important');}}
+      if(pale(cs.color)||pale(cs.webkitTextFillColor)||/^\s*포인트 충전 100포인트/.test(n.textContent)){e.style.setProperty('color','#fff','important');e.style.setProperty('-webkit-text-fill-color','#fff','important');}}
   }
   function sched(){if(pending)return;pending=true;setTimeout(run,120);}
   new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});

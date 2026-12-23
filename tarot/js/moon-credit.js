@@ -1,4 +1,4 @@
-/* 별빛 타로 크레딧(별빛) 지갑 — 2026-12-22 실전 준비본 */
+/* 사주도사 타로 크레딧(포인트) 지갑 — 2026-12-22 실전 준비본 */
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
@@ -52,20 +52,20 @@
     const fiat=$('lum-fiat');
     fiat.hidden=!state.joined||lack<=0;
     const packs=Math.max(1,Math.ceil(lack/TOPUP_CREDITS)), charge=packs*TOPUP_CREDITS;
-    if(!fiat.hidden)fiat.textContent='충전 단위 100별빛 = '+won(TOPUP_WON)+' · 정기결제 아님';
-    const n=flow.positions.length, ticket='이용권: 카드 '+n+'장 · 자리별 풀이 '+n+'개 · '+flow.cost+'별빛. ';
+    if(!fiat.hidden)fiat.textContent='충전 단위 100포인트 = '+won(TOPUP_WON)+' · 정기결제 아님';
+    const n=flow.positions.length, ticket='이용권: 카드 '+n+'장 · 자리별 풀이 '+n+'개 · '+flow.cost+'포인트. ';
     if(!state.joined){
       title.textContent='첫 방문 혜택부터 받아보세요';
-      $('lum-detail').textContent=ticket+flow.title+'에는 '+flow.cost+'별빛이 필요해요. 첫 방문 혜택으로 100별빛을 먼저 받아요. 정기결제 아님.';
-      button.textContent='시작하고 100별빛 받기';
+      $('lum-detail').textContent=ticket+flow.title+'에는 '+flow.cost+'포인트가 필요해요. 첫 방문 혜택으로 100포인트를 먼저 받아요. 정기결제 아님.';
+      button.textContent='시작하고 100포인트 받기';
     }else if(lack>0){
-      title.textContent=lack+'별빛이 더 필요해요';
-      $('lum-detail').textContent=ticket+flow.title+' '+flow.cost+'별빛 · 내 잔액 '+state.balance+'별빛. '+charge+'별빛을 충전하고 보면 '+(state.balance+charge-flow.cost)+'별빛이 남아요. 정기결제 아님.';
-      button.textContent=charge+'별빛 충전 · '+won(packs*TOPUP_WON);
+      title.textContent=lack+'포인트가 더 필요해요';
+      $('lum-detail').textContent=ticket+flow.title+' '+flow.cost+'포인트 · 내 잔액 '+state.balance+'포인트. '+charge+'포인트를 충전하고 보면 '+(state.balance+charge-flow.cost)+'포인트가 남아요. 정기결제 아님.';
+      button.textContent=charge+'포인트 충전 · '+won(packs*TOPUP_WON);
     }else{
       title.textContent=flow.title+' 열기';
-      $('lum-detail').textContent=ticket+flow.cost+'별빛 사용 후 '+(state.balance-flow.cost)+'별빛이 남아요. 버튼을 눌러야 차감돼요. 정기결제 아님.';
-      button.textContent=flow.cost+'별빛 쓰고 결과 보기';
+      $('lum-detail').textContent=ticket+flow.cost+'포인트 사용 후 '+(state.balance-flow.cost)+'포인트가 남아요. 버튼을 눌러야 차감돼요. 정기결제 아님.';
+      button.textContent=flow.cost+'포인트 쓰고 결과 보기';
     }
     if(focus)title.focus();
   }
@@ -142,11 +142,11 @@
   function openCheckout(charge){
     if(checkout.open||checkoutQuote||!Number.isSafeInteger(charge)||charge<TOPUP_CREDITS||charge%TOPUP_CREDITS)return;
     checkoutQuote={charge,tier:pending,balance:state.balance};
-    $('checkout-credits').textContent=charge+'별빛';
+    $('checkout-credits').textContent=charge+'포인트';
     $('checkout-price').textContent=won(charge/TOPUP_CREDITS*TOPUP_WON);
-    $('checkout-after').textContent=(state.balance+charge)+'별빛';
-    $('checkout-use').textContent=catalog[pending].cost+'별빛';
-    $('checkout-left').textContent=(state.balance+charge-catalog[pending].cost)+'별빛';
+    $('checkout-after').textContent=(state.balance+charge)+'포인트';
+    $('checkout-use').textContent=catalog[pending].cost+'포인트';
+    $('checkout-left').textContent=(state.balance+charge-catalog[pending].cost)+'포인트';
     $('checkout-approve').disabled=false;
     checkout.showModal();
     $('checkout-cancel').focus();
@@ -156,7 +156,7 @@
     checkoutQuote=null;checkout.close();$('lum-status').textContent='충전을 취소했어요. 잔액은 그대로예요.';
   });
   $('checkout-decline')?.addEventListener('click',()=>{
-    checkoutQuote=null;checkout.close();$('lum-status').textContent='결제를 취소했어요. 지급된 별빛은 없어요.';
+    checkoutQuote=null;checkout.close();$('lum-status').textContent='결제를 취소했어요. 지급된 포인트는 없어요.';
   });
   $('checkout-approve').addEventListener('click',()=>{
     if(!checkout.open||!checkoutQuote)return;
@@ -167,14 +167,14 @@
       $('lum-status').textContent='잔액이나 상품이 바뀌었어요. 충전 금액을 다시 확인해 주세요.';if(pending)show();return;
     }
     state.balance+=quote.charge;save();paint();
-    $('lum-status').textContent=quote.charge+'별빛 충전 완료. 풀이를 열기 전에는 차감하지 않아요.';
+    $('lum-status').textContent=quote.charge+'포인트 충전 완료. 풀이를 열기 전에는 차감하지 않아요.';
     show();
     const flow=catalog[quote.tier];
-    $('credit-success-receipt').textContent='+'+quote.charge+' 별빛 · '+won(quote.charge/TOPUP_CREDITS*TOPUP_WON)+'';
-    $('credit-success-balance').textContent=state.balance+' 별빛';
-    $('credit-success-after').textContent='뽑기 후 '+(state.balance-flow.cost)+' 별빛이 남아요.';
-    $('credit-success-left').textContent='풀이 후 잔액 '+(state.balance-flow.cost)+'별빛';
-    $('credit-success-read').textContent=flow.cost+' 별빛으로 '+(flow.positions.length===3?'세 장':'다섯 장')+' 뽑기';
+    $('credit-success-receipt').textContent='+'+quote.charge+' 포인트 · '+won(quote.charge/TOPUP_CREDITS*TOPUP_WON)+'';
+    $('credit-success-balance').textContent=state.balance+' 포인트';
+    $('credit-success-after').textContent='뽑기 후 '+(state.balance-flow.cost)+' 포인트가 남아요.';
+    $('credit-success-left').textContent='풀이 후 잔액 '+(state.balance-flow.cost)+'포인트';
+    $('credit-success-read').textContent=flow.cost+' 포인트로 '+(flow.positions.length===3?'세 장':'다섯 장')+' 뽑기';
     success.returnValue='';
     success.showModal();
     $('credit-success-title').focus();
@@ -295,7 +295,7 @@
     const {picked,directions,personal,positions}=reveal(flow,chosenCards,question);
     try{window.StarlightDeep?.render({picked,topic,cards,directions,personal,positions});}catch(e){}
     $('lum-outcome').hidden=false;$('lum-out-title').textContent=(topic?.name?topic.name+' 리딩':flow.title)+' 결과';
-    $('lum-result-tag').textContent='별빛 타로 · 카드 '+flow.positions.length+'장';
+    $('lum-result-tag').textContent='사주도사 타로 · 카드 '+flow.positions.length+'장';
     $('lum-result-ledger').textContent='무료 리딩 · 차감 없음';
     $('lum-status').textContent='무료 리딩';
     $('lum-out-title').focus();
