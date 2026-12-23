@@ -37,7 +37,7 @@ test('Purchase safety remains independent of visual changes',()=>{
  assert.doesNotMatch(pay,/id="confirmLayer"/);
  assert.match(pay,/id="payBtn"[^>]*>확인<\/button>/);
  const teacher=read('teacher.html');
- assert.equal((teacher.match(/9,900원/g)||[]).length,1);
+ assert.equal((teacher.match(/10,000원/g)||[]).length,1);
  assert.equal((teacher.match(/30,000원/g)||[]).length,1);
 });
 
@@ -111,7 +111,7 @@ test('Daily tarot has an overall reading plus five practical domains for every c
  assert.equal(unique.size,78);
  assert.match(read('tarot/index.html'),/StarlightSpread\.daily\(deck,c,reversed,/);
 });
-// Keep the basic 9,900 won monthly-card entitlement protected by this existing workflow.
+// Keep the basic 10,000 won monthly-card entitlement protected by this existing workflow.
 require('./basic-monthly-report.test.cjs');
 
 test('All 78 cards have distinct reversed readings; reversed and upright spreads retain their positions',()=>{
@@ -300,7 +300,7 @@ test('The topic picker uses a clear single-question heading',()=>{assert.match(r
 test('The bottom saju link describes that it is paid without changing its chooser target',()=>{assert.match(read('tarot/js/benchmark-intro-wallet.js'),/class="bm-saju-name">사주도사 \(유료\) →<\/strong>/);});
 test('Every next-step tarot result distinguishes the free tarot and paid saju options',()=>{
  for(const path of ['tarot/js/benchmark-intro-wallet.js','tarot/js/benchmark-intro.js']){
-  const b=read(path);assert.equal((b.match(/<b>다른 타로 풀이 보기 \(무료\)<\/b>/g)||[]).length,2);
+  const b=read(path);assert.equal((b.match(/<b>다른 타로 풀이 보기<\/b>/g)||[]).length,2);
   assert.equal((b.match(/href="\.\.\/index\.html#teachers" class="bm-n2"><b>내 사주 보기 \(유료\)<\/b>/g)||[]).length,2);
  }
  const html=read('tarot/index.html');assert.match(html,/사주 보러 가기 \(유료\)/);

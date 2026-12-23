@@ -136,16 +136,13 @@
     const num = (re, s) => { const m = s.match(re); return m ? m[1] : null; };
     const sum = () => {
       const s = detail.textContent || '';
-      const cards = num(/카드 (\d)장/, s), cost = num(/자리별 풀이 \d개 · (\d+)포인트/, s);
+      const cards = num(/카드 (\d)장/, s), cost = num(/자리별 풀이 \d개 · (\d+)별빛/, s);
       if (!cards || !cost) { box.hidden = true; return; }
-      const bal = num(/내 잔액 (\d+)포인트/, s);
-      const rest = num(/(\d+)포인트가 남아요/, s);
-      const rows = [['풀이', '카드 ' + cards + '장 · 자리별 풀이 ' + cards + '개'], ['사용 포인트', cost + '포인트']];
-      if (bal) rows.push(['내 잔액', bal + '포인트']);
-      if (rest) rows.push(['풀이 뒤 남는 포인트', rest + '포인트']);
+      const bal = num(/내 별빛 (\d+)/, s);
+            const rows = [['풀이', '카드 ' + cards + '장 · 자리별 풀이 ' + cards + '개'], ['필요한 별빛', cost + '별빛']];
+      if (bal) rows.push(['내 별빛', bal + '별빛']);
       rows.push(['정기결제', '아니에요']);
-      rows.push(['충전 단가', '100포인트 = 10,000원']);
-      if (/버튼을 눌러야 차감/.test(s)) rows.push(['차감 시점', '버튼을 누를 때만']);
+      rows.push(['별빛 값', '100별빛 = 10,000원']);
       box.innerHTML = rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('');
       box.hidden = false;
     };
@@ -168,7 +165,7 @@
     menu.innerHTML = '<h2>한 가지 고민을 선택하세요</h2>' +
       '<p class="bm-menu-sub">마음에 걸리는 주제를 누르면 바로 시작해요.</p><div class="bm-kinds">' +
       kinds.map(k => '<button type="button" data-k="' + k[0] + '"><b>' + k[1] + '</b><span>' + k[2] + '</span></button>').join('') + '</div>' +
-      '<ul class="bm-price"><li><b>3장 풀이</b><span><em>무료</em> · 자리별 풀이 3개</span></li><li><b>5장 스페셜</b><span><em>무료</em> · 자리별 풀이 5개</span></li><li><b>오늘의 타로</b><span><em>한 장</em> · 다시 뽑기 가능</span></li></ul>' +
+      '<ul class="bm-price"><li><b>3장 풀이</b><span><em>100별빛</em> · 자리별 풀이 3개</span></li><li><b>5장 스페셜</b><span><em>300별빛</em> · 자리별 풀이 5개</span></li><li><b>오늘의 타로</b><span><em>한 장</em> · 다시 뽑기 가능</span></li></ul>' +
       '<a class="bm-saju" href="../index.html#teachers"><span class="bm-saju-ask">내 사주도 보고 싶다면</span><strong class="bm-saju-name">사주도사 (유료) →</strong></a>';
     nav.insertAdjacentElement('afterend', menu);
     menu.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
@@ -183,7 +180,7 @@
     nx.className = 'bm-next';
     nx.setAttribute('aria-label', '다음 단계');
     nx.innerHTML = '<h3>다음에는 무엇을 볼까요</h3>' +
-      '<a href="index.html" class="bm-n1"><b>다른 타로 풀이 보기 (무료)</b><span>사랑·직업·금전 등 3장·5장 풀이</span></a>' +
+      '<a href="index.html" class="bm-n1"><b>다른 타로 풀이 보기</b><span>사랑·직업·금전 등 3장·5장 풀이</span></a>' +
       '<a href="../index.html#teachers" class="bm-n2"><b>내 사주 보기 (유료)</b><span>여섯 도사 중 원하는 분을 골라 보세요</span></a>' +
       '<button type="button" class="bm-n3"><b>카드 도감 보기</b><span>78장의 뜻을 하나씩</span></button>';
     resultSec.appendChild(nx);
@@ -220,7 +217,7 @@
       nx.className = 'bm-next';
       nx.setAttribute('aria-label', '다음 단계');
       nx.innerHTML = '<h3>다음에는 무엇을 볼까요</h3>' +
-        '<a href="index.html" class="bm-n1"><b>다른 타로 풀이 보기 (무료)</b><span>사랑·직업·금전·사업·건강·인간관계</span></a>' +
+        '<a href="index.html" class="bm-n1"><b>다른 타로 풀이 보기</b><span>사랑·직업·금전·사업·건강·인간관계</span></a>' +
         '<a href="../index.html#teachers" class="bm-n2"><b>내 사주 보기 (유료)</b><span>여섯 도사 중 원하는 분을 골라 보세요</span></a>' +
         '<button type="button" class="bm-n3"><b>카드 도감 보기</b><span>78장의 뜻을 하나씩</span></button>';
       out.appendChild(nx);
