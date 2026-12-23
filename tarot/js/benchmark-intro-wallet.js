@@ -181,7 +181,7 @@
     nx.setAttribute('aria-label', '다음 단계');
     nx.innerHTML = '<h3>다음에는 무엇을 볼까요</h3>' +
       '<a href="index.html" class="bm-n1"><b>다른 타로 풀이 보기</b><span>사랑·직업·금전 등 3장·5장 풀이</span></a>' +
-      '<a href="../index.html#teachers" class="bm-n2"><b>내 사주 보기 (100·300별빛)</b><span style="white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.65">카드는 지금의 고민을 봤습니다. 타고난 흐름과 2027년 운은 사주에서 볼 수 있어요.<br>100별빛(1만 원)부터, 결제는 준비 중입니다.</span></a>' +
+      '<a href="../index.html#teachers" class="bm-n2"><b>내 사주 보기 (100별빛) (300별빛)</b><span style="white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.65">카드는 지금의 고민을 봤습니다. 타고난 흐름과 2027년 운은 사주에서 볼 수 있어요.<br>100별빛(1만 원)부터, 결제는 준비 중입니다.</span></a>' +
       '<button type="button" class="bm-n3"><b>카드 도감 보기</b><span>78장의 뜻을 하나씩</span></button>';
     resultSec.appendChild(nx);
     nx.querySelector('.bm-n3').addEventListener('click', () => { const g = document.querySelector('[data-open-guide]'); if (g) g.click(); });
@@ -218,7 +218,7 @@
       nx.setAttribute('aria-label', '다음 단계');
       nx.innerHTML = '<h3>다음에는 무엇을 볼까요</h3>' +
         '<a href="index.html" class="bm-n1"><b>다른 타로 풀이 보기</b><span>사랑·직업·금전·사업·건강·인간관계</span></a>' +
-        '<a href="../index.html#teachers" class="bm-n2"><b>내 사주 보기 (100·300별빛)</b><span style="white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.65">카드는 지금의 고민을 봤습니다. 타고난 흐름과 2027년 운은 사주에서 볼 수 있어요.<br>100별빛(1만 원)부터, 결제는 준비 중입니다.</span></a>' +
+        '<a href="../index.html#teachers" class="bm-n2"><b>내 사주 보기 (100별빛) (300별빛)</b><span style="white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.65">카드는 지금의 고민을 봤습니다. 타고난 흐름과 2027년 운은 사주에서 볼 수 있어요.<br>100별빛(1만 원)부터, 결제는 준비 중입니다.</span></a>' +
         '<button type="button" class="bm-n3"><b>카드 도감 보기</b><span>78장의 뜻을 하나씩</span></button>';
       out.appendChild(nx);
       nx.querySelector('.bm-n3').addEventListener('click', () => { const g = document.querySelector('[data-open-guide]'); if (g) g.click(); });

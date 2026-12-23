@@ -269,7 +269,7 @@ test('Home entrances use equal tracks and clearly distinguish free and paid prod
  const html=read('index.html'),css=read('hero1222.css'),money=read('money/index.html');
  const links=[...html.matchAll(/<a class="door door-(tarot|saju|money)"[^>]*>([\s\S]*?)<\/a>/g)];
  assert.equal(links.length,3);
- for(const [_,type,body] of links)assert.match(body,new RegExp('class="door-payment">'+(type==='tarot'?'\\(100별빛\\)':type==='saju'?'\\(100·300별빛\\)':'\\(300별빛\\)')+'<'));
+ for(const [_,type,body] of links)assert.match(body,new RegExp('class="door-payment">'+(type==='tarot'?'\\(100별빛\\)':type==='saju'?'\\(100별빛\\) \\(300별빛\\)':'\\(300별빛\\)')+'<'));
  // 2026-12-23 20:31 KST owner approved large starlight, small won equivalent below.
  assert.match(links.find(x=>x[1]==='money')[2],/<small class="door-won"[^>]*font-size:clamp\(12px[^>]*>30,000원<\/small>/);
  assert.match(css,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\);grid-auto-rows:1fr/);
@@ -302,9 +302,9 @@ test('The bottom saju link describes that it is paid without changing its choose
 test('Every next-step tarot result distinguishes the free tarot and paid saju options',()=>{
  for(const path of ['tarot/js/benchmark-intro-wallet.js','tarot/js/benchmark-intro.js']){
   const b=read(path);assert.equal((b.match(/<b>다른 타로 풀이 보기<\/b>/g)||[]).length,2);
-  assert.equal((b.match(/href="\.\.\/index\.html#teachers" class="bm-n2"><b>내 사주 보기 \(100·300별빛\)<\/b>/g)||[]).length,2);
+  assert.equal((b.match(/href="\.\.\/index\.html#teachers" class="bm-n2"><b>내 사주 보기 \(100별빛\) \(300별빛\)<\/b>/g)||[]).length,2);
  }
- const html=read('tarot/index.html');assert.match(html,/사주 보러 가기 \(100·300별빛\)/);
+ const html=read('tarot/index.html');assert.match(html,/사주 보러 가기 \(100별빛\) \(300별빛\)/);
 });
 
 test('Result requests only the selected voice pack and calculates facts once',async()=>{
