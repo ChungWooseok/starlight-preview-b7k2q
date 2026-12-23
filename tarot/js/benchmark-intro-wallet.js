@@ -49,7 +49,8 @@
     '<li><b>3</b><span>풀이와 오늘 할 일 보기</span></li></ol>' +
     '<p class="bm-trust">현재 무료 이용 · 결제나 별빛 차감 없음</p>';
   const route = $('starlight-route');
-  (route || intro).insertAdjacentElement(route ? 'beforebegin' : 'afterend', hello);
+  const entryMenu = $('tarot-entry');
+  (entryMenu || route || intro).insertAdjacentElement('afterend', hello);
 
   /* 2. 카드 섞기 장면 (카드를 고르기 직전에 한 번) */
   /* 질문 고르기(선택) → 카드 섞기: 닷이 제안한 '시작 전 질문 예시' 흐름. 이름·연락처 같은 개인정보는 받지 않는다. */
@@ -184,7 +185,7 @@
       kinds.map(k => '<button type="button" data-k="' + k[0] + '"><b>' + k[1] + '</b><span>' + k[2] + '</span></button>').join('') + '</div>' +
       '<ul class="bm-price"><li><b>3장 풀이</b><span><em>무료</em> · 자리별 풀이 3개</span></li><li><b>5장 스페셜</b><span><em>무료</em> · 자리별 풀이 5개</span></li><li><b>오늘의 타로</b><span><em>한 장</em> · 다시 뽑기 가능</span></li></ul>' +
       '<a class="bm-saju" href="../index.html#teachers"><span class="bm-saju-ask">내 사주도 보고 싶다면</span><strong class="bm-saju-name">사주도사 →</strong></a>';
-    nav.insertAdjacentElement('afterend', menu);
+    hello.insertAdjacentElement('afterend', menu);
     menu.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
       $('entry-topics').click();
       setTimeout(() => { const t = document.querySelector('[data-topic="' + b.dataset.k + '"]'); if (t) t.click(); }, 60);

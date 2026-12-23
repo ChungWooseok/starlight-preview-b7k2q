@@ -277,3 +277,10 @@ test('Home entrances use equal tracks and clearly distinguish free and paid prod
  assert.match(money,/id="money-price"[\s\S]*?정식 판매가 30,000원[\s\S]*?결제 연결 준비 중/);
  assert.match(money,/투자 체질 사주 미리보기 · 정식 판매가 30,000원 · 실제 결제 없음/);
 });
+
+test('Daily and topic tarot entry explains card count and current free use before the introductory guide',()=>{
+ const html=read('tarot/index.html'),js=read('tarot/js/benchmark-intro-wallet.js');
+ const menu=section(html,'<nav id="tarot-entry"','</nav>');
+ assert.match(menu,/<b>오늘의 타로 · 무료<\/b>[\s\S]*?카드 한 장[\s\S]*?<b>타로 리딩 · 무료<\/b>[\s\S]*?고민별 3장·5장/);
+ assert.match(js,/\(entryMenu \|\| route \|\| intro\)\.insertAdjacentElement\('afterend', hello\)/);
+});
