@@ -216,7 +216,7 @@ test('Home prioritizes all six unchanged portraits and delays the next intro dow
  assert.match(html,/if \(!videoSourceLoaded && !manual\) await firstVideoBudget/);
  assert.match(html,/await startHeroVideo\(true\)/);
  assert.match(html,/allPortraitsReady\.then\(\(\) => \{/);
- assert.equal(new Set([...html.matchAll(/assets\/intro1222\/\d\d-[a-z]+\.mp4/g)].map(x=>x[0])).size,6);
+ assert.equal(new Set([...html.matchAll(/assets\/intro1222\/\d\d-[a-z]+-safe-v2-1223\.mp4/g)].map(x=>x[0])).size,6);
 });
 
 test('Personal question blocks use dark readable ink on white paper in all tarot modes',()=>{
