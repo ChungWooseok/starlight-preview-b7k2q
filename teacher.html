@@ -467,6 +467,13 @@ html body main section.wrap.section .price-grid .price[data-plan="basic"] .price
           a.removeAttribute('href');
           a.setAttribute('aria-disabled','true');
           a.textContent = '결제 준비 중';
+          const preview = document.createElement('a');
+          preview.className = 'price-preview';
+          preview.href = `saju.html?teacher=${encodeURIComponent(id)}&plan=${plan}&v=preview1223#sajuForm`;
+          preview.textContent = '결제 없이 미리보기 →';
+          preview.style.cssText = 'display:block;margin-top:14px;padding:14px 10px;border:2px solid currentColor;border-radius:10px;font-size:17px;font-weight:800;text-align:center';
+          preview.addEventListener('click', () => { if (flow) flow.saveFlow(id, plan); });
+          a.after(preview);
         }
         a.addEventListener('click', event => { if (!paymentReady) event.preventDefault(); else if (flow) flow.saveFlow(id, plan); });
         card.addEventListener('click', event => {

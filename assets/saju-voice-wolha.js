@@ -181,7 +181,7 @@
   V.summary = function (f) {
     var out = [];
     var place = f.placeName ? f.placeName + '에서 ' : '';
-    var tline = f.timeUnknown ? '태어난 시각은 모르신 채로' : f.rawTimeLabel + '에 ';
+    var tline = f.timeUnknown ? '태어난 시각은 모르신 채로 ' : f.rawTimeLabel + '에 ';
     out.push(who(f) + ', 달빛을 등불 삼아 사주를 펼쳐 보았어요. ' + f.calInput + ', ' + tline + place + '태어나신 ' + (f.sex ? f.sex + '분' : '분') + '의 명식은 ' + pillarTxt(f) + '이에요.');
     if (f.boundary) {
       out.push(f.placeName + ' 출생이라 평균태양시로 ' + f.adj.time + '이 되어, ' + f.boundary.branch + '시가 되기 ' + f.boundary.minutes + '분 ' + (f.boundary.side === 'before' ? '앞' : '뒤') + '에서 시주를 잡았어요. 아슬아슬한 자리라 태어난 시각 기록을 한 번 더 살펴보시면 좋아요.');
@@ -191,7 +191,7 @@
     out.push(CORE[f.dayStem]);
     var elTxt = elCounts(f);
     var missTxt = f.missing.length ? ' ' + f.missing.map(function (e) { return R.EL_WORD[e]; }).join('·') + ' 기운은 한 개도 없고요.' : '';
-    out.push('여덟 글자의 기운을 세어 보면 ' + elTxt + '예요.' + missTxt + ' 일간을 돕는 기운이 ' + f.support + '개, 밖으로 쓰는 기운이 ' + f.drain + '개예요. ' + STRENGTH_TEXT[f.strength]);
+    out.push((f.timeUnknown ? '여섯' : '여덟') + ' 글자의 기운을 세어 보면 ' + elTxt + '예요.' + missTxt + ' 일간을 돕는 기운이 ' + f.support + '개, 밖으로 쓰는 기운이 ' + f.drain + '개예요. ' + STRENGTH_TEXT[f.strength]);
     var y = YEAR[f.year2027.stemRel];
     var dw = f.dwCur ? ' 지금은 ' + f.dwCur.gapja + '(' + f.dwCur.hanja + ')의 큰 흐름(' + f.dwCur.from + '~' + f.dwCur.to + ') 안에 계세요.' : '';
     out.push('2027년은 ' + f.year2027.gz + '(' + f.year2027.hanja + ')의 해, 손님께는 ‘' + y.title + '’' + R.ieyo(y.title) + '. ' + y.body + dw);
@@ -203,7 +203,7 @@
   V.personality = function (f) {
     var top = [DAY[f.dayStem], DAYBR[f.dayBranch]];
     var bottom = [];
-    bottom.push('일곱 글자 가운데 나를 돕는 기운이 ' + f.support + '개, 밖으로 쓰는 기운이 ' + f.drain + '개예요. ' + STRENGTH_TEXT[f.strength]);
+    bottom.push((f.timeUnknown ? '다섯' : '일곱') + ' 글자 가운데 나를 돕는 기운이 ' + f.support + '개, 밖으로 쓰는 기운이 ' + f.drain + '개예요. ' + STRENGTH_TEXT[f.strength]);
     if (f.topGodsOnly && f.topGodsOnly.length) {
       var tg = f.topGodsOnly[0];
       bottom.push('이 사주에서 눈에 가장 띄는 자리는 ‘' + f.topGodsOnly.join('·') + '’' + R.ieyo(f.topGodsOnly[0]) + '. ' + GOD[tg] + '. ' + (GOD_STR[tg] || ''));

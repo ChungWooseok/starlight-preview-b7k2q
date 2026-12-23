@@ -170,7 +170,7 @@
     else if (f.timeUnknown) out.push('시각을 모르시니 시주는 비워 두고, 년·월·일 세 기둥으로 물길을 보았어요.');
     out.push(CORE[f.dayStem]);
     var missTxt = f.missing.length ? ' ' + f.missing.map(function (e) { return R.EL_WORD[e]; }).join('·') + ' 기운은 아예 없어요.' : '';
-    out.push('여덟 글자의 오행을 세어 보면 ' + elCounts(f) + '이에요.' + missTxt + ' 나를 돕는 기운 ' + f.support + '개, 밖으로 내보내는 기운 ' + f.drain + '개예요. ' + STRENGTH_TEXT[f.strength]);
+    out.push((f.timeUnknown ? '여섯' : '여덟') + ' 글자의 오행을 세어 보면 ' + elCounts(f) + '이에요.' + missTxt + ' 나를 돕는 기운 ' + f.support + '개, 밖으로 내보내는 기운 ' + f.drain + '개예요. ' + STRENGTH_TEXT[f.strength]);
     var y = YEAR[f.year2027.stemRel];
     var dw = f.dwCur ? ' 지금은 ' + f.dwCur.gapja + '(' + f.dwCur.hanja + ')의 큰 흐름(' + f.dwCur.from + '~' + f.dwCur.to + ') 위에 서 있어요.' : '';
     out.push('2027년은 ' + f.year2027.gz + '(' + f.year2027.hanja + ')의 해, ‘' + y.title + '’이에요. ' + y.body + dw);
@@ -181,7 +181,7 @@
   V.personality = function (f) {
     var top = [DAY[f.dayStem], DAYBR[f.dayBranch]];
     var bottom = [];
-    bottom.push('나머지 일곱 글자에서 나를 돕는 기운은 ' + f.support + '개, 밖으로 내보내는 기운은 ' + f.drain + '개예요. ' + STRENGTH_TEXT[f.strength]);
+    bottom.push('나머지 ' + (f.timeUnknown ? '다섯' : '일곱') + ' 글자에서 나를 돕는 기운은 ' + f.support + '개, 밖으로 내보내는 기운은 ' + f.drain + '개예요. ' + STRENGTH_TEXT[f.strength]);
     if (f.topGodsOnly && f.topGodsOnly.length) {
       var tg = f.topGodsOnly[0];
       bottom.push('이 사주에서 고개를 드는 자리는 ‘' + f.topGodsOnly.join('·') + '’이에요. ' + GOD[tg] + '. ' + (GOD_STR[tg] || ''));

@@ -177,7 +177,7 @@
     var yearG = f.year2027 && GROUP[f.year2027.stemGod];
     var out = [];
 
-    var open = [who + ', 먼 길 오셨어요. 차 한 잔 앞에 두고 여덟 글자를 천천히 펼쳐 볼게요.',
+    var open = [who + ', 먼 길 오셨어요. 차 한 잔 앞에 두고 ' + (f.timeUnknown ? '여섯' : '여덟') + ' 글자를 천천히 펼쳐 볼게요.',
       '글자를 펼쳐 놓으니 ' + S.image + (((S.image.charCodeAt(S.image.length - 1) - 0xAC00) % 28) ? '이' : '가') + ' 보여요.'].concat(S.open);
     open.push('기운을 세어 보면 ' + countLine + '이에요.');
     open.push(CROWD[rel(me, most)]);

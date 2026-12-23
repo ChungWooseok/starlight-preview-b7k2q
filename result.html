@@ -6,7 +6,7 @@
 /* Only fetch the selected teacher's existing voice pack. The order verification gate
    below remains authoritative; query input is used only as a harmless preload hint. */
 (function(){
-  var paths={wolha:'assets/saju-voice-wolha.js',cheongun:'assets/saju-voice-cheongun.js',wolhyang:'assets/saju-voice-wolhyang.js',taesan:'assets/saju-voice-taesan.js',cheonsu:'assets/saju-voice-cheonsu.js?v=recipient-name1222-place',cheongi:'assets/saju-voice-cheongi.js'};
+  var paths={wolha:'assets/saju-voice-wolha.js?v=20261223-typo',cheongun:'assets/saju-voice-cheongun.js',wolhyang:'assets/saju-voice-wolhyang.js?v=20261223-typo',taesan:'assets/saju-voice-taesan.js',cheonsu:'assets/saju-voice-cheonsu.js?v=20261223-typo',cheongi:'assets/saju-voice-cheongi.js?v=20261223-typo'};
   var pending=Object.create(null);
   function pathFor(id){return Object.prototype.hasOwnProperty.call(paths,id)?paths[id]:null;}
   var hinted=pathFor(new URLSearchParams(location.search).get('teacher'));
@@ -940,9 +940,9 @@
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
-  <script src="assets/saju-reading.js?v=recipient-name1222b"></script>
+  <script src="assets/saju-reading.js?v=20261223-typo"></script>
   <script src="assets/saju-personal.js"></script>
-  <script src="assets/saju-story.js?v=3"></script>
+  <script src="assets/saju-story.js?v=20261223-typo"></script>
 <script src="assets/voice-player.js"></script>
   <script>  (function () {
     'use strict';
@@ -1472,7 +1472,7 @@
       }
     })();
     appendParas($('closingParas'), reading.closing);
-    // 명식에 맞춘 '이어 읽는 이야기' 장 (assets/saju-story.js)
+    // 명식에 맞춘 '이어 읽는 이야기' 장 (assets/saju-story.js?v=20261223-typo)
     (function () {
       var host = $('storyChapters'); if (!host || !window.SajuStory) return;
       if (reading.isClaude) { clear(host); return; } // Real Claude story is already in the verified report.

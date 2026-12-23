@@ -165,7 +165,7 @@
 
   V.summary = function (f) {
     var out = [];
-    out.push(who(f) + ', 하늘의 명식을 펼쳐 보았습니다. ' + f.calInput + ', ' + (f.timeUnknown ? '태어난 시각은 모르신 채로' : f.rawTimeLabel + '에 ') + (f.placeName ? f.placeName + '에서 ' : '') + '태어나신 ' + (f.sex ? f.sex + '분' : '분') + '의 명식은 ' + pillarTxt(f) + '이지요.');
+    out.push(who(f) + ', 하늘의 명식을 펼쳐 보았습니다. ' + f.calInput + ', ' + (f.timeUnknown ? '태어난 시각은 모르신 채로 ' : f.rawTimeLabel + '에 ') + (f.placeName ? f.placeName + '에서 ' : '') + '태어나신 ' + (f.sex ? f.sex + '분' : '분') + '의 명식은 ' + pillarTxt(f) + '이지요.');
     if (f.boundary) out.push(f.placeName + ' 출생이라 평균태양시로 ' + f.adj.time + '이 됩니다. ' + f.boundary.branch + '시 시작 ' + f.boundary.boundaryLabel + '에서 ' + f.boundary.minutes + '분 ' + (f.boundary.side === 'before' ? '앞' : '뒤') + '이라 시주가 하늘의 경계에 놓여 있지요. 기록된 시각을 한 번 더 돌아보십시오.');
     else if (f.timeUnknown) out.push('시각을 모르시니 시주는 비워 두고, 년·월·일 세 기둥으로 이치를 보았습니다.');
     out.push(CORE[f.dayStem]);
@@ -181,7 +181,7 @@
   V.personality = function (f) {
     var top = [DAY[f.dayStem], DAYBR[f.dayBranch]];
     var bottom = [];
-    bottom.push('일곱 글자 가운데 나를 돕는 기운이 ' + f.support + '개, 밖으로 쓰는 기운이 ' + f.drain + '개입니다. ' + STRENGTH_TEXT[f.strength]);
+    bottom.push((f.timeUnknown ? '다섯' : '일곱') + ' 글자 가운데 나를 돕는 기운이 ' + f.support + '개, 밖으로 쓰는 기운이 ' + f.drain + '개입니다. ' + STRENGTH_TEXT[f.strength]);
     if (f.topGodsOnly && f.topGodsOnly.length) {
       var tg = f.topGodsOnly[0];
       bottom.push('이 사주에서 유난히 빛나는 자리는 ‘' + f.topGodsOnly.join('·') + '’입니다. ' + GOD[tg] + '. ' + (GOD_STR[tg] || ''));
