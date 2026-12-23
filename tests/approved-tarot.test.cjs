@@ -264,3 +264,16 @@ test('Every tarot-to-saju result link opens the six-teacher chooser, including s
   assert.equal(redirected,target);
  }
 });
+
+test('Home entrances use equal tracks and clearly distinguish free and paid products',()=>{
+ const html=read('index.html'),css=read('hero1222.css'),money=read('money/index.html');
+ const links=[...html.matchAll(/<a class="door door-(tarot|saju|money)"[^>]*>([\s\S]*?)<\/a>/g)];
+ assert.equal(links.length,3);
+ for(const [_,type,body] of links)assert.match(body,new RegExp('class="door-payment">'+(type==='tarot'?'무료':'유료')+'<'));
+ assert.match(links.find(x=>x[1]==='money')[2],/30,000원/);
+ assert.match(css,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\);grid-auto-rows:1fr/);
+ assert.match(css,/\.hero \.doors \.door\{grid-column:auto/);
+ assert.match(css,/\.door-payment\{color:#ffdb31/);
+ assert.match(money,/id="money-price"[\s\S]*?정식 판매가 30,000원[\s\S]*?결제 연결 준비 중/);
+ assert.match(money,/투자 체질 사주 미리보기 · 정식 판매가 30,000원 · 실제 결제 없음/);
+});
