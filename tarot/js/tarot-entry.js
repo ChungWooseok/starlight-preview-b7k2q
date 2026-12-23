@@ -59,7 +59,7 @@
     b.append(img,label,desc);
     b.addEventListener('click',()=>{
       selected=topic;topicOrigin=b;grid.hidden=true;choice.hidden=false;
-      byId('topic-choice-title').textContent=topic.name+' 리딩';
+      byId('topic-choice-title').textContent=topic.name+' 풀이';
       byId('topic-choice-summary').textContent=topic.summary;
       byId('topic-choice-title').focus();
     });
@@ -82,7 +82,7 @@
     credits.setReadingTopic(selected);
     topicsView.hidden=true;main.hidden=true;
     paid.hidden=false;paidBrand.hidden=false;paid.classList.add('paid-entry-view');
-    paidTitle.textContent=selected.name+' 리딩 · 카드 '+(t==='normal'?'3':'5')+'장';
+    paidTitle.textContent=selected.name+' 풀이 · 카드 '+(t==='normal'?'3':'5')+'장';
     specialIntro.hidden=t!=='special';
     byId('lum-outcome').hidden=true;
     paid.querySelector('[data-tier="'+t+'"]').click();
