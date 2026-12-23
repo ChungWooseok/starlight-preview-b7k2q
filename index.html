@@ -12,7 +12,7 @@
   <meta name="twitter:card" content="summary">
   
   <!-- 2026-12-22 22:33 닷: 사진 6장은 첫 페이지의 핵심 콘텐츠이므로 화면 밖에서 기다리지 않는다. -->
-  <link rel="preload" as="image" href="assets/teacher-video-poster.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/teacher-video-poster-v2.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="assets/teacher-01-wolha.webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/teacher-02-cheongun.webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/teacher-03-wolhyang.webp" fetchpriority="high">
@@ -433,7 +433,7 @@
   .hero-wrap { padding-top: clamp(14px, calc((100vh - 767px) * .4), 140px); }
   .hero { --v3-h: 668px; height: var(--v3-h); min-height: 0; overflow: hidden !important; }
   /* 좌우 빈 곳은 같은 그림을 흐리게 깐 바탕으로 채운다 */
-  .hero-media::before { content: ""; position: absolute; inset: -48px; background: url(assets/teacher-video-poster.jpg) center 30% / cover no-repeat; filter: blur(34px) saturate(.9); opacity: .42; transform: scale(1.08); }
+  .hero-media::before { content: ""; position: absolute; inset: -48px; background: url(assets/teacher-video-poster-v2.jpg) center 30% / cover no-repeat; filter: blur(34px) saturate(.9); opacity: .42; transform: scale(1.08); }
   /* 도사 영상은 9:16 그대로 세로 길이 122%로 키워 위쪽(머리~어깨)를 중앙에 세우고, 아래 이름 패널은 잘라 낸다. 좌우 가장자리는 부드럽게 흐려 바탕과 잇는다 */
   .hero-poster, .hero-video { inset: auto; top: 0; left: 50%; width: auto; height: 122%; max-width: none; aspect-ratio: 720 / 1280; object-fit: cover; object-position: center top; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%); }
   /* 얼굴 구간은 밝게, 제목·세 문이 놓이는 가슴 아래부터 진하게 */
@@ -533,8 +533,8 @@
     <section class="hero-wrap" aria-labelledby="hero-title">
       <div class="hero">
         <div class="hero-media">
-          <img class="hero-poster" src="assets/teacher-video-poster.jpg" alt="" aria-hidden="true" width="720" height="1280" fetchpriority="high">
-          <video class="hero-video" id="teacherVideo" autoplay muted playsinline preload="none" data-src="assets/intro1222/01-rat-safe-v2-1223.mp4" poster="assets/teacher-video-poster.jpg" aria-label="음소거 상태로 자동 재생되는 여섯 도사 소개 영상"></video>
+          <img class="hero-poster" src="assets/teacher-video-poster-v2.jpg" alt="" aria-hidden="true" width="720" height="1280" fetchpriority="high">
+          <video class="hero-video" id="teacherVideo" autoplay muted playsinline preload="none" data-src="assets/intro1222/01-rat-safe-v2-1223.mp4" poster="assets/teacher-video-poster-v2.jpg" aria-label="음소거 상태로 자동 재생되는 여섯 도사 소개 영상"></video>
           <div class="hero-shade" aria-hidden="true"></div>
           <div class="hero-glint" aria-hidden="true"></div>
         </div>
