@@ -1109,6 +1109,9 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
       document.getElementById('emailNeed').textContent = '(필수)';
       document.getElementById('nameField').setAttribute('aria-label','이름 (필수)');
       document.getElementById('nameHelp').textContent = '결제와 결과지에 같은 이름을 사용합니다.';
+    } else if (submitBtn) {
+      // 실결제 미연결: 결제되는 것처럼 보이지 않게 미리보기 단추로 표시
+      submitBtn.innerHTML = '결제 없이 미리보기 <span aria-hidden="true">→</span>';
     }
     phoneField.addEventListener('input',()=>{
       const d=phoneField.value.replace(/\D/g,'').slice(0,11);

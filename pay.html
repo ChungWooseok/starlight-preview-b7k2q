@@ -336,6 +336,13 @@ html body #payBtn:active{transform:translateY(4px)}
     document.title = (teacher ? teacher.name + ' · ' : '') + chosen.name + ' 결제 확인 | 사주도사';
     if (window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false) {
       payBtn.textContent = '시험 결과지 보기';
+      $('payTitle').textContent = '미리보기 결과지를 확인하시겠습니까?';
+      $('paySub').textContent = '결제는 아직 준비 중입니다. 지금은 청구 없이 미리보기만 됩니다.';
+      document.querySelector('.merged-head .kicker').textContent = '결제 준비 중';
+      $('rowAmount').parentNode.querySelector('dt').textContent = '판매가';
+      $('rowAmount').parentNode.previousElementSibling.hidden = true;
+      $('rowAmount').parentNode.previousElementSibling.style.display = 'none';
+      document.title = '미리보기 확인 | 사주도사';
       document.querySelector('.pay-note').textContent = '실제 결제·주문 접수·메일 발송 없이 결과지를 확인합니다.';
     }
     var msgBox = $('orderMsg');
