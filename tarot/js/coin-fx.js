@@ -63,16 +63,27 @@
   .sfx h2{margin:0;padding:0 20px;font-size:30px;line-height:1.45;font-weight:700;letter-spacing:.01em;font-family:"Noto Serif KR","Nanum Myeongjo",Batang,serif;color:#ecdcb0;text-shadow:0 0 4px #090616,0 0 10px #090616,0 2px 14px #090616;z-index:2}
   .sfx p{margin:0;padding:0 24px;font-size:20px;line-height:1.5;z-index:2}
   .sfx small{position:absolute;bottom:22px;left:0;right:0;font-size:15px;color:#cfc6ef}
-  .sfx button{position:absolute;top:14px;right:14px;z-index:3;border:1px solid #FFD400;border-radius:999px;background:transparent;color:#FFD400;font-size:15px;padding:8px 14px}
+  .sfx button.sfx-mute{position:absolute;top:14px;right:14px;z-index:3;border:1px solid #FFD400;border-radius:999px;background:transparent;color:#FFD400;font-size:15px;padding:8px 14px}
+  .sfx button.sfx-go{position:relative;z-index:3;overflow:hidden;width:min(310px,calc(100% - 48px));margin-top:12px;padding:19px 12px;border:2px solid #fff3b0;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:22px;font-weight:800;color:#3a2300;text-shadow:0 1px 0 rgba(255,250,210,.9);
+    background:linear-gradient(180deg,#fff6a8 0,#ffd91f 42%,#f4ad00 62%,#d98c00 86%,#ffcf2e 100%);animation:sfxBead 1.8s ease-in-out infinite}
+  .sfx button.sfx-go::before{content:"";position:absolute;left:7%;right:7%;top:3px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.12));pointer-events:none}
+  .sfx button.sfx-go::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:26%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-22deg);pointer-events:none;animation:sfxGleam 2.4s ease-in-out infinite}
+  .sfx button.sfx-go span{position:relative;z-index:1}
+  .sfx button.sfx-go:active{transform:translateY(3px) scale(.98)}
+  @keyframes sfxBead{0%,100%{box-shadow:inset 0 -5px 10px rgba(140,80,0,.45),0 5px 0 #8a5600,0 10px 22px rgba(0,0,0,.45),0 0 14px rgba(255,200,20,.45)}50%{box-shadow:inset 0 -5px 10px rgba(140,80,0,.45),0 5px 0 #8a5600,0 10px 22px rgba(0,0,0,.45),0 0 34px rgba(255,214,40,.95)}}
+  @keyframes sfxGleam{0%{left:-40%}55%,100%{left:125%}}
+  .sfx.gift{cursor:default}
   .sfx-coin{position:relative;width:208px;z-index:2;filter:drop-shadow(0 0 12px rgba(255,235,120,.9)) drop-shadow(0 0 42px rgba(255,190,0,.9))}
   .sfx-coin svg{display:block;width:100%;height:auto;overflow:visible}
   .sfx-shine{animation:sfxShine 2.2s .4s ease-in-out infinite}
   .sfx.gift .sfx-coin{animation:sfxPop 1s cubic-bezier(.2,1.4,.4,1) both}
   @keyframes sfxShine{0%{x:-90px}60%,100%{x:330px}}
   .sfx-star{position:absolute;top:-30px;color:#e9d9ae;opacity:.55;animation:sfxFall linear forwards;pointer-events:none}
-  .sfx.insert .sfx-coin{width:150px;animation:sfxDrop .9s .15s cubic-bezier(.55,0,.8,.6) both}
-  .sfx-box{width:230px;padding:24px 0 20px;margin-top:-20px;border-radius:18px;border:3px solid #FFD400;background:linear-gradient(#2b1d57,#1a1138);z-index:3;box-shadow:0 14px 30px rgba(0,0,0,.5)}
-  .sfx-box i{display:block;width:120px;height:12px;margin:0 auto 14px;border-radius:8px;background:#000;box-shadow:0 0 14px #FFD400}
+  .sfx-chute{position:relative;z-index:4;width:112px;height:116px;margin-bottom:-51px;display:flex;justify-content:center;align-items:flex-end;clip-path:inset(-320px -90px 0 -90px)}
+  .sfx.insert .sfx-coin{flex:none;width:108px;animation:sfxDrop 1s .1s both}
+  .sfx-box{width:230px;padding:24px 0 20px;border-radius:18px;border:3px solid #FFD400;background:linear-gradient(#2b1d57,#1a1138);z-index:3;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+  .sfx-box i{display:block;width:134px;height:12px;margin:0 auto 14px;border-radius:8px;background:#000;box-shadow:0 0 14px #FFD400}
   .sfx-box span{font-size:22px;font-weight:800;color:#FFD400}
   .sfx.clunk .sfx-box{animation:sfxShake .38s ease-in-out}
   .sfx-door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#1d1340,#33226a);z-index:4;transform:translateX(var(--from));transition:transform .55s cubic-bezier(.7,0,.3,1)}
@@ -94,7 +105,7 @@
   @keyframes sfxOut{to{opacity:0}}
   @keyframes sfxPop{0%{transform:scale(.15) rotateY(-900deg);opacity:0}60%{transform:scale(1.18) rotateY(0);opacity:1}76%{transform:scale(.94)}88%{transform:scale(1.05)}100%{transform:scale(1)}}
   @keyframes sfxFall{to{transform:translateY(112vh) rotate(360deg)}}
-  @keyframes sfxDrop{0%{transform:translateY(-150px) rotateY(0)}70%{transform:translateY(20px) rotateY(540deg);opacity:1}100%{transform:translateY(92px) rotateY(720deg) scale(.25);opacity:0}}
+  @keyframes sfxDrop{0%{transform:translateY(-170px);animation-timing-function:cubic-bezier(.4,0,.6,1)}55%{transform:translateY(-6px)}68%{transform:translateY(-12px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}100%{transform:translateY(124px)}}
   @keyframes sfxShake{20%{transform:translateY(10px)}45%{transform:translateY(-6px) rotate(-2deg)}70%{transform:translateY(4px) rotate(2deg)}}
   @media (prefers-reduced-motion:reduce){.sfx *,.sfx{animation:none!important;transition:none!important}}`;
   document.head.appendChild(css);
@@ -156,7 +167,7 @@
     const el = document.createElement('div');
     el.className = 'sfx ' + kind;
     el.setAttribute('role', 'status');
-    el.innerHTML = html + '<button type="button">' + (muted() ? '소리 켜기' : '소리 끄기') + '</button><small>화면을 누르면 넘어갑니다</small>';
+    el.innerHTML = html + '<button type="button" class="sfx-mute">' + (muted() ? '소리 켜기' : '소리 끄기') + '</button>' + (kind === 'gift' ? '' : '<small>화면을 누르면 넘어갑니다</small>');
     const timers = [];
     let over = false;
     const close = () => {
@@ -165,7 +176,8 @@
     };
     el.addEventListener('click', e => {
       const button = e.target.closest('button');
-      if (!button) return close();
+      if (!button) { if (kind !== 'gift') close(); return; }
+      if (button.classList.contains('sfx-go')) return close();
       try { localStorage.setItem(MUTE, muted() ? '0' : '1'); } catch {}
       button.textContent = muted() ? '소리 켜기' : '소리 끄기';
     });
@@ -174,7 +186,7 @@
   }
 
   function gift(done) {
-    const s = stage('gift', '<div class="sfx-flash"></div><div class="sfx-rays"></div>' + coin() + '<h2>축하합니다!<br>100별빛 선물</h2><p>이 별빛으로 타로를<br>한 번 무료로 봐 드려요</p>', done);
+    const s = stage('gift', '<div class="sfx-flash"></div><div class="sfx-rays"></div>' + coin() + '<h2>축하합니다!<br>100별빛 선물</h2><p>이 별빛으로 타로를<br>한 번 무료로 봐 드려요</p><button type="button" class="sfx-go"><span>확인하고 타로 보기</span></button>', done);
     if (!calm) for (let i = 0; i < 26; i++) {
       const star = document.createElement('span');
       star.className = 'sfx-star';
@@ -184,11 +196,10 @@
     }
     if (!calm) { burst(s.el, 90, 0.1); burst(s.el, 60, 1.06); }
     fanfare();
-    s.later(4200, s.close);
   }
 
   function insert(done) {
-    const s = stage('insert', '<h2>별빛을 넣습니다</h2>' + coin() + '<div class="sfx-box"><i></i><span>사주도사 타로</span></div><div class="sfx-door l"></div><div class="sfx-door r"></div>', done);
+    const s = stage('insert', '<h2>별빛을 넣습니다</h2><div class="sfx-chute">' + coin() + '</div><div class="sfx-box"><i></i><span>사주도사 타로</span></div><div class="sfx-door l"></div><div class="sfx-door r"></div>', done);
     s.later(1000, () => { s.el.classList.add('clunk'); clunk(); });
     s.later(1450, () => s.el.classList.add('shut'));
     /* 문이 닫힌 뒤 배경을 걷고 문을 열어 카드 화면을 드러낸다 */

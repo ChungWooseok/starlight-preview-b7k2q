@@ -327,7 +327,8 @@ html body #payBtn:active{transform:translateY(4px)}
 
     $('rowTeacher').textContent = teacher ? teacher.name + '(' + teacher.hanja + ')' : '도사 미선택';
     $('rowPlan').textContent = chosen.name;
-    $('rowAmount').textContent = chosen.priceText;
+    var pr = String(chosen.priceText).split(' · ');
+    $('rowAmount').innerHTML = pr.length === 2 ? '<b style="font-size:1.6em">' + pr[1] + '</b> <small style="font-size:.75em">' + pr[0] + '</small>' : chosen.priceText;
     $('rowBirth').textContent = birth
       ? (birth.name ? birth.name + ' 님 · ' : '손님 · ') + window.SajuFlow.birthLabel(birth)
       : '아직 입력 전 — 사주 정보를 먼저 입력해 주세요';

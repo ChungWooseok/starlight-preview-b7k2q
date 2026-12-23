@@ -275,8 +275,8 @@ test('Home entrances use equal tracks and clearly distinguish free and paid prod
  assert.match(css,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\);grid-auto-rows:1fr/);
  assert.match(css,/\.hero \.doors \.door\{grid-column:auto/);
  assert.match(css,/\.door-payment\{color:#ffdb31/);
- assert.match(money,/id="money-price"[\s\S]*?정식 판매가 30,000원[\s\S]*?결제 연결 준비 중/);
- assert.match(money,/투자 체질 사주 미리보기 · 정식 판매가 30,000원 · 실제 결제 없음/);
+ assert.match(money,/id="money-price"[\s\S]*?300별빛[\s\S]*?30,000원[\s\S]*?결제 연결 준비 중/);
+ assert.match(money,/투자 체질 사주 미리보기 · 300별빛\(30,000원\) · 실제 결제 없음/);
 });
 
 test('Tarot entry: daily (free), plain reading guide, then reading (free) and catalogue',()=>{

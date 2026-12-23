@@ -74,7 +74,7 @@ test('Unconnected checkout copy is honest and investment result cannot offer Tae
  assert.match(p,/\$\('paymentMethod'\)\.hidden = !paymentReady/);
  assert.match(p,/previewReady \? '시험 결과지 보기' : '결제 준비 중'/);
  assert.match(s,/previewReady \? '미리보기로 확인하기 →' : '결제 준비 중'/);
- assert.match(m,/rec\.teacher==='taesan'\?'':'<p class="cta-desc">기본 풀이 · 10,000원 · 100별빛<\/p>'/);
+ assert.match(m,/rec\.teacher==='taesan'\?'':'<p class="cta-desc">기본 풀이 · <b style="font-size:1\.35em">100별빛<\/b> <small>10,000원<\/small><\/p>'/);
  assert.doesNotMatch(m,/id="btn-pay-basic"|id="btn-pay-premium"/);
 });
 
