@@ -349,3 +349,14 @@ test('Time input is compact without breaking the cyclic 46px wheel selection',()
  assert.doesNotMatch(style,/\.wp-item\{/);
  assert.match(html,/#readingPlanSelect\[hidden\]/);
 });
+
+test('Birth form groups name and date/time, preserving the wheel pitch and scrolling to the input after price choice',()=>{
+ const html=read('saju.html'),css=section(html,'<style id="compact-birth-group-1223">','</style>');
+ assert.match(html,/<div class="birth-essential" aria-label="이름과 출생 정보">[\s\S]*?class="field name-entry"[\s\S]*?class="field birth-group birth-date-box"[\s\S]*?class="field birth-group birth-time-box"/);
+ assert.match(css,/#wpDateRow \.wp-frame\{height:100px!important/);
+ assert.match(css,/#wpDateRow \.wp-drum\{height:96px!important;padding:25px 0!important/);
+ assert.match(css,/#nameField:enabled\{[\s\S]*?height:46px!important/);
+ assert.match(css,/grid-template-columns:minmax\(0,3fr\) minmax\(0,2fr\)/);
+ assert.match(read('teacher.html'),/&plan=\$\{plan\}&v=checkout1222#sajuForm/);
+ assert.match(html,/#readingPlanSelect\[hidden\]/);
+});

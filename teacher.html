@@ -452,7 +452,7 @@ html body main section.wrap.section .price-grid .price[data-plan="basic"] .price
       priceCards.forEach(card => {
         const a = card.querySelector('.price-go');
         const plan = card.dataset.plan;
-        a.href = `saju.html?teacher=${encodeURIComponent(id)}&plan=${plan}&v=checkout1222`;
+        a.href = `saju.html?teacher=${encodeURIComponent(id)}&plan=${plan}&v=checkout1222#sajuForm`;
         a.addEventListener('click', () => { if (flow) flow.saveFlow(id, plan); });
         card.addEventListener('click', event => {
           if (!event.target.closest('a')) applyPlan(plan, true);

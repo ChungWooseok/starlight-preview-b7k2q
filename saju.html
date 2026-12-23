@@ -885,6 +885,40 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
 @media(max-width:520px){html body #sajuForm #sajuSubmit{min-height:72px!important;padding:14px 10px!important}}
 @media(prefers-reduced-motion:reduce){#sajuSubmit,#sajuSubmit::after{transition:none!important}}
 </style>
+<style id="compact-birth-group-1223">
+/* One compact block for the name, date and time. Preserve the approved frame and wheel pitch. */
+html body #sajuForm{scroll-margin-top:82px}
+html body #sajuForm > #sajuFormTitle{margin:0 auto 18px!important;font-size:clamp(28px,7vw,36px)!important}
+html body #sajuForm .birth-essential{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:12px!important;width:100%;margin:0 0 16px!important;padding:0!important
+}
+html body #sajuForm .birth-essential .name-entry{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:3px;
+ width:var(--field-rail-width);max-width:100%;padding:0!important;margin:0 auto 4px!important;
+ align-items:start
+}
+html body #sajuForm .birth-essential .name-entry > label{grid-column:1/-1;margin:0 0 3px!important;font-size:22px!important}
+html body main #sajuForm .birth-essential .name-entry #nameField:enabled{
+ grid-column:1/-1;width:100%!important;height:46px!important;min-height:46px!important;padding:3px 8px!important;
+ font-size:clamp(20px,4.8vw,23px)!important;border-width:3px!important;text-align:center!important;
+}
+html body main #sajuForm .birth-essential .name-entry #nameField:enabled::placeholder{font-size:20px!important}
+html body #sajuForm .birth-essential #nameHelp{grid-column:1;grid-row:3;line-height:1.4;margin:3px 0 0!important;text-align:left!important}
+html body #sajuForm .birth-essential [data-name-language-switch="nameField"]{grid-column:2;grid-row:3;margin:0!important;padding:3px 0!important;align-self:start!important}
+html body #sajuForm .birth-essential > :is(.birth-date-box,.birth-time-box) > legend{
+ font-size:22px!important;line-height:1.35!important;margin:0 0 8px!important
+}
+html body #sajuForm #wpDateRow{max-width:390px!important;gap:10px!important;margin:0 auto!important}
+html body #sajuForm #wpDateRow .wp-frame{height:100px!important}
+html body #sajuForm #wpDateRow .wp-drum{height:96px!important;padding:25px 0!important}
+html body #sajuForm #wpDateRow .wp-field{gap:4px!important}
+html body #sajuForm .birth-essential .birth-unknown{margin-top:3px!important}
+@media(min-width:900px){
+ html body #sajuForm .birth-essential{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px 18px!important;align-items:start}
+ html body #sajuForm .birth-essential .name-entry{grid-column:1/-1}
+ html body #sajuForm #wpTimeRow{max-width:250px!important;width:100%!important}
+}
+</style>
 </head>
 <body>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 사주 입력</div>
@@ -893,8 +927,8 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
     <section class="hero"><div class="hero-card wrap"><p class="kicker">SAJU READING · BEGIN WITH YOUR BIRTH INFO</p><h1 id="pageTitle">태어난 때의 흐름을 살펴볼 준비</h1><p class="hero-copy">이름과 생년월일시, 출생 지역을 넣으면 명식표와 여섯 도사의 2027년 풀이가 담긴 결과지로 이어집니다.</p><span class="teacher-chip" id="teacherChip" hidden></span><a class="teacher-chip" id="moneyChip" href="money/index.html">금전 전문 도사 · 투자 체질 사주(6유형) 보기 →</a></div></section>
     <section class="wrap form-wrap"><form class="form-card" id="sajuForm" novalidate aria-labelledby="sajuFormTitle">
       <h2 class="saju-form-title" id="sajuFormTitle">사주 입력</h2>
+      <div class="birth-essential" aria-label="이름과 출생 정보">
       <div class="field name-entry"><label for="nameField">이름</label><input id="nameField" lang="ko" inputmode="text" name="name" type="text" maxlength="20" autocomplete="name" aria-label="이름 (선택)" aria-describedby="nameHelp" placeholder="예: 홍길동"><button type="button" data-name-language-switch="nameField" aria-pressed="false" style="margin:5px 0 0;padding:3px 0;align-self:flex-end;background:none;border:0;color:inherit;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer">영문 이름 입력</button><p class="field-hint" id="nameHelp">비워 두면 결과지에 ‘손님’으로 표시됩니다.</p></div>
-      <div class="birth-essential">
       <fieldset class="field birth-group birth-date-box">
         <legend>생년월일</legend>
         <div class="birth-parts wp-row" data-wp-row="date" id="wpDateRow">

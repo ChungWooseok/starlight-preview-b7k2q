@@ -194,7 +194,7 @@ test('Direct saju entry uses the same displayed default teacher as the submitted
 
 test('Single checkout path: all teacher price links go to birth first; valid drafts go straight to preview or verified payment',()=>{
  const pay=read('pay.html'),saju=read('saju.html'),teacher=read('teacher.html');
- assert.match(teacher,/a\.href = `saju\.html\?teacher=\$\{encodeURIComponent\(id\)\}&plan=\$\{plan\}&v=checkout1222`/);
+ assert.match(teacher,/a\.href = `saju\.html\?teacher=\$\{encodeURIComponent\(id\)\}&plan=\$\{plan\}&v=checkout1222#sajuForm`/);
  assert.doesNotMatch(teacher,/href="pay\.html\?teacher=/);
  assert.doesNotMatch(pay,/id="confirmLayer"|id="inputLink"|id="confirmOk"|function openConfirm/);
  assert.match(pay,/if \(!birth \|\| \(paymentReady && !checkout\)\) \{[\s\S]*?location\.replace\('saju\.html\?'/);
