@@ -264,6 +264,17 @@ select,button{-webkit-appearance:none;appearance:none}
 </style>
 <link rel="stylesheet" href="assets/book.css"><link rel="stylesheet" href="../assets/site-unify-1120.css?v=3"><link rel="stylesheet" href="../assets/brand-1223.css?v=20261223-newmark"><link rel="icon" href="../favicon.ico"><link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="../assets/brand/icon-512.png"><link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png"><meta property="og:image" content="https://xn--hq1bt8vba426f.com/assets/brand/og-image.png"><meta name="twitter:image" content="https://xn--hq1bt8vba426f.com/assets/brand/og-image.png"><style id="fit-mobile-1223">@media(max-width:420px){html body .field select{font-size:18px;padding-left:6px;padding-right:18px;text-overflow:clip}}</style>
 <style id="disabled-gray-1223">html body button[disabled][aria-disabled="true"]{background:#b9b6b0!important;background-image:none!important;color:#4f4c47!important;border-color:#9b978f!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;transform:none!important;cursor:default!important;animation:none!important}html body button[disabled][aria-disabled="true"]::before,html body button[disabled][aria-disabled="true"]::after{display:none!important}</style>
+<style id="money-form-compact-1223">
+html body #saju-form{width:min(100%,460px)!important;max-width:460px!important;margin-inline:auto!important;box-sizing:border-box}
+html body #saju-form .field{min-width:0;max-width:100%;box-sizing:border-box}
+html body #saju-form :is(.seg,.date-row,.time-row){min-width:0}
+html body #saju-form .date-row{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+html body #saju-form .time-row,html body #saju-form .seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body #saju-form .field select{min-width:0;text-align:center}
+html body #saju-form #submit-btn{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:70px;border:1px solid #ac7d08!important;border-radius:999px!important;background:linear-gradient(105deg,#ffec9a 0%,#ffd84b 51%,#dfa916 100%)!important;color:#241704!important;font-size:clamp(17px,4.7vw,21px)!important;font-weight:800!important;box-shadow:0 8px 10px -3px #120b0a88,inset 0 2px 1px #fff9cf,inset 0 -3px 5px #92630075!important;text-shadow:0 1px 0 #fff3aa}
+html body #saju-form #submit-btn::before{content:"";position:absolute;z-index:-1;inset:2px 2px 51%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,#ffffffc9,#fff4b347);pointer-events:none}
+html body #saju-form #submit-btn:active{transform:translateY(2px)}
+</style>
 </head>
 <body data-screen="intro"><a class="moneyhome brand-logo-link" href="../index.html" aria-label="사주도사 홈"><img class="brand-logo-new" src="../assets/brand/logo-main-black.png" alt="사주도사.com"></a>
 
@@ -291,7 +302,7 @@ select,button{-webkit-appearance:none;appearance:none}
       <li><span class="tp-hanja balance">五行</span><span><b>균형 조율형</b><small>분산은 잘하나 결정에 망설인다</small></span></li>
     </ul>
     <button type="button" class="btn-gold big" id="go-form">내 투자 체질 미리보기 <span aria-hidden="true">→</span></button>
-    <p class="mini-note">태산도사와 함께 · 다른 도사도 선택 가능</p>
+    <p class="mini-note">태산도사와 함께</p>
     <nav class="money-legal" aria-label="약관과 고객센터"><a href="../support.html">고객센터</a> · <a href="../policy.html#terms">이용약관</a> · <a href="../policy.html#privacy">개인정보처리방침</a> · <a href="../policy.html#refund">환불 및 청약철회</a></nav>
     <p class="disclaimer">재미와 자기 이해를 위한 풀이이며, 투자 권유가 아닙니다.</p>
   </div>
@@ -312,7 +323,7 @@ select,button{-webkit-appearance:none;appearance:none}
       </a>
     </header>
     <h2 class="form-title">생년월일을 알려 주세요</h2>
-    <p class="form-sub">금전 전문 도사가 사주 여덟 글자(四柱)로 투자 체질을 진단합니다.</p>
+    <p class="form-sub">금전운 전문 태산도사가 사주 여덟 글자(四柱)로 투자 체질을 진단합니다.</p>
     <p class="mini-note">정보는 이 기기에서만 계산합니다. 출생 시각은 24시간제입니다.</p><form id="saju-form" novalidate>
       <fieldset class="field">
         <legend>생년월일</legend>
@@ -348,22 +359,12 @@ select,button{-webkit-appearance:none;appearance:none}
       <fieldset class="field">
         <legend>성별</legend>
         <div class="seg thirds" role="group" aria-label="성별 선택">
-          <button type="button" class="seg-btn" data-sex="남성" aria-pressed="false">남성</button>
+          <button type="button" class="seg-btn active" data-sex="남성" aria-pressed="true">남성</button>
           <button type="button" class="seg-btn" data-sex="여성" aria-pressed="false">여성</button>
         </div>
       </fieldset>
 
-      <fieldset class="field">
-        <legend>풀이해 줄 도사 선택</legend>
-        <div class="teacher-grid" role="radiogroup" aria-label="도사 선택">
-          <button type="button" class="teacher selected" data-t="taesan" role="radio" aria-checked="true"><img src="assets/teachers/t4.webp" alt=""><span><b>태산도사</b><small>금전운 전문 · 살림과 투자</small></span></button>
-          <button type="button" class="teacher" data-t="wolha" role="radio" aria-checked="false"><img src="assets/teachers/t1.webp" alt=""><span><b>월하도사</b><small>달빛 사주 · 타로 · 궁합</small></span></button>
-          <button type="button" class="teacher" data-t="cheongun" role="radio" aria-checked="false"><img src="assets/teachers/t2.webp" alt=""><span><b>청운도사</b><small>사주 · 명리 · 진로운</small></span></button>
-          <button type="button" class="teacher" data-t="wolhyang" role="radio" aria-checked="false"><img src="assets/teachers/t3.webp" alt=""><span><b>월향도사</b><small>살림 · 가족 · 돈 흐름</small></span></button>
-          <button type="button" class="teacher" data-t="cheonsu" role="radio" aria-checked="false"><img src="assets/teachers/t5.webp" alt=""><span><b>천수도사</b><small>인생 큰 흐름 · 신비감</small></span></button>
-          <button type="button" class="teacher" data-t="cheongi" role="radio" aria-checked="false"><img src="assets/teachers/t6.webp" alt=""><span><b>천기도사</b><small>하늘 기운 · 지혜</small></span></button>
-        </div>
-      </fieldset>
+
 
       <p id="form-error" class="form-error" role="alert" hidden></p>
       <button type="submit" class="btn-gold big" id="submit-btn">내 사주로 투자 체질 미리보기</button>
@@ -602,7 +603,7 @@ function showScreen(name){
 }
 
 /* ==================== 입력 폼 ==================== */
-var state={ cal:'', sex:'', teacher:'taesan' };
+var state={ cal:'', sex:'남성', teacher:'taesan' };
 var $=function(id){ return document.getElementById(id); };
 var yearSel=$('year'), monthSel=$('month'), daySel=$('day'), hourSel=$('hour'), minuteSel=$('minute');
 
@@ -657,14 +658,7 @@ document.querySelectorAll('.seg-btn[data-sex]').forEach(function(b){
     });
   });
 });
-document.querySelectorAll('.teacher').forEach(function(b){
-  b.addEventListener('click',function(){
-    state.teacher=b.getAttribute('data-t');
-    document.querySelectorAll('.teacher').forEach(function(x){
-      var on=x===b; x.classList.toggle('selected',on); x.setAttribute('aria-checked',on?'true':'false');
-    });
-  });
-});
+
 $('time-unknown').addEventListener('change',function(){
   var off=this.checked;
   hourSel.disabled=off; minuteSel.disabled=off;
@@ -786,8 +780,8 @@ page('나의 한 장 요약',animal+' · '+t.full,box('나의 속도',fast+' · 
 $('result-body').innerHTML='<div class="tools"><button id="btn-print-top">인쇄 / PDF 저장</button><button id="jump">30일 실천표</button></div>'+join(pages)+'<div class="r-cta"><section class="cta-card"><p class="cta-kicker">금전운 수첩 · 다음 단계</p><p class="cta-title">내 사주 전체를 도사님 풀이로 더 깊게</p><p class="cta-desc">지금 본 투자 체질 진단에 이어, 전체 사주(명식·성향·일과 재물·관계·건강·2027년 월별 흐름·질문 답장)를 이어서 볼 수 있어요.</p>'+(rec.teacher==='taesan'?'':'<p class="cta-desc">기본 풀이 · 9,900원</p>')+'<p class="cta-desc">종합 풀이 · 30,000원</p><a class="btn-gold big" href="../teacher.html?teacher='+rec.teacher+'">도사와 풀이 안내 보기</a><p class="cta-desc" style="font-size:13.5px">결제 연결 상태와 풀이 가격은 도사 안내 화면에서 확인할 수 있습니다.</p></section></div>'+'<div class="tools"><button id="btn-print">인쇄 / PDF 저장</button><button id="other">다른 도사 풀이</button><button id="family">가족 투자 체질 보기</button><button id="save">요약 이미지 저장</button><button id="share">친구에게 공유</button><a href="../index.html">사주도사 홈</a></div>'+'<nav class="money-legal" aria-label="약관과 고객센터"><a href="../support.html">고객센터</a> · <a href="../policy.html#terms">이용약관</a> · <a href="../policy.html#privacy">개인정보처리방침</a> · <a href="../policy.html#refund">환불 및 청약철회</a></nav>';
 $('btn-print').onclick=$('btn-print-top').onclick=()=>window.print();
 $('jump').onclick=()=>document.querySelectorAll('.leaf')[pages.length-3].scrollIntoView();
-$('other').onclick=()=>{showScreen('form');document.querySelector('.teacher.selected').focus()};
-$('family').onclick=()=>{showScreen('form');var t=document.querySelector('.teacher.selected');if(t)t.focus();};
+$('other').onclick=()=>{location.assign('../index.html#teachers')};
+$('family').onclick=()=>{showScreen('form');yearSel.focus();};
 const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;let ctx=canvas.getContext('2d');ctx.fillStyle='#231331';ctx.fillRect(0,0,1080,1350);ctx.strokeStyle='#eac67c';ctx.lineWidth=5;ctx.strokeRect(44,44,992,1262);ctx.textAlign='center';
 function line(s,y,size,color='#ffdfa2'){ctx.font='800 '+size+'px "Noto Serif KR",serif';ctx.fillStyle=color;ctx.fillText(s,540,y,900)}
 line('사주도사   ·   금전운 수첩',200,46);line(animal,385,62);line(t.full,530,90);line('2027년  /  '+fast,690,50,'white');let parts=hook[1].split(' '),row='',y=850;for(let word of parts){if((row+word).length>18){line(row,y,46,'white');row='';y+=74}row+=word+' '}line(row,y,46,'white');line('사주도사.com',1150,45);line('재미와 자기 이해를 위한 풀이이며, 투자 권유가 아닙니다.',1230,28);
