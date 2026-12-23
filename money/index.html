@@ -338,7 +338,7 @@ html body #saju-form #submit-btn:active{transform:translateY(2px)}
       <fieldset class="field">
         <legend>생년월일</legend>
         <div class="seg" role="group" aria-label="양력 음력 선택">
-          <button type="button" class="seg-btn" data-cal="solar" aria-pressed="false">양력</button>
+          <button type="button" class="seg-btn active" data-cal="solar" aria-pressed="true">양력</button>
           <button type="button" class="seg-btn" data-cal="lunar" aria-pressed="false">음력</button>
         </div>
         <div class="date-row">
@@ -613,7 +613,7 @@ function showScreen(name){
 }
 
 /* ==================== 입력 폼 ==================== */
-var state={ cal:'', sex:'남성', teacher:'taesan' };
+var state={ cal:'solar', sex:'남성', teacher:'taesan' };
 var $=function(id){ return document.getElementById(id); };
 var yearSel=$('year'), monthSel=$('month'), daySel=$('day'), hourSel=$('hour'), minuteSel=$('minute');
 
