@@ -4,27 +4,27 @@
 export function createMembershipGift(supabase, generateReading) {
   if (!supabase?.auth || !supabase?.rpc || typeof generateReading !== 'function')
     throw new Error('membership integration unavailable');
-  let request = null, emailAddress = null;
+  const CALLBACK_URL='https://xn--hq1bt8vba426f.com/tarot/member-callback.html';
+  let request=null;
   const rpc = async (name,args={}) => {
     const {data,error}=await supabase.rpc(name,args);
     if(error)throw error;
     return data;
   };
-  async function sendEmailCode(email) {
-    const normalized=String(email||'').trim().toLowerCase();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized))throw new Error('이메일 주소를 확인해 주세요.');
-    const {error}=await supabase.auth.signInWithOtp({email:normalized,options:{shouldCreateUser:true}});
+  async function signInSocial(provider) {
+    if(!['kakao','google'].includes(provider))throw new Error('카카오 또는 구글로 가입해 주세요.');
+    const options={redirectTo:CALLBACK_URL};
+    if(provider==='kakao')options.scopes='profile_nickname';
+    const {data,error}=await supabase.auth.signInWithOAuth({provider,options});
     if(error)throw error;
-    emailAddress=normalized;
-    return {pendingVerification:true};
+    return {redirectPending:true,url:data?.url||null};
   }
-  async function verifyEmailCode(code) {
-    if(!emailAddress)throw new Error('먼저 인증 코드를 요청해 주세요.');
-    const token=String(code||'').trim();
-    if(!/^\d{6,10}$/.test(token))throw new Error('인증 번호를 확인해 주세요.');
-    const {error}=await supabase.auth.verifyOtp({email:emailAddress,token,type:'email'});
+  async function completeOAuthCallback(code) {
+    // Host must configure PKCE, persisted session and detectSessionInUrl:false;
+    // exchange the actual single-use callback code once. Never log or store the code.
+    if(typeof code!=='string'||!code.trim()||code.length>4096)throw new Error('로그인 결과를 확인하지 못했습니다.');
+    const {error}=await supabase.auth.exchangeCodeForSession(code);
     if(error)throw error;
-    emailAddress=null;
     return await claim();
   }
   async function claim() {
@@ -60,7 +60,7 @@ export function createMembershipGift(supabase, generateReading) {
   async function signOut() {
     if(request)await releaseCoin();
     const {error}=await supabase.auth.signOut();if(error)throw error;
-    emailAddress=null;request=null;
+    request=null;
   }
-  return Object.freeze({sendEmailCode,verifyEmailCode,claim,insertCoin,releaseCoin,finishThreeCards,signOut});
+  return Object.freeze({signInSocial,completeOAuthCallback,claim,insertCoin,releaseCoin,finishThreeCards,signOut});
 }
