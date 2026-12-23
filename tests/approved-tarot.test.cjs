@@ -244,3 +244,23 @@ test('Approved Claude story file and storyChapters host stay in site deployments
  assert.match(story,/global\.SajuStory\s*=\s*\{\s*build:\s*build/);
  assert.ok(story.length>1000,'Story source must not be removed or replaced with an empty stub');
 });
+
+test('Every tarot-to-saju result link opens the six-teacher chooser, including stale links',()=>{
+ const html=read('tarot/index.html'), wallet=read('tarot/js/benchmark-intro-wallet.js'), legacy=read('tarot/js/benchmark-intro.js');
+ for(const source of [html,wallet,legacy])assert.doesNotMatch(source,/href="(?:\.\.\/saju\.html\?from=tarot|saju\/index\.html)"[^>]*(?:class="bm-n2"|hidden)/);
+ assert.match(html,/id="toSaju" href="\.\.\/index\.html#teachers"/);
+ assert.match(html,/id="guide-saju-cta" href="\.\.\/index\.html#teachers"/);
+ for(const source of [wallet,legacy]){
+  assert.equal((source.match(/href="\.\.\/index\.html#teachers" class="bm-n2"/g)||[]).length,2);
+  assert.match(source,/class="bm-saju" href="\.\.\/index\.html#teachers"/);
+ }
+ const home=read('index.html');
+ assert.match(home,/id="teachers"/);
+ assert.equal(new Set([...home.matchAll(/class="teacher-hit" href="teacher\.html\?teacher=([^&"]+)/g)].map(x=>x[1])).size,6);
+ const vm=require('node:vm'), guard=section(read('saju.html'),'<script id="tarot-teacher-choice-1223">','</script>').split('>')[1];
+ for(const [search,target] of [['?from=tarot','index.html#teachers'],['?from=tarot&teacher=wolhyang',null],['?teacher=cheonsu',null],['',null]]){
+  let redirected=null;
+  vm.runInNewContext(guard,{URLSearchParams,location:{search,replace(s){redirected=s;}}});
+  assert.equal(redirected,target);
+ }
+});

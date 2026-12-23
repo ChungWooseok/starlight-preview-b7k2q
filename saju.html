@@ -2,6 +2,13 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
+  <script id="tarot-teacher-choice-1223">
+    // Older cached tarot links must never preselect the previous session’s teacher.
+    const tarotSource = new URLSearchParams(location.search);
+    if (tarotSource.get("from") === "tarot" && !tarotSource.get("teacher")) {
+      location.replace("index.html#teachers");
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#393239">
   <meta name="description" content="생년월일시와 출생 지역을 입력하면 사주 명식표와 2027 신년운세 결과지로 이어집니다.">
