@@ -660,9 +660,9 @@ html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img[src$="card-back.we
 <dialog id="daily-join-dialog" aria-labelledby="daily-join-title">
 <a class="star-home" href="index.html" aria-label="별빛타로 첫 화면으로 돌아가기" title="별빛타로"><img src="img/starlight-mark-review.webp" alt="">별빛타로</a>
 
-  <h2 id="daily-join-title">가입하고 오늘의 타로 보기</h2>
-  <p>오늘의 타로 한 장(다시 뽑기 가능)은 가입 후 볼 수 있어요.</p>
-  <p class="daily-demo-note"><b>첫 방문 혜택으로 100별빛을 드려요.</b><br>오늘의 타로 한 장은 별빛을 쓰지 않아요.</p>
+  <h2 id="daily-join-title">오늘의 타로 시작하기</h2>
+  <p>가입 없이 바로 볼 수 있어요.</p>
+  <p class="daily-demo-note">오늘의 타로 한 장은 무료이며 다시 뽑을 수 있어요.</p>
   <div class="daily-join-actions"><button type="button" id="daily-join-go">시작하고 카드 고르기</button>
   <form method="dialog"><button type="submit">취소</button></form></div>
 
@@ -934,7 +934,7 @@ function pick(ix,b){
  Chime.play();
  if(!reduce())starField('rise',148);
  const c=deck[ix], face=$('#face');face.src=c.img;face.alt=c.name+' 카드';
- $('#daily-guide').dataset.guideCard=String(ix+1);$('#name').textContent=c.name;$('#daily-art-status').textContent=c.artStatus==='candidate'?'새 유화풍 앞면':'기본 앞면';$('#key').textContent=c.key;const exhibit=window.StarlightDailyReadings[ix];
+ $('#daily-guide').dataset.guideCard=String(ix+1);$('#name').textContent=c.name;$('#daily-art-status').textContent='';$('#key').textContent=c.key;const exhibit=window.StarlightDailyReadings[ix];
  const reversed=window.StarlightSpread.orientation();
  const expanded=window.StarlightSpread.daily(deck,c,reversed,$('#daily-personal-input')?.value||'');
  face.classList.toggle('reversed-card',reversed);face.alt=c.name+' '+window.StarlightSpread.directionName(reversed)+' 카드';
@@ -1198,7 +1198,7 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
   </div>
   <article id="guide-detail" hidden aria-labelledby="guide-card-title">
     <button type="button" id="guide-back">← 도감 목록</button>
-    <div class="guide-reading"><img id="guide-image" alt=""><div><p id="guide-number" class="guide-kicker"></p><h3 id="guide-card-title" tabindex="-1"></h3><p id="guide-other"></p><p id="guide-card-art" class="guide-art-label"></p><p id="guide-keys"></p>
+    <div class="guide-reading"><img id="guide-image" alt=""><div><p id="guide-number" class="guide-kicker"></p><h3 id="guide-card-title" tabindex="-1"></h3><p id="guide-other"></p><p id="guide-card-art" class="guide-art-label" hidden></p><p id="guide-keys"></p>
       <h4>카드의 기본 뜻</h4><p id="guide-meaning"></p>
       <h4>내 상황에 비춰보기</h4><p id="guide-context"></p>
       <h4>오늘 해볼 한 가지</h4><p id="guide-action"></p>
@@ -1225,7 +1225,7 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <button id="topic-change" type="button">주제 다시 고르기</button>
   </section>
 </section>
-<script src="js/spread-reading.js?v=20261222-2314-contrast"></script><script src="js/moon-credit.js?v=2217"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20261223-my-question"></script><script src="js/benchmark-intro-wallet.js?v=20261223-result-price"></script>
+<script src="js/spread-reading.js?v=20261222-2314-contrast"></script><script src="js/moon-credit.js?v=2217"></script><script src="js/card-guide.js?v=1223-launchqa"></script><script src="js/tarot-entry.js?v=20261223-my-question"></script><script src="js/benchmark-intro-wallet.js?v=20261223-result-price"></script>
 <link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=uniform108">
 <script src="js/tarot-deep.js?v=2217"></script><script src="js/chunk-text.js?v=4"></script>
 

@@ -1,0 +1,49 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto');
+const read=f=>fs.readFileSync(f,'utf8');
+test('Unconnected payment has disabled price links, without losing the approved price path for later use',()=>{
+ const html=read('teacher.html'); assert.equal((html.match(/class="price-go" role="button" aria-disabled="true"/g)||[]).length,2);
+ assert.match(html,/if \(paymentReady\) \{[\s\S]*?a\.href = `saju\.html/);
+ assert.match(html,/else \{\s*a\.removeAttribute\('href'\)/);
+ assert.match(read('assets/saju-config.js'),/enabled: false/);
+ assert.match(read('money/index.html'),/disabled aria-disabled="true">결제 준비 중/);
+});
+test('Two paid orders for identical birth details remain separate and old records without tokens stay distinct',()=>{
+ const storage=()=>{const m=new Map;return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
+ const localStorage=storage(),sessionStorage=storage(),window={SAJUBOSAL_TEACHERS:{cheongi:{},wolha:{}},crypto:crypto.webcrypto};
+ vm.runInNewContext(read('assets/saju-flow.js'),{window,localStorage,sessionStorage,URLSearchParams});
+ const f=window.SajuFlow,base={teacher:'cheongi',plan:'basic',name:'검수용',cal:'solar',y:1989,m:8,d:27,sex:'male',place:'서울'};
+ localStorage.setItem('sajudosa_archive_v1',JSON.stringify([{...base,id:'legacy',savedAt:1}]));
+ f.saveArchive({...base,orderId:'a',token:'ta'});f.saveArchive({...base,orderId:'b',token:'tb'});
+ assert.equal(f.getArchive().length,3);
+ f.saveArchive({...base,orderId:'a',token:'ta'});assert.equal(f.getArchive().length,3);
+ const q=f.itemQuery(f.getArchive()[0]);assert.equal(q.get('order'),'a');assert.equal(q.get('teacher'),'cheongi');assert.equal(q.get('plan'),'basic');
+ assert.equal(f.itemQuery(f.getArchive().find(i=>i.id==='legacy')).has('token'),false);
+});
+test('Unverified result omits teacher and plan, and legacy records do not bypass the read gate',()=>{
+ const html=read('result.html');
+ assert.match(html,/id="planLine" hidden style="display:none"><\/p>/);
+ assert.match(html,/id="verifiedTeacherRow" hidden style="display:none"/);
+ assert.match(html,/showGate\(params\.has\('ref'\) \|\| params\.has\('legacy'\) \? 'legacy' : 'missing'\)/);
+ assert.match(html,/SajuApi\.post\('reading', \{ orderId: orderId, token: token \}/);
+ assert.match(html,/!Object\.hasOwn\(teachers, order\.teacher\)/);
+ assert.match(html,/teacherId = order\.teacher;[\s\S]*?plan = order\.plan;/);
+});
+test('Birth values begin unselected and missing inputs are rejected, unknown time remains allowed',()=>{
+ const html=read('saju.html');
+ for(const key of ['birthYear','birthMonth','birthDay','birthHour','birthMinute']) assert.match(html,new RegExp('id="'+key+'" name="'+key+'" value=""'));
+ assert.doesNotMatch(html,/name="(?:calendar|gender)"[^>]*checked/);
+ assert.match(html,/if \(!invalid && !form\.elements\.calendar\.value\)/);
+ assert.match(html,/if \(!invalid && !form\.elements\.gender\.value\)/);
+ assert.match(html,/if \(!invalid && !unknownTime\.checked\)/);
+ assert.match(html,/st\.chosen \? fmt\(st\.values\[idx\], st\.cfg\.pad\) : ''/);
+ const m=read('money/index.html');assert.match(m,/var state=\{ cal:'', sex:'', teacher:'taesan' \}/);
+ assert.match(m,/<div class="teacher-grid"[^>]*>\s*<button[^>]*data-t="taesan"/);
+});
+test('Free tarot and optional phone are consistent, catalogue contains no production labels',()=>{
+ assert.match(read('support.html'),/모두 무료이며 별빛 차감이 없습니다/);
+ assert.match(read('policy.html'),/모두 무료이며 별빛이 차감되지 않습니다/);
+ assert.match(read('policy.html'),/휴대전화번호\(적은 경우\)/);
+ assert.match(read('tarot/index.html'),/가입 없이 바로 볼 수 있어요/);
+ assert.doesNotMatch(read('tarot/js/card-guide.js'),/새 유화풍 앞면|1번부터 번호순/);
+ assert.match(read('tarot/js/moon-credit.js'),/무료 리딩 · 차감 없음/);
+});

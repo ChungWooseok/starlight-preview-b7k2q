@@ -181,7 +181,7 @@
   function saveArchive(item) {
     if (!isBirthValid(item)) return null;
     var entry = {
-      id: archiveId(item),
+      id: item.orderId && item.token ? 'order:' + String(item.orderId) : archiveId(item),
       teacher: normTeacher(item.teacher) || 'wolhyang',
       plan: normPlan(item.plan) || 'basic',
       name: item.name ? String(item.name).slice(0, 40) : '',
@@ -198,11 +198,11 @@
       savedAt: Date.now()
     };
     var existing = readArchive();
-    var earlier = existing.find(function (x) { return x.id === entry.id; });
+    var earlier = existing.find(function (x) { return entry.orderId && entry.token ? x.orderId === entry.orderId && !!x.token : x.id === entry.id; });
     entry.ref = archiveRef(earlier) || newArchiveRef();
     var priorIssue = earlier && Number(earlier.issuedAt || earlier.savedAt);
     entry.issuedAt = Number.isFinite(priorIssue) && priorIssue > 0 && priorIssue <= entry.savedAt ? priorIssue : entry.savedAt;
-    var arr = existing.filter(function (x) { return x.id !== entry.id; });
+    var arr = existing.filter(function (x) { return x.id !== entry.id && !(entry.orderId && entry.token && x.orderId === entry.orderId && x.token); });
     arr.unshift(entry);
     return writeArchive(arr) ? entry : null;
   }

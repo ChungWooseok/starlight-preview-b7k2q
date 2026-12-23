@@ -100,7 +100,7 @@
     return {...card,n,g,name,nickname,definition:definitions[index]};
   });
   const changed=cards.filter(c=>c.artStatus==='candidate').length;
-  $('guide-art-status').textContent='새 유화풍 앞면 '+changed+'장 · 기본 그림 '+(cards.length-changed)+'장. 1번부터 번호순으로 새 앞면을 볼 수 있어요.';
+  $('guide-art-status').textContent='';
   let suit='all',lastOpener,active;
   function el(tag,text){const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;}
   function scrollFocus(e){e.focus({preventScroll:true});e.scrollIntoView({block:'start',behavior:'instant'});}
@@ -114,7 +114,7 @@
       const li=el('li'),b=el('button'), img=el('img'),name=el('strong',c.name);
       b.type='button';b.dataset.guideCard=String(c.n);
       img.src=c.img;img.loading='lazy';img.decoding='async';img.alt='';
-      b.append(img,el('span',String(c.n).padStart(2,'0')),name,el('small',c.key));if(c.artStatus==='candidate')b.append(el('small','새 유화풍 앞면'));li.append(b);output.append(li);
+      b.append(img,el('span',String(c.n).padStart(2,'0')),name,el('small',c.key));li.append(b);output.append(li);
     }
     grid.append(output);
   }
@@ -131,7 +131,7 @@
     $('guide-number').textContent=String(n).padStart(2,'0')+' / 78 · '+c.g.name;
     $('guide-card-title').textContent=c.name;$('guide-card-title').dataset.outline=c.name;
     $('guide-other').textContent=c.nickname?'다른 이름: '+c.nickname:'';
-    $('guide-card-art').textContent=c.artStatus==='candidate'?'새 유화풍 앞면':'기본 앞면';
+    $('guide-card-art').textContent='';
     $('guide-keys').textContent=c.key;$('guide-meaning').textContent=c.definition;
     $('guide-context').textContent=c.a1;$('guide-action').textContent=c.a2;
     $('guide-prev').disabled=n===1;$('guide-next').disabled=n===deck.length;

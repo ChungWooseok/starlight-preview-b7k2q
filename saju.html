@@ -928,7 +928,9 @@ html body #sajuForm :is(.question-field,#sajuSubmit,p.note){
  box-sizing:border-box!important;
 }
 </style>
-</head>
+<style id="birth-unselected-launchqa">
+html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:absolute;top:50%;left:4px;right:4px;height:46px;transform:translateY(-50%);display:grid;place-items:center;background:#302730;color:#ffe174;font-weight:800;font-size:20px;z-index:3;pointer-events:none;border-block:2px solid #c6a05a;box-sizing:border-box}
+</style></head>
 <body>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 사주 입력</div>
   <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="사주도사 홈"><span class="mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span><span class="brand-copy"><span class="brand-name"><b class="saju-wordmark">사주도사</b></span><span class="brand-domain" aria-hidden="true"><span aria-hidden="true">사</span><span aria-hidden="true">주</span><span aria-hidden="true">도</span><span aria-hidden="true">사</span><span aria-hidden="true">.com</span></span></span></a><a class="return-link" id="returnLink" href="index.html#teachers">도사 소개로 돌아가기</a></div></header>
@@ -959,9 +961,9 @@ html body #sajuForm :is(.question-field,#sajuSubmit,p.note){
             <button type="button" class="wp-step wp-step-down" data-wp-step="1" aria-label="태어난 날 한 칸 아래로"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18.5 4 9h16z" fill="currentColor"/></svg></button>
             <span class="wp-unit" aria-hidden="true">일</span>
           </div>
-          <input type="hidden" id="birthYear" name="birthYear" value="1988">
-          <input type="hidden" id="birthMonth" name="birthMonth" value="7">
-          <input type="hidden" id="birthDay" name="birthDay" value="26">
+          <input type="hidden" id="birthYear" name="birthYear" value="">
+          <input type="hidden" id="birthMonth" name="birthMonth" value="">
+          <input type="hidden" id="birthDay" name="birthDay" value="">
         </div>
       </fieldset>
       <fieldset class="field birth-group birth-time-box">
@@ -979,8 +981,8 @@ html body #sajuForm :is(.question-field,#sajuSubmit,p.note){
             <button type="button" class="wp-step wp-step-down" data-wp-step="1" aria-label="태어난 분 한 칸 아래로"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18.5 4 9h16z" fill="currentColor"/></svg></button>
             <span class="wp-unit" aria-hidden="true">분</span>
           </div>
-          <input type="hidden" id="birthHour" name="birthHour" value="09">
-          <input type="hidden" id="birthMinute" name="birthMinute" value="30">
+          <input type="hidden" id="birthHour" name="birthHour" value="">
+          <input type="hidden" id="birthMinute" name="birthMinute" value="">
         </div>
         <label class="check-line birth-unknown" for="unknownTime"><input id="unknownTime" type="checkbox"><span>정확한 시간을 몰라요</span></label>
         <p class="wp-hint">숫자를 밀거나 ▲▼로 고르세요. 월·일·시·분은 끝에서 처음으로 이어집니다.</p>
@@ -990,14 +992,14 @@ html body #sajuForm :is(.question-field,#sajuSubmit,p.note){
         <fieldset class="field birth-group">
           <legend>양력·음력</legend>
           <div class="birth-choice-row">
-            <label><input type="radio" name="calendar" value="solar" checked><span>양력</span></label>
+            <label><input type="radio" name="calendar" value="solar"><span>양력</span></label>
             <label><input type="radio" name="calendar" value="lunar"><span>음력</span></label>
           </div>
         </fieldset>
         <fieldset class="field birth-group">
           <legend>성별</legend>
           <div class="birth-choice-row">
-            <label><input type="radio" name="gender" value="male" required checked><span>남자</span></label>
+            <label><input type="radio" name="gender" value="male" required><span>남자</span></label>
             <label><input type="radio" name="gender" value="female" required><span>여자</span></label>
           </div>
         </fieldset>
@@ -1185,8 +1187,10 @@ html body #sajuForm :is(.question-field,#sajuSubmit,p.note){
       const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
       let invalid;
       if (!/^\d{4}$/.test(yearField.value.trim()) || year < 1900 || year > 2050) invalid = [yearField, '태어난 해를 1900~2050년 사이 네 자리로 입력해 주세요.'];
-      else if (month < 1 || month > 12) invalid = [monthField, '월은 1부터 12까지 입력해 주세요.'];
-      else if (day < 1 || day > (solar ? days[month - 1] : 30)) invalid = [dayField, '선택한 달의 날짜를 다시 확인해 주세요.'];
+      else if (!monthField.value || month < 1 || month > 12) invalid = [monthField, '월은 1부터 12까지 입력해 주세요.'];
+      else if (!dayField.value || day < 1 || day > (solar ? days[month - 1] : 30)) invalid = [dayField, '선택한 달의 날짜를 다시 확인해 주세요.'];
+      if (!invalid && !form.elements.calendar.value) invalid = [form.querySelector('input[name=calendar]'), '양력 또는 음력을 선택해 주세요.'];
+      if (!invalid && !form.elements.gender.value) invalid = [form.querySelector('input[name=gender]'), '성별을 선택해 주세요.'];
       if (!invalid && !unknownTime.checked) {
         if (hour.value === '' || Number(hour.value) < 0 || Number(hour.value) > 23) invalid = [hour, '시는 00부터 23까지 골라 주세요.'];
         else if (minute.value === '' || Number(minute.value) < 0 || Number(minute.value) > 59) invalid = [minute, '분은 00부터 59까지 골라 주세요.'];
@@ -1203,6 +1207,7 @@ html body #sajuForm :is(.question-field,#sajuSubmit,p.note){
         status.textContent = invalid[1];
         invalid[0].setCustomValidity(invalid[1]);
         invalid[0].reportValidity();
+        if(invalid[0].type==='hidden') { const field=document.querySelector('[data-wp-field=+invalid[0].id+] .wp-drum'); if(field) field.focus(); }
         return;
       }
 
@@ -1215,6 +1220,7 @@ html body #sajuForm :is(.question-field,#sajuSubmit,p.note){
       const gender = form.elements.gender.value;
       const name = document.getElementById('nameField').value.trim();
       const place = placeField.value.trim();
+      if (!place) { status.hidden = false; status.textContent = '태어난 지역을 입력해 주세요.'; placeField.focus(); return; }
       const placeHit = lookupPlace();
       const questionEl = document.getElementById('questionField');
       const question = questionEl ? questionEl.value.replace(/\s+/g, ' ').trim().slice(0, 200) : '';
@@ -1302,7 +1308,7 @@ html body #sajuForm :is(.question-field,#sajuSubmit,p.note){
   function updateAria(st, idx){
     var items = st.drum.children;
     for (var i = 0; i < items.length; i++) {
-      var on = i === idx;
+      var on = st.chosen && i === idx;
       items[i].classList.toggle('is-active', on);
       items[i].setAttribute('aria-selected', on ? 'true' : 'false');
       if (st.cycle) items[i].setAttribute('aria-hidden', (on || (i >= 2*st.cycle && i < 3*st.cycle)) ? 'false' : 'true');
@@ -1315,16 +1321,18 @@ html body #sajuForm :is(.question-field,#sajuSubmit,p.note){
     var m = Number(state.birthMonth.hidden.value) || 7;
     var cal = form.elements.calendar;
     var lunar = !!(cal && cal.value === 'lunar');
-    var max = lunar ? 30 : new Date(y, m, 0).getDate();
+    var max = lunar ? 30 : (!state.birthMonth.chosen || !state.birthYear.chosen || !cal.value ? 31 : new Date(y, m, 0).getDate());
     if (max === day.max) return;
     var cur = Number(day.hidden.value) || day.cfg.def;
+    if (day.chosen && cur > max) day.chosen = false;
     var next = Math.min(cur, max);
     day.max = max;
     build('birthDay', range(1, max), next, silent);
   }
   function commit(st, idx, silent){
     idx = clamp(idx, 0, st.values.length - 1);
-    var val = fmt(st.values[idx], st.cfg.pad);
+    var val = st.chosen ? fmt(st.values[idx], st.cfg.pad) : '';
+    st.field.classList.toggle('wp-unselected', !st.chosen);
     var changed = idx !== st.index || st.hidden.value !== val;
     st.index = idx;
     if (st.hidden.value !== val) {
@@ -1351,7 +1359,8 @@ html body #sajuForm :is(.question-field,#sajuSubmit,p.note){
     st.target = st.progTarget = idx;
     st.progUntil = 0;
     st.drum.scrollTop = idx * ITEM_H;
-    var val = fmt(values[idx], cfg.pad);
+    var val = st.chosen ? fmt(values[idx], cfg.pad) : '';
+    st.field.classList.toggle('wp-unselected', !st.chosen);
     if (st.hidden.value !== val) {
       st.hidden.value = val;
       if (!silent) st.hidden.dispatchEvent(new Event('input', { bubbles: true }));
@@ -1359,6 +1368,7 @@ html body #sajuForm :is(.question-field,#sajuSubmit,p.note){
     updateAria(st, idx);
   }
   function snapTo(st, idx, smooth){
+    st.chosen = true;
     if (st.cycle && (idx < 0 || idx >= st.values.length)) {
       var delta = idx - st.index;
       var middle = middleIndex(st, st.index);
@@ -1379,7 +1389,7 @@ html body #sajuForm :is(.question-field,#sajuSubmit,p.note){
     var drum = document.getElementById(cfg.drum);
     var hidden = document.getElementById(key);
     if (!drum || !hidden) return;
-    state[key] = { key: key, cfg: cfg, drum: drum, hidden: hidden, field: drum.closest('.wp-field'), values: [], index: 0, target: 0, progTarget: 0, progUntil: 0, lastWheel: 0, suppressClick: false, max: null };
+    state[key] = { key: key, cfg: cfg, drum: drum, hidden: hidden, field: drum.closest('.wp-field'), values: [], index: 0, target: 0, progTarget: 0, progUntil: 0, lastWheel: 0, suppressClick: false, max: null, chosen: false };
   });
   if (!state.birthYear) return;
   build('birthYear', range(defs.birthYear.min, defs.birthYear.max));
@@ -1407,7 +1417,7 @@ html body #sajuForm :is(.question-field,#sajuSubmit,p.note){
     drum.addEventListener('scroll', function(){
       var idx = clamp(Math.round(drum.scrollTop / ITEM_H), 0, st.values.length - 1);
       if (performance.now() >= st.progUntil || idx === st.progTarget) {
-        if (idx !== st.index) { st.target = idx; commit(st, idx); }
+        if (idx !== st.index && (st.chosen || touching || drag)) { st.chosen = true; st.target = idx; commit(st, idx); }
       }
       settle();
     }, { passive: true });

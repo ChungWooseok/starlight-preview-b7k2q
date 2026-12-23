@@ -263,7 +263,7 @@ select,button{-webkit-appearance:none;appearance:none}
 }
 </style>
 <link rel="stylesheet" href="assets/book.css"><link rel="stylesheet" href="../assets/site-unify-1120.css?v=3"></head>
-<body data-screen="intro"><a class="moneyhome" href="../tarot/index.html"><img src="../assets/moon-tarot.webp" alt="">별빛타로</a>
+<body data-screen="intro"><a class="moneyhome" href="../index.html"><img src="../assets/emblem-sajudosa.png" alt="">사주도사</a>
 
 <!-- ===================== 01 인트로 ===================== -->
 <section id="intro" class="screen intro" aria-label="투자 체질 사주 소개">
@@ -279,7 +279,7 @@ select,button{-webkit-appearance:none;appearance:none}
     <p class="kicker">금전·투자 전문 도사 — 재물·투자 체질 사주</p>
     <h1>주식 손실로 마음이 무거운가요?<br><em>나는 어떤 투자 체질일까?</em></h1>
     <p class="lead"><b>금전운 전문 태산도사</b>와 함께 나의 투자 습관을 돌아보세요. 여섯 가지 성향과 2027년 월별 질문을 담은 금전운 수첩입니다.</p>
-    <p class="lead" id="money-price"><b style="color:#ffdb31;font-size:1.25em">정식 판매가 30,000원</b><br><span>결제 연결 준비 중입니다. 현재는 결제 없이 미리보기를 확인하실 수 있습니다.</span></p>
+    <p class="lead" id="money-price"><b style="color:#ffdb31;font-size:1.25em">정식 판매가 30,000원</b><br><span>결제 연결 준비 중입니다. 현재는 결제 없이 미리보기를 확인하실 수 있습니다.</span></p><button type="button" class="btn-gold big" disabled aria-disabled="true">결제 준비 중</button>
     <div id="animals" aria-label="띠별 질문"></div><div id="hook" aria-live="polite">내 띠를 눌러 2027년의 질문을 먼저 만나 보세요.</div><button type="button" class="btn-gold big" id="quick">내 금전운 수첩 미리보기</button><ul class="type-preview" aria-label="6가지 투자 체질">
       <li><span class="tp-hanja wood">木</span><span><b>성장 개척형</b><small>새 테마에 먼저 뛰어든다</small></span></li>
       <li><span class="tp-hanja fire">火</span><span><b>불꽃 단타형</b><small>급해서 사고, 겁나서 판다</small></span></li>
@@ -315,7 +315,7 @@ select,button{-webkit-appearance:none;appearance:none}
       <fieldset class="field">
         <legend>생년월일</legend>
         <div class="seg" role="group" aria-label="양력 음력 선택">
-          <button type="button" class="seg-btn active" data-cal="solar" aria-pressed="true">양력</button>
+          <button type="button" class="seg-btn" data-cal="solar" aria-pressed="false">양력</button>
           <button type="button" class="seg-btn" data-cal="lunar" aria-pressed="false">음력</button>
         </div>
         <div class="date-row">
@@ -346,18 +346,18 @@ select,button{-webkit-appearance:none;appearance:none}
       <fieldset class="field">
         <legend>성별</legend>
         <div class="seg thirds" role="group" aria-label="성별 선택">
-          <button type="button" class="seg-btn active" data-sex="남성" aria-pressed="true">남성</button>
+          <button type="button" class="seg-btn" data-sex="남성" aria-pressed="false">남성</button>
           <button type="button" class="seg-btn" data-sex="여성" aria-pressed="false">여성</button>
         </div>
       </fieldset>
 
       <fieldset class="field">
-        <legend>금전 전문 도사 선택</legend>
+        <legend>풀이해 줄 도사 선택</legend>
         <div class="teacher-grid" role="radiogroup" aria-label="도사 선택">
+          <button type="button" class="teacher selected" data-t="taesan" role="radio" aria-checked="true"><img src="assets/teachers/t4.webp" alt=""><span><b>태산도사</b><small>금전운 전문 · 살림과 투자</small></span></button>
           <button type="button" class="teacher" data-t="wolha" role="radio" aria-checked="false"><img src="assets/teachers/t1.webp" alt=""><span><b>월하도사</b><small>달빛 사주 · 타로 · 궁합</small></span></button>
           <button type="button" class="teacher" data-t="cheongun" role="radio" aria-checked="false"><img src="assets/teachers/t2.webp" alt=""><span><b>청운도사</b><small>사주 · 명리 · 진로운</small></span></button>
           <button type="button" class="teacher" data-t="wolhyang" role="radio" aria-checked="false"><img src="assets/teachers/t3.webp" alt=""><span><b>월향도사</b><small>살림 · 가족 · 돈 흐름</small></span></button>
-          <button type="button" class="teacher selected" data-t="taesan" role="radio" aria-checked="true"><img src="assets/teachers/t4.webp" alt=""><span><b>태산도사</b><small>금전운 전문 · 살림과 투자</small></span></button>
           <button type="button" class="teacher" data-t="cheonsu" role="radio" aria-checked="false"><img src="assets/teachers/t5.webp" alt=""><span><b>천수도사</b><small>인생 큰 흐름 · 신비감</small></span></button>
           <button type="button" class="teacher" data-t="cheongi" role="radio" aria-checked="false"><img src="assets/teachers/t6.webp" alt=""><span><b>천기도사</b><small>하늘 기운 · 지혜</small></span></button>
         </div>
@@ -600,7 +600,7 @@ function showScreen(name){
 }
 
 /* ==================== 입력 폼 ==================== */
-var state={ cal:'solar', sex:'남성', teacher:'taesan' };
+var state={ cal:'', sex:'', teacher:'taesan' };
 var $=function(id){ return document.getElementById(id); };
 var yearSel=$('year'), monthSel=$('month'), daySel=$('day'), hourSel=$('hour'), minuteSel=$('minute');
 
@@ -785,6 +785,8 @@ $('saju-form').addEventListener('submit',function(ev){
   var errEl=$('form-error'); errEl.hidden=true;
   var y=yearSel.value, m=monthSel.value, d=daySel.value;
   if(!y||!m||!d){ errEl.textContent='생년월일(년·월·일)을 모두 선택해 주세요.'; errEl.hidden=false; return; }
+  if(!state.cal){errEl.textContent='양력 또는 음력을 선택해 주세요.';errEl.hidden=false;return;}
+  if(!state.sex){errEl.textContent='성별을 선택해 주세요.';errEl.hidden=false;return;}
   var unknown=$('time-unknown').checked;
   var hh=hourSel.value, mi=minuteSel.value;
   if(!unknown && (hh===''||mi==='')){ errEl.textContent='태어난 시와 분을 선택하거나, 「태어난 시를 모릅니다」를 눌러 주세요.'; errEl.hidden=false; return; }
