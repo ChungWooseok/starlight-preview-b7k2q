@@ -298,3 +298,10 @@ test('Welcome greeting uses the same separated opening and closing quote motif i
 });
 test('The topic picker uses a clear single-question heading',()=>{assert.match(read('tarot/js/benchmark-intro-wallet.js'),/<h2>한 가지 고민을 선택하세요<\/h2>/);});
 test('The bottom saju link describes that it is paid without changing its chooser target',()=>{assert.match(read('tarot/js/benchmark-intro-wallet.js'),/class="bm-saju-name">사주도사 \(유료\) →<\/strong>/);});
+test('Every next-step tarot result distinguishes the free tarot and paid saju options',()=>{
+ for(const path of ['tarot/js/benchmark-intro-wallet.js','tarot/js/benchmark-intro.js']){
+  const b=read(path);assert.equal((b.match(/<b>다른 타로 풀이 보기 \(무료\)<\/b>/g)||[]).length,2);
+  assert.equal((b.match(/href="\.\.\/index\.html#teachers" class="bm-n2"><b>내 사주 보기 \(유료\)<\/b>/g)||[]).length,2);
+ }
+ const html=read('tarot/index.html');assert.match(html,/사주 보러 가기 \(유료\)/);
+});
