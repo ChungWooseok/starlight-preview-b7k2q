@@ -305,3 +305,21 @@ test('Every next-step tarot result distinguishes the free tarot and paid saju op
  }
  const html=read('tarot/index.html');assert.match(html,/사주 보러 가기 \(유료\)/);
 });
+
+test('Result requests only the selected voice pack and calculates facts once',async()=>{
+ const html=read('result.html'),vm=require('node:vm');
+ const loader=section(html,'<script id="selected-result-voice-1223">','</script>').split('>').slice(1).join('>');
+ assert.equal((html.match(/SajuReading\.buildFacts\(inp\)/g)||[]).length,1);
+ assert.doesNotMatch(html,/<script src="assets\/saju-voice-/);
+ assert.match(html,/await window\.SajuResultVoice\.load\(teacherId\)/);
+ for(const id of ['wolha','cheongun','wolhyang','taesan','cheonsu','cheongi']){
+  const appended=[],window={};
+  const document={createElement(tag){return {tag,remove(){}}},head:{appendChild(e){appended.push(e);if(e.tag==='script'){window.SAJU_VOICES={[id]:{}};e.onload();}}}};
+  vm.runInNewContext(loader,{URLSearchParams,location:{search:'?teacher='+id},document,window,setTimeout,clearTimeout,Promise});
+  await window.SajuResultVoice.load(id);await window.SajuResultVoice.load(id);
+  const scripts=appended.filter(e=>e.tag==='script');assert.equal(scripts.length,1);
+  assert.match(scripts[0].src,new RegExp('saju-voice-'+id+'\\.js'));
+  assert.equal(appended.filter(e=>e.tag==='link').length,1);
+  await assert.rejects(window.SajuResultVoice.load('../untrusted'),/unknown_teacher/);
+ }
+});

@@ -2,6 +2,32 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
+  <script id="selected-result-voice-1223">
+/* Only fetch the selected teacher's existing voice pack. The order verification gate
+   below remains authoritative; query input is used only as a harmless preload hint. */
+(function(){
+  var paths={wolha:'assets/saju-voice-wolha.js',cheongun:'assets/saju-voice-cheongun.js',wolhyang:'assets/saju-voice-wolhyang.js',taesan:'assets/saju-voice-taesan.js',cheonsu:'assets/saju-voice-cheonsu.js?v=recipient-name1222-place',cheongi:'assets/saju-voice-cheongi.js'};
+  var pending=Object.create(null);
+  function pathFor(id){return Object.prototype.hasOwnProperty.call(paths,id)?paths[id]:null;}
+  var hinted=pathFor(new URLSearchParams(location.search).get('teacher'));
+  if(hinted){var link=document.createElement('link');link.rel='preload';link.as='script';link.href=hinted;document.head.appendChild(link);}
+  window.SajuResultVoice={load:function(id){
+    if(!pathFor(id))return Promise.reject(new Error('unknown_teacher'));
+    if(window.SAJU_VOICES && window.SAJU_VOICES[id])return Promise.resolve();
+    if(pending[id])return pending[id];
+    pending[id]=new Promise(function(resolve,reject){
+      var s=document.createElement('script'),timer;
+      function failed(){clearTimeout(timer);delete pending[id];reject(new Error('teacher_pack_unavailable'));}
+      s.src=pathFor(id);
+      s.onload=function(){clearTimeout(timer);if(window.SAJU_VOICES && window.SAJU_VOICES[id])resolve();else failed();};
+      s.onerror=failed;
+      timer=setTimeout(function(){s.remove();failed();},20000);
+      document.head.appendChild(s);
+    });
+    return pending[id];
+  }};
+})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6efe0">
   <meta name="description" content="생년월일시와 출생 지역으로 풀어 낸 2027 신년운세 결과지입니다. 사주 명식표와 여섯 도사의 깊은 풀이를 담았습니다.">
@@ -901,12 +927,6 @@
   <script src="assets/saju-places.js"></script>
   <script src="assets/saju-reading.js?v=recipient-name1222b"></script>
   <script src="assets/saju-personal.js"></script>
-  <script src="assets/saju-voice-wolha.js"></script>
-  <script src="assets/saju-voice-cheongun.js"></script>
-  <script src="assets/saju-voice-wolhyang.js"></script>
-  <script src="assets/saju-voice-taesan.js"></script>
-  <script src="assets/saju-voice-cheonsu.js?v=recipient-name1222-place"></script>
-  <script src="assets/saju-voice-cheongi.js"></script>
   <script src="assets/saju-story.js?v=3"></script>
 <script src="assets/voice-player.js"></script>
   <script>  (function () {
@@ -979,9 +999,9 @@
       gate.dataset.state = kind || 'missing';
       var title = $('gateTitle'), text = $('gateText'), actions = $('gateActions'), sub = $('gateSub');
       var pay = $('gatePayLink');
-      if (kind === 'loading') {
-        title.textContent = '결제를 확인하고 결과지를 준비하고 있습니다';
-        text.textContent = '잠시만 기다려 주세요. 풀이를 만드는 데 1분쯤 걸릴 수 있습니다.';
+      if (kind === 'loading' || kind === 'preview_loading') {
+        title.textContent = kind === 'preview_loading' ? '사주 결과지를 준비하고 있습니다' : '결제를 확인하고 결과지를 준비하고 있습니다';
+        text.textContent = kind === 'preview_loading' ? '선택하신 도사의 자료를 불러오는 중입니다.' : '정확한 명식과 장문 풀이를 준비하고 있습니다. 새 결과 작성에는 시간이 걸릴 수 있습니다.';
         actions.hidden = true;
         sub.hidden = true;
         document.title = '결과지 준비 중 | 사주도사';
@@ -1173,13 +1193,16 @@
       renderVerified(res.data.order, res.data.reading);
     });
 
-    function renderVerified(order, readingFromServer) {
+    async function renderVerified(order, readingFromServer) {
       var b = order.birth || {};
       teacherId = teachers[order.teacher] ? order.teacher : 'wolhyang';
       teacher = teachers[teacherId];
       plan = order.plan === 'premium' ? 'premium' : 'basic';
       orderCtx = { id: order.id, orderNo: order.orderNo, token: token, paid_at: order.paid_at || order.paidAt || null, issued_at: order.issued_at || order.issuedAt || null };
       serverReading = readingFromServer;
+      if (sampleMode) showGate('preview_loading');
+      try { await window.SajuResultVoice.load(teacherId); }
+      catch (err) { showGate('error', '도사 풀이 자료를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); return; }
       var inp = {
         name: b.name || order.customer_name || '',
         cal: b.cal === 'lunar' ? 'lunar' : 'solar',
@@ -1217,25 +1240,20 @@
       closingBtn.dataset.voiceSrc = teacher.voice.closing;
       closingBtn.setAttribute('aria-label', teacherName + ' 마무리 인사 듣기');
       closingBtn.addEventListener('click', function () { window.SajuVoice.toggle(closingBtn); });
-      window.addEventListener('load', function () {
+      var playClosing = function () {
         window.SajuVoice.autoplay(teacher.voice.closing, closingBtn, function () {
           $('closingVoiceNote').textContent = '브라우저가 자동 재생을 막았습니다. 위 단추를 눌러 주세요.';
         });
-      });
+      };
+      if (document.readyState === 'complete') playClosing();
+      else window.addEventListener('load', playClosing, {once:true});
     } else {
       closingBtn.disabled = true;
       $('closingVoiceNote').textContent = '이 도사의 음성은 아직 연결되지 않았습니다.';
     }
 
-    /* ── 결제가 확인된 주문의 생년월일 정보로 명식 계산 ── */
-    var facts, reading;
-    try {
-      facts = window.SajuReading.buildFacts(inp);
-    } catch (err) {
-      showGate('error', '명식을 계산하지 못했습니다. 고객센터로 주문번호와 함께 알려 주세요.');
-      return;
-    }
-    reading = normalizeReading(serverReading, facts, teacherId, plan, inp.question);
+    /* The verified or preview birth chart was calculated once above. */
+    var reading = normalizeReading(serverReading, facts, teacherId, plan, inp.question);
     var hasPremium = plan === 'premium';
 
     if ($('guestName')) { $('guestName').textContent = (facts.name ? facts.name + ' 님의' : '손님의') + ' 사주풀이'; $('guestName').hidden = false; }
