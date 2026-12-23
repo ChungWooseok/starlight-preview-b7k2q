@@ -35,8 +35,8 @@ window.SAJUBOSAL_TEACHERS = {
   taesan: {
     name: '태산도사',
     hanja: '泰山道士',
-    role: '명리 · 재물운 · 사업운',
-    description: '큰 산처럼 묵직한 도사. 사업과 중요한 결정을 직설적이고 단단하게 짚고, 시기와 방향을 차근히 살펴봅니다.',
+    role: '금전운 · 주식 투자 전문 도사',
+    description: '큰 산처럼 묵직한 태산도사. 사주를 바탕으로 타고난 금전운과 주식 투자 성향, 재물을 모으고 지키는 습관을 차근히 살펴봅니다.',
     portrait: 'assets/teacher-04-taesan.webp',
     voice: {
       hello: 'assets/voice/taesan-hello.mp3',
