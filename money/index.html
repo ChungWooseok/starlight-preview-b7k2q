@@ -275,6 +275,16 @@ html body #saju-form #submit-btn{position:relative;isolation:isolate;overflow:hi
 html body #saju-form #submit-btn::before{content:"";position:absolute;z-index:-1;inset:2px 2px 51%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,#ffffffc9,#fff4b347);pointer-events:none}
 html body #saju-form #submit-btn:active{transform:translateY(2px)}
 </style>
+<style id="money-warning-beacon-1223">
+#form-error:not([hidden]){display:flex;align-items:center;gap:12px;border:2px solid #aa1a24;background:#fff0ef;color:#8d1d12;margin:0 0 12px;padding:12px;line-height:1.45}
+#form-error .warning-beacon{position:relative;display:block;flex:0 0 36px;width:36px;height:25px;margin:3px 0 6px;border:1px solid #a50815;border-radius:13px 13px 4px 4px;background:linear-gradient(110deg,#ff9b97 0%,#e81422 36%,#b40016 77%);box-shadow:0 0 8px #cf192c70,inset 0 2px 2px #ffd0cd}
+#form-error .warning-beacon::before{content:"";position:absolute;inset:2px 3px 3px;border-radius:10px 10px 3px 3px;background:linear-gradient(105deg,transparent 12%,#ffe7df 48%,transparent 84%);animation:money-beacon-sweep 1.2s ease-in-out 2;opacity:.7}
+#form-error .warning-beacon::after{content:"";position:absolute;height:6px;bottom:-6px;left:-3px;right:-3px;border-radius:3px;background:#3e3134;box-shadow:0 2px 2px #200c1660}
+#saju-form .field.money-invalid{border-color:#e33b45;box-shadow:0 0 0 2px #d6263655}
+#saju-form .field.money-invalid [aria-invalid="true"]{outline:2px solid #e33b45;outline-offset:2px}
+@keyframes money-beacon-sweep{0%,100%{transform:scaleX(.28);opacity:.4}50%{transform:scaleX(1);opacity:.95}}
+@media(prefers-reduced-motion:reduce){#form-error .warning-beacon::before{animation:none}}
+</style>
 </head>
 <body data-screen="intro"><a class="moneyhome brand-logo-link" href="../index.html" aria-label="사주도사 홈"><img class="brand-logo-new" src="../assets/brand/logo-main-black.png" alt="사주도사.com"></a>
 
@@ -665,7 +675,24 @@ $('time-unknown').addEventListener('change',function(){
 });
 $('quick').onclick=()=>showScreen('form');$('go-form').addEventListener('click',function(){ showScreen('form'); });
 $('go-intro').addEventListener('click',function(){ showScreen('intro'); });
-$('saju-form').addEventListener('change',function(){ $('form-error').hidden=true; });
+function clearMoneyWarning(){
+  $('form-error').hidden=true;
+  document.querySelectorAll('#saju-form .money-invalid').forEach(function(e){e.classList.remove('money-invalid')});
+  document.querySelectorAll('#saju-form [aria-invalid="true"]').forEach(function(e){e.removeAttribute('aria-invalid')});
+}
+function showMoneyWarning(message,target){
+  clearMoneyWarning();
+  var err=$('form-error'), beacon=document.createElement('span'), label=document.createElement('span');
+  beacon.className='warning-beacon';beacon.setAttribute('aria-hidden','true');label.textContent=message;
+  err.replaceChildren(beacon,label);
+  var field=target&&target.closest('.field');
+  if(field){field.before(err);field.classList.add('money-invalid');target.setAttribute('aria-invalid','true')}
+  err.hidden=false;
+  if(target)target.focus({preventScroll:true});
+  err.scrollIntoView({block:'center',behavior:'auto'});
+}
+$('saju-form').addEventListener('change',clearMoneyWarning);
+$('saju-form').addEventListener('click',function(ev){if(ev.target.closest('.seg-btn'))clearMoneyWarning()});
 
 /* ==================== 결과 렌더 ==================== */
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
@@ -793,14 +820,14 @@ $('share').onclick=()=>canvas.toBlob(async blob=>{let files=[new File([blob],'�
 /* ==================== 폼 제출 ==================== */
 $('saju-form').addEventListener('submit',function(ev){
   ev.preventDefault();
-  var errEl=$('form-error'); errEl.hidden=true;
+  clearMoneyWarning();
   var y=yearSel.value, m=monthSel.value, d=daySel.value;
-  if(!y||!m||!d){ errEl.textContent='생년월일(년·월·일)을 모두 선택해 주세요.'; errEl.hidden=false; return; }
-  if(!state.cal){errEl.textContent='양력 또는 음력을 선택해 주세요.';errEl.hidden=false;return;}
-  if(!state.sex){errEl.textContent='성별을 선택해 주세요.';errEl.hidden=false;return;}
+  if(!y||!m||!d){ showMoneyWarning('생년월일(년·월·일)을 모두 선택해 주세요.',!y?yearSel:!m?monthSel:daySel); return; }
+  if(!state.cal){showMoneyWarning('양력 또는 음력을 선택해 주세요.',document.querySelector('[data-cal="solar"]'));return;}
+  if(!state.sex){showMoneyWarning('성별을 선택해 주세요.',document.querySelector('[data-sex="남성"]'));return;}
   var unknown=$('time-unknown').checked;
   var hh=hourSel.value, mi=minuteSel.value;
-  if(!unknown && (hh===''||mi==='')){ errEl.textContent='태어난 시와 분을 선택하거나, 「태어난 시를 모릅니다」를 눌러 주세요.'; errEl.hidden=false; return; }
+  if(!unknown && (hh===''||mi==='')){ showMoneyWarning('태어난 시와 분을 선택하거나, 「태어난 시를 모릅니다」를 눌러 주세요.',hh===''?hourSel:minuteSel); return; }
   var input={
     calendarType:state.cal, year:+y, month:+m, day:+d,
     isLeapMonth:state.cal==='lunar' && $('leap').checked,
@@ -810,8 +837,7 @@ $('saju-form').addEventListener('submit',function(ev){
   };
   var res=runMoneyInput(input, state.teacher);
   if(!res.ok){
-    errEl.textContent=(res.error||'입력한 생년월일을 다시 확인해 주세요.');
-    errEl.hidden=false; return;
+    showMoneyWarning(res.error||'입력한 생년월일을 다시 확인해 주세요.',yearSel); return;
   }
   saveMoneyState(input, state.teacher);
   buildViewSaved();
