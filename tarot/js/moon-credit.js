@@ -11,8 +11,9 @@
   };
   const guidance=['지금 상황과 맞닿아 있는 부분 하나를 골라보세요.','이 해석이 내 선택을 어렵게 하는 이유와 닮았는지 살펴보세요.','평소 지나치던 사실 한 가지를 다시 보세요.','원래 계획과 다른, 작은 대안 하나를 적어보세요.','오늘 무리 없이 할 수 있는 행동 하나만 정해 보세요.'];
   const cards=JSON.parse($('deck').textContent);
+  const member=window.SajuMember?.enabled?window.SajuMember:null;
   let state={joined:false,balance:0}, pending=null, origin=null, topic=null;
-  try{const s=JSON.parse(sessionStorage.getItem(stateKey));if(s?.joined===true&&Number.isSafeInteger(s.balance)&&s.balance>=0)state=s;}catch{}
+  if(!member)try{const s=JSON.parse(sessionStorage.getItem(stateKey));if(s?.joined===true&&Number.isSafeInteger(s.balance)&&s.balance>=0)state=s;}catch{}
   let motorContext, motorBuffer, motorSource, motorPlayer;
   function playCounter(){
     const uri=JSON.parse(document.getElementById('sound-bank').textContent)[0].turn;
@@ -38,13 +39,14 @@
       motorSource.start();
     }catch{fallback()}
   }
-  function save(){try{sessionStorage.setItem(stateKey,JSON.stringify(state));}catch{}}
+  function save(){if(member)return;try{sessionStorage.setItem(stateKey,JSON.stringify(state));}catch{}}
   function paint(){
-    $('lum-balance-label').textContent=state.joined?'내 별빛':'가입 없이 받는';
+    $('lum-balance-label').textContent=state.joined?'내 별빛':member?'가입하면 받는':'가입 없이 받는';
     $('lum-balance-value').textContent=state.joined?state.balance+'별빛':'선물 100별빛';
     $('lum-join').hidden=state.joined;
+    if(member)$('lum-join').textContent='카카오로 가입하고 100별빛 받기';
   }
-  function join(){if(state.joined)return;state={joined:true,balance:100};save();paint();$('lum-status').textContent='선물 100별빛을 받았어요. 타로에서만 쓸 수 있어요.';}
+  function join(){if(member){if(!state.joined)member.login();return;}if(state.joined)return;state={joined:true,balance:100};save();paint();$('lum-status').textContent='선물 100별빛을 받았어요. 타로에서만 쓸 수 있어요.';}
   function show(focus=false){
     const flow=catalog[pending], balance=state.joined?state.balance:100, lack=flow.cost-balance;
     const title=$('lum-next'), button=$('lum-primary');
@@ -58,8 +60,8 @@
       button.textContent='결제 준비 중';button.disabled=true;
     }else if(!state.joined){
       title.textContent='선물 100별빛부터 받아보세요';
-      $('lum-detail').textContent=ticket+'가입 없이 100별빛을 받아 한 번 무료로 볼 수 있어요. 선물 별빛은 타로 전용이에요.';
-      button.textContent='100별빛 받고 보기';
+      $('lum-detail').textContent=ticket+(member?'카카오로 가입하면 100별빛을 드려 한 번 무료로 볼 수 있어요.':'가입 없이 100별빛을 받아 한 번 무료로 볼 수 있어요.')+' 선물 별빛은 타로 전용이에요.';
+      button.textContent=member?'카카오로 가입하고 100별빛 받기':'100별빛 받고 보기';
     }else{
       title.textContent=flow.title+' 열기';
       $('lum-detail').textContent=ticket+'결과가 열릴 때 '+flow.cost+'별빛을 써요.';
@@ -122,7 +124,7 @@
     showResultPage(0);
     return {picked,directions,personal:interpretation.personal,positions:interpretation.positions};
   }
-  $('lum-join').addEventListener('click',()=>{join();if(pending)show(true);else $('lumina').querySelector('[data-tier]').focus();});
+  $('lum-join').addEventListener('click',()=>{join();if(member)return;if(pending)show(true);else $('lumina').querySelector('[data-tier]').focus();});
   $('lumina').querySelectorAll('[data-tier]').forEach(b=>b.addEventListener('click',()=>{origin=b;const flow=catalog[b.dataset.tier];if(state.joined&&state.balance>=flow.cost){pending=null;$('lum-order').hidden=true;startPick(flow);return;}const pick=$('lum-pick');if(pick)pick.hidden=true;$('lum-outcome').hidden=true;pending=b.dataset.tier;show(true);}));
   $('lum-cancel').addEventListener('click',()=>{pending=null;$('lum-order').hidden=true;origin?.focus();});
   const checkout=$('credit-checkout');
@@ -179,7 +181,7 @@
   });
   $('lum-primary').addEventListener('click',()=>{
     if(!pending)return;
-    const flow=catalog[pending];join();
+    const flow=catalog[pending];if(member&&!state.joined){member.login();return;}join();
     if(state.balance<flow.cost){show();return;}
     pending=null;
     $('lum-order').hidden=true;$('lum-outcome').hidden=true;
@@ -292,7 +294,27 @@
   }
   function openResult(flow,chosenCards,question){
     if(state.balance<flow.cost)return;
+    if(member){spendThenShow(flow,chosenCards,question);return;}
     state.balance-=flow.cost;save();paint();
+    showResult(flow,chosenCards,question);
+  }
+  /* 회원: 서버에서 별빛을 뺀 뒤에만 결과를 엽니다. 같은 요청 번호라 다시 눌러도 두 번 빠지지 않습니다. */
+  const requests={};
+  const newId=()=>crypto.randomUUID?.()||'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+  function spendThenShow(flow,chosenCards,question){
+    const tier=flow===catalog.special?'special':'normal', status=$('lum-status');
+    status.textContent='별빛을 확인하는 중이에요.';
+    member.spend(tier,requests[tier]||=newId()).then(r=>{
+      state.balance=r.balance;paint();
+      if(!r.ok){status.textContent='별빛이 모자라요. 남은 별빛 '+r.balance;return;}
+      delete requests[tier];showResult(flow,chosenCards,question);
+    }).catch(()=>{
+      const again=document.createElement('button');again.type='button';again.className='lum-pick-go';again.textContent='다시 시도';
+      again.addEventListener('click',()=>spendThenShow(flow,chosenCards,question));
+      status.textContent='연결이 잠시 끊겼어요. 별빛은 두 번 빠지지 않아요.';status.append(again);
+    });
+  }
+  function showResult(flow,chosenCards,question){
     const {picked,directions,personal,positions}=reveal(flow,chosenCards,question);
     try{window.StarlightDeep?.render({picked,topic,cards,directions,personal,positions});}catch(e){}
     $('lum-outcome').hidden=false;$('lum-out-title').textContent=(topic?.name?topic.name+' 리딩':flow.title)+' 결과';
@@ -301,7 +323,33 @@
     $('lum-status').textContent='';
     $('lum-out-title').focus();
   }
-  window.StarlightDemoCredits=Object.freeze({isJoined:()=>state.joined,join,setReadingTopic:value=>{topic=value;}});
+  function setWallet(balance,gifted){$('lum-balance-value').dataset.gift=gifted?'on':'off';state={joined:true,balance};paint();if(pending)show();}
+  /* 2026-12-23 우석님 지시: 오늘의 타로 한 장도 100별빛. */
+  const DAILY_COST=100;
+  let dailyRequest=null;
+  const canDaily=()=>state.joined&&state.balance>=DAILY_COST;
+  function askDaily(message){
+    const d=$('daily-join-dialog'),lines=d.querySelectorAll('p'),button=$('daily-join-go');
+    const lack=state.joined&&state.balance<DAILY_COST;
+    $('daily-join-title').textContent='오늘의 타로 (100별빛)';
+    lines[0].textContent=message||(lack?'남은 별빛 '+state.balance+'. 100별빛이 필요해요.':state.joined?'남은 별빛 '+state.balance+'.':member?'카카오로 가입하면 100별빛을 드려요.':'선물 100별빛으로 볼 수 있어요.');
+    lines[1].textContent=lack?'별빛 구매는 지금 결제 준비 중이에요.':'카드를 고르면 100별빛을 써요.';
+    button.disabled=lack;
+    button.textContent=lack?'결제 준비 중':state.joined?'카드 고르기':member?'카카오로 가입하고 100별빛 받기':'100별빛 받고 카드 고르기';
+    if(!d.open)d.showModal();
+  }
+  function spendDaily(){
+    if(!canDaily()){askDaily();return Promise.resolve(false);}
+    if(!member){state.balance-=DAILY_COST;save();paint();return Promise.resolve(true);}
+    return member.spend('daily',dailyRequest||=newId()).then(r=>{
+      state.balance=r.balance;paint();
+      if(!r.ok){askDaily();return false;}
+      dailyRequest=null;return true;
+    }).catch(()=>{askDaily('연결이 잠시 끊겼어요. 별빛은 두 번 빠지지 않아요.');return false;});
+  }
+  function joinDaily(){if(member){if(!state.joined)member.login();return;}join();}
+  /* 회원 방식에서 isJoined 는 화면을 막지 않고, 별빛 확인은 canDaily·spendDaily 가 합니다. */
+  window.StarlightDemoCredits=Object.freeze({isJoined:()=>member?true:state.joined,join:joinDaily,canDaily,askDaily,spendDaily,setWallet,setReadingTopic:value=>{topic=value;}});
   paint();
 })();
 

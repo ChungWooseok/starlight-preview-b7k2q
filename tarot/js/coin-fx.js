@@ -214,7 +214,7 @@
   let had = /^\d/.test(value.textContent.trim());
   new MutationObserver(() => {
     const has = /^100별빛/.test(value.textContent.trim());
-    if (has && !had) push(gift);
+    if (has && !had && value.dataset.gift !== 'off') push(gift);
     had = had || /^\d/.test(value.textContent.trim());
   }).observe(value, { childList: true, characterData: true, subtree: true });
 

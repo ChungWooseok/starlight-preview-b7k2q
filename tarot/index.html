@@ -646,7 +646,7 @@ html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img[src$="card-back.we
 <div id="starlight-route" style="color:#ffe8b1;font-size:19px;font-weight:700;line-height:1.5">아래에서 선택 하세요</div>
 <nav id="tarot-entry" class="tarot-entry" aria-label="사주도사 타로 메뉴">
   <button type="button" class="entry-free" id="open-daily">
-    <b>오늘의 타로 (무료)</b><span class="entry-note">카드 한 장으로 오늘 하루의 흐름을 살펴보세요.</span>
+    <b>오늘의 타로 (100별빛)</b><span class="entry-note">카드 한 장으로 오늘 하루의 흐름을 살펴보세요.</span>
   </button>
   <section class="bm-hello" id="tarot-reading-guide" aria-labelledby="tarot-reading-guide-title" data-no-chunk>
     <h3 id="tarot-reading-guide-title">나의 고민 풀이</h3>
@@ -931,7 +931,14 @@ stage.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')swipe=[e.cli
 stage.addEventListener('pointerup',e=>{if(!swipe)return;const dx=e.clientX-swipe[0],dy=e.clientY-swipe[1];swipe=null;if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)*1.3){ignoreTap=Date.now()+420;move(dx<0?1:-1)}});
 stage.addEventListener('pointercancel',()=>{swipe=null});
 function pick(ix,b){
- if(locked)return;locked=true;label(ix);b.classList.add('picked');
+  if(locked)return;locked=true;
+  /* 2026-12-23 우석님 지시: 오늘의 타로도 100별빛 — 별빛을 뺀 뒤에만 카드를 뒤집습니다. */
+  const wallet=window.StarlightDemoCredits;
+  if(!wallet){locked=false;return;}
+  wallet.spendDaily().then(ok=>{if(ok)showPicked(ix,b);else locked=false;});
+}
+function showPicked(ix,b){
+  label(ix);b.classList.add('picked');
  Chime.play();
  if(!reduce())starField('rise',148);
  const c=deck[ix], face=$('#face');face.src=c.img;face.alt=c.name+' 카드';
@@ -1226,7 +1233,7 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <button id="topic-change" type="button">주제 다시 고르기</button>
   </section>
 </section>
-<script src="js/spread-reading.js?v=20261222-2314-contrast"></script><script src="js/moon-credit.js?v=20261223-star100"></script><script src="js/card-guide.js?v=1223-launchqa"></script><script src="js/tarot-entry.js?v=20261223-my-question"></script><script src="js/benchmark-intro-wallet.js?v=20261223-star3"></script><script src="js/coin-fx.js?v=20261223-24"></script>
+<script src="js/spread-reading.js?v=20261222-2314-contrast"></script><script src="../assets/saju-config.js?v=20261223-member"></script><script src="../assets/member-config.js?v=20261223-member"></script><script src="../assets/member.js?v=20261223-member"></script><script src="js/moon-credit.js?v=20261223-daily100"></script><script src="js/member-ui.js?v=20261223-daily100"></script><script src="js/card-guide.js?v=1223-launchqa"></script><script src="js/tarot-entry.js?v=20261223-daily100"></script><script src="js/benchmark-intro-wallet.js?v=20261223-daily100"></script><script src="js/coin-fx.js?v=20261223-daily100"></script>
 <link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=uniform108">
 <script src="js/tarot-deep.js?v=20261223-brand"></script><script src="js/chunk-text.js?v=4"></script>
 

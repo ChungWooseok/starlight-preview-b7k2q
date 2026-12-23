@@ -1,0 +1,75 @@
+/* 타로 — 카카오 로그인 뒤 동의 화면과 서버 별빛 표시 */
+(() => {
+  'use strict';
+  const member = window.SajuMember, credits = window.StarlightDemoCredits;
+  if (!member?.enabled || !credits) return;
+  const status = text => { const el = document.getElementById('lum-status'); if (el) el.textContent = text; };
+
+  const css = document.createElement('style');
+  css.textContent = `
+  html body #lumina#lumina#lumina#lumina#lumina#lumina :is(#lum-primary,#lum-join){white-space:normal!important;word-break:keep-all!important;height:auto!important;min-height:56px;padding:12px 18px!important;line-height:1.45!important;text-align:center!important}
+  #member-consent,#member-notice{box-sizing:border-box;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;padding:26px 20px 20px;border:2px solid #d8b66a;border-radius:18px;background:#fffaf1;color:#1b2234;font-family:"Pretendard","Malgun Gothic",sans-serif;word-break:keep-all}
+  #member-consent::backdrop,#member-notice::backdrop{background:rgba(8,8,19,.82)}
+  :is(#member-consent,#member-notice) h2{margin:0 0 8px;font-size:25px;line-height:1.4;color:#1b2234!important;-webkit-text-fill-color:#1b2234!important;text-align:center;text-shadow:none!important}
+  :is(#member-consent,#member-notice) p{margin:0 0 16px;font-size:17px;line-height:1.65;color:#1b2234!important;-webkit-text-fill-color:#1b2234!important;text-align:center}
+  #member-consent label{display:flex;gap:12px;align-items:flex-start;padding:14px 4px;border-top:1px solid #e3d5b5;font-size:17px;line-height:1.55;cursor:pointer;text-align:left}
+  #member-consent input{flex:0 0 24px;width:24px;height:24px;margin:1px 0 0;accent-color:#8a2e1c}
+  #member-consent label span{color:#1b2234!important;-webkit-text-fill-color:#1b2234!important}
+  #member-consent .links{display:flex;justify-content:center;gap:18px;margin:4px 0 16px;font-size:15px}
+  html body #member-consent#member-consent .links a{display:inline!important;padding:4px 0!important;margin:0!important;min-height:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:none!important;text-shadow:none!important;color:#7c2b31!important;-webkit-text-fill-color:#7c2b31!important;text-decoration:underline!important}
+  html body #member-consent#member-consent button{box-shadow:none!important;filter:none!important}
+  :is(#member-consent,#member-notice) button{display:block;width:100%;min-height:54px;border-radius:12px;font:800 19px/1.3 inherit;font-family:inherit;cursor:pointer;box-shadow:none!important;text-shadow:none!important;transform:none!important}
+  :is(#member-consent,#member-notice) button.go{border:2px solid #d4a922!important;background:#ffd400!important;color:#17120b!important;-webkit-text-fill-color:#17120b!important}
+  #member-consent button.go:disabled{opacity:.45;cursor:default}
+  #member-consent button.no{margin-top:8px;min-height:46px;border:0!important;background:transparent!important;color:#6f6757!important;-webkit-text-fill-color:#6f6757!important;font-size:15px;font-weight:600}
+  #member-consent [role=alert]{margin:10px 0 0;font-size:15px;color:#a8282f!important;-webkit-text-fill-color:#a8282f!important}`;
+  document.head.append(css);
+
+  function notice(title, text) {
+    const d = document.createElement('dialog');
+    d.id = 'member-notice';
+    d.innerHTML = '<h2></h2><p></p><form method="dialog"><button type="submit" class="go">확인</button></form>';
+    d.querySelector('h2').textContent = title;
+    d.querySelector('p').textContent = text;
+    d.addEventListener('close', () => d.remove());
+    document.body.append(d);
+    d.showModal();
+  }
+
+  function consent() {
+    const d = document.createElement('dialog');
+    d.id = 'member-consent';
+    d.setAttribute('aria-labelledby', 'member-consent-title');
+    d.innerHTML = '<h2 id="member-consent-title">100별빛 받기 전에</h2><p>필수 두 가지만 표시해 주세요.</p>'
+      + '<label><input type="checkbox" id="mc-age"><span>[필수] 만 14세 이상입니다</span></label>'
+      + '<label><input type="checkbox" id="mc-terms"><span>[필수] 이용약관에 동의하고, 개인정보(카카오 닉네임·이메일·프로필 사진) 수집·이용에 동의합니다. 탈퇴할 때까지 보관합니다.</span></label>'
+      + '<label><input type="checkbox" id="mc-ads"><span>[선택] 운세 소식·혜택(광고)을 이메일로 받기<br>동의하지 않아도 100별빛을 드려요.</span></label>'
+      + '<div class="links"><a href="../policy.html#terms" target="_blank" rel="noopener">이용약관</a><a href="../policy.html#privacy" target="_blank" rel="noopener">개인정보처리방침</a></div>'
+      + '<button type="button" class="go" disabled>동의하고 100별빛 받기</button><button type="button" class="no">동의하지 않고 나가기</button><p role="alert" hidden></p>';
+    document.body.append(d);
+    const q = s => d.querySelector(s), go = q('.go'), no = q('.no'), alert = q('[role=alert]');
+    const fail = text => { alert.textContent = text; alert.hidden = false; go.disabled = !(q('#mc-age').checked && q('#mc-terms').checked); no.disabled = false; };
+    d.addEventListener('cancel', e => e.preventDefault());
+    d.addEventListener('change', () => { go.disabled = !(q('#mc-age').checked && q('#mc-terms').checked); });
+    go.addEventListener('click', async () => {
+      go.disabled = no.disabled = true;
+      try {
+        const result = await member.join(q('#mc-ads').checked);
+        d.close(); d.remove();
+        credits.setWallet(result.balance, result.gifted);
+      } catch { fail('연결이 잠시 끊겼어요. 다시 눌러 주세요.'); }
+    });
+    no.addEventListener('click', async () => {
+      go.disabled = no.disabled = true;
+      try { await member.leave(); d.close(); d.remove(); status('가입하지 않았어요. 타로는 가입한 뒤에 볼 수 있어요.'); }
+      catch { fail('지우지 못했어요. 다시 눌러 주세요.'); }
+    });
+    d.showModal();
+  }
+
+  if (member.loginError()) notice('가입을 마치지 못했어요', '카카오 로그인이 취소되었거나 연결이 끊겼어요. 다시 눌러 주세요.');
+  else if (member.loggedIn()) member.wallet().then(w => {
+    if (w.joined) credits.setWallet(w.balance, false);
+    else consent();
+  }).catch(() => status('내 별빛을 불러오지 못했어요. 새로고침해 주세요.'));
+})();

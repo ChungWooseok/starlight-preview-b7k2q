@@ -8,7 +8,7 @@
   const dailyDialog=document.getElementById('daily-join-dialog');
   const credits=window.StarlightDemoCredits;
   function openDaily(){
-    if(!credits?.isJoined())return;
+    if(!credits?.canDaily())return;
     main.classList.remove('entry-view');
     main.classList.add('daily-design');
     menu.hidden=true;
@@ -21,13 +21,13 @@
     });
   }
   document.getElementById('open-daily').addEventListener('click',()=>{
-    if(credits?.isJoined())openDaily();
-    else dailyDialog.showModal();
+    if(credits?.canDaily())openDaily();
+    else credits?.askDaily();
   });
   document.getElementById('daily-join-go').addEventListener('click',()=>{
     if(!credits)return;
     credits.join();
-    if(credits.isJoined()){dailyDialog.close();openDaily();}
+    if(credits.canDaily()){dailyDialog.close();openDaily();}
   });
   const byId=id=>document.getElementById(id);
   const topicsView=byId('reading-topics'), grid=byId('topic-grid'), choice=byId('topic-choice');
