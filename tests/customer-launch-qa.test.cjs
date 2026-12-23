@@ -84,5 +84,11 @@ test('Tarot rebrand preserves routes, storage keys, prices, and the free reading
  }
  const t=read('tarot/index.html');assert.match(t,/<title>사주도사 타로<\/title>/);assert.match(t,/<strong>사주도사 타로<\/strong><span>TAROT<\/span>/);
  const m=read('tarot/js/moon-credit.js');assert.match(m,/sajubosal-demo-starlight-b4/);assert.match(m,/무료 리딩 · 차감 없음/);assert.match(m,/포인트/);
- assert.match(read('money/index.html'),/class="moneyhome" href="..\/index.html"[^>]*><img[^>]*>사주도사<\/a>/);
+ assert.match(read('money/index.html'),/class="moneyhome brand-logo-link" href="..\/index.html"[^>]*><img[^>]*logo-main-black\.png[^>]*alt="사주도사\.com"[^>]*><\/a>/);
+});
+
+test('Approved brand logos are linked with correct aspect ratio and routes',()=>{
+ for(const f of ['index.html','teacher.html','saju.html','pay.html','archive.html','support.html','policy.html','result.html','money/index.html','admin/index.html','tarot/index.html']){const h=read(f);assert.match(h,/logo-(?:main|tarot)-(?:white|black)\.png/,f);assert.match(h,/assets\/brand\/og-image\.png/,f);assert.match(h,/apple-touch-icon\.png/,f)}
+ const h=read('tarot/index.html');assert.match(h,/class="star-home brand-logo-link"[^>]*href="index.html"/);assert.doesNotMatch(h,/src="img\/starlight-mark-review\.webp"/);
+ const r=read('result.html');assert.match(r,/brandline[^\n]*logo-main-black\.png/);assert.match(r,/result-home-brand[^\n]*(?:\n[^\n]*)?[^\n]*logo-main-white\.png/);
 });

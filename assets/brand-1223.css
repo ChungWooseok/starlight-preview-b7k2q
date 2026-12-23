@@ -1,0 +1,43 @@
+/* 2026-12-23 approved brand image. Image aspect ratios and all other styling preserved. */
+html body :is(a.brand,a.legal-brand,a.saju-footer-name,a.result-home-brand,a.brand-logo-link,a.star-home,a.moneyhome).brand-logo-link{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:0!important;min-height:0!important;width:auto!important;max-width:100%!important;
+ grid-template-columns:none!important;grid-template-rows:none!important;gap:0!important;overflow:visible!important;
+}
+html body .brand-logo-link img.brand-logo-new,html body img.brand-logo-new{
+ display:block!important;width:auto!important;height:40px!important;max-width:100%!important;
+ max-height:44px!important;object-fit:contain!important;aspect-ratio:auto!important;flex:0 1 auto!important;
+ grid-column:auto!important;grid-row:auto!important;clip-path:none!important;filter:none!important;
+ transform:none!important;scale:1!important;opacity:1!important;padding:0!important;margin:0!important;
+}
+html body .brand-logo-link:hover img.brand-logo-new{filter:none!important}
+html body a.star-home.brand-logo-link,html body a.moneyhome.brand-logo-link{
+ background:transparent!important;box-shadow:none!important;border:0!important;padding:4px 8px!important;border-radius:0!important;
+}
+html body a.star-home.brand-logo-link:hover,html body a.moneyhome.brand-logo-link:hover{background:transparent!important}
+html body .brand-mark-new{object-fit:contain!important;clip-path:none!important;filter:none!important;aspect-ratio:1!important;}
+html body .brandline .brand-logo-link{margin-inline:auto!important}
+html body .result-home-brand .brand-logo-new{height:36px!important}
+html body .moneyhome .brand-logo-new{height:40px!important}
+html body[data-screen="result"] .moneyhome.brand-logo-link{display:none!important}
+html body .r-head2 .brand-logo-new{width:auto!important;height:40px!important;max-width:100%!important}
+html body .lockup .brand-logo-new{height:40px!important;max-width:100%!important}
+html body .footer-brand.paired-brand{flex-wrap:wrap!important;justify-content:center!important}
+html body .footer-tarot-link{display:inline-flex;color:inherit;text-decoration:none;align-items:center;font-weight:700;white-space:nowrap}
+@media(max-width:600px){
+ html body .brand-logo-link img.brand-logo-new,html body img.brand-logo-new{height:30px!important;max-height:32px!important}
+ html body .brand-logo-link{max-width:100%!important}
+ html body .header-inner{min-width:0!important}
+ html body .header-inner .brand-logo-link{flex:0 1 auto!important;max-width:min(55vw,220px)!important}
+ html body .header-inner .brand-logo-new{max-width:100%!important}
+ html body .r-head2 .brand-logo-new,html body .lockup .brand-logo-new{height:30px!important}
+}
+@media print{
+ html body .brandline .brand-logo-link,html body .brandline .brand-logo-new{display:inline-flex!important;visibility:visible!important}
+ html body .r-head2{display:flex!important}
+ html body .r-head2 .brand-logo-new{display:block!important}
+ html body .brand-logo-new{height:32px!important;max-width:100%!important}
+}
+
+html body a.moneyhome.brand-logo-link{display:flex!important;width:fit-content!important;margin:16px auto 4px!important}
+html body[data-screen="result"] a.moneyhome.brand-logo-link{display:none!important}
