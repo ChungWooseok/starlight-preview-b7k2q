@@ -278,9 +278,11 @@ test('Home entrances use equal tracks and clearly distinguish free and paid prod
  assert.match(money,/투자 체질 사주 미리보기 · 정식 판매가 30,000원 · 실제 결제 없음/);
 });
 
-test('Daily and topic tarot entry explains card count and current free use before the introductory guide',()=>{
+test('Tarot entry: daily (free), plain reading guide, then reading (free) and catalogue',()=>{
  const html=read('tarot/index.html'),js=read('tarot/js/benchmark-intro-wallet.js');
  const menu=section(html,'<nav id="tarot-entry"','</nav>');
- assert.match(menu,/<b>오늘의 타로 · 무료<\/b>[\s\S]*?카드 한 장[\s\S]*?<b>타로 리딩 · 무료<\/b>[\s\S]*?고민별 3장·5장/);
- assert.match(js,/\(entryMenu \|\| route \|\| intro\)\.insertAdjacentElement\('afterend', hello\)/);
+ assert.match(menu,/<b>오늘의 타로 \(무료\)<\/b>[\s\S]*?카드 한 장[\s\S]*?id="tarot-reading-guide"[\s\S]*?마음에 둔 일 하나[\s\S]*?한 장씩[\s\S]*?3장 또는 5장[\s\S]*?<b>타로 리딩 \(무료\)<\/b>[\s\S]*?고민별 3장·5장[\s\S]*?카드 도감/);
+ assert.equal((html.match(/id="tarot-reading-guide"/g)||[]).length,1);
+ assert.doesNotMatch(js,/const hello = document\.createElement/);
+ assert.match(html,/#starlight-main\.entry-view #starlight-route\{display:none!important\}/);
 });
