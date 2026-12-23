@@ -1036,7 +1036,7 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
         <textarea id="questionField" name="question" maxlength="200" rows="2" placeholder="지금 가장 궁금한 고민을 한두 문장으로 적어 주세요. 예: 내년에 이직을 해도 될까요?"></textarea>
         <p class="field-hint" id="questionHelp">적어 주시면 도사님 말씀에 간단한 답을 담고, 종합 풀이에는 자세한 질문 답장이 함께 붙습니다.</p>
       </div>
-      <fieldset class="reading-plan-select" id="readingPlanSelect" aria-describedby="readingPlanHelp">
+      <p id="taesanPlanNote" class="note" hidden>태산도사 전용 종합 풀이 · 30,000원</p><fieldset class="reading-plan-select" id="readingPlanSelect" aria-describedby="readingPlanHelp">
         <legend>풀이 선택</legend>
         <p id="readingPlanHelp">원하시는 풀이를 선택해 주세요.</p>
         <div class="reading-plan-options">
@@ -1064,7 +1064,7 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
   <script src="teachers.js"></script>
   <script src="assets/saju-config.js"></script>
   <script src="assets/saju-api.js"></script>
-  <script src="assets/saju-flow.js?v=20261222-checkout-once"></script>
+  <script src="assets/saju-flow.js?v=20261223-taesan-premium"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
@@ -1075,7 +1075,7 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
     const flowState = window.SajuFlow ? window.SajuFlow.resolve(params) : { teacherId: params.get('teacher'), plan: params.get('plan') === 'premium' ? 'premium' : 'basic' };
     const teacherId = flowState.teacherId || 'wolhyang'; // Match the existing default used at submission, including a direct visit.
     const explicitPlan = params.get('plan');
-    const initialPlan = explicitPlan === 'basic' || explicitPlan === 'premium' ? explicitPlan : '';
+    const initialPlan = teacherId === 'taesan' ? 'premium' : (explicitPlan === 'basic' || explicitPlan === 'premium' ? explicitPlan : '');
     const teacher = profiles[teacherId];
     if (teacher) {
       document.title = `${teacher.name}와 사주 시작 | 사주도사`;
@@ -1096,6 +1096,7 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
     }
     // A valid plan on the teacher's price link is a completed customer choice.
     // Keep it in the same form and carry it to the order, without a second picker.
+    if (teacherId === 'taesan') document.getElementById('taesanPlanNote').hidden = false;
     if (initialPlan) {
       document.querySelector('input[name="readingPlan"][value="'+initialPlan+'"]').checked = true;
       document.getElementById('readingPlanSelect').hidden = true;
@@ -1229,7 +1230,7 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
       const question = questionEl ? questionEl.value.replace(/\s+/g, ' ').trim().slice(0, 200) : '';
 
       const plan = initialPlan || form.elements.readingPlan.value;
-      if (plan !== 'basic' && plan !== 'premium') {
+      if ((plan !== 'basic' && plan !== 'premium') || (teacherId === 'taesan' && plan !== 'premium')) {
         status.hidden = false;
         status.textContent = '기본 풀이 또는 종합 풀이 중 하나를 선택해 주세요.';
         document.querySelector('input[name="readingPlan"]').focus();

@@ -47,3 +47,22 @@ test('Free tarot and optional phone are consistent, catalogue contains no produc
  assert.doesNotMatch(read('tarot/js/card-guide.js'),/새 유화풍 앞면|1번부터 번호순/);
  assert.match(read('tarot/js/moon-credit.js'),/무료 리딩 · 차감 없음/);
 });
+test('Taesan is premium-only for every NEW checkout; other 5 teachers keep both products and old paid archives remain readable',()=>{
+ const storage=()=>{const m=new Map;return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
+ const localStorage=storage(),sessionStorage=storage(),ids=['wolha','cheongun','wolhyang','taesan','cheonsu','cheongi'],window={SAJUBOSAL_TEACHERS:Object.fromEntries(ids.map(x=>[x,{}])),crypto:crypto.webcrypto};
+ vm.runInNewContext(read('assets/saju-flow.js'),{window,localStorage,sessionStorage,URLSearchParams});
+ const f=window.SajuFlow,base={name:'검수용',cal:'solar',y:1989,m:8,d:27,sex:'male',place:'서울'};
+ for(const teacher of ids)for(const plan of ['basic','premium']){
+  const allowed=teacher!=='taesan'||plan==='premium';
+  assert.equal(f.planAllowed(teacher,plan),allowed);
+  const ref=f.saveOrderBirth({...base,teacher},plan);assert.equal(!!ref,allowed);
+  if(allowed) assert.equal(f.getOrderBirth(ref,teacher,plan).name,'검수용');
+ }
+ assert.equal(f.resolve(new URLSearchParams('teacher=taesan&plan=basic')).plan,'premium');
+ assert.equal(f.planInfo('premium').price,30000);assert.equal(f.planInfo('basic').price,9900);
+ const historical=f.saveArchive({...base,teacher:'taesan',plan:'basic',orderId:'old-paid',token:'old-token'});
+ assert.equal(f.itemQuery(historical).get('plan'),'basic');
+ assert.match(read('teacher.html'),/if \(id === 'taesan'\) \{[\s\S]*?basicCard\.remove\(\)/);
+ assert.match(read('saju.html'),/teacherId === 'taesan' \? 'premium'/);
+ assert.match(read('pay.html'),/teacherId === 'taesan' \|\| flowState\.plan/);
+});
