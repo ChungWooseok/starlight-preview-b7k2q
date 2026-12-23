@@ -41,3 +41,12 @@ html body .footer-tarot-link{display:inline-flex;color:inherit;text-decoration:n
 
 html body a.moneyhome.brand-logo-link{display:flex!important;width:fit-content!important;margin:16px auto 4px!important}
 html body[data-screen="result"] a.moneyhome.brand-logo-link{display:none!important}
+
+/* 3d-logo */
+img[src*="logo-main-white.png"]{content:url(brand/logo-main-white-3d.png)}
+img[src*="logo-main-black.png"]{content:url(brand/logo-main-black-3d.png)}
+img[src*="logo-tarot-white.png"]{content:url(brand/logo-tarot-white-3d.png)}
+img[src*="logo-tarot-black.png"]{content:url(brand/logo-tarot-black-3d.png)}
+img[src*="mark-only.png"]{content:url(brand/mark-only-3d.png)}
+img[src*="logo-main-white.png"],img[src*="logo-tarot-white.png"],img[src*="mark-only.png"]{filter:drop-shadow(0 2px 1px rgba(30,18,45,.75)) drop-shadow(0 6px 7px rgba(0,0,0,.5))!important}
+img[src*="logo-main-black.png"],img[src*="logo-tarot-black.png"]{filter:drop-shadow(0 2px 1px rgba(110,92,75,.45)) drop-shadow(0 6px 6px rgba(60,40,20,.3))!important}
