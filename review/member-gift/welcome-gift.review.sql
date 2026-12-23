@@ -30,8 +30,9 @@ create or replace function sajudo_member_private.verified_user()
 returns uuid language plpgsql security definer set search_path = '' as $$
 declare u uuid := auth.uid();
 begin
-  if u is null or not exists(select 1 from auth.users where id=u and email_confirmed_at is not null) then
-    raise exception 'confirmed membership required' using errcode='42501';
+  if u is null or not exists(select 1 from auth.users where id=u and not is_anonymous)
+      or not exists(select 1 from auth.identities where user_id=u and provider in ('kakao','google')) then
+    raise exception 'verified Kakao or Google membership required' using errcode='42501';
   end if;
   return u;
 end; $$;
