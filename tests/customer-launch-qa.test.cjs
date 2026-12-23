@@ -92,3 +92,15 @@ test('Approved brand logos are linked with correct aspect ratio and routes',()=>
  const h=read('tarot/index.html');assert.match(h,/class="star-home brand-logo-link"[^>]*href="index.html"/);assert.doesNotMatch(h,/src="img\/starlight-mark-review\.webp"/);
  const r=read('result.html');assert.match(r,/brandline[^\n]*logo-main-black\.png/);assert.match(r,/result-home-brand[^\n]*(?:\n[^\n]*)?[^\n]*logo-main-white\.png/);
 });
+
+test('Approved fan mark replaces tarot circle while main brand and five navigation routes remain intact',()=>{
+ const h=read('index.html'), t=read('tarot/index.html');
+ assert.match(h,/door-icon" aria-hidden="true"><img src="assets\/brand\/tarot-fan-color\.svg\?v=20261223-fan1506/);
+ assert.match(h,/href="tarot\/index\.html"><span class="nav-icon"[^>]*><img src="assets\/brand\/tarot-fan-color\.svg\?v=20261223-fan1506/);
+ assert.match(h,/href="#top" aria-label="사주도사 홈"><span class="nav-icon"[^>]*><img src="assets\/brand\/mark-only\.png"/);
+ const nav=h.match(/<nav class="mobile-nav"[\s\S]*?<\/nav>/)[0];assert.equal((nav.match(/<a /g)||[]).length,5);
+ for(const path of ['index.html','teacher.html','support.html','policy.html'])assert.doesNotMatch(read(path),/class="footer-tarot-link"/,path);
+ assert.equal((t.match(/logo-tarot-white\.png\?v=20261223-fan1506/g)||[]).length,4);
+ assert.doesNotMatch(t,/assets\/brand\/mark-only\.png/);
+ assert.equal((t.match(/class="tarot-fan-mark"/g)||[]).length,3);
+});
