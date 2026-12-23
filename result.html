@@ -1036,7 +1036,7 @@
         pay.textContent = '보관함으로 돌아가기 →'; pay.href = 'archive.html'; pay.hidden = false; sub.hidden = true;
       } else if (kind === 'missing') {
         title.textContent = '결제 확인이 필요합니다';
-        text.textContent = '결과지는 결제가 확인된 주문에서만 열립니다. 도사와 풀이를 고르고 결제를 마치면 결과지가 바로 열립니다.';
+        text.textContent = '결제는 지금 준비 중입니다. 도사와 풀이를 고르시면 결제 없이 앞부분을 미리 보실 수 있습니다.';
         pay.textContent = '도사 선택 화면으로 →'; pay.href = payLinkHref(); pay.hidden = false;
         sub.hidden = false; sub.textContent = '이미 결제하셨다면 받으신 결과 링크(주문번호 포함)를 열어 주세요.';
       } else if (kind === 'unconfigured') {
@@ -1046,7 +1046,7 @@
         sub.hidden = true;
       } else if (kind === 'unpaid') {
         title.textContent = '결제가 아직 확인되지 않았습니다';
-        text.textContent = '이 주문은 결제가 완료되지 않았습니다. 결제를 마치면 결과지가 열립니다.';
+        text.textContent = '이 주문은 결제가 완료되지 않았습니다. 결제는 지금 준비 중입니다.';
         pay.textContent = '도사 선택 화면으로 →'; pay.href = payLinkHref(); pay.hidden = false;
         sub.hidden = false; sub.textContent = '결제했는데 이 안내가 보이면 고객센터로 주문번호를 알려 주세요.';
       } else if (kind === 'forbidden') {
