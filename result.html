@@ -727,6 +727,7 @@
 @media print{.important-tips-quote{break-inside:avoid}.summary-copy.important-tips-quote{break-inside:auto}}
 </style>
 <style id="report-delivery-actions-1223">
+.print-action{box-sizing:border-box;width:min(100%,560px);margin:22px auto 4px}
 .print-action .delivery-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:460px;margin:0 auto}
 .print-action .print-action-btn{min-width:0;padding:12px 8px;font-size:clamp(16px,2.3vw,18px);word-break:keep-all}
 .print-action .print-action-btn:disabled{opacity:.65;cursor:wait}
@@ -1474,7 +1475,7 @@
         var inner = h('div', ''); appendParas(inner, s.paras); sec.appendChild(inner); host.appendChild(sec);
       });
     })();
-    document.querySelector('main.page > .gold-frame').after($('closing'), $('disclaimer'));
+    document.querySelector('main.page > .gold-frame').after($('closing'), $('disclaimer'), $('printAction'));
     // Basic: include all twelve personalized monthly summaries. This runs only after
     // the existing verified-order (or explicit sample) gate above; premium content stays separate.
     $('monthsWave').hidden = false;
