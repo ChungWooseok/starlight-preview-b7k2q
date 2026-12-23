@@ -186,7 +186,7 @@
   }
 
   function gift(done) {
-    const s = stage('gift', '<div class="sfx-flash"></div><div class="sfx-rays"></div>' + coin() + '<h2>축하합니다!<br>100별빛 선물</h2><p>이 별빛으로 타로를<br>한 번 무료로 봐 드려요</p><button type="button" class="sfx-go"><span>확인하고 타로 보기</span></button>', done);
+    const s = stage('gift', '<div class="sfx-flash"></div><div class="sfx-rays"></div>' + coin() + '<h2>축하합니다!<br>100별빛 선물</h2><p>이 100별빛으로<br>타로를 한 번 봐 드려요</p><button type="button" class="sfx-go"><span>확인하고 타로 보기</span></button>', done);
     if (!calm) for (let i = 0; i < 26; i++) {
       const star = document.createElement('span');
       star.className = 'sfx-star';
