@@ -164,12 +164,12 @@
     const kinds = [['love', '사랑', '마음과 관계'], ['work', '직업', '일과 진로'], ['money', '금전', '지출과 여유'], ['business', '사업', '방향과 다음 시도'], ['health', '건강과 휴식', '몸과 마음의 돌봄'], ['relationship', '인간관계', '대화와 거리']];
     const menu = document.createElement('section');
     menu.className = 'bm-menu';
-    menu.setAttribute('aria-label', '풀이 종류');
-    menu.innerHTML = '<h2>어떤 풀이가 있나요</h2>' +
+    menu.setAttribute('aria-label', '고민 선택');
+    menu.innerHTML = '<h2>한 가지 고민을 선택하세요</h2>' +
       '<p class="bm-menu-sub">마음에 걸리는 주제를 누르면 바로 시작해요.</p><div class="bm-kinds">' +
       kinds.map(k => '<button type="button" data-k="' + k[0] + '"><b>' + k[1] + '</b><span>' + k[2] + '</span></button>').join('') + '</div>' +
       '<ul class="bm-price"><li><b>3장 풀이</b><span><em>무료</em> · 자리별 풀이 3개</span></li><li><b>5장 스페셜</b><span><em>무료</em> · 자리별 풀이 5개</span></li><li><b>오늘의 타로</b><span><em>한 장</em> · 다시 뽑기 가능</span></li></ul>' +
-      '<a class="bm-saju" href="../index.html#teachers"><span class="bm-saju-ask">내 사주도 보고 싶다면</span><strong class="bm-saju-name">사주도사 →</strong></a>';
+      '<a class="bm-saju" href="../index.html#teachers"><span class="bm-saju-ask">내 사주도 보고 싶다면</span><strong class="bm-saju-name">사주도사 (유료) →</strong></a>';
     nav.insertAdjacentElement('afterend', menu);
     menu.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
       $('entry-topics').click();

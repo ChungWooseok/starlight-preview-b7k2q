@@ -286,3 +286,15 @@ test('Tarot entry: daily (free), plain reading guide, then reading (free) and ca
  assert.doesNotMatch(js,/const hello = document\.createElement/);
  assert.match(html,/#starlight-main\.entry-view #starlight-route\{display:none!important\}/);
 });
+
+test('Welcome greeting uses the same separated opening and closing quote motif inside its panel',()=>{
+ const html=read('tarot/index.html');
+ const guide=section(html,'<section class="bm-hello" id="tarot-reading-guide"','</section>');
+ assert.match(guide,/<blockquote id="tarot-greeting-quote">[\s\S]*어서 오세요[\s\S]*<\/blockquote>/);
+ const style=section(html,'<style id="tarot-greeting-quote-1223">','</style>');
+ assert.match(style,/border-top:1\.5px solid #d6b275!important;border-bottom:1\.5px solid #d6b275!important/);
+ assert.match(style,/::before\{content:"“"!important;left:0;right:auto;top:auto;bottom:calc\(100% \+ 4px\)/);
+ assert.match(style,/::after\{content:"”"!important;right:0;left:auto;bottom:auto;top:calc\(100% \+ 4px\)/);
+});
+test('The topic picker uses a clear single-question heading',()=>{assert.match(read('tarot/js/benchmark-intro-wallet.js'),/<h2>한 가지 고민을 선택하세요<\/h2>/);});
+test('The bottom saju link describes that it is paid without changing its chooser target',()=>{assert.match(read('tarot/js/benchmark-intro-wallet.js'),/class="bm-saju-name">사주도사 \(유료\) →<\/strong>/);});

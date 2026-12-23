@@ -649,8 +649,10 @@ html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img[src$="card-back.we
   </button>
   <section class="bm-hello" id="tarot-reading-guide" aria-labelledby="tarot-reading-guide-title" data-no-chunk>
     <h3 id="tarot-reading-guide-title">나의 고민 풀이</h3>
-    <p>어서 오세요. 마음에 둔 일 하나만 떠올려 보세요. 카드는 제가 섞어 드릴게요.</p>
-    <p>마음이 끌리는 카드를 한 장씩 골라 보세요. 3장 또는 5장의 카드로 여러분의 고민을 하나하나 풀어 드릴게요.</p>
+    <blockquote id="tarot-greeting-quote">
+      <p>어서 오세요. 마음에 둔 일 하나만 떠올려 보세요. 카드는 제가 섞어 드릴게요.</p>
+      <p>마음이 끌리는 카드를 한 장씩 골라 보세요. 3장 또는 5장의 카드로 여러분의 고민을 하나하나 풀어 드릴게요.</p>
+    </blockquote>
   </section>
   <button type="button" id="entry-topics"><b>나의 고민 풀이 (무료)</b><span>연애·직장·재물 등 고민별 3장·5장 자세한 풀이</span></button>
   <button class="entry-guide" type="button" data-open-guide>카드 도감 78장 →</button>
@@ -1223,7 +1225,7 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <button id="topic-change" type="button">주제 다시 고르기</button>
   </section>
 </section>
-<script src="js/spread-reading.js?v=20261222-2314-contrast"></script><script src="js/moon-credit.js?v=2217"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20261223-my-question"></script><script src="js/benchmark-intro-wallet.js?v=20261223-guide-order"></script>
+<script src="js/spread-reading.js?v=20261222-2314-contrast"></script><script src="js/moon-credit.js?v=2217"></script><script src="js/card-guide.js?v=120"></script><script src="js/tarot-entry.js?v=20261223-my-question"></script><script src="js/benchmark-intro-wallet.js?v=20261223-greeting-quote"></script>
 <link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=uniform108">
 <script src="js/tarot-deep.js?v=2217"></script><script src="js/chunk-text.js?v=4"></script>
 
@@ -1502,6 +1504,26 @@ html body #starlight-main.entry-view #tarot-reading-guide p{
  color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:clamp(16px,4.2vw,19px)!important;line-height:1.7!important;text-align:left!important;text-align-last:left!important;word-break:keep-all;text-indent:0!important;margin:0 0 10px!important
 }
 html body #starlight-main.entry-view #tarot-reading-guide p:last-child{margin-bottom:0!important}
+</style>
+<style id="tarot-greeting-quote-1223">
+/* Same approved quotation motif adapted to the dark introduction panel; no result styles are changed. */
+html body #starlight-main.entry-view #tarot-reading-guide #tarot-greeting-quote{
+ display:block;position:relative;box-sizing:border-box;isolation:isolate;width:100%;
+ margin:clamp(52px,12vw,64px) auto clamp(52px,12vw,64px)!important;
+ padding:18px 6px!important;border:0!important;border-top:1.5px solid #d6b275!important;border-bottom:1.5px solid #d6b275!important;
+ border-radius:0!important;box-shadow:none!important;background:transparent!important
+}
+html body #starlight-main.entry-view #tarot-greeting-quote::before,
+html body #starlight-main.entry-view #tarot-greeting-quote::after{
+ display:block!important;position:absolute;z-index:1;font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;
+ font-size:clamp(54px,11vw,74px)!important;line-height:.77!important;color:#d6b275!important;-webkit-text-fill-color:#d6b275!important;
+ text-shadow:none!important;filter:none!important;pointer-events:none
+}
+html body #starlight-main.entry-view #tarot-greeting-quote::before{content:"“"!important;left:0;right:auto;top:auto;bottom:calc(100% + 4px)}
+html body #starlight-main.entry-view #tarot-greeting-quote::after{content:"”"!important;right:0;left:auto;bottom:auto;top:calc(100% + 4px)}
+html body #starlight-main.entry-view #tarot-reading-guide #tarot-greeting-quote p{
+ font-family:"Tarot Greeting Serif","Noto Serif KR","본명조",Batang,serif!important;text-align:center!important;text-align-last:center!important;line-height:1.75!important;
+}
 </style>
 </body></html>
 
