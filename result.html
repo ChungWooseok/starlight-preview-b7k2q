@@ -726,6 +726,15 @@
 .month-card .month-advice-quote .month-advice{margin:0;padding:10px 12px}
 @media print{.important-tips-quote{break-inside:avoid}.summary-copy.important-tips-quote{break-inside:auto}}
 </style>
+<style id="report-delivery-actions-1223">
+.print-action .delivery-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:460px;margin:0 auto}
+.print-action .print-action-btn{min-width:0;padding:12px 8px;font-size:clamp(16px,2.3vw,18px);word-break:keep-all}
+.print-action .print-action-btn:disabled{opacity:.65;cursor:wait}
+.print-action #deliveryStatus{margin:10px auto 0;max-width:460px;font-size:14px;line-height:1.55;color:#594134;word-break:keep-all}
+.sample-print-label{display:none}
+@media(max-width:420px){.print-action .delivery-actions{grid-template-columns:minmax(0,1fr)}}
+@media print{.sample-print-label:not([hidden]){display:block!important;border:2px solid #8c4b39;padding:8px;color:#7b3428;font-weight:800;text-align:center;margin:8px 0 16px;break-after:avoid}}
+</style>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -778,6 +787,7 @@
           </section>
 
           <div id="resultContent" hidden>
+            <p class="sample-print-label" id="samplePrintLabel" hidden>시험 결과지 · 실제 결제 및 발행 없음</p>
             <section class="chart-card" id="chartCard" aria-labelledby="chartTitle">
               <h2 id="chartTitle">사주 명식표</h2>
               <p class="chart-birth" id="chartBirth"></p>
@@ -893,8 +903,12 @@
 
             <p class="disclaimer" id="disclaimer"><strong>참고 안내</strong> · 이 결과지는 명리 해석에 바탕을 둔 참고 자료입니다. 미래를 확정하거나 보장하지 않습니다. 건강 풀이는 참고용이며, 진단과 치료는 병원에서 받으세요.</p>
             <div class="print-action no-print" id="printAction">
-              <button type="button" class="print-action-btn" id="printBtn" onclick="window.print()"><span class="pa-icon" aria-hidden="true">🖨️</span><span>출력하기 (PDF 저장·인쇄)</span></button>
-              <p class="print-action-note">누르면 인쇄 창이 열립니다. 프린터 대신 <b>PDF로 저장</b>을 고르면 파일로도 받을 수 있습니다.</p>
+              <div class="delivery-actions">
+                <button type="button" class="print-action-btn" id="printBtn" onclick="window.print()"><span>PDF 저장·프린터 출력</span></button>
+                <button type="button" class="print-action-btn" id="emailResultBtn"><span>이메일 보내기</span></button>
+              </div>
+              <p class="print-action-note">인쇄 창에서 프린터 또는 <b>PDF로 저장</b>을 선택할 수 있습니다. 이메일은 주문 때 입력한 주소로 결과지 열람 링크를 보냅니다.</p>
+              <p id="deliveryStatus" role="status" aria-live="polite" hidden></p>
             </div>
           </div>
         </div>
@@ -1217,7 +1231,34 @@
       // Keep the verified raw result; normalize exactly once below, so extras and source are not discarded.
       $('paywallGate').hidden = true;
       $('resultContent').hidden = false;
-      if (sampleMode) { $('sampleNotice').hidden = false; $('printAction').hidden = true; document.querySelector('.topbar').textContent = '사주도사 · 결과지 미리보기'; }
+      if (sampleMode) {
+        $('sampleNotice').hidden = false;
+        $('samplePrintLabel').hidden = false;
+        document.querySelector('.topbar').textContent = '사주도사 · 결과지 미리보기';
+      }
+      var emailBtn = $('emailResultBtn'), deliveryStatus = $('deliveryStatus');
+      function deliveryMessage(text) { deliveryStatus.textContent = text; deliveryStatus.hidden = false; }
+      if (sampleMode) deliveryMessage('시험 결과지는 PDF로 저장하거나 출력할 수 있습니다. 실제 이메일은 발송되지 않습니다.');
+      emailBtn.addEventListener('click', async function () {
+        if (sampleMode) { deliveryMessage('시험 결과지는 이메일로 보내지 않습니다. 실제 결제 및 결과지 발급 후 이용할 수 있습니다.'); return; }
+        if (!orderCtx || !orderCtx.id || !orderCtx.token || !window.SajuApi || !window.SajuApi.configured()) {
+          deliveryMessage('주문 확인 후 이메일을 다시 요청해 주세요.'); return;
+        }
+        emailBtn.disabled = true;
+        deliveryMessage('주문 이메일로 결과지 링크를 보내는 중입니다.');
+        try {
+          var reply = await window.SajuApi.post('send-result-email', {orderId: orderCtx.id, token: orderCtx.token}, {timeout:30000});
+          if (reply.ok && reply.data && reply.data.ok === true) {
+            deliveryMessage('주문 이메일로 결과지 열람 링크를 발송 요청했습니다. 받은편지함과 스팸함을 확인해 주세요.');
+            return;
+          }
+          var code = reply.data && reply.data.error;
+          if (code === 'mail_not_verified') deliveryMessage('이메일 발송 서비스는 아직 연결 준비 중입니다. PDF 저장이나 프린터 출력을 이용해 주세요.');
+          else if (code === 'payment_required' || code === 'refunded' || code === 'forbidden' || code === 'reading_not_ready') deliveryMessage('결제 및 결과지 발급 상태를 다시 확인해 주세요. 이메일은 발송하지 않았습니다.');
+          else deliveryMessage('이메일 발송을 확인하지 못했습니다. 잠시 뒤 다시 시도하거나 PDF로 저장해 주세요.');
+        } catch (err) { deliveryMessage('이메일 발송을 확인하지 못했습니다. PDF 저장을 이용해 주세요.'); }
+        emailBtn.disabled = false;
+      });
 
     /* 도사 관련 화면 먼저 채우기 */
     var teacherName = teacher.name.replace(/\s*\([^)]*\)\s*$/, '').trim();
