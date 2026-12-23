@@ -66,3 +66,14 @@ test('Taesan is premium-only for every NEW checkout; other 5 teachers keep both 
  assert.match(read('saju.html'),/teacherId === 'taesan' \? 'premium'/);
  assert.match(read('pay.html'),/teacherId === 'taesan' \|\| flowState\.plan/);
 });
+
+test('Unconnected checkout copy is honest and investment result cannot offer Taesan basic',()=>{
+ const p=read('pay.html'),s=read('saju.html'),m=read('money/index.html');
+ assert.match(p,/id="paymentMethod" hidden style="display:none"/);
+ assert.match(p,/paymentReady \? '결제를 진행하시겠습니까\?' : '미리보기 결과지를 확인하시겠습니까\?'/);
+ assert.match(p,/\$\('paymentMethod'\)\.hidden = !paymentReady/);
+ assert.match(p,/previewReady \? '시험 결과지 보기' : '결제 준비 중'/);
+ assert.match(s,/previewReady \? '미리보기로 확인하기 →' : '결제 준비 중'/);
+ assert.match(m,/rec\.teacher==='taesan'\?'':'<p class="cta-desc">기본 풀이 · 9,900원<\/p>'/);
+ assert.doesNotMatch(m,/id="btn-pay-basic"|id="btn-pay-premium"/);
+});
