@@ -1212,6 +1212,22 @@
       renderVerified(res.data.order, res.data.reading);
     });
 
+    function cutPreview() {
+      if (!sampleMode || $('resultContent').hidden) return;
+      ['chapPersonality','chapWork','chapRelation','chapHealth','monthsWave','chapMonths','chapGlance','personalExtras','chapQuestion','storyChapters','closing','printAction'].forEach(function (id) { var el = $(id); if (el) el.remove(); });
+      document.querySelectorAll('.frame-separator').forEach(function (el) { el.remove(); });
+      var box = document.createElement('section');
+      box.id = 'previewEnd';
+      box.style.cssText = 'margin:28px 0;padding:24px 16px;border:2px solid #c9a24d;border-radius:14px;text-align:center;background:#fff8e6;color:#3b2c1e;word-break:keep-all';
+      var title = document.createElement('h2');
+      title.textContent = '미리보기는 여기까지입니다';
+      title.style.cssText = 'margin:0 0 10px;font-size:23px';
+      var text = document.createElement('p');
+      text.textContent = '타고난 성향, 일과 재물, 관계, 건강, 월별 흐름과 도사님 말씀은 결제 후에 보실 수 있습니다. 결제는 지금 준비 중입니다.';
+      text.style.cssText = 'margin:0;font-size:17px;line-height:1.6';
+      box.appendChild(title); box.appendChild(text);
+      $('resultContent').appendChild(box);
+    }
     async function renderVerified(order, readingFromServer) {
       var b = order.birth || {};
       if (!Object.hasOwn(teachers, order.teacher) || !['basic','premium'].includes(order.plan)) { showGate('error','주문의 도사 또는 상품 정보를 확인하지 못했습니다. 고객센터에 문의해 주세요.'); return; }
@@ -1241,6 +1257,7 @@
         $('sampleNotice').hidden = false;
         $('samplePrintLabel').hidden = false;
         document.querySelector('.topbar').textContent = '사주도사 · 결과지 미리보기';
+        setTimeout(cutPreview, 0);
       }
       var emailBtn = $('emailResultBtn'), deliveryStatus = $('deliveryStatus');
       function deliveryMessage(text) { deliveryStatus.textContent = text; deliveryStatus.hidden = false; }

@@ -738,6 +738,21 @@ const monthTasks=[
 const groups=['비겁','식상','재성','관성','인성'];
 const lens=['비교할 대상은 누구였나요?','가장 먼저 취한 행동은 무엇인가요?','무엇을 얻어야 만족했을까요?','어떤 약속이 마음에 걸렸나요?','아직 답을 찾지 못한 질문은 무엇인가요?'];
 const voices=['잠들기 전까지 붙잡고 있던 생각을 이 종이에 내려놓으세요.','내일 일을 준비할 힘까지 오늘의 걱정에 다 쓰지 마세요.','마음이 헛헛한 날엔 끼니부터 챙겨요. 굶어 가며 들여다본 숫자가 내 살림을 대신해 주진 않아요.','여기서 내가 먼저 여쭐 건 수익이 아닙니다. 이번 달 꼭 지켜야 할 약속이 무엇입니까?','혼자 다 감당하려 애쓰지 마세요. 누구에게 어디까지 말할 수 있을지 정하는 것도 시작입니다.','마음이 바쁠 때일수록 오늘 확인한 사실과 아직 모르는 일을 나눠 보세요.'];
+var renderFullResult = renderResult;
+renderResult = function(rec){
+  renderFullResult(rec);
+  var body = document.getElementById('result-body');
+  if (!body) return;
+  Array.prototype.slice.call(body.querySelectorAll(':scope > article.leaf'), 2).forEach(function(el){ el.remove(); });
+  ['btn-print-top','jump','btn-print','family','save','share'].forEach(function(id){ var el = document.getElementById(id); if (el) el.remove(); });
+  var old = document.getElementById('previewEnd'); if (old) old.remove();
+  var box = document.createElement('div');
+  box.id = 'previewEnd';
+  box.style.cssText = 'margin:24px 0;padding:22px 16px;border:2px solid #c9a24d;border-radius:14px;text-align:center;background:#fff8e6;color:#3b2c1e;word-break:keep-all;font-size:17px;line-height:1.6';
+  box.innerHTML = '<b style="display:block;font-size:22px;margin-bottom:8px">미리보기는 여기까지입니다</b>나머지 수첩은 결제 후에 보실 수 있습니다. 결제는 지금 준비 중입니다.';
+  var leaves = body.querySelectorAll(':scope > article.leaf');
+  if (leaves.length) leaves[leaves.length - 1].after(box);
+};
 function renderResult(rec){
 const {engine:r,monthly:mon,g,typeKey:key,teacher}=rec,t=TYPES[key],tc=TEACHERS[teacher],p=r.pillars,c=r.elements.counts,idx=['wood','fire','earth','metal','water','balance'].indexOf(key),scene=scenes[idx],z=branches.indexOf(p.year[1]),animal=zodiac[z]+'띠',hook=hooks[z],stem=root[stems.indexOf(r.dayStem)],voice=voices[TEACHER_ORDER.indexOf(teacher)],n=r.elements.total;
 const pages=[],para=s=>'<p>'+s+'</p>',box=(a,b)=>'<section class="note"><h3>'+a+'</h3>'+para(b)+'</section>',bar=(a,v,l)=>'<div class="meter"><b>'+a+'</b><span>'+l+'</span><i><u style="width:'+v+'%"></u></i></div>',join=a=>a.join(''),evLine=i=>{var ks=['year','month','day','hour'],k=ks[i%4],gz=p[k]||'시각 미상',tg=(r.tenGods&&r.tenGods[k])||{},elo=ELEM_ORDER[i%5],cnt=c[elo]||0,pct=Math.round(100*cnt/n),mr=mon.rows[i%12],mr2=mon.rows[(i+5)%12],dwl=(r.daewoon&&r.daewoon.list)||[],dw=dwl[i%dwl.length],g0=topGroups(g),g1=g0[(i+1)%g0.length],st=stems.indexOf(r.dayStem),br=branches.indexOf(p.day?p.day[1]:'자'),sup=((g.비겁||0)+(g.인성||0))*2>=n-1;var a=['명식 근거 · '+['년주','월주','일주','시주'][i%4]+' '+gz+' — '+(gz!=='시각 미상'?('하늘 '+gz[0]+(tg.stemGod?'('+tg.stemGod+')':'')+', 땅 '+gz[1]+(tg.branchGod?'('+tg.branchGod+')':'')):'시각 미상')+' 자리 · 일간 '+r.dayStem+'('+r.dayStemElement+') · 오행 '+ELEM_ORDER.map(e=>e+(c[e]||0)).join('·')+' · 이 쪽은 '+elo+' '+cnt+'개('+pct+'%)를 함께 읽습니다.','명식 근거 · '+['년주','월주','일주','시주'][i%4]+' '+gz+' · 십성 비겁 '+g.비겁+'·식상 '+g.식상+'·재성 '+g.재성+'·관성 '+g.관성+'·인성 '+g.인성+'개 · 가장 두터운 ‘'+g0[0]+'’, 보완할 ‘'+g1+'’ · '+elo+' 기운 '+cnt+'개('+pct+'%).','명식 근거 · 2027년 '+mr.m+'월 '+mr.gz+'은 '+mr.grp+'(상징 '+mr.score+'), '+mr2.m+'월 '+mr2.gz+'은 '+mr2.grp+'(상징 '+mr2.score+') · '+(mr.score>=mr2.score?(mr.m+'월에 기운이 더 실리고 '+mr2.m+'월에 한 번 더 확인합니다.'):(mr2.m+'월에 기운이 더 실리고 '+mr.m+'월에 한 번 더 확인합니다.')),dw?('명식 근거 · 대운 '+dw.gapja+'('+dw.age+'세 시작, '+dw.year+'~'+(dw.year+9)+') · 세운 '+r.pillars.year+'년생 '+r.solar+'생 '+(r.input.birthTime||'시각 미상')+' · 일주 '+p.day+' · '+elo+' 기운 '+cnt+'개의 쓰임이 대운에서 달라집니다.'):'명식 근거 · 대운은 시각 미상으로 경계를 조심 · 세운 '+r.pillars.year+'년생 '+r.solar+'생 · 일주 '+p.day+' · '+elo+' '+cnt+'개.'];return a[i%a.length]+' '+['이 사주의 일간 '+r.dayStem+'('+root[st][0]+')은 '+root[st][1]+' 쪽에서 힘을 씁니다.','일지 '+(p.day?p.day[1]:'')+((p.day?p.day[1]:'').charCodeAt(0)>=0xAC00&&((p.day[1].charCodeAt(0)-0xAC00)%28)===0?'는':'은')+' '+branchWords[br]+'의 자리로, 이 쪽의 물음과 닿아 있습니다.','가장 많은 ‘'+g0[0]+'’ 기운과 가장 적은 ‘'+g1+'’ 기운의 차이를 의식해 균형을 잡는 것이 좋습니다.','일간의 뿌리는 '+(sup?'단단한 편':'주변의 도움이 필요한 편')+'으로 읽힙니다.'][i%4];},page=(name,lead,content,q)=>pages.push('<article class="leaf"><div class="folio">사주도사　 /　 '+tc.name+'의 금전운 수첩 <b>'+pad2(pages.length+1)+'</b></div><h2>'+name+'</h2><div class="opening">'+lead+'</div>'+content+'<p class="evidence">'+evLine(pages.length)+'</p><aside>'+q+'</aside><footer>재미와 자기 이해를 위한 풀이이며, 투자 권유가 아닙니다.</footer></article>');
