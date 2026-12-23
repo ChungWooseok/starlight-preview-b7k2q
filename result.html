@@ -939,7 +939,7 @@
   <script src="teachers.js"></script>
   <script src="assets/saju-config.js"></script>
   <script src="assets/saju-api.js"></script>
-  <script src="assets/saju-flow.js?v=20261223-launchqa"></script>
+  <script src="assets/saju-flow.js?v=20261223-taesan-premium"></script>
 <script src="assets/saju-extra.js?v=2"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
@@ -1184,6 +1184,7 @@
     if ((previewKind === 'local' || previewKind === 'sample') && !orderId && !token && window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false) {
       teacherId = Object.hasOwn(teachers, params.get('teacher')) ? params.get('teacher') : 'wolhyang';
       plan = params.get('plan') === 'premium' ? 'premium' : 'basic';
+      if (teacherId === 'taesan' && plan !== 'premium') { plan = 'premium'; showGate('preview_missing'); return; }
       var previewBirth = previewKind === 'local' && window.SajuFlow ? window.SajuFlow.getOrderBirth(params.get('draft'),teacherId,plan) : null;
       if (!previewBirth) { showGate('preview_missing'); return; }
       sampleMode = true;

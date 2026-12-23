@@ -283,7 +283,7 @@ html body #payBtn:active{transform:translateY(4px)}
   <script src="teachers.js"></script>
   <script src="assets/saju-config.js"></script>
   <script src="assets/saju-api.js"></script>
-  <script src="assets/saju-flow.js?v=20261222-checkout-once"></script>
+  <script src="assets/saju-flow.js?v=20261223-taesan-premium"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
@@ -302,7 +302,7 @@ html body #payBtn:active{transform:translateY(4px)}
       ? window.SajuFlow.resolve(params)
       : { teacherId: params.get('teacher') || 'wolhyang', plan: params.get('plan') === 'premium' ? 'premium' : 'basic' };
     var teacherId = flowState.teacherId || 'wolhyang';
-    var plan = flowState.plan === 'premium' ? 'premium' : 'basic';
+    var plan = teacherId === 'taesan' || flowState.plan === 'premium' ? 'premium' : 'basic';
     var teacher = (window.SAJUBOSAL_TEACHERS || {})[teacherId];
     var PLANS = window.SajuFlow ? window.SajuFlow.PLANS : { basic: { name: '기본 풀이', price: 9900, priceText: '9,900원' }, premium: { name: '종합 풀이', price: 30000, priceText: '30,000원' } };
     var chosen = PLANS[plan];

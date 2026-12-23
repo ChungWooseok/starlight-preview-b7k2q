@@ -25,6 +25,7 @@
   function normTeacher(v) { return teacherExists(v) ? v : null; }
   function normPlan(v) { return v === 'premium' ? 'premium' : (v === 'basic' ? 'basic' : null); }
   function planInfo(plan) { return PLANS[normPlan(plan) || 'basic']; }
+  function planAllowed(teacher, plan) { return !!(normTeacher(teacher) && normPlan(plan) && (teacher !== 'taesan' || plan === 'premium')); }
 
   function parse(raw) {
     if (!raw) return null;
@@ -49,7 +50,7 @@
   function saveFlow(teacherId, plan) {
     var cur = readPair(FLOW_KEY) || {};
     var t = normTeacher(teacherId) || normTeacher(cur.teacher) || null;
-    var p = normPlan(plan) || normPlan(cur.plan) || null;
+    var p = t === 'taesan' ? 'premium' : (normPlan(plan) || normPlan(cur.plan) || null);
     return writePair(FLOW_KEY, { teacher: t, plan: p });
   }
 
@@ -59,7 +60,7 @@
     var urlTeacher = normTeacher(params.get('teacher')) || normTeacher(params.get('id'));
     var urlPlan = normPlan(params.get('plan'));
     var teacherId = urlTeacher || normTeacher(saved.teacher) || null;
-    var plan = urlPlan || normPlan(saved.plan) || 'basic';
+    var plan = teacherId === 'taesan' ? 'premium' : (urlPlan || normPlan(saved.plan) || 'basic');
     if (urlTeacher || urlPlan) saveFlow(teacherId, plan);
     return { teacherId: teacherId, plan: plan, urlTeacher: urlTeacher, urlPlan: urlPlan };
   }
@@ -78,7 +79,7 @@
   function saveOrderBirth(info, plan, checkout) {
     var teacher = normTeacher(info && info.teacher);
     plan = normPlan(plan);
-    if (!teacher || !plan || !isBirthValid(info)) return null;
+    if (!planAllowed(teacher, plan) || !isBirthValid(info)) return null;
     try {
       var ref = newArchiveRef();
       var draft = { ref: ref, teacher: teacher, plan: plan, expiresAt: Date.now() + DRAFT_TTL, birth: {
@@ -101,7 +102,7 @@
     } catch (e) { return null; }
   }
   function getOrderBirth(ref, teacher, plan) {
-    if (!ref || !teacher || !plan) return null;
+    if (!ref || !planAllowed(teacher, plan)) return null;
     var draft = readOrderDrafts().find(function (x) {
       return x.ref === ref && x.teacher === teacher && x.plan === plan;
     });
@@ -109,7 +110,7 @@
   }
 
   function getOrderCheckout(ref, teacher, plan) {
-    if (!ref || !teacher || !plan) return null;
+    if (!ref || !planAllowed(teacher, plan)) return null;
     var draft = readOrderDrafts().find(function (x) {
       return x.ref === ref && x.teacher === teacher && x.plan === plan;
     });
@@ -221,7 +222,7 @@
     return Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
   }
   function findArchive(ref, teacher, plan, sampleRecords) {
-    if (!ref || !teacher || !plan) return null;
+    if (!ref || !planAllowed(teacher, plan)) return null;
     var matches = (Array.isArray(sampleRecords) ? sampleRecords : readArchive()).filter(function (item) {
       return archiveRef(item) === ref && item.teacher === teacher && item.plan === plan;
     });
@@ -278,6 +279,7 @@
     normTeacher: normTeacher,
     normPlan: normPlan,
     planInfo: planInfo,
+    planAllowed: planAllowed,
     saveFlow: saveFlow,
     resolve: resolve,
     saveOrderBirth: saveOrderBirth,

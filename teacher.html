@@ -331,7 +331,7 @@ html body main section.wrap.section .price-grid .price[data-plan="basic"] .price
 }
 html body main section.wrap.section .price-grid .price[data-plan="basic"] .price-go:focus-visible{outline-color:#c5e5ff}
 html body main section.wrap.section .price-grid .price[data-plan="basic"] .price-go:active{box-shadow:0 5px 6px -2px rgba(15,20,35,.68),inset 0 2px 3px rgba(8,40,120,.35)!important}
-</style></head>
+</style><style id="taesan-premium-only-1223">html body main section.wrap.section .price-grid.premium-only{grid-template-columns:minmax(0,1fr)!important;width:min(100%,440px);margin-inline:auto}</style></head>
 <body>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 도사 소개</div>
   <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="사주도사 홈"><span class="mark"><img src="assets/emblem-sajudosa.png" alt="사주도사"></span><span class="brand-copy"><span class="brand-name"><b class="saju-wordmark">사주도사</b></span><span class="brand-domain" aria-hidden="true"><span aria-hidden="true">사</span><span aria-hidden="true">주</span><span aria-hidden="true">도</span><span aria-hidden="true">사</span><span aria-hidden="true">.com</span></span></span></a><a class="home-link" href="index.html#teachers">도사 목록</a></div></header>
@@ -354,7 +354,7 @@ html body main section.wrap.section .price-grid .price[data-plan="basic"] .price
   </footer>
   <script src="teachers.js"></script>
   <script src="assets/saju-config.js?v=20261223-launchqa"></script>
-  <script src="assets/saju-flow.js?v=20261219-30000-approved"></script>
+  <script src="assets/saju-flow.js?v=20261223-taesan-premium"></script>
   <script src="assets/voice-player.js"></script>
   <script>
     const profiles = window.SAJUBOSAL_TEACHERS || {};
@@ -434,12 +434,17 @@ html body main section.wrap.section .price-grid .price[data-plan="basic"] .price
       }
       // One place to choose the product: the price cards beneath the introduction.
       // The portrait and greeting do not change layout when a product is selected.
+      if (id === 'taesan') {
+        const basicCard = document.querySelector('.price[data-plan="basic"]');
+        if (basicCard) basicCard.remove();
+        document.querySelector('.price-grid').classList.add('premium-only');
+      }
       const priceCards = [...document.querySelectorAll('.price[data-plan]')];
       const flow = window.SajuFlow;
       const resolvedPlan = flow ? flow.resolve(params).plan : params.get('plan');
-      let currentPlan = resolvedPlan === 'premium' ? 'premium' : 'basic';
+      let currentPlan = id === 'taesan' || resolvedPlan === 'premium' ? 'premium' : 'basic';
       function applyPlan(planKey, persist) {
-        currentPlan = planKey === 'premium' ? 'premium' : 'basic';
+        currentPlan = id === 'taesan' || planKey === 'premium' ? 'premium' : 'basic';
         if (flow && persist !== false) flow.saveFlow(id, currentPlan);
         priceCards.forEach(card => {
           const on = card.dataset.plan === currentPlan;
