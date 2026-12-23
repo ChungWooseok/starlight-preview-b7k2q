@@ -1,0 +1,216 @@
+/* 사주도사 타로 — 별빛 받기 · 별빛 넣기 연출 (2026-12-23)
+   지갑 로직은 건드리지 않고 화면 변화를 지켜보다가 위에 덧그린다. 누르면 건너뛴다. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const value = $('lum-balance-value'), outcome = $('lum-outcome');
+  if (!value || !outcome) return;
+  const MUTE = 'sajudosa-fx-mute';
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const muted = () => { try { return localStorage.getItem(MUTE) === '1'; } catch { return false; } };
+
+  /* 별빛 금화: 두꺼운 테, 둘레 영문, 가운데 솟은 100 */
+  let coins = 0;
+  function coin() {
+    const id = 'sfxc' + (++coins);
+    const grad = (name, x1, y1, x2, y2, stops) => '<linearGradient id="' + id + name + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '">'
+      + stops.map(p => '<stop offset="' + p[0] + '" stop-color="' + p[1] + '"/>').join('') + '</linearGradient>';
+    const ring = '<text font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14.5"><textPath href="#' + id + 'p" textLength="441" lengthAdjust="spacing">STARLIGHT TAROT ★ STARLIGHT TAROT ★</textPath></text>';
+    /* 100: 글꼴에 기대지 않고 직접 그린 숫자 (가는 획·굵은 획, 정중앙) */
+    const zero = x => 'M' + x + ' 76.5a15 23.5 0 1 0 .01 0zM' + x + ' 79.5a6 20.5 0 1 0 .01 0z';
+    const d = 'M74 77V117Q74 120 79 120.5V123H60V120.5Q65 120 65 117V86Q62 89 56.5 90V87.5Q64 85 68.5 77z' + zero(98) + zero(130.5);
+    const digits = fill => '<path fill-rule="evenodd" d="' + d + '" ' + fill + '/>';
+    const side = [5, 4, 3, 2, 1].map(n => '<g transform="translate(' + (n * .45).toFixed(2) + ' ' + (n * .9).toFixed(2) + ')">' + digits('fill="' + (n > 2 ? '#8a4f00' : '#a96600') + '"') + '</g>').join('');
+    const num = '<g transform="translate(-1 -1.5)"><g opacity=".35" transform="translate(3.5 7)">' + digits('fill="#5a3200"') + '</g>' + side
+      + '<g filter="url(#' + id + 'e)">' + digits('fill="url(#' + id + 'n)"') + '</g></g>';
+    return '<div class="sfx-coin"><svg viewBox="0 0 200 208" aria-hidden="true"><defs>'
+      + grad('r', .15, .05, .85, .95, [[0, '#fffbe0'], [.2, '#ffe860'], [.4, '#ffc400'], [.55, '#d98e00'], [.72, '#fff6a0'], [.85, '#ffcc10'], [1, '#e09400']])
+      + grad('b', .85, .95, .15, .05, [[0, '#fffbd0'], [.25, '#ffd400'], [.6, '#ffc000'], [.82, '#fff27a'], [1, '#ffcc00']])
+      + grad('c', .12, .08, .88, .92, [[0, '#ffdc30'], [.2, '#ffee7a'], [.33, '#fff8c0'], [.46, '#ffd818'], [.62, '#f5a800'], [.8, '#ffd800'], [1, '#fff8a8']])
+      + grad('s', 0, 0, 1, 0, [[0, 'rgba(255,255,255,0)'], [.35, 'rgba(255,250,200,.55)'], [.5, 'rgba(255,255,255,.65)'], [.65, 'rgba(255,250,200,.55)'], [1, 'rgba(255,255,255,0)']])
+      + grad('n', .2, 0, .8, 1, [[0, '#ffffff'], [.3, '#ffea30'], [.55, '#fffbe0'], [.75, '#ffc400'], [1, '#d98c00']])
+      + '<filter id="' + id + 'e" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.7" result="h"/><feSpecularLighting in="h" surfaceScale="5" specularConstant="1.1" specularExponent="22" lighting-color="#ffef9a" result="l"><feDistantLight azimuth="270" elevation="42"/></feSpecularLighting><feComposite in="l" in2="SourceAlpha" operator="in" result="c"/><feComposite in="SourceGraphic" in2="c" operator="arithmetic" k2="1" k3="1"/></filter>'
+      + '<path id="' + id + 'p" d="M100 100m0 -72a72 72 0 1 1 -.1 0"/>'
+      + '<clipPath id="' + id + 'k"><circle cx="100" cy="100" r="97"/></clipPath></defs>'
+      + '<circle cx="100" cy="106" r="97" fill="#c07800"/>'
+      + '<circle cx="100" cy="100" r="97" fill="url(#' + id + 'r)"/>'
+      + '<circle cx="100" cy="100" r="89" fill="url(#' + id + 'b)" stroke="#c77d00" stroke-width="1.2"/>'
+      + '<g fill="#fff2a6" transform="translate(.9 1)">' + ring + '</g>'
+      + '<g fill="#a35f00">' + ring.replace('href="#' + id + 'p"', 'href="#' + id + 'p"') + '</g>'
+      + '<circle cx="100" cy="100" r="62" fill="url(#' + id + 'r)"/>'
+      + '<circle cx="100" cy="100" r="57" fill="url(#' + id + 'c)" stroke="#c77d00" stroke-width="1"/>'
+      + num
+      /* 테두리 모서리(베벨): 왼쪽 위는 밝게, 오른쪽 아래는 진하게 */
+      + grad('v', .15, .05, .85, .95, [[0, '#fffbd0'], [.45, '#ffd848'], [.6, '#b97400'], [1, '#8a5000']])
+      + grad('u', .15, .05, .85, .95, [[0, '#8a5000'], [.4, '#b97400'], [.55, '#ffd848'], [1, '#fffbd0']])
+      + '<g fill="none"><circle cx="100" cy="100" r="95.6" stroke="url(#' + id + 'v)" stroke-width="2.8"/>'
+      + '<circle cx="100" cy="100" r="88.6" stroke="url(#' + id + 'u)" stroke-width="2.2"/>'
+      + '<circle cx="100" cy="100" r="61" stroke="url(#' + id + 'v)" stroke-width="2.6"/>'
+      + '<circle cx="100" cy="100" r="56.6" stroke="url(#' + id + 'u)" stroke-width="1.6"/></g>'
+      + '<radialGradient id="' + id + 'h"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff6a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe000" stop-opacity="0"/></radialGradient>'
+      + [[30, 30, 22, 0], [172, 168, 15, 1.1]].map(p => '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><g class="sfx-flare" style="animation-delay:' + p[3] + 's"><circle r="' + p[2] * .42 + '" fill="url(#' + id + 'h)"/>'
+        + '<path fill="#fff" d="M0 ' + -p[2] + 'Q1.2 -1.2 ' + p[2] + ' 0Q1.2 1.2 0 ' + p[2] + 'Q-1.2 1.2 ' + -p[2] + ' 0Q-1.2 -1.2 0 ' + -p[2] + 'z"/></g></g>').join('')
+      + '<g clip-path="url(#' + id + 'k)"><rect class="sfx-shine" x="-90" y="-20" width="55" height="250" fill="url(#' + id + 's)" transform="skewX(-22)"/></g>'
+      + '</svg></div>';
+  }
+
+  const css = document.createElement('style');
+  css.textContent = `
+  .sfx{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+    background:radial-gradient(circle at 50% 40%,#232447 0,#12122a 55%,#080813 100%);overflow:hidden;cursor:pointer;animation:sfxIn .18s ease-out;
+    font-family:"Pretendard","Malgun Gothic",sans-serif;text-align:center;color:#fff;word-break:keep-all}
+  .sfx.out{animation:sfxOut .25s ease-in forwards}
+  .sfx h2{margin:0;padding:0 20px;font-size:30px;line-height:1.45;font-weight:700;letter-spacing:.01em;font-family:"Noto Serif KR","Nanum Myeongjo",Batang,serif;color:#ecdcb0;text-shadow:0 0 4px #090616,0 0 10px #090616,0 2px 14px #090616;z-index:2}
+  .sfx p{margin:0;padding:0 24px;font-size:20px;line-height:1.5;z-index:2}
+  .sfx small{position:absolute;bottom:22px;left:0;right:0;font-size:15px;color:#cfc6ef}
+  .sfx button{position:absolute;top:14px;right:14px;z-index:3;border:1px solid #FFD400;border-radius:999px;background:transparent;color:#FFD400;font-size:15px;padding:8px 14px}
+  .sfx-coin{position:relative;width:208px;z-index:2;filter:drop-shadow(0 0 12px rgba(255,235,120,.9)) drop-shadow(0 0 42px rgba(255,190,0,.9))}
+  .sfx-coin svg{display:block;width:100%;height:auto;overflow:visible}
+  .sfx-shine{animation:sfxShine 2.2s .4s ease-in-out infinite}
+  .sfx.gift .sfx-coin{animation:sfxPop 1s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes sfxShine{0%{x:-90px}60%,100%{x:330px}}
+  .sfx-star{position:absolute;top:-30px;color:#e9d9ae;opacity:.55;animation:sfxFall linear forwards;pointer-events:none}
+  .sfx.insert .sfx-coin{width:150px;animation:sfxDrop .9s .15s cubic-bezier(.55,0,.8,.6) both}
+  .sfx-box{width:230px;padding:24px 0 20px;margin-top:-20px;border-radius:18px;border:3px solid #FFD400;background:linear-gradient(#2b1d57,#1a1138);z-index:3;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+  .sfx-box i{display:block;width:120px;height:12px;margin:0 auto 14px;border-radius:8px;background:#000;box-shadow:0 0 14px #FFD400}
+  .sfx-box span{font-size:22px;font-weight:800;color:#FFD400}
+  .sfx.clunk .sfx-box{animation:sfxShake .38s ease-in-out}
+  .sfx-door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#1d1340,#33226a);z-index:4;transform:translateX(var(--from));transition:transform .55s cubic-bezier(.7,0,.3,1)}
+  .sfx-door.l{left:0;--from:-101%;border-right:3px solid #FFD400}
+  .sfx-door.r{right:0;--from:101%;border-left:3px solid #FFD400}
+  .sfx.shut .sfx-door{transform:none}
+  .sfx-rays{position:absolute;left:50%;top:36%;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,226,90,.85) 0,rgba(255,190,20,.5) 17%,rgba(255,170,0,.18) 30%,transparent 46%),repeating-conic-gradient(rgba(255,206,50,.55) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 14%,transparent 68%);mask:radial-gradient(circle,#000 14%,transparent 68%);animation:sfxRays 9s linear infinite,sfxIn .6s ease-out}
+  .sfx-flash{position:absolute;inset:0;background:#fff6d8;opacity:0;pointer-events:none;animation:sfxFlash .35s ease-out 1}
+  .sfx-bit{position:absolute;left:50%;top:36%;z-index:1;pointer-events:none;opacity:0;animation:sfxBurst 2s cubic-bezier(.12,.7,.35,1) forwards}
+  .sfx.gift h2{animation:sfxBoing .7s .35s cubic-bezier(.2,1.8,.4,1) both}
+  @keyframes sfxRays{to{transform:rotate(360deg)}}
+  @keyframes sfxFlash{0%{opacity:.3}100%{opacity:0}}
+  @keyframes sfxBurst{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.4)}65%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 190px)) rotate(var(--r))}}
+  @keyframes sfxBoing{from{transform:scale(.3);opacity:0}}
+  .sfx-flare{animation:sfxFlare 2s ease-in-out infinite}
+  @keyframes sfxFlare{0%,100%{opacity:.55;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+  @keyframes sfxIn{from{opacity:0}}
+  @keyframes sfxOut{to{opacity:0}}
+  @keyframes sfxPop{0%{transform:scale(.15) rotateY(-900deg);opacity:0}60%{transform:scale(1.18) rotateY(0);opacity:1}76%{transform:scale(.94)}88%{transform:scale(1.05)}100%{transform:scale(1)}}
+  @keyframes sfxFall{to{transform:translateY(112vh) rotate(360deg)}}
+  @keyframes sfxDrop{0%{transform:translateY(-150px) rotateY(0)}70%{transform:translateY(20px) rotateY(540deg);opacity:1}100%{transform:translateY(92px) rotateY(720deg) scale(.25);opacity:0}}
+  @keyframes sfxShake{20%{transform:translateY(10px)}45%{transform:translateY(-6px) rotate(-2deg)}70%{transform:translateY(4px) rotate(2deg)}}
+  @media (prefers-reduced-motion:reduce){.sfx *,.sfx{animation:none!important;transition:none!important}}`;
+  document.head.appendChild(css);
+
+  /* 소리: 파일 없이 합성 — 은종 따르릉, 덜커덩 */
+  let ctx;
+  function audio() {
+    try {
+      ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state !== 'running') ctx.resume().catch(() => {});
+      return ctx;
+    } catch { return null; }
+  }
+  document.addEventListener('pointerdown', audio, true);
+  function tone(freq, at, len, type, gain, end) {
+    const c = audio(); if (!c || muted()) return;
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + at;
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (end) o.frequency.exponentialRampToValueAtTime(end, t + len);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + len + 0.02);
+  }
+  function fanfare() {
+    const horn = (f, at, len, g) => { tone(f, at, len, 'sawtooth', g * 0.45); tone(f * 1.004, at, len, 'square', g * 0.25); tone(f / 2, at, len, 'triangle', g); };
+    [[523, 0, 0.14], [523, 0.15, 0.14], [523, 0.30, 0.14], [659, 0.45, 0.26], [523, 0.72, 0.16], [659, 0.88, 0.16]].forEach(n => horn(n[0], n[1], n[2], 0.13));
+    [523, 659, 784, 1047].forEach(f => horn(f, 1.06, 0.95, 0.09));
+    [2093, 2637, 3136, 2637, 3136, 4186].forEach((f, i) => tone(f, 1.1 + i * 0.09, 0.45, 'sine', 0.09));
+    [0, 1.06].forEach(at => tone(150, at, 0.3, 'triangle', 0.3, 50));
+  }
+  /* 가운데에서 터지는 꽃가루 */
+  function burst(host, n, delay) {
+    const colors = ['#f4dfa4', '#e9b949', '#ff8fa3', '#8fd3ff', '#c7a6ff', '#ffffff'];
+    for (let i = 0; i < n; i++) {
+      const bit = document.createElement('span'), angle = Math.random() * Math.PI * 2, far = 90 + Math.random() * 270;
+      bit.className = 'sfx-bit';
+      bit.style.cssText = '--x:' + (Math.cos(angle) * far).toFixed(0) + 'px;--y:' + (Math.sin(angle) * far - 60).toFixed(0) + 'px;--r:' + (Math.random() * 900 - 450).toFixed(0) + 'deg;'
+        + 'background:' + colors[i % colors.length] + ';width:' + (5 + Math.random() * 6).toFixed(0) + 'px;height:' + (i % 4 ? 12 + Math.random() * 10 : 8).toFixed(0) + 'px;'
+        + 'animation-delay:' + (delay + Math.random() * 0.12).toFixed(2) + 's' + (i % 4 ? '' : ';border-radius:50%');
+      host.appendChild(bit);
+    }
+  }
+  function clunk() {
+    tone(170, 0, 0.16, 'square', 0.2, 60);
+    tone(120, 0.13, 0.28, 'triangle', 0.35, 45);
+    tone(2400, 0.02, 0.07, 'square', 0.05);
+  }
+
+  const queue = [];
+  let busy = false;
+  function next() {
+    if (busy || !queue.length) return;
+    busy = true; queue.shift()(() => { busy = false; next(); });
+  }
+  const push = scene => { queue.push(scene); next(); };
+
+  function stage(kind, html, done) {
+    const el = document.createElement('div');
+    el.className = 'sfx ' + kind;
+    el.setAttribute('role', 'status');
+    el.innerHTML = html + '<button type="button">' + (muted() ? '소리 켜기' : '소리 끄기') + '</button><small>화면을 누르면 넘어갑니다</small>';
+    const timers = [];
+    let over = false;
+    const close = () => {
+      if (over) return; over = true; timers.forEach(clearTimeout);
+      el.classList.add('out'); setTimeout(() => { el.remove(); done(); }, 260);
+    };
+    el.addEventListener('click', e => {
+      const button = e.target.closest('button');
+      if (!button) return close();
+      try { localStorage.setItem(MUTE, muted() ? '0' : '1'); } catch {}
+      button.textContent = muted() ? '소리 켜기' : '소리 끄기';
+    });
+    document.body.appendChild(el);
+    return { el, close, later: (ms, fn) => timers.push(setTimeout(fn, ms)) };
+  }
+
+  function gift(done) {
+    const s = stage('gift', '<div class="sfx-flash"></div><div class="sfx-rays"></div>' + coin() + '<h2>축하합니다!<br>100별빛 선물</h2><p>이 별빛으로 타로를<br>한 번 무료로 봐 드려요</p>', done);
+    if (!calm) for (let i = 0; i < 26; i++) {
+      const star = document.createElement('span');
+      star.className = 'sfx-star';
+      star.textContent = '✦';
+      star.style.cssText = 'left:' + Math.random() * 100 + '%;font-size:' + (7 + Math.random() * 11) + 'px;animation-duration:' + (1.3 + Math.random() * 1.3) + 's;animation-delay:' + Math.random() * 0.9 + 's';
+      s.el.appendChild(star);
+    }
+    if (!calm) { burst(s.el, 90, 0.1); burst(s.el, 60, 1.06); }
+    fanfare();
+    s.later(4200, s.close);
+  }
+
+  function insert(done) {
+    const s = stage('insert', '<h2>별빛을 넣습니다</h2>' + coin() + '<div class="sfx-box"><i></i><span>사주도사 타로</span></div><div class="sfx-door l"></div><div class="sfx-door r"></div>', done);
+    s.later(1000, () => { s.el.classList.add('clunk'); clunk(); });
+    s.later(1450, () => s.el.classList.add('shut'));
+    /* 문이 닫힌 뒤 배경을 걷고 문을 열어 카드 화면을 드러낸다 */
+    s.later(2050, () => {
+      s.el.style.background = 'transparent';
+      [...s.el.children].forEach(c => { if (!c.classList.contains('sfx-door')) c.style.visibility = 'hidden'; });
+      s.el.classList.remove('shut'); clunk();
+    });
+    s.later(2650, s.close);
+  }
+
+  let had = /^\d/.test(value.textContent.trim());
+  new MutationObserver(() => {
+    const has = /^100별빛/.test(value.textContent.trim());
+    if (has && !had) push(gift);
+    had = had || /^\d/.test(value.textContent.trim());
+  }).observe(value, { childList: true, characterData: true, subtree: true });
+
+  let picking = false;
+  new MutationObserver(() => {
+    const pick = $('lum-pick'), open = !!pick && !pick.hidden;
+    if (open && !picking) push(insert);
+    picking = open;
+  }).observe($('lumina'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+})();
