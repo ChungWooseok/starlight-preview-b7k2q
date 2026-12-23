@@ -250,18 +250,18 @@ html body #payBtn:active{transform:translateY(4px)}
 
   <main class="body"><div class="wrap">
     <div class="sheet">
-<div class="head-card merged-head"><p class="kicker">결제 안내</p><h1 id="payTitle">결제를 진행하시겠습니까?</h1><p id="paySub">입력하신 정보로 결제를 진행합니다.</p></div>
+<div class="head-card merged-head"><p class="kicker" id="payKicker">결제 준비 중</p><h1 id="payTitle">입력 정보를 확인해 주세요</h1><p id="paySub">선택한 도사와 풀이 정보를 확인합니다.</p></div>
       <dl style="margin:0">
         <div class="row"><dt>도사</dt><dd id="rowTeacher">—</dd></div>
         <div class="row"><dt>풀이</dt><dd id="rowPlan">—</dd></div>
         <div class="row"><dt>사주 정보</dt><dd id="rowBirth">—</dd></div>
-        <div class="row"><dt>결제 수단</dt><dd>KG이니시스 <span style="font-weight:400;font-size:13px">(신용카드 · 간편결제)</span></dd></div>
-        <div class="row total"><dt>결제 금액</dt><dd id="rowAmount">—</dd></div>
+        <div class="row" id="paymentMethod" hidden style="display:none"><dt>결제 수단</dt><dd>KG이니시스 <span style="font-weight:400;font-size:13px">(신용카드 · 간편결제)</span></dd></div>
+        <div class="row total"><dt id="amountLabel">정식 판매가</dt><dd id="rowAmount">—</dd></div>
       </dl>
 
       <button class="pay-btn" id="payBtn" type="button" data-plan="basic">확인</button>
       <p class="order-msg" id="orderMsg" role="alert" hidden></p>
-      <p class="pay-note"><strong>결제는 KG이니시스로 진행됩니다.</strong> 결제가 확인되면 결과지가 화면에 열리고, 적어 두신 이메일로 결과 안내를 보내 드립니다. 확인을 누르면 결제 창이 열립니다. 맞춤형 디지털 결과지 발급 후에는 <a href="policy.html#refund">환불 규정</a>이 적용됩니다.</p>
+      <p class="pay-note" id="payNote"><strong>결제는 KG이니시스로 진행됩니다.</strong> 결제가 확인되면 결과지가 화면에 열리고, 적어 두신 이메일로 결과 안내를 보내 드립니다. 확인을 누르면 결제 창이 열립니다. 맞춤형 디지털 결과지 발급 후에는 <a href="policy.html#refund">환불 규정</a>이 적용됩니다.</p>
     </div>
 
   </div></main>
@@ -330,20 +330,20 @@ html body #payBtn:active{transform:translateY(4px)}
     $('rowBirth').textContent = birth
       ? (birth.name ? birth.name + ' 님 · ' : '손님 · ') + window.SajuFlow.birthLabel(birth)
       : '아직 입력 전 — 사주 정보를 먼저 입력해 주세요';
-    $('payTitle').textContent = '결제를 진행하시겠습니까?';
-    $('paySub').textContent = '정보 입력이 완료되었습니다. 결제 금액을 확인해 주세요.';
+    var previewReady = !!(window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false);
+    $('payKicker').textContent = paymentReady ? '결제 안내' : '결제 준비 중';
+    $('payTitle').textContent = paymentReady ? '결제를 진행하시겠습니까?' : '미리보기 결과지를 확인하시겠습니까?';
+    $('paySub').textContent = paymentReady ? '정보 입력이 완료되었습니다. 결제 금액을 확인해 주세요.' : '선택하신 도사와 사주 정보를 확인해 주세요.';
+    $('paymentMethod').hidden = !paymentReady;
+    $('paymentMethod').style.display = paymentReady ? '' : 'none';
+    $('amountLabel').textContent = paymentReady ? '결제 금액' : '정식 판매가';
+    document.querySelector('.preview-note').lastChild.textContent = paymentReady ? ' · 결제' : ' · 결과지 미리보기';
     payBtn.dataset.plan = plan;
-    document.title = (teacher ? teacher.name + ' · ' : '') + chosen.name + ' 결제 확인 | 사주도사';
-    if (window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false) {
-      payBtn.textContent = '시험 결과지 보기';
-      $('payTitle').textContent = '미리보기 결과지를 확인하시겠습니까?';
-      $('paySub').textContent = '결제는 아직 준비 중입니다. 지금은 청구 없이 미리보기만 됩니다.';
-      document.querySelector('.merged-head .kicker').textContent = '결제 준비 중';
-      $('rowAmount').parentNode.querySelector('dt').textContent = '판매가';
-      $('rowAmount').parentNode.previousElementSibling.hidden = true;
-      $('rowAmount').parentNode.previousElementSibling.style.display = 'none';
-      document.title = '미리보기 확인 | 사주도사';
-      document.querySelector('.pay-note').textContent = '실제 결제·주문 접수·메일 발송 없이 결과지를 확인합니다.';
+    document.title = (teacher ? teacher.name + ' · ' : '') + chosen.name + (paymentReady ? ' 결제 확인' : ' 미리보기 확인') + ' | 사주도사';
+    if (!paymentReady) {
+      payBtn.textContent = previewReady ? '시험 결과지 보기' : '결제 준비 중';
+      payBtn.disabled = !previewReady;
+      $('payNote').textContent = previewReady ? '실제 결제·주문 접수·메일 발송 없이 결과지를 확인합니다.' : '결제 연결 상태를 확인 중입니다. 실제 결제나 주문은 발생하지 않습니다.';
     }
     var msgBox = $('orderMsg');
     function showMessage(html) { msgBox.innerHTML = html; msgBox.hidden = false; }
@@ -364,7 +364,7 @@ html body #payBtn:active{transform:translateY(4px)}
     }
     window.addEventListener('pageshow', function () {
       confirming = false;
-      payBtn.disabled = false;
+      payBtn.disabled = !paymentReady && !previewReady;
     });
     // One button after the buyer's details and payment amount; no intermediate redirect dialog.
     payBtn.addEventListener('click', function () {
