@@ -1214,7 +1214,15 @@
 
     function cutPreview() {
       if (!sampleMode || $('resultContent').hidden) return;
-      ['chapPersonality','chapWork','chapRelation','chapHealth','monthsWave','chapMonths','chapGlance','personalExtras','chapQuestion','storyChapters','closing','printAction'].forEach(function (id) { var el = $(id); if (el) el.remove(); });
+      ['chapPersonality','chapWork','chapRelation','chapHealth','monthsWave','chapMonths','chapGlance','personalExtras','chapQuestion','storyChapters','closing','printAction'].forEach(function (id) {
+        var el = $(id);
+        if (!el) return;
+        // The chapter's decorative divider is a sibling, not part of the hidden chapter.
+        // Remove it together with its chapter in local preview only.
+        var marker = el.previousElementSibling;
+        if (marker && marker.classList.contains('chapter-gold-divider')) marker.remove();
+        el.remove();
+      });
       document.querySelectorAll('.frame-separator').forEach(function (el) { el.remove(); });
       var box = document.createElement('section');
       box.id = 'previewEnd';
