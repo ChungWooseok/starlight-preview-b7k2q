@@ -270,7 +270,9 @@ test('Home entrances use equal tracks and clearly distinguish free and paid prod
  const links=[...html.matchAll(/<a class="door door-(tarot|saju|money)"[^>]*>([\s\S]*?)<\/a>/g)];
  assert.equal(links.length,3);
  for(const [_,type,body] of links)assert.match(body,new RegExp('class="door-payment">'+(type==='tarot'?'무료':'유료')+'<'));
- assert.match(links.find(x=>x[1]==='money')[2],/30,000원/);
+ // 2026-12-23 20:28 KST owner requested display units only; actual sale price remains 30,000 won.
+ assert.match(links.find(x=>x[1]==='money')[2],/class="door-price">300별빛</);
+ assert.doesNotMatch(links.find(x=>x[1]==='money')[2],/30,000원/);
  assert.match(css,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\);grid-auto-rows:1fr/);
  assert.match(css,/\.hero \.doors \.door\{grid-column:auto/);
  assert.match(css,/\.door-payment\{color:#ffdb31/);
