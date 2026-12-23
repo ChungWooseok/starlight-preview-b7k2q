@@ -323,3 +323,19 @@ test('Result requests only the selected voice pack and calculates facts once',as
   await assert.rejects(window.SajuResultVoice.load('../untrusted'),/unknown_teacher/);
  }
 });
+
+test('A plan selected on the teacher price screen is retained without a repeated chooser',()=>{
+ const html=read('saju.html'),vm=require('node:vm');
+ const start=html.indexOf("    if (initialPlan) {");
+ const end=html.indexOf('    const initialBuyerName',start);
+ const block=html.slice(start,end);
+ for(const plan of ['basic','premium','']){
+  const box={hidden:false},selected={};let selector='';
+  const document={querySelector(s){selector=s;return selected},getElementById(){return box}};
+  vm.runInNewContext(block,{document,initialPlan:plan});
+  assert.equal(box.hidden,!!plan);assert.equal(!!selected.checked,!!plan);
+  if(plan)assert.ok(selector.includes('value="'+plan+'"'));
+ }
+ assert.match(html,/const plan = initialPlan \|\| form\.elements\.readingPlan\.value;/);
+ assert.match(html,/#readingPlanSelect\[hidden\]\{display:none!important\}/);
+});

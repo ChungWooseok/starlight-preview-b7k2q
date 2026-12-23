@@ -810,6 +810,7 @@ html body #sajuForm .contact-entry .field-hint{text-align:center}
 #sajuForm .reading-plan-benefits > :is(b,span){text-align:center!important}
 </style><style id="reading-plan-square-standard-20261222">
 #sajuForm #readingPlanSelect{scroll-margin-top:90px}
+html body #sajuForm #readingPlanSelect[hidden]{display:none!important}
 #sajuForm .reading-plan-title > .reading-plan-heading{display:inline-grid!important;grid-template-columns:22px max-content 22px!important;align-items:center!important;justify-content:center!important;column-gap:14px!important;overflow:visible!important}
 #sajuForm .reading-plan-heading > b{grid-column:2;grid-row:1;text-align:center!important;font-size:clamp(23px,3vw,29px)!important}
 html body #sajuForm .reading-plan-heading > input[type=radio]{
@@ -1040,7 +1041,12 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
       back.href = `teacher.html?teacher=${encodeURIComponent(teacherId)}&v=order1219b`;
       back.textContent = `${teacher.name} 소개로 돌아가기`;
     }
-    if (initialPlan) document.querySelector('input[name="readingPlan"][value="'+initialPlan+'"]').checked = true;
+    // A valid plan on the teacher's price link is a completed customer choice.
+    // Keep it in the same form and carry it to the order, without a second picker.
+    if (initialPlan) {
+      document.querySelector('input[name="readingPlan"][value="'+initialPlan+'"]').checked = true;
+      document.getElementById('readingPlanSelect').hidden = true;
+    }
     const initialBuyerName = window.SajuFlow && window.SajuFlow.takeNamePrefill(params.get('prefill'),teacherId,initialPlan);
     if (initialBuyerName && !document.getElementById('nameField').value) document.getElementById('nameField').value = initialBuyerName;
     const submitBtn = document.getElementById('sajuSubmit');
@@ -1162,7 +1168,7 @@ html body #sajuForm #sajuSubmit:disabled{opacity:.6;cursor:wait}
       const questionEl = document.getElementById('questionField');
       const question = questionEl ? questionEl.value.replace(/\s+/g, ' ').trim().slice(0, 200) : '';
 
-      const plan = form.elements.readingPlan.value;
+      const plan = initialPlan || form.elements.readingPlan.value;
       if (plan !== 'basic' && plan !== 'premium') {
         status.hidden = false;
         status.textContent = '기본 풀이 또는 종합 풀이 중 하나를 선택해 주세요.';
