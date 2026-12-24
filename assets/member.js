@@ -22,6 +22,8 @@
     if (hash.get('access_token') && hash.get('refresh_token')) keep(toSession(Object.fromEntries(hash)));
     else if (failed) {
       loginError = hash.get('error_code') || query.get('error_code') || failed;
+      const why = hash.get('error_description') || query.get('error_description');
+      if (why) loginError += ' / ' + why.replace(/[?&=].*/, '').slice(0, 60);
       loginDenied = failed === 'access_denied';
     }
     else return;
