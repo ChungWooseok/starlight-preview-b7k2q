@@ -32,7 +32,8 @@
   html body #member-bar .dots i{box-sizing:border-box;width:100%;height:auto;aspect-ratio:1;border-width:3px;font-size:clamp(28px,5vw,52px)}
   html body #member-bar .dots i.on{border-width:4px;font-size:clamp(50px,9.5vw,94px);box-shadow:0 0 22px rgba(255,90,180,.75),0 6px 16px rgba(0,0,0,.5)}
   html body :is(#member-bar,#roulette-dialog) .dots i.gift{border-color:#ffd400;color:#ffd400}
-  html body #member-bar .dots i.gift{font-size:clamp(22px,3.8vw,38px)}
+  html body #member-bar .dots i.gift{font-size:clamp(16px,3.4vw,34px);line-height:1.1;letter-spacing:-.04em;text-align:center;white-space:pre}
+  html body #roulette-dialog .dots i.gift{font-size:12.5px;line-height:1.1;letter-spacing:-.04em;text-align:center;white-space:pre}
   html body #roulette-dialog .dots i{box-sizing:border-box;width:52px;height:52px}
   html body #roulette-dialog .dots i.on{font-size:30px}
   html body #member-bar#member-bar#member-bar .stamps p{font-size:clamp(21px,5.6vw,34px)!important;font-weight:900!important;line-height:1.35!important;color:#ffd400!important;-webkit-text-fill-color:#ffd400!important}
@@ -56,9 +57,9 @@
   /* 출석 도장: 룰렛을 돌린 날마다 하나, 다섯 개면 타로 풀이권 1장 (서버가 센다) */
   function stampRow() {
     const row = make('div', '', 'stamps'), dots = make('div', '', 'dots');
-    for (let i = 1; i <= 5; i++) dots.append(make('i', i <= stamps ? '★' : i === 5 ? '선물' : String(i), i <= stamps ? 'on' : i === 5 ? 'gift' : ''));
+    for (let i = 1; i <= 5; i++) dots.append(make('i', i <= stamps ? '★' : i === 5 ? '10,000\n원' : String(i), i <= stamps ? 'on' : i === 5 ? 'gift' : ''));
     dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', '출석 도장 5개 중 ' + stamps + '개');
-    row.append(dots, make('p', stamps === 5 ? '출석 도장 5개를 다 모으셨어요!' : (5 - stamps) + '번만 더 오면 타로 풀이권 1장!'));
+    row.append(dots, make('p', stamps === 5 ? '출석 도장 5개를 다 모으셨어요!' : (5 - stamps) + '번만 더 오면 10,000원 타로 풀이권!'));
     return row;
   }
   function wheel() {
@@ -171,7 +172,7 @@
             title.textContent = '오늘은 이미 돌리셨어요'; lead.textContent = (r.won ? '오늘 결과는 당첨이었어요. 풀이권은 한 번만 드려요.' : '오늘 결과는 다음 기회에였어요.') + ' 지금 풀이권은 ' + n + '장이에요.';
             go.replaceWith(make('p', '내일 또 한 번 돌릴 수 있어요.'));
           } else if (r.won || r.bonus) {
-            title.textContent = r.won ? '당첨! 축하합니다!' : '출석 5번 축하!'; title.className = 'win'; lead.textContent = r.won && r.bonus ? '출석 5번 선물까지, 타로 풀이권 2장을 드려요.' : '타로 풀이권 1장을 드려요.'; lead.className = 'word prize'; jackpot(d);
+            title.textContent = r.won ? '당첨! 축하합니다!' : '출석 5번 축하!'; title.className = 'win'; lead.textContent = r.won && r.bonus ? '출석 5번 선물까지, 10,000원 타로 풀이권 2장을 드려요.' : '10,000원 타로 풀이권을 드려요.'; lead.className = 'word prize'; jackpot(d);
             go.replaceWith(shine(btn('지금 타로 보러 가기 →', 'main', () => { d.close(); document.getElementById('open-daily')?.click(); })));
           } else {
             title.textContent = '다음 기회에!'; lead.textContent = '아쉽지만 내일 또 도전해 주세요.';
