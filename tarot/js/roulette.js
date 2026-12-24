@@ -150,7 +150,7 @@
     if (canSpin) bar.append(btn('오늘의 행운 룰렛 돌리기', 'lucky first', open));
     else if (canSpin === false) bar.append(make('p', '오늘 룰렛은 돌리셨어요. 내일 또 오세요!', 'lucky-done'));
     if (canSpin !== null) bar.append(stampRow());
-    bar.append(btn('내 보관함 보기', 'my-room', () => { location.href = '../archive.html'; }));
+    bar.append(btn('내 타로 보관함 열기', 'my-room', () => { location.href = '../archive.html'; }));
     if (!n) {
       const ways = make('div', '', 'ways');
       ways.append(make('p', '결제 전에도 볼 수 있어요'),

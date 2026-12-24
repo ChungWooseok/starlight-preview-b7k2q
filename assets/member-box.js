@@ -22,6 +22,7 @@
   .star-box .dots{display:flex;justify-content:center;gap:9px;margin-bottom:8px}
   .star-box .dots i{display:grid;place-items:center;box-sizing:border-box;width:38px;height:38px;border:2px dashed rgba(255,255,255,.6);border-radius:50%;color:#fff;font:800 16px/1 "Pretendard","Malgun Gothic",sans-serif}
   .star-box .dots i.on{border:2px solid #fff3c0;background:radial-gradient(circle at 34% 24%,#fff,rgba(255,255,255,0) 40%),linear-gradient(180deg,#ff7ac0,#b01860);font-size:20px}
+  .star-box p.total{font-size:17px;font-weight:800;color:#ffd400}
   .star-box ul.log{list-style:none;margin:0;padding:0;text-align:left}
   .star-box ul.log li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.18);font-size:17px;line-height:1.4;color:#fff}
   .star-box ul.log small{grid-column:1;font-size:14px;color:#d9d2ee}
@@ -67,7 +68,7 @@
     const n = tickets(wallet), stamps = el('div', '', 'part'), log = el('div', '', 'part'), set = el('div', '', 'part');
     stamps.hidden = log.hidden = true;
     set.append(label, small);
-    box.replaceChildren(el('p', (wallet.nickname ? wallet.nickname + '님의 ' : '') + '내 공간', 'hello'), el('h2', '남은 10,000원 타로 보기권'), el('strong', n + '장', 'stars'),
+    box.replaceChildren(el('p', (wallet.nickname ? wallet.nickname + '님의 ' : '') + '타로 보관함', 'hello'), el('h2', '남은 10,000원 타로 보기권'), el('strong', n + '장', 'stars'),
       el('p', n ? '타로 1장 풀이를 볼 수 있어요.' : '보기권을 다 쓰셨어요.'),
       button(n ? '타로 보러 가기' : '타로 화면으로 가기', 'main-btn', () => { location.href = 'tarot/index.html'; }), stamps, log, set);
     member.rouletteStatus().then(s => {
@@ -81,13 +82,15 @@
     member.history().then(rows => {
       if (!Array.isArray(rows) || !rows.length) return;
       const list = el('ul', '', 'log');
-      rows.forEach(r => {
+      const sum = sign => Math.round(rows.reduce((t, r) => t + (r.amount * sign > 0 ? r.amount * sign : 0), 0) / 100);
+      const total = el('p', '지금까지 ' + sum(1) + '장 획득 · ' + sum(-1) + '장 사용 · ' + n + '장 남음', 'total');
+      rows.slice(0, 50).forEach(r => {
         const li = el('li'), got = r.amount > 0, count = Math.max(1, Math.round(Math.abs(r.amount) / 100));
-        const name = { signup: '가입 선물', roulette: '행운 룰렛 당첨', attendance: '출석 도장 5개 선물', 'tarot:daily': '오늘의 타로 봄', 'tarot:normal': '타로 3장 풀이 봄', 'tarot:special': '타로 5장 풀이 봄' }[r.reason] || (got ? '받음' : '사용');
-        li.append(el('span', name), el('b', (got ? '+' : '−') + count + '장', got ? 'got' : ''), el('small', new Date(r.created_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })));
+        const name = { signup: '가입 선물', roulette: '행운 룰렛 당첨', attendance: '출석 도장 5개', 'tarot:daily': '오늘의 타로', 'tarot:normal': '타로 3장 풀이', 'tarot:special': '타로 5장 풀이' }[r.reason] || '타로 보기권';
+        li.append(el('span', name), el('b', count + '장 ' + (got ? '획득' : '사용'), got ? 'got' : ''), el('small', new Date(r.created_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })));
         list.append(li);
       });
-      log.append(el('h3', '받고 쓴 기록'), list); log.hidden = false;
+      log.append(el('h3', '획득하고 사용한 날'), total, list); log.hidden = false;
     }).catch(() => {});
   }
 
