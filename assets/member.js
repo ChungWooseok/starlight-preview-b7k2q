@@ -102,24 +102,34 @@
       .way span,.way small{position:relative;display:block}.way small{font-size:14px;font-weight:700}
       .way:active{transform:translateY(3px)}
       .way:focus-visible{outline:4px solid #7a4ce0;outline-offset:2px}
-      .kakao{background:linear-gradient(180deg,#fff27a,#fee500 45%,#e9c800);color:#191600;box-shadow:inset 0 -7px 12px rgba(130,100,0,.3),0 8px 18px rgba(150,120,0,.35)}
-      .google{background:linear-gradient(180deg,#fff,#f4f5f8 50%,#dcdfe7);color:#1f1f1f;border-color:#c9ccd6;box-shadow:inset 0 -7px 12px rgba(70,80,110,.16),0 8px 18px rgba(40,50,80,.22)}
-      .naver{background:linear-gradient(180deg,#19a558,#078a43 50%,#046b33);color:#fff;box-shadow:inset 0 -7px 12px rgba(0,50,20,.35),0 8px 18px rgba(0,90,40,.35)}
-      .naver::before{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.03))}
-      .way:disabled{cursor:default;background:#ecedf1;color:#63636e;border-color:#d8dae1;box-shadow:none}.way:disabled::before{content:none}
+      .kakao{background:linear-gradient(180deg,#fff04a,#ffe600 45%,#ffd800);color:#191600;box-shadow:inset 0 -5px 9px rgba(190,140,0,.22),0 8px 18px rgba(230,185,0,.45)}
+      .google{background:#fff;color:#1f1f1f;border:3px solid #2f7bf0;box-shadow:0 8px 18px rgba(47,123,240,.38)}.google::before{content:none}
+      .google img{position:absolute;left:22px;top:50%;width:32px;height:32.6px;transform:translateY(-50%)}
+      .naver{background:linear-gradient(180deg,#e2fbec,#c4f4d7 50%,#a9ecc4);color:#04562a;border:3px solid #03c75a;box-shadow:0 8px 18px rgba(3,199,90,.28)}
+      .email{background:#fff;color:#1f1f1f;border:3px solid #b9a4ee;box-shadow:0 8px 18px rgba(110,80,190,.2)}.email::before{content:none}
+      .email svg{position:absolute;left:22px;top:50%;width:32px;height:32px;transform:translateY(-50%)}
+      .wait{box-shadow:none}
+      .google,.email{padding-left:58px;padding-right:18px}.google img,.email svg{left:18px}
+      #say{min-height:0;margin:0 0 6px;color:#a3202c;font-weight:800}#say:empty{display:none}
       .no{min-height:46px;padding:6px 20px;border:0;background:none;color:#55555f;font-size:16px;font-weight:700;text-decoration:underline}
-    </style><dialog aria-labelledby="t"><h2 id="t">어떤 방법으로 시작할까요?</h2><p>처음이시면 가입하고 10,000원 타로 풀이권을 드려요.<br>이미 회원이시면 가입할 때 고른 것을 누르세요.</p><div id="ways"></div><button type="button" class="no">닫기</button></dialog>`;
+    </style><dialog aria-labelledby="t"><h2 id="t">어떤 방법으로 시작할까요?</h2><p>처음이시면 가입하고 10,000원 타로 풀이권을 드려요.<br>이미 회원이시면 가입할 때 고른 것을 누르세요.</p><div id="ways"></div><p id="say" role="status"></p><button type="button" class="no">닫기</button></dialog>`;
     const d = root.querySelector('dialog'), ways = root.getElementById('ways');
     const add = (id, name, on) => {
       const b = document.createElement('button'), t = document.createElement('span'); b.type = 'button'; b.className = 'way ' + id; t.textContent = name + '로 시작하기'; b.append(t);
+      if (id === 'google') { /* 구글이 제공하는 원본 마크. 규칙에 따라 흰 바탕에 원래 색 그대로 쓴다 */
+        const g = new Image(); g.alt = ''; g.referrerPolicy = 'no-referrer'; g.onerror = () => g.remove(); g.src = 'https://developers.google.com/static/identity/images/g-logo.png'; b.append(g);
+      }
+      if (id === 'email') b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="4" fill="#7a4ce0"/><path d="M4.500 9.500 16 18.500 27.500 9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>');
       const note = text => { const s = document.createElement('small'); s.textContent = text; b.append(s); };
-      const set = ok => { b.disabled = !ok; b.querySelector('small')?.remove(); if (!ok) note('준비 중이에요'); else if (id === 'google' && inApp) note('누르면 인터넷 앱으로 열려요'); else if (last === id) note('지난번에 이걸로 들어오셨어요'); };
-      b.addEventListener('click', () => { if (id === 'google' && inApp) return outside(b); [...ways.children].forEach(x => { x.disabled = true; }); window.SajuMember.login(back, id); });
+      let ready = on; const set = ok => { ready = ok; b.classList.toggle('wait', !ok); b.setAttribute('aria-disabled', String(!ok)); b.querySelector('small')?.remove(); if (!ok) note('준비 중이에요'); else if (id === 'google' && inApp) note('누르면 인터넷 앱으로 열려요'); else if (last === id) note('지난번에 이걸로 들어오셨어요'); };
+      b.addEventListener('click', () => { if (!ready) { root.getElementById('say').textContent = name + (id === 'email' ? '은' : id === 'google' ? '은' : '는') + ' 아직 준비 중이에요. 다른 방법으로 시작해 주세요.'; return; } if (id === 'google' && inApp) return outside(b); [...ways.children].forEach(x => { x.disabled = true; }); window.SajuMember.login(back, id); });
       set(on); ways.append(b); return set;
     };
     add('kakao', '카카오', true);
     const google = add('google', '구글', false); window.SajuMember.google().then(on => { if (on) google(true); });
     add('naver', '네이버', naverOn);
+    /* 이메일은 메일 보내는 서비스를 연결한 뒤에 연다 */
+    add('email', '이메일', false);
     root.querySelector('.no').addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
     d.addEventListener('close', () => host.remove());
@@ -135,7 +145,12 @@
     loggedIn: () => !!session,
     /* 구글은 Supabase에서 켜져 있을 때만 단추를 보여 준다.  */
     google: () => googleOn ||= enabled
-      ? fetch(base + '/auth/v1/settings', { headers: { apikey: key } }).then(r => r.json()).then(s => s?.external?.google === true).catch(() => false)
+      ? fetch(base + '/auth/v1/settings', { headers: { apikey: key } }).then(r => r.json()).then(async s => {
+        if (s?.external?.google !== true) return false;
+        /* 켜져만 있고 비밀번호가 빠졌으면 손님이 검은 오류 화면을 보게 된다. 넘어갈 주소가 실제로 나오는지 먼저 확인한다. */
+        const res = await fetch(base + '/auth/v1/authorize?provider=google&skip_http_redirect=true', { headers: { apikey: key } });
+        return res.ok;
+      }).catch(() => false)
       : Promise.resolve(false),
     choose,
     login(back, provider) {
