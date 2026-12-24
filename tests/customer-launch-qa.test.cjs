@@ -110,3 +110,8 @@ test('2026-12-24 Kakao sign-up recovers when the return trip fails',()=>{
  assert.match(read('assets/member.js'),/e\.status === 401 \|\| !e\.status\) && n < 3/);
  assert.match(read('tarot/js/member-ui.js'),/sajudosa-login-retry/);
 });
+
+test('2026-12-24 every customer page has an exit button with logout',()=>{
+ for(const f of ['index.html','teacher.html','saju.html','pay.html','result.html','archive.html','support.html','policy.html','money/index.html','tarot/index.html'])assert.match(read(f),/assets\/exit\.js\?v=/,f);
+ assert.match(read('assets/exit.js'),/로그아웃하고 나가기/);assert.match(read('bye.html'),/사주도사 다시 들어가기/);
+});
