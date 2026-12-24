@@ -28,7 +28,7 @@
     if (window.SajuMember?.loggedIn()) Promise.race([window.SajuMember.logout(), wait]).then(done, done); else done();
   }
   /* 오늘 룰렛을 아직 안 돌렸으면 나가기 전에 한 번 더 권한다. 확인이 늦거나 안 되면 바로 로그아웃 확인만 묻는다. */
-  const load = name => new Promise((ok, no) => { const t = document.createElement('script'); t.src = page('assets/' + name + '?v=20261224-stamp'); t.onload = ok; t.onerror = no; document.head.append(t); });
+  const load = name => new Promise((ok, no) => { const t = document.createElement('script'); t.src = page('assets/' + name + '?v=20261224-google'); t.onload = ok; t.onerror = no; document.head.append(t); });
   async function ready() {
     if (window.SajuMember) return;
     if (!window.SAJU_CONFIG) await load('saju-config.js');

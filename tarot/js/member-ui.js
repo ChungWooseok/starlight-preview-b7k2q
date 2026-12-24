@@ -31,16 +31,19 @@
   html body #member-bar#member-bar#member-bar button{display:block!important;box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:54px!important;margin:0 0 16px!important;padding:10px!important;border:2px solid #d4a922!important;border-radius:12px!important;background:#ffd400!important;box-shadow:none!important;filter:none!important;color:#17120b!important;-webkit-text-fill-color:#17120b!important;font:800 18px/1.35 "Pretendard","Malgun Gothic",sans-serif!important;text-shadow:none!important;text-align:center!important;white-space:normal!important}
   html body #member-bar#member-bar#member-bar button.again{margin-bottom:0!important;border-color:#cdbb90!important;background:#fff!important}
   html body #member-bar#member-bar#member-bar button::before,html body #member-bar#member-bar#member-bar button::after{content:none!important}
-  html body #daily-login-go[hidden]{display:none!important}`;
+  html body #member-bar#member-bar#member-bar button.google{margin:12px 0 0!important}
+  html body :is(#daily-login-go,#daily-google-go)[hidden]{display:none!important}`;
   document.head.append(css);
 
   /* 첫 화면 위쪽: 처음 온 손님과 이미 회원인 손님을 나눠서 안내 (2026-12-24 우석님 지시) */
   const nav = document.getElementById('tarot-entry'), bar = document.createElement('div');
   bar.id = 'member-bar';
-  const join = () => member.login(location.origin + location.pathname);
+  const join = () => member.login(location.origin + location.pathname, 'kakao');
+  const google = () => member.login(location.origin + location.pathname, 'google');
   const line = (text, cls) => { const p = document.createElement('p'); p.textContent = text; p.className = cls || ''; return p; };
   const press = (text, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', join); return b; };
-  function showGuest() { bar.replaceChildren(line('처음 오셨어요?'), press('가입하고 10,000원 타로 보기권 받기', 'first'), line('이미 회원이세요?'), press('카카오로 로그인', 'again')); }
+  function showGuest() { bar.replaceChildren(line('처음 오셨어요?'), press('가입하고 10,000원 타로 보기권 받기', 'first'), line('이미 회원이세요?'), press('카카오로 로그인', 'again'));
+    member.google().then(on => { if (!on || member.loggedIn() || bar.querySelector('.google')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'google'; b.textContent = '구글로 가입 · 로그인'; b.addEventListener('click', google); bar.append(b); }); }
   function showMember(balance, nickname) {
     const n = Math.floor(balance / 100);
     bar.replaceChildren(line((nickname ? nickname + '님, ' : '') + '로그인되어 있어요', 'hello'), line(n ? '타로 보기권 ' + n + '장이 있어요. 아래 "오늘의 타로"를 누르세요.' : '타로 보기권을 이미 쓰셨어요.'));
@@ -48,6 +51,9 @@
   }
   if (nav) { nav.prepend(bar); if (member.loggedIn()) bar.replaceChildren(line('로그인을 확인하고 있어요.')); else showGuest(); }
   document.getElementById('daily-login-go')?.addEventListener('click', join);
+  const dg = document.getElementById('daily-google-go');
+  dg?.addEventListener('click', google);
+  if (dg && !member.loggedIn()) member.google().then(on => { dg.hidden = !on; });
 
   /* yes가 있으면 '네 / 다음에 하기' 두 버튼으로 묻는다 */
   function notice(title, text, retry, yes) {
@@ -76,7 +82,7 @@
     d.setAttribute('aria-labelledby', 'member-consent-title');
     d.innerHTML = '<h2 id="member-consent-title">10,000원<br>타로 보기권 받기 전에</h2><p>필수 두 가지만 표시해 주세요.</p>'
       + '<label><input type="checkbox" id="mc-age"><span>[필수] 만 14세 이상입니다</span></label>'
-      + '<label><input type="checkbox" id="mc-terms"><span>[필수] 이용약관에 동의하고, 개인정보(카카오 닉네임·이메일·프로필 사진) 수집·이용에 동의합니다. 탈퇴할 때까지 보관합니다.</span></label>'
+      + '<label><input type="checkbox" id="mc-terms"><span>[필수] 이용약관에 동의하고, 개인정보(카카오·구글의 닉네임(이름)·이메일·프로필 사진) 수집·이용에 동의합니다. 탈퇴할 때까지 보관합니다.</span></label>'
       + '<label><input type="checkbox" id="mc-ads"><span>[선택] 운세 소식·혜택(광고)을 이메일로 받기<br>동의하지 않아도 타로 보기권을 드려요.</span></label>'
       + '<div class="links"><a href="../policy.html#terms" target="_blank" rel="noopener">이용약관</a><a href="../policy.html#privacy" target="_blank" rel="noopener">개인정보처리방침</a></div>'
       + '<button type="button" class="go" disabled>동의하고 10,000원 타로 보기권 받기</button><button type="button" class="no">동의하지 않고 나가기</button><p role="alert" hidden></p>';
@@ -108,8 +114,8 @@
   const login = () => member.login(location.origin + location.pathname);
   if (member.loginError() && !member.loggedIn()) {
     if (member.loginDenied()) notice('가입을 취소하셨어요', '다시 하시려면 가입 버튼을 눌러 주세요.');
-    else if (!tried()) { try { sessionStorage.setItem(TRIED, String(Date.now())); } catch {} status('카카오와 다시 연결하는 중이에요.'); login(); }
-    else notice('카카오 연결이 끊겼어요', '아래 버튼을 한 번 더 눌러 주세요. (안내 번호: ' + member.loginError() + ')', login);
+    else if (!tried()) { try { sessionStorage.setItem(TRIED, String(Date.now())); } catch {} status('다시 연결하는 중이에요.'); login(); }
+    else notice('로그인 연결이 끊겼어요', '아래 버튼을 한 번 더 눌러 주세요. (안내 번호: ' + member.loginError() + ')', login);
   }
   else if (member.loggedIn()) member.wallet().then(w => {
     let clicked = false;

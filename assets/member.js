@@ -41,7 +41,7 @@
     return data;
   }
 
-  let refreshing = null;
+  let refreshing = null, googleOn = null;
   async function token() {
     session = read() || session;
     if (!session) throw Object.assign(new Error('login'), { status: 401 });
@@ -74,9 +74,15 @@
     loginError: () => loginError,
     loginDenied: () => loginDenied,
     loggedIn: () => !!session,
-    login(back) {
-      try { sessionStorage.setItem('sajudosa-login-click', '1'); } catch {}
-      location.assign(base + '/auth/v1/authorize?provider=kakao&redirect_to=' + encodeURIComponent(back || location.origin + location.pathname));
+    /* 구글은 Supabase에서 켜져 있을 때만 단추를 보여 준다. 카카오톡 같은 앱 안 화면에서는 구글이 로그인을 막으므로 숨긴다. */
+    google: () => googleOn ||= enabled && !/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent)
+      ? fetch(base + '/auth/v1/settings', { headers: { apikey: key } }).then(r => r.json()).then(s => s?.external?.google === true).catch(() => false)
+      : Promise.resolve(false),
+    login(back, provider) {
+      try { provider ||= sessionStorage.getItem('sajudosa-login-with'); } catch {}
+      provider = provider === 'google' ? 'google' : 'kakao';
+      try { sessionStorage.setItem('sajudosa-login-click', '1'); sessionStorage.setItem('sajudosa-login-with', provider); } catch {}
+      location.assign(base + '/auth/v1/authorize?provider=' + provider + '&redirect_to=' + encodeURIComponent(back || location.origin + location.pathname));
     },
     async logout() {
       try { await call('/auth/v1/logout', {}, await token()); } catch {}
