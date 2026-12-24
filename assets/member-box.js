@@ -50,7 +50,8 @@
   html body .star-box.star-box .stamp-hero .dots i{width:100%;height:auto;aspect-ratio:1;border-width:4px;font-size:clamp(34px,6.4vw,62px)}
   html body .star-box.star-box .stamp-hero .dots i.on{border-width:5px;font-size:clamp(66px,11.5vw,112px);box-shadow:0 0 26px rgba(255,90,180,.8),0 8px 20px rgba(0,0,0,.5)}
   html body .star-box.star-box .stamp-hero .dots i.on{border:0;background:url(assets/stamp-bead.svg?v=1) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 0 12px rgba(255,60,50,.65));font-size:0!important;color:transparent}
-  html body .star-box.star-box .stamp-hero .dots i.gift{border-color:#ffd400;color:#ffd400;font-size:clamp(22px,3.5vw,36px);line-height:1.1;letter-spacing:-.04em;text-align:center;white-space:pre}
+  html body .star-box.star-box .stamp-hero .dots i.gift{border-color:#ffd400;color:#ffd400;font-size:clamp(22px,3.5vw,36px);line-height:1.1;letter-spacing:-.04em;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  html body .star-box.star-box .stamp-hero .dots i.gift small{font-size:.68em;line-height:1.2;letter-spacing:-.05em;color:#fff}
   html body .star-box.star-box .stamp-hero p.more{margin:0 0 8px;font-size:clamp(25px,6.8vw,42px)!important;font-weight:900;line-height:1.35;color:#ffd400}
   html body .star-box.star-box .stamp-hero .main-btn{min-height:56px!important;font-size:20px!important}
   @media (max-width:599px){html body .star-box.star-box .stamp-hero .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}html body .star-box.star-box .stamp-hero .dots i{width:calc((100% - 20px)/3)}}
@@ -112,7 +113,7 @@
       button(n ? '타로 보러 가기' : '타로 화면으로 가기', 'main-btn', () => { location.href = 'tarot/index.html'; }), set, log);
     member.rouletteStatus().then(s => {
       const on = !s.can_spin && s.stamps === 0 ? 5 : s.stamps || 0, dots = el('div', '', 'dots');
-      for (let i = 1; i <= 5; i++) dots.append(el('i', i <= on ? '★' : i === 5 ? '10,000\n원' : String(i), i <= on ? 'on' : i === 5 ? 'gift' : ''));
+      for (let i = 1; i <= 5; i++) { const d = el('i', i <= on ? '★' : i === 5 ? '' : String(i), i <= on ? 'on' : i === 5 ? 'gift' : ''); if (i === 5 && on < 5) d.append(el('small', '타로 풀이'), el('b', '10,000'), el('small', '원권')); dots.append(d); }
       dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', '출석 도장 5개 중 ' + on + '개');
       stamps.append(el('h3', '내 출석 도장'), dots, el('p', on === 5 ? '5개를 다 모으셨어요!' : (5 - on) + '번만 더 오면 10,000원 타로 풀이권!', 'more'), el('p', '하루 한 번, 행운 룰렛을 돌리면 도장이 찍혀요.'));
       if (s.can_spin) stamps.append(button('오늘의 행운 룰렛 돌리기', 'main-btn', () => { location.href = 'tarot/index.html?luck=1'; }));

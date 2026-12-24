@@ -31,9 +31,11 @@
   html body #member-bar .dots{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.6vw,18px);margin-bottom:16px}
   html body #member-bar .dots i{box-sizing:border-box;width:100%;height:auto;aspect-ratio:1;border-width:3px;font-size:clamp(28px,5vw,52px)}
   html body #member-bar .dots i.on{border-width:4px;font-size:clamp(50px,9.5vw,94px);box-shadow:0 0 22px rgba(255,90,180,.75),0 6px 16px rgba(0,0,0,.5)}
-  html body :is(#member-bar,#roulette-dialog) .dots i.gift{border-color:#ffd400;color:#ffd400}
-  html body #member-bar .dots i.gift{font-size:clamp(16px,3.4vw,34px);line-height:1.1;letter-spacing:-.04em;text-align:center;white-space:pre}
-  html body #roulette-dialog .dots i.gift{font-size:12.5px;line-height:1.1;letter-spacing:-.04em;text-align:center;white-space:pre}
+  html body :is(#member-bar,#roulette-dialog) .dots i.gift{display:flex;flex-direction:column;align-items:center;justify-content:center;border-color:#ffd400;color:#ffd400;line-height:1.1;letter-spacing:-.04em;white-space:nowrap}
+  html body :is(#member-bar,#roulette-dialog) .dots i.gift small{font-size:.7em;line-height:1.2;letter-spacing:-.05em;color:#fff}
+  html body #member-bar .dots i.gift{font-size:clamp(16px,3.4vw,34px)}
+  html body #roulette-dialog .dots i.gift{font-size:13px}
+  html body #roulette-dialog .dots i.gift small:first-child{display:none}
   html body #roulette-dialog .dots i{box-sizing:border-box;width:52px;height:52px}
   html body #roulette-dialog .dots i.on{font-size:30px}
   html body #member-bar#member-bar#member-bar .stamps p{font-size:clamp(21px,5.6vw,34px)!important;font-weight:900!important;line-height:1.35!important;color:#ffd400!important;-webkit-text-fill-color:#ffd400!important}
@@ -57,7 +59,7 @@
   /* 출석 도장: 룰렛을 돌린 날마다 하나, 다섯 개면 타로 풀이권 1장 (서버가 센다) */
   function stampRow() {
     const row = make('div', '', 'stamps'), dots = make('div', '', 'dots');
-    for (let i = 1; i <= 5; i++) dots.append(make('i', i <= stamps ? '★' : i === 5 ? '10,000\n원' : String(i), i <= stamps ? 'on' : i === 5 ? 'gift' : ''));
+    for (let i = 1; i <= 5; i++) { const d = make('i', i <= stamps ? '★' : i === 5 ? '' : String(i), i <= stamps ? 'on' : i === 5 ? 'gift' : ''); if (i === 5 && stamps < 5) d.append(make('small', '타로 풀이'), make('b', '10,000'), make('small', '원권')); dots.append(d); }
     dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', '출석 도장 5개 중 ' + stamps + '개');
     row.append(dots, make('p', stamps === 5 ? '출석 도장 5개를 다 모으셨어요!' : (5 - stamps) + '번만 더 오면 10,000원 타로 풀이권!'));
     return row;
