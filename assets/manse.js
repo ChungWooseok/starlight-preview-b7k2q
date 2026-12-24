@@ -39,10 +39,12 @@
     if (old.y) { h.value = old.time ? old.time.slice(0, 2) : 'x'; if (old.time) mi.value = old.time.slice(3); } h.addEventListener('change', half); half(); mi.style.marginTop = '9px';
     /* 태어난 곳: 시간을 아는 분께만 묻는다. 유료 풀이와 같은 사주가 나오게 하려고 받는다. */
     const place = text(old.place || '', '예: 제주', 40, '태어난 곳'), hit = el('p', 'tiny'), chips = el('div', 'chips');
-    const look = () => { const v = place.value.trim(), h = v && window.SajuPlaces.lookup(v); hit.textContent = !v ? '' : h ? '확인했어요: ' + h.name : '목록에 없는 곳이라 한국 표준시로 계산해요. 시·군 이름으로 적어 보세요.'; };
+    const look = () => { const v = place.value.trim(), h = v && window.SajuPlaces.lookup(v); hit.textContent = !v ? '' : h ? '확인했어요: ' + h.name : '어느 곳인지 찾지 못했어요. "전남 고흥"처럼 도와 시·군을 함께 적어 주세요.'; };
     place.addEventListener('input', look); look();
     ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '제주'].forEach(c => { const b = el('button', '', c); b.type = 'button'; b.addEventListener('click', () => { place.value = c; look(); }); chips.append(b); });
     const where = el('fieldset', '', el('legend', '', '태어난 곳'), el('p', 'why', el('b', '', '왜 여쭤보나요?'), '태어난 곳마다 해 뜨는 시간이 조금씩 달라요. 정확한 시를 계산하려고 여쭤봅니다.'), place, hit, chips);
+    const ck = el('input'); ck.type = 'checkbox'; ck.checked = old.place === '외국'; where.append(el('label', 'abroad', ck, el('span', '', '외국인이에요 (외국에서 태어났어요)')));
+    const flip = () => { [place, hit, chips].forEach(x => { x.hidden = ck.checked; }); if (ck.checked) place.value = '외국'; else if (place.value === '외국') { place.value = ''; look(); } }; ck.addEventListener('change', flip); flip();
     const far = () => { where.hidden = h.value === 'x'; }; h.addEventListener('change', far); far();
     const err = el('p', 'err'); err.setAttribute('role', 'alert');
     const form = el('form', '', el('fieldset', '', el('legend', '', '이름'), name), el('fieldset', '', el('legend', '', '생년월일 (숫자 여덟 개)'), date),

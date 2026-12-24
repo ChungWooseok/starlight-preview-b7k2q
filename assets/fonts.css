@@ -13,8 +13,8 @@
 
 @font-face {
   font-family: "Pretendard";
-  src: url("fonts/PretendardVariable.woff2?v=20261225") format("woff2-variations"),
-       url("fonts/PretendardVariable.woff2?v=20261225") format("woff2");
+  src: url("fonts/PretendardVariable.woff2?v=20261225b") format("woff2-variations"),
+       url("fonts/PretendardVariable.woff2?v=20261225b") format("woff2");
   font-weight: 45 930;
   font-style: normal;
   font-display: swap;

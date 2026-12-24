@@ -20,7 +20,7 @@ test('Manse month pillars agree with the engine across years and unknown time st
 });
 
 test('Almanac, paid reading and investment page give the same pillars for the same birth and place (owner decision 2026-12-25)',()=>{
- const P=['서울','부산','제주','울릉도','없는곳',''],cals=['solar','lunar'];let n=0,moved=0;
+ const P=['서울','부산','제주','울릉도','없는곳','이리'],cals=['solar','lunar'];let n=0,moved=0;
  for(let k=0;k<1500;k++){
   const b={cal:cals[k%2],y:1930+(k*37)%90,m:1+(k*7)%12,d:1+(k*11)%28,time:String((k*5)%24).padStart(2,'0')+':'+String((k*13)%60).padStart(2,'0'),sex:k%3?'male':'female',place:P[k%6]};
   const a=M.build(b,now);assert.ok(a.ok);const f=w.SajuReading.buildFacts({...b,name:'검수'});
@@ -38,4 +38,26 @@ test('Every reading result explains the birthplace time correction with its numb
  const a=c('00:30','제주');for(const t of ['이 사주는 태어난 곳마다 해 뜨는 시간이 다르기 때문에, 그 시차를 정확하게 계산해서 뺀 시간으로 풀이한 결과입니다.','00:30','−34분','전날 ','23:56','일주와 시주가 달라졌습니다'])assert.ok(a.includes(t),t);
  assert.match(c('12:00','서울'),/여덟 글자는 그대로입니다/);assert.equal(c('','제주'),'');assert.equal(c('12:00','없는곳'),'');
  assert.match(fs.readFileSync('result.html','utf8'),/id="timeCard"><\/div>\s*<section class="chap" id="chapWish"/);assert.match(fs.readFileSync('money/index.html','utf8'),/SajuPlaces\.card\(r\.place\)/);assert.match(fs.readFileSync('assets/manse.js','utf8'),/SajuPlaces\.card\(r\.base\.place\)/);
+});
+
+test('Birthplaces cover every city and county, old names included, and always resolve to themselves',()=>{
+ const P=w.SajuPlaces,n=P.list.filter(p=>/ .*[시군]$/.test(p.name)).length;assert.ok(n>=155,'시·군 '+n);
+ for(const p of P.list)assert.equal(P.lookup(p.name)?.name,p.name);
+ for(const [q,a] of [['이리','익산시'],['충무시','통영시'],['삼천포','사천시'],['경남 마산','마산합포구'],['조치원','세종'],['전남 고흥','고흥군'],['전라남도고흥군고흥읍','고흥군'],['경기도 광주시','경기도 광주시'],['광주','광주광역시'],['강원도 고성','강원특별자치도 고성군'],['경남 고성군','경상남도 고성군'],['부산 진구','부산진구'],['평양','평양']])assert.ok(P.lookup(q)?.name.includes(a),q+' '+P.lookup(q)?.name);
+ for(const q of ['미국 뉴욕','일본 오사카','중구',''])assert.equal(P.lookup(q),null,q);
+});
+test('Clock changes in Korea match the standard time zone database for every day 1930-2026',()=>{
+ const F=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});let n=0;
+ for(let t=Date.UTC(1930,0,1,3);t<Date.UTC(2027,0,1);t+=86400000){const p=Object.fromEntries(F.formatToParts(new Date(t)).map(x=>[x.type,+x.value])),off=(Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-t)/60000,g=w.SajuPlaces.shift(127.5,p.year,p.month,p.day,p.hour,p.minute);assert.equal(g.std+g.summer,off,[p.year,p.month,p.day,p.hour].join('-'));n++;}
+ assert.ok(n>35000);
+ const at=(y,m,d,time,place)=>M.build({cal:'solar',y,m,d,time,sex:'male',place},now).base.place;
+ assert.deepEqual([at(1958,1,10,'12:00','제주').minutes,at(1958,1,10,'12:00','제주').time],[-4,'11:56']);assert.equal(at(1958,7,10,'12:00','제주').time,'10:56');assert.equal(at(1988,7,1,'12:00','서울').time,'10:28');assert.equal(at(1958,1,10,'12:00','부산').time,'12:06');
+ const c=w.SajuPlaces.card(at(1958,7,10,'12:00','제주'));for(const t of ['서머타임','−60분','30분 늦었습니다','−4분'])assert.ok(c.includes(t),t);assert.match(w.SajuPlaces.card(at(1958,1,10,'12:00','부산')),/계산해서 맞춘 시간.*\+6분/s);
+});
+
+test('Foreign-born customers only tick a box; no Korean time correction is applied or claimed (owner decision 2026-12-25)',()=>{
+ const b={cal:'solar',y:1958,m:7,d:10,time:'00:30',sex:'male'},a=M.build({...b,place:'외국'},now),f=w.SajuReading.buildFacts({...b,name:'검수',place:'외국'});
+ assert.deepEqual(plain(a.base.pillars),plain(M.build(b,now).base.pillars));assert.deepEqual(plain(f.P),plain(a.base.pillars));
+ const c=w.SajuPlaces.card(a.base.place);assert.match(c,/시계에 적힌 시간 그대로/);assert.doesNotMatch(c,/뺀 시간|시차/);assert.match(f.corrNote,/^외국에서/);const g=w.SajuReading.buildFacts({...b,time:'07:03',name:'검수',place:'외국'});assert.equal(g.boundary,null);assert.match(g.boundaryNote,/07:00과 가깝습니다/);assert.doesNotMatch(g.boundaryNote+g.corrNote,/평균태양시/);
+ for(const p of ['assets/saju-steps.js','assets/manse.js'])assert.match(fs.readFileSync(p,'utf8'),/외국인이에요 \(외국에서 태어났어요\)/);
 });

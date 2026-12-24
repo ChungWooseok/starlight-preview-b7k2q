@@ -32,7 +32,7 @@
   <meta name="theme-color" content="#f6efe0">
   <meta name="description" content="생년월일시와 출생 지역으로 풀어 낸 2027 신년운세 결과지입니다. 사주 명식표와 여섯 도사의 깊은 풀이를 담았습니다.">
   <title>2027 신년운세 결과지 | 사주도사</title>
-  <link rel="stylesheet" href="assets/fonts.css?v=20261225">
+  <link rel="stylesheet" href="assets/fonts.css?v=20261225b">
   <link rel="stylesheet" href="assets/legal.css?v=chk8">
   <style>
     :root{
@@ -947,8 +947,8 @@
 <script src="assets/saju-extra.js?v=2"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
-  <script src="assets/saju-places.js?v=20261225-red"></script>
-  <script src="assets/saju-reading.js?v=20261225-place2"></script>
+  <script src="assets/saju-places.js?v=20261225-abroad"></script>
+  <script src="assets/saju-reading.js?v=20261225-abroad"></script>
   <script src="assets/saju-personal.js"></script>
   <script src="assets/saju-story.js?v=20261223-typo"></script>
 <script src="assets/voice-player.js"></script>
@@ -1369,7 +1369,7 @@
     birthLine += ' · ' + (facts.timeUnknown ? '태어난 시각 모름' : facts.rawTimeLabel + '생');
     if (facts.sex) birthLine += ' · ' + facts.sex;
     if (facts.placeName) birthLine += ' · ' + facts.placeName;
-    if (facts.adj) birthLine += ' → 시차를 뺀 시간 ' + facts.adjTime;
+    if (facts.adj && facts.lon != null) birthLine += ' → 시차를 뺀 시간 ' + facts.adjTime;
     $('chartBirth').textContent = birthLine;
 
     /* 시차를 계산해 뺀 결과라는 설명 (2026-12-25 우석님 지시) */

@@ -80,12 +80,13 @@
       found = global.SajuPlaces.lookup(placeName);
     }
     var lon = found ? found.lon : null;
-    var deltaMin = lon != null ? (lon - 135) * 4 : 0;
+    var deltaMin = 0, gap = null; /* 지역 시차 + 그때 표준시 + 서머타임. 계산은 saju-places.js 한 곳에서 한다 */
     var timeRaw = String(inp.time || '').trim();
     var timeKnown = /^\d{1,2}:\d{2}$/.test(timeRaw);
     var hh = 0, mi = 0;
     if (timeKnown) { var tp = timeRaw.split(':'); hh = +tp[0]; mi = +tp[1]; if (hh > 23 || mi > 59) timeKnown = false; }
     var adj = null;
+    if (timeKnown && lon != null) { gap = global.SajuPlaces.shift(lon, solar.y, solar.m, solar.d, hh, mi); deltaMin = gap.minutes; }
     if (timeKnown) {
       var total = hh * 60 + mi + deltaMin;
       var dayShift = Math.floor(total / 1440);
@@ -219,12 +220,17 @@
     var deltaText = deltaWhole + '분';
     var corrNote = '';
     if (timeKnown && found) corrNote = '출생지 ' + (placeName || found.name) + '의 경도(동경 ' + found.lon + '°)로 평균태양시를 보정했습니다. 표준시 ' + p2(hh) + ':' + p2(mi) + ' → 평균태양시 ' + adj.time + ' (' + (deltaMin < 0 ? '약 ' + deltaText + ' 이름' : deltaMin > 0 ? '약 ' + deltaText + ' 늦음' : '보정 없음') + ').';
+    else if (timeKnown && placeName === '외국') corrNote = '외국에서 태어나셔서, 태어난 곳 시계에 적힌 시간 그대로 계산했습니다.';
     else if (timeKnown && !found && placeName) corrNote = '출생 지역 “‘' + placeName + '’”을(를) 목록에서 찾지 못해 한국 표준시(동경 135°) 그대로 계산했습니다.';
     else if (timeKnown && !placeName) corrNote = '출생 지역을 넣지 않아 한국 표준시(동경 135°) 그대로 계산했습니다.';
+    if (gap && gap.std === 510) corrNote += ' 태어난 때에는 우리나라 표준시가 동경 127.5° 기준이라 지금보다 30분 늦었고, 그것을 넣어 계산했습니다.';
+    if (gap && gap.summer) corrNote += ' 서머타임 기간이라 60분을 더 뺐습니다.';
     var boundaryNote = '';
     if (boundary) {
       boundaryNote = '평균태양시 ' + adj.time + '은 ' + boundary.branch + '시 시작(' + boundary.boundaryLabel + ') ' + boundary.minutes + '분 ' + (boundary.side === 'before' ? '전' : '지남') + '입니다. 경계 근처 출생이라 기록된 출생 시각이나 출생지에 따라 시주가 달라질 수 있습니다.';
     }
+    /* 시차를 빼지 않은 손님(외국 출생·못 찾은 곳)에게 도사가 '시차를 보정했다'고 말하지 않게 한다 */
+    if (boundary && lon == null) { boundaryNote = '태어난 시각이 ' + boundary.branch + '시가 시작되는 ' + boundary.boundaryLabel + '과 가깝습니다. 기록된 시각이 몇 분만 달라도 시주가 달라질 수 있습니다.'; boundary = null; }
     var unknownNote = !timeKnown ? '태어난 시각을 몰라 시주를 비워 두고, 년·월·일 세 기둥으로 풀이했습니다.' : '';
     var termLabel = '';
     if (r.term && r.term.name) {

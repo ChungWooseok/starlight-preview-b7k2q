@@ -36,6 +36,7 @@
   #saju-steps textarea{min-height:130px;font-size:19px;font-weight:600;text-align:left;resize:none}
   #saju-steps :is(input,textarea,select):focus{border-color:#7a4bea;outline:3px solid rgba(122,75,234,.2)}
   #saju-steps .why{margin:0 0 18px;padding:15px 16px;border-radius:18px;background:#f1ecff;color:#2a1a4a;font-size:18px;line-height:1.55;font-weight:600;word-break:keep-all}#saju-steps .why b{display:block;margin-bottom:4px;color:#6a34e0;font-size:18px;font-weight:900}
+  #saju-steps .abroad{display:flex;align-items:center;justify-content:center;gap:11px;min-height:58px;margin:18px 0 0;padding:8px 14px;border:2px solid #cfcbdc;border-radius:18px;background:#fff;color:#1f1a33;font-size:18px;font-weight:800;cursor:pointer;word-break:keep-all}#saju-steps .abroad:has(:checked){border-color:#6a34e0;background:#f1ecff}#saju-steps .abroad input{flex:none;width:26px;height:26px;min-height:0;margin:0;padding:0;accent-color:#6a34e0}#saju-steps [hidden]{display:none!important}
   #saju-steps ::placeholder{color:#b5b5c0;-webkit-text-fill-color:#b5b5c0;font-weight:600}
   #saju-steps label.field{display:block;margin:0 0 16px;font-size:17px;font-weight:800}
   #saju-steps label.field>:is(input,select){margin-top:7px}
@@ -142,12 +143,14 @@
     { title: '어디에서 태어나셨어요?', sub: '', when: () => !money || A.time !== '', /* 2026-12-25 우석님 지시: 왜 묻는지 모르는 손님이 많으니 이유를 크게 알린다 */
       draw() {
         const n = input('text', A.place, '예: 제주', 40), note = el('p'); n.setAttribute('aria-label', '태어난 지역'); note.style.margin = '12px 0 0';
-        const look = () => { A.place = n.value.trim(); const hit = A.place && window.SajuPlaces?.lookup(A.place); note.textContent = !A.place ? '' : hit ? '확인했어요: ' + hit.name : '목록에 없는 곳이라 한국 표준시로 계산해요. 시·군 이름으로 적어 보세요.'; err.textContent = ''; };
+        const look = () => { A.place = n.value.trim(); const hit = A.place && window.SajuPlaces?.lookup(A.place); note.textContent = !A.place ? '' : hit ? '확인했어요: ' + hit.name : '어느 곳인지 찾지 못했어요. "전남 고흥"처럼 도와 시·군을 함께 적어 주세요.'; err.textContent = ''; };
         n.addEventListener('input', look);
         const chips = el('div', 'chips');
         ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '제주'].forEach(c => { const b = el('button', '', c); b.type = 'button'; b.addEventListener('click', () => { n.value = c; look(); }); chips.append(b); });
         const why = el('p'); why.className = 'why'; why.append(el('b', '', '왜 여쭤보나요?'), '태어난 곳마다 해 뜨는 시간이 조금씩 달라요. 정확한 시를 계산하려고 여쭤봅니다.');
-        body.append(why, n, note, chips); look();
+        const abroad = el('label', 'abroad'), ck = el('input'); ck.type = 'checkbox'; ck.checked = A.place === '외국'; abroad.append(ck, el('span', '', '외국인이에요 (외국에서 태어났어요)'));
+        const flip = () => { [n, note, chips].forEach(x => { x.hidden = ck.checked; }); if (ck.checked) { A.place = '외국'; err.textContent = ''; } else { if (n.value === '외국') n.value = ''; look(); } };
+        ck.addEventListener('change', flip); body.append(why, n, note, chips, abroad); flip();
       },
       check: () => A.place ? true : say('태어난 지역을 적어 주세요.') },
     { title: '어떤 풀이로 볼까요?', sub: '', when: () => !money && !$('readingPlanSelect').hidden, pick: true,

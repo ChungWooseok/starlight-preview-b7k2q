@@ -10,7 +10,7 @@ const read = p => fs.readFileSync(path.join(ROOT,p),'utf8');
 const TEACHERS = ['wolha','cheongun','wolhyang','taesan','cheonsu','cheongi'];
 const w = {};
 const ctx = vm.createContext({window:w});
-for (const p of ['saju-data.js','saju-engine.js','saju-reading.js', ...TEACHERS.map(t=>'saju-voice-'+t+'.js')])
+for (const p of ['saju-data.js','saju-engine.js','saju-places.js','saju-reading.js', ...TEACHERS.map(t=>'saju-voice-'+t+'.js')])
   vm.runInContext(read('assets/'+p),ctx,{filename:p});
 function el(tag,cls,txt) {
   return {tag,cls:cls||'',textContent:txt||'',dataset:{},hidden:true,children:[],classList:{add:()=>{}},appendChild(x){this.children.push(x);}};

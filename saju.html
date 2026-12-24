@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#393239">
   <meta name="description" content="생년월일시와 출생 지역을 입력하면 사주 명식표와 2027 신년운세 결과지로 이어집니다.">
   <title>사주 정보 입력 | 사주도사</title>
-  <link rel="stylesheet" href="assets/fonts.css?v=20261225">
+  <link rel="stylesheet" href="assets/fonts.css?v=20261225b">
   <link rel="stylesheet" href="assets/legal.css?v=checks10">
   <style>
     :root{--night:#393239;--ink:#1b2234;--paper:#f8f3e9;--cream:#fffaf1;--gold:#d8b66a;--gold-light:#f2dda8;--jade:#53695b;--muted:#77766f;--line:rgba(216,182,106,.42);--font-title:"Noto Serif KR","본명조","Nanum Myeongjo",Batang,"AppleMyungjo",serif;--font-body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--serif:var(--font-title);--sans:var(--font-body)}
@@ -1068,8 +1068,8 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
   <script src="assets/saju-flow.js?v=20261224-kakao"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
-  <script src="assets/saju-places.js?v=20261225-red"></script>
-  <script src="assets/saju-reading.js?v=20261225-place2"></script>
+  <script src="assets/saju-places.js?v=20261225-abroad"></script>
+  <script src="assets/saju-reading.js?v=20261225-abroad"></script>
   <script>
     const profiles = window.SAJUBOSAL_TEACHERS || {};
     const params = new URLSearchParams(location.search);
@@ -1132,12 +1132,10 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
       if (!text || !window.SajuPlaces) { placePreview.textContent = ''; return null; }
       const p = window.SajuPlaces.lookup(text);
       if (!p) {
-        placePreview.textContent = `‘${text}’은(는) 등록된 지역 이름과 일치하지 않습니다. 한국 표준시(동경 135°) 그대로 계산합니다.`;
+        placePreview.textContent = '어느 곳인지 찾지 못했어요. "전남 고흥"처럼 도와 시·군을 함께 적어 주세요.';
         return null;
       }
-      const d = Math.round((p.lon - 135) * 4);
-      const dir = d === 0 ? '보정 없음' : `표준시보다 약 ${Math.abs(d)}분 ${d < 0 ? '이른' : '늦은'} 시각으로 보정`;
-      placePreview.textContent = `${p.name} · 동경 ${p.lon}° — ${dir}합니다.`;
+      placePreview.textContent = `확인했어요: ${p.name}`;
       return p;
     }
     // Same two-beolsik input as the name field. Lookup only after conversion or native IME.
@@ -1261,7 +1259,7 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
         .map(r => `${r.label} ${r.gz}(${r.stemHanja}${r.branchHanja})`).join(' · ');
       status.hidden = false;
       status.textContent = `명식을 계산했습니다. ${pillarText}` +
-        (facts.adj ? ` · 평균태양시 ${facts.adjTime}` : '') +
+        (facts.adj && facts.lon != null ? ` · 시차를 뺀 시간 ${facts.adjTime}` : '') +
         (facts.boundaryNote ? ` · ${facts.boundaryNote}` : '');
       const chosenTeacher = teacherId || 'wolhyang';
       const birthInfo = { teacher: chosenTeacher, name: facts.name, cal: calValue, y: year, m: month, d: day, time: time24, sex: gender, place, lon: placeHit ? placeHit.lon : '', question };
@@ -1556,7 +1554,7 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
   }
   window.SajuWheels = { state: state, snapTo: snapTo };
 })();
-</script><script src="assets/saju-name-input.js?v=region-hangul1222"></script><script src="assets/saju-steps.js?v=20261225-same"></script>
+</script><script src="assets/saju-name-input.js?v=region-hangul1222"></script><script src="assets/saju-steps.js?v=20261225-abroad"></script>
 <script src="assets/exit.js?v=20261224-m1"></script>
 </body>
 </html>

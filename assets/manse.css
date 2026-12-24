@@ -28,6 +28,7 @@
 #manse p.why b{display:block;margin-bottom:4px;color:#6a34e0;font-weight:900}
 #manse .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:12px 0 0}
 #manse .chips button{min-height:46px;padding:8px 18px;border:1.5px solid #cfcbdc;border-radius:999px;background:#fff;color:#1f1a33;font:800 17px/1.2 "Pretendard","Malgun Gothic",sans-serif;cursor:pointer}
+#manse .abroad{display:flex;align-items:center;justify-content:center;gap:11px;min-height:58px;margin:16px 0 0;padding:8px 14px;border:2px solid #cfcbdc;border-radius:18px;background:#fff;font-size:18px;font-weight:800;cursor:pointer;word-break:keep-all}#manse .abroad:has(:checked){border-color:#6a34e0;background:#f1ecff}#manse .abroad input{flex:none;width:26px;height:26px;margin:0;accent-color:#6a34e0}
 /* 유리 글자판 */
 #manse .t{--a:#ccc;--b:#999;--k:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;aspect-ratio:1;border-radius:20%;color:var(--k);background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.16) 50%,transparent 50.5%),linear-gradient(120deg,var(--a),var(--b));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45),0 7px 9px -3px rgba(0,0,0,.35);text-shadow:0 1px 3px rgba(0,0,0,.45);line-height:1.12}
 #manse .t b{font-family:"Noto Serif KR","Malgun Gothic",serif;font-size:clamp(27px,8.6vw,50px);font-weight:900}
