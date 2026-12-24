@@ -1,0 +1,73 @@
+/* 내 만세력 화면 (2026-12-24) — 단추는 glass.css, 여기는 표와 구슬 */
+#manse{width:min(100% - 24px,760px);margin:0 auto;padding:26px 0 60px;color:#1f1a33;font-family:"Pretendard","Malgun Gothic",sans-serif;word-break:keep-all;line-height:1.55}
+#manse *{box-sizing:border-box}
+#manse .card{margin:0 0 20px;padding:clamp(22px,4.6vw,36px) clamp(14px,4vw,32px);border-radius:26px;background:linear-gradient(180deg,#fff,#f6f6fa);box-shadow:0 12px 30px rgba(50,35,90,.13)}
+#manse h1{margin:0 0 8px;font-size:clamp(29px,7.6vw,42px);font-weight:900;line-height:1.25;letter-spacing:-.03em;text-align:center}
+#manse h2{margin:0 0 6px;font-size:clamp(24px,6.2vw,33px);font-weight:900;line-height:1.3;letter-spacing:-.03em}
+#manse p{margin:0 0 16px;font-size:clamp(17px,4.4vw,20px);color:#4b4560}
+#manse .mid{text-align:center}
+#manse .mb{display:flex;align-items:center;justify-content:center;flex-direction:column;width:100%;max-width:460px;min-height:62px;margin:14px auto 0;padding:10px 20px;font-size:clamp(19px,5vw,23px);line-height:1.3;text-align:center;cursor:pointer}
+#manse .mb small{font-size:.74em}
+#manse .fix{display:block;margin:14px auto 0;padding:10px;border:0;background:none;color:#5b5570;font:700 17px/1.3 inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+/* 입력 */
+#manse [hidden]{display:none!important}
+#manse form{max-width:480px;margin:18px auto 0}
+#manse fieldset{margin:0 0 22px;padding:0;border:0}
+#manse legend,#manse .lab{display:block;margin:0 0 9px;padding:0;font-size:19px;font-weight:900}
+#manse :is(input[type=text],select){display:block;width:100%;min-height:62px;padding:10px 14px;border:2px solid #cfcbdc;border-radius:18px;background:#fff;color:#1f1a33;font:800 23px/1.3 "Pretendard","Malgun Gothic",sans-serif;text-align:center;text-align-last:center}
+#manse :is(input,select):focus{border-color:#6a55ee;outline:3px solid rgba(106,85,238,.22)}
+#manse .opts{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:9px}
+#manse .opts label{position:relative;cursor:pointer}
+#manse .opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#manse .opts span{display:flex;align-items:center;justify-content:center;min-height:58px;padding:6px;border:2px solid #cfcbdc;border-radius:18px;background:#fff;font-size:clamp(17px,4.6vw,21px);font-weight:800;text-align:center}
+#manse .opts input:checked+span{border-color:#5560ee;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.2) 50%,transparent 50.5%),linear-gradient(90deg,#7a4bff,#2492f5);text-shadow:0 1px 3px rgba(30,10,70,.6)}
+#manse .opts input:focus-visible+span{outline:3px solid #ffd400;outline-offset:2px}
+#manse .err{min-height:28px;margin:0;color:#c8102e;font-weight:800;text-align:center}
+#manse .tiny{margin:14px 0 0;font-size:16px;text-align:center}
+/* 유리 글자판 */
+#manse .t{--a:#ccc;--b:#999;--k:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;aspect-ratio:1;border-radius:20%;color:var(--k);background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.16) 50%,transparent 50.5%),linear-gradient(120deg,var(--a),var(--b));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45),0 7px 9px -3px rgba(0,0,0,.35);text-shadow:0 1px 3px rgba(0,0,0,.45);line-height:1.12}
+#manse .t b{font-family:"Noto Serif KR","Malgun Gothic",serif;font-size:clamp(27px,8.6vw,50px);font-weight:900}
+#manse .t span{font-size:clamp(14px,3.7vw,19px);font-weight:800}
+#manse .목{--a:#35cc93;--b:#07875d}#manse .화{--a:#ff6d57;--b:#e0062f}#manse .토{--a:#ffc63a;--b:#dd8a00}#manse .금{--a:#fbfcfe;--b:#b9c2d0;--k:#27303f;text-shadow:none}#manse .수{--a:#4f83ff;--b:#1a3aa4}
+/* 네 기둥 */
+#manse .four{display:grid;grid-template-columns:clamp(46px,14vw,92px) repeat(4,1fr);gap:0 clamp(7px,2.2vw,18px);align-items:center;margin:18px 0 0;text-align:center}
+#manse .four>*{min-width:0}
+#manse .four .k{font-size:clamp(14px,3.6vw,17px);font-weight:700;color:#77718a;text-align:left;line-height:1.25}
+#manse .four .h{padding:8px 0 4px;font-size:clamp(18px,4.8vw,24px);font-weight:900;line-height:1.25}
+#manse .four .h small{display:block;font-size:.68em;font-weight:700;color:#77718a}
+#manse .four .v{padding:9px 0;border-bottom:1px solid #e2dfea;font-size:clamp(16px,4.3vw,21px);font-weight:800}
+#manse .four .me{color:#d8002f}
+#manse .four .t{margin:6px 0}
+#manse .four .un{display:grid;place-items:center;aspect-ratio:1;margin:6px 0;border:2px dashed #c4bfd4;border-radius:20%;color:#8d87a0;font-size:clamp(14px,3.7vw,18px);font-weight:800}
+#manse details{margin:18px 0 0;border-radius:18px;background:#efedf7}
+#manse summary{padding:15px 18px;font-size:18px;font-weight:900;cursor:pointer}
+#manse dl{margin:0;padding:0 18px 16px}
+#manse dt{margin:10px 0 1px;font-size:18px;font-weight:900;color:#4a35c9}
+#manse dd{margin:0;font-size:17px;color:#3f3a54}
+/* 오행 */
+#manse .ring{position:relative;width:min(100%,430px);aspect-ratio:1/1.02;margin:12px auto 6px}
+#manse .ring svg{position:absolute;inset:0;width:100%;height:100%}
+#manse .bead{position:absolute;width:31%;aspect-ratio:1;border-radius:50%;overflow:hidden;transform:translate(-50%,-50%);background:#fff;box-shadow:inset 0 0 0 2px #d9d5e4,0 14px 14px -5px rgba(0,0,0,.32)}
+#manse .bead i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(120deg,var(--a),var(--b))}
+#manse .bead::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.2) 50%,transparent 50.5%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+#manse .bead div{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.15;color:#1f1a33;text-shadow:0 0 5px #fff,0 0 5px #fff,0 0 3px #fff}
+#manse .bead b{font-size:clamp(20px,5.6vw,29px)}#manse .bead span{font-size:clamp(17px,4.7vw,23px)}
+#manse .bars{list-style:none;margin:14px 0 0;padding:0}
+#manse .bars li{display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #e2dfea}
+#manse .bars .t{width:58px}#manse .bars .t b{font-size:29px}
+#manse .bars strong{display:block;font-size:clamp(18px,4.8vw,22px)}#manse .bars small{display:block;font-size:clamp(15px,4vw,17px);color:#5b5570;line-height:1.4}
+#manse .tag{padding:5px 13px;border-radius:99px;background:#e6e3f0;color:#3f3a54;font-size:17px;font-weight:900;white-space:nowrap}
+#manse .tag.없음{background:#d8002f;color:#fff}#manse .tag.많음{background:#4a35c9;color:#fff}#manse .tag.알맞음{background:#0a8a60;color:#fff}
+#manse .rel{list-style:none;margin:14px 0 0;padding:0}
+#manse .rel li{padding:14px 0;border-bottom:1px solid #e2dfea}
+#manse .rel strong{font-size:clamp(19px,5vw,23px)}#manse .rel em{margin-left:8px;font-style:normal;font-size:16px;font-weight:700;color:#77718a}#manse .rel span{display:block;font-size:clamp(16px,4.3vw,18px);color:#4b4560}
+/* 흐름 */
+#manse .flow{display:flex;gap:9px;margin:12px -6px 0;padding:6px 6px 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+#manse .flow>div{flex:0 0 clamp(74px,19vw,92px);padding:9px 7px 11px;border:2px solid transparent;border-radius:20px;text-align:center;font-size:16px;font-weight:700;color:#5b5570;line-height:1.4}
+#manse .flow .on{border-color:#d8002f;background:#fff;box-shadow:0 8px 16px rgba(216,0,47,.16)}
+#manse .flow strong{display:block;font-size:19px;color:#1f1a33}#manse .flow .on strong{color:#d8002f}
+#manse .flow .t{margin:6px 0}#manse .flow .t b{font-size:29px}#manse .flow .t span{font-size:15px}
+#manse h2+.sub{margin-bottom:4px}
+#manse .note{margin:18px 0 0;padding:15px 17px;border-radius:16px;background:#fff3c9;color:#4b3a00;font-size:17px}
+#manse .ask{text-align:center;color:#fff;background:radial-gradient(circle at 50% 0,rgba(255,120,200,.42),transparent 62%),linear-gradient(165deg,#4b2286,#1a0f3c)}
+#manse .ask :is(h2,p){color:#fff}#manse .ask h2{color:#ffd84a}

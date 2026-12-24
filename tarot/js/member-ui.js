@@ -142,6 +142,8 @@
   else if (member.loggedIn()) member.wallet().then(w => {
     let clicked = false;
     try { clicked = sessionStorage.getItem('sajudosa-login-click') === '1'; sessionStorage.removeItem('sajudosa-login-click'); } catch {}
+    let manse = false; try { manse = sessionStorage.getItem('sajudosa-go-manse') === '1'; sessionStorage.removeItem('sajudosa-go-manse'); } catch {}
+    if (w.joined && manse) return location.replace('../manse.html');
     if (w.joined) {
       credits.setWallet(w.balance, false);
       showMember(w.balance, w.nickname);

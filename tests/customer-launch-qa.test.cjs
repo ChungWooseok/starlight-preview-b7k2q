@@ -148,5 +148,5 @@ test('2026-12-24 tarot sign-up is one tap, names the optional ad mail, and keeps
 
 test('2026-12-24 glass buttons never touch transform, which places the tarot card arrows', () => {
  const css=read('assets/glass.css');assert.match(css,/@layer sajuglass/);assert.doesNotMatch(css,/transform/);
- for(const f of ['index.html','teacher.html','saju.html','pay.html','result.html','archive.html','support.html','policy.html','bye.html','money/index.html','tarot/index.html'])assert.match(read(f),/assets\/glass\.css\?v=/,f);
+ for(const f of ['index.html','teacher.html','saju.html','pay.html','result.html','archive.html','support.html','policy.html','bye.html','manse.html','money/index.html','tarot/index.html'])assert.match(read(f),/assets\/glass\.css\?v=/,f);
 });

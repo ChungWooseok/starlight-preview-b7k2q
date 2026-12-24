@@ -12,6 +12,8 @@
     session = s;
     try { s ? localStorage.setItem(STORE, JSON.stringify(s)) : localStorage.removeItem(STORE); } catch {}
   }
+  /* 로그아웃하거나 탈퇴하면 이 기기에 적어 둔 만세력 생일도 지운다 */
+  const forget = () => { try { localStorage.removeItem('sajudosa-manse-v1'); } catch {} };
   const toSession = d => ({ access: d.access_token, refresh: d.refresh_token, until: Date.now() + (Number(d.expires_in) || 3600) * 1000 });
 
   /* 카카오에서 돌아오면 주소 뒤에 붙은 로그인 표를 받아 저장하고 주소창에서 지웁니다. */
@@ -163,6 +165,7 @@
       location.assign(base + '/auth/v1/authorize?provider=' + encodeURIComponent(PROVIDERS[provider]) + again + '&redirect_to=' + encodeURIComponent(back || location.origin + location.pathname));
     },
     async logout() {
+      forget();
       try { await call('/auth/v1/logout', {}, await token()); } catch {}
       keep(null);
     },
@@ -182,6 +185,6 @@
     rouletteStatus: () => rpc('roulette_status'),
     spin: () => rpc('spin_roulette'),
     setMarketing: on => rpc('set_marketing', { p_marketing: !!on }),
-    async leave() { await rpc('leave_member'); keep(null); }
+    async leave() { await rpc('leave_member'); forget(); keep(null); }
   });
 })();

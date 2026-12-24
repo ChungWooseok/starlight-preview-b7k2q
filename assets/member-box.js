@@ -97,7 +97,7 @@
     set.append(label, small);
     box.replaceChildren(el('p', (wallet.nickname ? wallet.nickname + '님의 ' : '') + '타로 보관함', 'hello'), stamps, el('h2', '남은 10,000원 타로 풀이권'), el('strong', n + '장', 'stars'),
       el('p', n ? '타로 1장 풀이를 볼 수 있어요.' : '풀이권을 다 쓰셨어요.'),
-      button(n ? '타로 보러 가기' : '타로 화면으로 가기', 'main-btn', () => { location.href = 'tarot/index.html'; }), set, log);
+      button(n ? '타로 보러 가기' : '타로 화면으로 가기', 'main-btn', () => { location.href = 'tarot/index.html'; }), button('내 만세력 보기', 'main-btn', () => { location.href = 'manse.html'; }), set, log);
     member.rouletteStatus().then(s => {
       const on = !s.can_spin && s.stamps === 0 ? 5 : s.stamps || 0, dots = el('div', '', 'dots glass-dots');
       for (let i = 1; i <= 5; i++) { const d = el('i', i === 5 && on < 5 ? '' : String(i), i <= on ? 'on' : i === 5 ? 'gift' : ''); if (i === 5 && on < 5) d.append(el('small', '타로 풀이'), el('b', '10,000'), el('small', '원권')); dots.append(d); }

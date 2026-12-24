@@ -188,7 +188,7 @@
     if (info) info.textContent = n ? '타로 풀이권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 풀이권을 이미 쓰셨어요.';
     if (canSpin !== null) bar.append(luckPanel(canSpin ? 'ready' : 'done'));
     if (canSpin !== null) bar.append(stampRow());
-    bar.append(btn('내 타로 보관함 열기', 'my-room', () => { location.href = '../archive.html'; }));
+    bar.append(btn('내 만세력 보기', 'my-room', () => { location.href = '../manse.html'; }), btn('내 타로 보관함 열기', 'my-room', () => { location.href = '../archive.html'; }));
     if (!n) {
       const ways = make('div', '', 'ways');
       ways.append(make('p', '결제 전에도 볼 수 있어요'),
