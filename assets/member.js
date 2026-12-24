@@ -3,7 +3,7 @@
   'use strict';
   const base = String(window.SAJU_CONFIG?.apiBase || '').replace(/\/+$/, '');
   const key = String(window.SAJU_MEMBER?.anonKey || '').trim();
-  const STORE = 'sajudosa-member-v1';
+  const STORE = 'sajudosa-member-v1', SRC = document.currentScript?.src || location.href;
   const enabled = !!(base && key) && !/^sb_secret_/.test(key);
   let session = null, loginError = '', loginDenied = false;
 
@@ -77,6 +77,14 @@
   /* 네이버는 네이버·Supabase 등록과 서버 SQL까지 끝난 뒤 member-config.js 에 naver: true 를 넣어 켠다 */
   const naverOn = window.SAJU_MEMBER?.naver === true;
 
+  /* 구글은 카카오톡·네이버 같은 앱 안 화면의 로그인을 막는다. 휴대폰의 인터넷 앱(크롬 등)으로 같은 창을 열어 준다. */
+  function outside(b) {
+    const url = new URL('tarot/index.html?login=1', new URL('../', SRC)).href, ua = navigator.userAgent;
+    if (/KAKAOTALK/i.test(ua)) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+    else if (/Android/i.test(ua)) location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+    setTimeout(() => { const s = b.querySelector('small'); if (s) s.textContent = '안 열리면 크롬이나 사파리에서 사주도사.com을 열어 주세요'; }, 1200);
+  }
+
   /* 가입·로그인 방법 고르기 (2026-12-24 우석님 지시). 화면마다 다른 단추 모양에 물들지 않게 따로 떼어 그린다. */
   function choose(back) {
     if (!enabled || document.getElementById('login-ways')) return;
@@ -105,12 +113,12 @@
     const add = (id, name, on) => {
       const b = document.createElement('button'), t = document.createElement('span'); b.type = 'button'; b.className = 'way ' + id; t.textContent = name + '로 시작하기'; b.append(t);
       const note = text => { const s = document.createElement('small'); s.textContent = text; b.append(s); };
-      const set = ok => { b.disabled = !ok; b.querySelector('small')?.remove(); if (!ok) note('준비 중이에요'); else if (last === id) note('지난번에 이걸로 들어오셨어요'); };
-      b.addEventListener('click', () => { [...ways.children].forEach(x => { x.disabled = true; }); window.SajuMember.login(back, id); });
+      const set = ok => { b.disabled = !ok; b.querySelector('small')?.remove(); if (!ok) note('준비 중이에요'); else if (id === 'google' && inApp) note('누르면 인터넷 앱으로 열려요'); else if (last === id) note('지난번에 이걸로 들어오셨어요'); };
+      b.addEventListener('click', () => { if (id === 'google' && inApp) return outside(b); [...ways.children].forEach(x => { x.disabled = true; }); window.SajuMember.login(back, id); });
       set(on); ways.append(b); return set;
     };
     add('kakao', '카카오', true);
-    if (!inApp) { const set = add('google', '구글', false); window.SajuMember.google().then(on => { if (on) set(true); }); }
+    const google = add('google', '구글', false); window.SajuMember.google().then(on => { if (on) google(true); });
     add('naver', '네이버', naverOn);
     root.querySelector('.no').addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
@@ -125,8 +133,8 @@
     loginError: () => loginError,
     loginDenied: () => loginDenied,
     loggedIn: () => !!session,
-    /* 구글은 Supabase에서 켜져 있을 때만 단추를 보여 준다. 카카오톡 같은 앱 안 화면에서는 구글이 로그인을 막으므로 숨긴다. */
-    google: () => googleOn ||= enabled && !inApp
+    /* 구글은 Supabase에서 켜져 있을 때만 단추를 보여 준다.  */
+    google: () => googleOn ||= enabled
       ? fetch(base + '/auth/v1/settings', { headers: { apikey: key } }).then(r => r.json()).then(s => s?.external?.google === true).catch(() => false)
       : Promise.resolve(false),
     choose,
