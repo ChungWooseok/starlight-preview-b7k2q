@@ -27,8 +27,8 @@
   /* 서버 잔액 100 = 타로권 1장 */
   const tickets = w => Math.floor(w.balance / 100);
   function guest() {
-    box.replaceChildren(el('h2', '내 타로권'), el('p', '카카오로 가입하면 1만 원 타로권을 드려요.'),
-      button('카카오로 가입하고 1만 원 타로권 받기', 'main-btn', () => member.login(new URL('tarot/index.html', location.href).href)));
+    box.replaceChildren(el('h2', '내 타로권'), el('p', '카카오로 가입하면 10,000원 타로권을 드려요.'),
+      button('카카오로 가입하고 10,000원 타로권 받기', 'main-btn', () => member.login(new URL('tarot/index.html', location.href).href)));
   }
   function mine(wallet) {
     const label = document.createElement('label'), check = document.createElement('input');
@@ -49,7 +49,7 @@
         if (!window.confirm('탈퇴하면 남은 타로권 ' + tickets(wallet) + '장과 회원 정보가 바로 지워지고 되돌릴 수 없어요. 탈퇴할까요?')) return;
         member.leave().then(() => { guest(); say('탈퇴했어요.'); }).catch(() => say('탈퇴하지 못했어요. 다시 눌러 주세요.'));
       }));
-    box.replaceChildren(el('h2', '1만 원 타로권'), el('strong', tickets(wallet) + '장', 'stars'),
+    box.replaceChildren(el('h2', '10,000원 타로권'), el('strong', tickets(wallet) + '장', 'stars'),
       el('p', '타로 1장 풀이를 볼 수 있어요.'), label, small);
   }
 

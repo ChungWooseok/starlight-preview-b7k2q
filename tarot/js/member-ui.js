@@ -40,12 +40,12 @@
     const d = document.createElement('dialog');
     d.id = 'member-consent';
     d.setAttribute('aria-labelledby', 'member-consent-title');
-    d.innerHTML = '<h2 id="member-consent-title">1만 원 타로권 받기 전에</h2><p>필수 두 가지만 표시해 주세요.</p>'
+    d.innerHTML = '<h2 id="member-consent-title">10,000원 타로권 받기 전에</h2><p>필수 두 가지만 표시해 주세요.</p>'
       + '<label><input type="checkbox" id="mc-age"><span>[필수] 만 14세 이상입니다</span></label>'
       + '<label><input type="checkbox" id="mc-terms"><span>[필수] 이용약관에 동의하고, 개인정보(카카오 닉네임·이메일·프로필 사진) 수집·이용에 동의합니다. 탈퇴할 때까지 보관합니다.</span></label>'
       + '<label><input type="checkbox" id="mc-ads"><span>[선택] 운세 소식·혜택(광고)을 이메일로 받기<br>동의하지 않아도 타로권을 드려요.</span></label>'
       + '<div class="links"><a href="../policy.html#terms" target="_blank" rel="noopener">이용약관</a><a href="../policy.html#privacy" target="_blank" rel="noopener">개인정보처리방침</a></div>'
-      + '<button type="button" class="go" disabled>동의하고 1만 원 타로권 받기</button><button type="button" class="no">동의하지 않고 나가기</button><p role="alert" hidden></p>';
+      + '<button type="button" class="go" disabled>동의하고 10,000원 타로권 받기</button><button type="button" class="no">동의하지 않고 나가기</button><p role="alert" hidden></p>';
     document.body.append(d);
     const q = s => d.querySelector(s), go = q('.go'), no = q('.no'), alert = q('[role=alert]');
     const fail = text => { alert.textContent = text; alert.hidden = false; go.disabled = !(q('#mc-age').checked && q('#mc-terms').checked); no.disabled = false; };

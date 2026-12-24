@@ -1,4 +1,4 @@
-/* 사주도사 타로권 지갑 — 2026-12-24 우석님 지시: 서버 잔액 100 = 1만 원 타로권 1장, 타로권은 1장 풀이에만 사용 */
+/* 사주도사 타로권 지갑 — 2026-12-24 우석님 지시: 서버 잔액 100 = 10,000원 타로권 1장, 타로권은 1장 풀이에만 사용 */
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
@@ -43,18 +43,18 @@
   const tickets=()=>Math.floor(state.balance/100);
   function paint(){
     $('lum-balance-label').textContent=state.joined?'내 타로권':'가입하면 받는';
-    $('lum-balance-value').textContent=state.joined?tickets()+'장':'1만 원 타로권';
+    $('lum-balance-value').textContent=state.joined?tickets()+'장':'10,000원 타로권';
     $('lum-join').hidden=state.joined;
-    if(member)$('lum-join').textContent='카카오로 가입하고 1만 원 타로권 받기';
+    if(member)$('lum-join').textContent='카카오로 가입하고 10,000원 타로권 받기';
   }
-  function join(){if(member){if(!state.joined)member.login();return;}if(state.joined)return;state={joined:true,balance:100};save();paint();$('lum-status').textContent='1만 원 타로권을 받았어요. 타로 1장 풀이를 볼 수 있어요.';}
+  function join(){if(member){if(!state.joined)member.login();return;}if(state.joined)return;state={joined:true,balance:100};save();paint();$('lum-status').textContent='10,000원 타로권을 받았어요. 타로 1장 풀이를 볼 수 있어요.';}
   function show(focus=false){
     const flow=catalog[pending], balance=state.joined?state.balance:100, lack=flow.cost-balance;
     const title=$('lum-next'), button=$('lum-primary');
     $('lum-order').hidden=false;
     $('lum-fiat').hidden=true;
     const n=flow.positions.length;
-    $('lum-detail').textContent='카드 '+n+'장 · 자리별 풀이 '+n+'개 · '+won(flow.price)+'. '+(lack>0?(state.joined?'1만 원 타로권은 타로 1장 풀이에 쓸 수 있어요.':'가입하면 드리는 1만 원 타로권은 타로 1장 풀이에 쓸 수 있어요.')+' 이 풀이는 지금 결제 준비 중이에요.':'카드를 고르면 결과가 열려요.');
+    $('lum-detail').textContent='카드 '+n+'장 · 자리별 풀이 '+n+'개 · '+won(flow.price)+'. '+(lack>0?(state.joined?'10,000원 타로권은 타로 1장 풀이에 쓸 수 있어요.':'가입하면 드리는 10,000원 타로권은 타로 1장 풀이에 쓸 수 있어요.')+' 이 풀이는 지금 결제 준비 중이에요.':'카드를 고르면 결과가 열려요.');
     title.textContent=flow.title+' '+won(flow.price);
     button.disabled=lack>0;
     button.textContent=lack>0?'결제 준비 중':'카드 고르기';
@@ -324,7 +324,7 @@
     const d=$('daily-join-dialog'),lines=d.querySelectorAll('p'),button=$('daily-join-go');
     const lack=state.joined&&state.balance<DAILY_COST;
     $('daily-join-title').textContent='오늘의 타로 1장 (10,000원)';
-    lines[0].textContent=message||(lack?'1만 원 타로권을 이미 쓰셨어요.':state.joined?'1만 원 타로권 '+tickets()+'장이 있어요.':'가입하면 1만 원 타로권을 드려요.');
+    lines[0].textContent=message||(lack?'10,000원 타로권을 이미 쓰셨어요.':state.joined?'10,000원 타로권 '+tickets()+'장이 있어요.':'가입하면 10,000원 타로권을 드려요.');
     lines[1].textContent=lack?'다시 보려면 10,000원이 필요하고, 지금은 결제 준비 중이에요.':'카드를 고르면 타로권 1장을 써요.';
     button.disabled=lack;
     button.textContent=lack?'결제 준비 중':state.joined?'카드 고르기':member?'카카오로 가입하고 타로권 받기':'타로권 받고 카드 고르기';

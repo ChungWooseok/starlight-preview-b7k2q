@@ -9,15 +9,15 @@
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const muted = () => { try { return localStorage.getItem(MUTE) === '1'; } catch { return false; } };
 
-  /* 타로권 금화: 두꺼운 테, 둘레 영문, 가운데 솟은 1만원 */
+  /* 타로권 금화: 두꺼운 테, 둘레 영문, 가운데 솟은 10,000 */
   let coins = 0;
   function coin() {
     const id = 'sfxc' + (++coins);
     const grad = (name, x1, y1, x2, y2, stops) => '<linearGradient id="' + id + name + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '">'
       + stops.map(p => '<stop offset="' + p[0] + '" stop-color="' + p[1] + '"/>').join('') + '</linearGradient>';
     const ring = '<text font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14.5"><textPath href="#' + id + 'p" textLength="441" lengthAdjust="spacing">SAJUDOSA TAROT ★ SAJUDOSA TAROT ★</textPath></text>';
-    /* 가운데 솟은 글자 '1만원' */
-    const digits = fill => '<text x="101" y="113" text-anchor="middle" font-family="Pretendard,\'Noto Sans KR\',\'Malgun Gothic\',sans-serif" font-weight="900" font-size="37" letter-spacing="-1.5" ' + fill + '>1만원</text>';
+    /* 가운데 솟은 글자 '10,000' */
+    const digits = fill => '<text x="101" y="111" text-anchor="middle" font-family="Pretendard,\'Noto Sans KR\',\'Malgun Gothic\',sans-serif" font-weight="900" font-size="32" letter-spacing="-1" ' + fill + '>10,000</text>';
     const side = [5, 4, 3, 2, 1].map(n => '<g transform="translate(' + (n * .45).toFixed(2) + ' ' + (n * .9).toFixed(2) + ')">' + digits('fill="' + (n > 2 ? '#8a4f00' : '#a96600') + '"') + '</g>').join('');
     const num = '<g transform="translate(-1 -1.5)"><g opacity=".35" transform="translate(3.5 7)">' + digits('fill="#5a3200"') + '</g>' + side
       + '<g filter="url(#' + id + 'e)">' + digits('fill="url(#' + id + 'n)"') + '</g></g>';
@@ -184,7 +184,7 @@
   }
 
   function gift(done) {
-    const s = stage('gift', '<div class="sfx-flash"></div><div class="sfx-rays"></div>' + coin() + '<h2>축하합니다!<br>1만 원 타로권 획득</h2><p>타로 1장 풀이를 볼 수 있어요.<br>현금으로 바꿀 수 없어요.</p><button type="button" class="sfx-go"><span>지금 타로 보러 가기 →</span></button>', done);
+    const s = stage('gift', '<div class="sfx-flash"></div><div class="sfx-rays"></div>' + coin() + '<h2>축하합니다!<br>10,000원 타로권 획득</h2><p>타로 1장 풀이를 볼 수 있어요.<br>현금으로 바꿀 수 없어요.</p><button type="button" class="sfx-go"><span>지금 타로 보러 가기 →</span></button>', done);
     if (!calm) for (let i = 0; i < 26; i++) {
       const star = document.createElement('span');
       star.className = 'sfx-star';
