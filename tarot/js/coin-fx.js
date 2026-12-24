@@ -69,7 +69,7 @@
     font-family:inherit;font-size:22px;font-weight:800;color:#3a2300;text-shadow:0 1px 0 rgba(255,250,210,.9);
     background:linear-gradient(180deg,#fff6a8 0,#ffd91f 42%,#f4ad00 62%,#d98c00 86%,#ffcf2e 100%);animation:sfxBead 1.8s ease-in-out infinite}
   .sfx button.sfx-go::before{content:"";position:absolute;left:7%;right:7%;top:3px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.12));pointer-events:none}
-  .sfx button.sfx-go::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:26%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-22deg);pointer-events:none;animation:sfxGleam 2.4s ease-in-out infinite}
+  .sfx button.sfx-go::after{content:none;position:absolute;top:-20%;bottom:-20%;left:-40%;width:26%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-22deg);pointer-events:none;animation:sfxGleam 2.4s ease-in-out infinite}
   .sfx button.sfx-go span{position:relative;z-index:1}
   .sfx button.sfx-go:active{transform:translateY(3px) scale(.98)}
   @keyframes sfxBead{0%,100%{box-shadow:inset 0 -5px 10px rgba(140,80,0,.45),0 5px 0 #8a5600,0 10px 22px rgba(0,0,0,.45),0 0 14px rgba(255,200,20,.45)}50%{box-shadow:inset 0 -5px 10px rgba(140,80,0,.45),0 5px 0 #8a5600,0 10px 22px rgba(0,0,0,.45),0 0 34px rgba(255,214,40,.95)}}
@@ -208,7 +208,7 @@
 
   /* 가입 축하 쿠폰 (2026-12-24 우석님 지시): 노란 쿠폰 그림 밑에 환영 글 */
   function letter(done) {
-    const s = stage('gift', '<div class="sfx-card"><img src="img/gift-coupon.webp" width="800" height="800" alt="10,000원 타로 풀이권 도착"><div class="sfx-note"><h2>가입을 축하드립니다!</h2><p>사주도사가 드리는 선물이에요.</p><div class="sfx-how"><em>쿠폰 이름</em><b>10,000원 타로 풀이권 1장</b><em>사용법</em><ol><li>아래 노란 단추를 누르세요.</li><li>고민이나 소원을 적으세요.<br><small>안 적으셔도 돼요.</small></li><li>카드 1장을 고르세요.<br><small>이때 풀이권 1장이 쓰여요.</small></li><li>바로 풀이가 나와요.</li></ol></div><p class="sfx-safe">나중에 쓰시려면 첫 화면의<br><b>오늘의 운세 타로</b>를 누르세요.</p><p class="sfx-safe">다 써도 저절로 결제되지 않아요.<br>현금으로 바꿀 수는 없어요.</p></div><div class="sfx-end"><button type="button" class="sfx-go"><span>오늘의 운세 타로 보기</span></button><button type="button" class="sfx-later" style="box-shadow:none!important;background:none!important;border:0!important;filter:none!important">나중에 볼게요</button></div></div>', done);
+    const s = stage('gift', '<div class="sfx-card"><img src="img/gift-coupon.webp" width="800" height="800" alt="10,000원 타로 풀이권 도착"><div class="sfx-note"><h2>가입을 축하드립니다!</h2><p>사주도사가 드리는 선물이에요.</p><div class="sfx-how"><em>쿠폰 이름</em><b>10,000원 타로 풀이권 1장</b><em>사용법</em><ol><li>아래 빨간 단추를 누르세요.</li><li>고민이나 소원을 적으세요.<br><small>안 적으셔도 돼요.</small></li><li>카드 1장을 고르세요.<br><small>이때 풀이권 1장이 쓰여요.</small></li><li>바로 풀이가 나와요.</li></ol></div><p class="sfx-safe">나중에 쓰시려면 첫 화면의<br><b>오늘의 운세 타로</b>를 누르세요.</p><p class="sfx-safe">다 써도 저절로 결제되지 않아요.<br>현금으로 바꿀 수는 없어요.</p></div><div class="sfx-end"><button type="button" class="sfx-go"><span>오늘의 운세 타로 보기</span></button><button type="button" class="sfx-later" style="box-shadow:none!important;background:none!important;border:0!important;filter:none!important">나중에 볼게요</button></div></div>', done);
     s.el.classList.add('letter');
     s.el.querySelector('.sfx-mute').remove();
     s.el.querySelector('.sfx-go').focus({ preventScroll: true });
