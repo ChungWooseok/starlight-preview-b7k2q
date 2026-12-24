@@ -43,6 +43,16 @@
   html body .star-box.star-box .dots{gap:clamp(7px,2vw,18px);margin:4px 0 18px}
   html body .star-box.star-box .dots i{width:clamp(50px,14.5vw,92px);height:clamp(50px,14.5vw,92px);border-width:3px;font-size:clamp(22px,6vw,36px)}
   html body .star-box.star-box .dots i.on{border-width:3px;font-size:clamp(29px,8vw,52px);box-shadow:0 5px 14px rgba(0,0,0,.45)}
+  /* 출석 도장은 다시 오게 하는 가장 큰 혜택이라 화면 폭을 가득 쓴다. 휴대폰은 3개·2개 두 줄 */
+  html body .star-box.star-box .part.stamp-hero{margin:0 0 clamp(26px,5vw,38px);padding:clamp(22px,4vw,34px) clamp(8px,2.5vw,26px);border:3px solid #ffd400;border-radius:24px;background:radial-gradient(circle at 50% 0,rgba(255,120,200,.35),transparent 62%),linear-gradient(170deg,#4b2286,#1d1140);box-shadow:0 0 30px rgba(255,212,0,.28)}
+  html body .star-box.star-box .stamp-hero h3{font-size:clamp(31px,8.4vw,50px)!important}
+  html body .star-box.star-box .stamp-hero .dots{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.8vw,20px);margin:8px 0 22px}
+  html body .star-box.star-box .stamp-hero .dots i{width:100%;height:auto;aspect-ratio:1;border-width:4px;font-size:clamp(34px,6.4vw,62px)}
+  html body .star-box.star-box .stamp-hero .dots i.on{border-width:5px;font-size:clamp(66px,11.5vw,112px);box-shadow:0 0 26px rgba(255,90,180,.8),0 8px 20px rgba(0,0,0,.5)}
+  html body .star-box.star-box .stamp-hero .dots i.gift{border-color:#ffd400;color:#ffd400;font-size:clamp(26px,4.4vw,42px)}
+  html body .star-box.star-box .stamp-hero p.more{margin:0 0 8px;font-size:clamp(25px,6.8vw,42px)!important;font-weight:900;line-height:1.35;color:#ffd400}
+  html body .star-box.star-box .stamp-hero .main-btn{min-height:56px!important;font-size:20px!important}
+  @media (max-width:599px){html body .star-box.star-box .stamp-hero .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}html body .star-box.star-box .stamp-hero .dots i{width:calc((100% - 20px)/3)}}
   html body .star-box.star-box .main-btn{width:auto!important;min-width:0!important;max-width:100%;min-height:46px!important;margin:14px auto 0!important;padding:8px 24px!important;border:1.5px solid rgba(255,255,255,.75)!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 46%,transparent 52%),linear-gradient(180deg,#2f7be6,#123f9c)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 17px/1.3 "Pretendard","Malgun Gothic",sans-serif!important}
   html body .star-box.star-box dl.me{width:fit-content;max-width:100%;box-sizing:border-box;margin:0 auto 18px;padding:18px clamp(14px,4vw,30px);border:2px solid #d8b66a;border-radius:16px;background:#1d1838;font-size:clamp(17px,4.4vw,26px)}
   html body .star-box.star-box label{font-size:clamp(18px,4.6vw,22px);font-weight:700}
@@ -89,21 +99,21 @@
         if (!window.confirm('탈퇴하면 남은 타로 풀이권 ' + tickets(wallet) + '장과 회원 정보가 바로 지워지고 되돌릴 수 없어요. 탈퇴할까요?')) return;
         member.leave().then(() => { guest(); say('탈퇴했어요.'); }).catch(() => say('탈퇴하지 못했어요. 다시 눌러 주세요.'));
       }));
-    const n = tickets(wallet), stamps = el('div', '', 'part'), log = el('div', '', 'part'), set = el('div', '', 'part');
+    const n = tickets(wallet), stamps = el('div', '', 'part stamp-hero'), log = el('div', '', 'part'), set = el('div', '', 'part');
     stamps.hidden = log.hidden = true;
     const mail = member.email?.() || '', info = el('dl', '', 'me');
     for (const [k, v] of [['별명', wallet.nickname], ['이메일', mail]]) if (v) info.append(el('dt', k), el('dd', v));
     if (info.children.length) set.append(el('h3', '내 회원 정보'), info);
     if (mail) set.append(el('p', '이메일은 회원 안내에 쓰고, 운세 소식·혜택(광고)은 아래에서 동의하신 분께만 보내요.'));
     set.append(label, small);
-    box.replaceChildren(el('p', (wallet.nickname ? wallet.nickname + '님의 ' : '') + '타로 보관함', 'hello'), el('h2', '남은 10,000원 타로 풀이권'), el('strong', n + '장', 'stars'),
+    box.replaceChildren(el('p', (wallet.nickname ? wallet.nickname + '님의 ' : '') + '타로 보관함', 'hello'), stamps, el('h2', '남은 10,000원 타로 풀이권'), el('strong', n + '장', 'stars'),
       el('p', n ? '타로 1장 풀이를 볼 수 있어요.' : '풀이권을 다 쓰셨어요.'),
-      button(n ? '타로 보러 가기' : '타로 화면으로 가기', 'main-btn', () => { location.href = 'tarot/index.html'; }), stamps, set, log);
+      button(n ? '타로 보러 가기' : '타로 화면으로 가기', 'main-btn', () => { location.href = 'tarot/index.html'; }), set, log);
     member.rouletteStatus().then(s => {
       const on = !s.can_spin && s.stamps === 0 ? 5 : s.stamps || 0, dots = el('div', '', 'dots');
-      for (let i = 1; i <= 5; i++) dots.append(el('i', i <= on ? '★' : String(i), i <= on ? 'on' : ''));
+      for (let i = 1; i <= 5; i++) dots.append(el('i', i <= on ? '★' : i === 5 ? '선물' : String(i), i <= on ? 'on' : i === 5 ? 'gift' : ''));
       dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', '출석 도장 5개 중 ' + on + '개');
-      stamps.append(el('h3', '내 출석 도장'), dots, el('p', on === 5 ? '5개를 다 모으셨어요!' : (5 - on) + '개 더 모으면 타로 풀이권 1장!'));
+      stamps.append(el('h3', '내 출석 도장'), dots, el('p', on === 5 ? '5개를 다 모으셨어요!' : (5 - on) + '번만 더 오면 타로 풀이권 1장!', 'more'), el('p', '하루 한 번, 행운 룰렛을 돌리면 도장이 찍혀요.'));
       if (s.can_spin) stamps.append(button('오늘의 행운 룰렛 돌리기', 'main-btn', () => { location.href = 'tarot/index.html?luck=1'; }));
       stamps.hidden = false;
     }).catch(() => {});
