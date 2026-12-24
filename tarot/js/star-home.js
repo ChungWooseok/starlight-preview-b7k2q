@@ -34,7 +34,7 @@
       for(let i=0;i<samples.length;i++)samples[i]=view.getInt16(44+i*2,true)/32768;
       if(offset>=buf.duration)return;
       source?.stop();
-      source=ac.createBufferSource();source.buffer=buf;const quiet=ac.createGain();quiet.gain.value=kind==='flip'?.3:.35;source.connect(quiet).connect(ac.destination);source.start(0,offset);
+      source=ac.createBufferSource();source.buffer=buf;const quiet=ac.createGain();quiet.gain.value=kind==='flip'?.235:.3;source.connect(quiet).connect(ac.destination);source.start(0,offset);
     }catch{}
   }
   function stepMuted(){

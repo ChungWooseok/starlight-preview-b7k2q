@@ -105,8 +105,7 @@
       .kakao{background:linear-gradient(180deg,#fff04a,#ffe600 45%,#ffd800);color:#191600;box-shadow:inset 0 -5px 9px rgba(190,140,0,.22),0 8px 18px rgba(230,185,0,.45)}
       .google{background:#fff;color:#1f1f1f;border:3px solid #2f7bf0;box-shadow:0 8px 18px rgba(47,123,240,.38)}.google::before{content:none}
       .google img{position:absolute;left:22px;top:50%;width:32px;height:32.6px;transform:translateY(-50%)}
-      .naver{background:linear-gradient(180deg,#03c75a,#02b150 42%,#019440);color:#fff;border-color:#c9f7dc;text-shadow:0 1px 3px rgba(0,60,25,.65);box-shadow:inset 0 -6px 11px rgba(0,70,30,.3),0 8px 18px rgba(2,150,65,.42)}
-      .naver::before{height:36%;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.02))}
+      .naver{background:#03c75a;color:#fff;border:0;text-shadow:0 1px 2px rgba(0,70,30,.6);box-shadow:inset 0 -5px 0 #02a84b,0 8px 18px rgba(3,199,90,.4)}.naver::before{content:none}
       .email{background:#fff;color:#1f1f1f;border:3px solid #b9a4ee;box-shadow:0 8px 18px rgba(110,80,190,.2)}.email::before{content:none}
       .email svg{position:absolute;left:22px;top:50%;width:32px;height:32px;transform:translateY(-50%)}
       .wait{box-shadow:none}

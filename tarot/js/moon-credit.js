@@ -18,7 +18,7 @@
   function playCounter(){
     const uri=JSON.parse(document.getElementById('sound-bank').textContent)[0].turn;
     function fallback(){
-      motorPlayer ||= new Audio(uri);motorPlayer.volume=.5;
+      motorPlayer ||= new Audio(uri);motorPlayer.volume=.16;
       motorPlayer.currentTime=0;
       motorPlayer.play().catch(()=>console.warn('Card audio blocked'));
     }
@@ -35,7 +35,7 @@
       motorSource?.stop();
       motorSource=ctx.createBufferSource();
       motorSource.buffer=motorBuffer;
-      const quiet=ctx.createGain();quiet.gain.value=.5;motorSource.connect(quiet).connect(ctx.destination);
+      const quiet=ctx.createGain();quiet.gain.value=.16;motorSource.connect(quiet).connect(ctx.destination);
       motorSource.start();
     }catch{fallback()}
   }
