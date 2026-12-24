@@ -30,10 +30,10 @@
     history.replaceState(null, '', location.pathname);
   }
 
-  async function call(path, body, token) {
+  async function call(path, body, token, method = 'POST') {
     const headers = { apikey: key, 'Content-Type': 'application/json' };
     if (token) headers.Authorization = 'Bearer ' + token;
-    const res = await fetch(base + path, { method: 'POST', headers, body: JSON.stringify(body || {}) });
+    const res = await fetch(base + path, { method, headers, body: method === 'GET' ? undefined : JSON.stringify(body || {}) });
     const text = await res.text();
     let data = null;
     try { data = text ? JSON.parse(text) : null; } catch {}
@@ -54,11 +54,12 @@
     return session.access;
   }
 
-  async function rpc(name, args) {
+  const rpc = (name, args) => ask('/rest/v1/rpc/' + name, args);
+  async function ask(path, args, method) {
     /* 로그인 직후에는 서버 시계 차이로 잠깐 401이 나거나 앱 전환 중 연결이 끊길 수 있어, 바로 로그아웃하지 않고 세 번 더 시도한다. */
     for (let n = 0; ; n++) {
       const t = await token();
-      try { return await call('/rest/v1/rpc/' + name, args, t); }
+      try { return await call(path, args, t, method); }
       catch (e) {
         if ((e.status === 401 || e.status === 429 || e.status >= 500 || !e.status) && n < 3) { await new Promise(r => setTimeout(r, 700 * (n + 1))); continue; }
         if (e.status === 401) keep(null);
@@ -91,6 +92,8 @@
     wallet: () => rpc('my_wallet'),
     join: marketing => rpc('join_member', { p_age: true, p_terms: true, p_marketing: !!marketing }),
     spend: (tier, request) => rpc('spend_stars', { p_tier: tier, p_request: request }),
+    /* 내 보기권을 받고 쓴 기록. 서버가 본인 것만 내준다. */
+    history: () => ask('/rest/v1/star_ledger?select=amount,reason,created_at&order=created_at.desc,id.desc&limit=30', null, 'GET'),
     rouletteStatus: () => rpc('roulette_status'),
     spin: () => rpc('spin_roulette'),
     setMarketing: on => rpc('set_marketing', { p_marketing: !!on }),

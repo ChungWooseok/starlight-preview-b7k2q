@@ -9,7 +9,8 @@
   const COLORS = ['#ffd400', '#7a3fb0', '#1f56a8', '#a83262', '#2f7d62'];
   const css = document.createElement('style');
   const B = 'html body #member-bar#member-bar#member-bar ', D = 'html body #roulette-dialog#roulette-dialog ';
-  css.textContent = B + `button.lucky{margin:14px 0 0!important}
+  css.textContent = B + `button.my-room{margin:14px 0 0!important}
+  ` + B + `button.lucky{margin:14px 0 0!important}
   ${B}.ways{display:grid;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(216,182,106,.5)}
   ${B}.ways button{min-height:48px!important;margin:0!important;font-size:17px!important}
   html body #roulette-dialog{box-sizing:border-box;width:min(420px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;padding:22px 16px 18px;border:2px solid #d8b66a;border-radius:20px;background:linear-gradient(170deg,#3a1d5c,#150d2c);color:#fff;text-align:center;word-break:keep-all;font-family:"Pretendard","Malgun Gothic",sans-serif}
@@ -143,12 +144,13 @@
   /* 보기권을 다 쓴 손님도 갈 곳이 있게: 룰렛과 결제 전에 볼 수 있는 화면들 */
   function draw() {
     bar.querySelectorAll('.lucky,.lucky-done,.ways').forEach(n => n.remove());
-    bar.querySelector('.stamps')?.remove();
+    bar.querySelectorAll('.stamps,.my-room').forEach(n => n.remove());
     const n = Math.floor(balance / 100), info = bar.querySelector('p:not(.hello)');
     if (info) info.textContent = n ? '타로 보기권 ' + n + '장이 있어요. 아래 "오늘의 타로"를 누르세요.' : '타로 보기권을 이미 쓰셨어요.';
     if (canSpin) bar.append(btn('오늘의 행운 룰렛 돌리기', 'lucky first', open));
     else if (canSpin === false) bar.append(make('p', '오늘 룰렛은 돌리셨어요. 내일 또 오세요!', 'lucky-done'));
     if (canSpin !== null) bar.append(stampRow());
+    bar.append(btn('내 보관함 보기', 'my-room', () => { location.href = '../archive.html'; }));
     if (!n) {
       const ways = make('div', '', 'ways');
       ways.append(make('p', '결제 전에도 볼 수 있어요'),

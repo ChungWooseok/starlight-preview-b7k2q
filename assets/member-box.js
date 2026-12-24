@@ -15,6 +15,18 @@
   .star-box .sub-btn{margin-top:10px;background:#fff;border-color:#cdbb90}
   .star-box .small{display:flex;justify-content:center;gap:22px;margin-top:12px}
   .star-box .small button{border:0;background:none;color:#d9d2ee;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px}`;
+  css.textContent += `
+  .star-box .hello{margin:0 0 12px;font-size:21px;font-weight:800;color:#ffd400}
+  .star-box .part{margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(216,182,106,.5)}
+  .star-box .part h3{margin:0 0 10px;font-size:18px;color:#fff}
+  .star-box .dots{display:flex;justify-content:center;gap:9px;margin-bottom:8px}
+  .star-box .dots i{display:grid;place-items:center;box-sizing:border-box;width:38px;height:38px;border:2px dashed rgba(255,255,255,.6);border-radius:50%;color:#fff;font:800 16px/1 "Pretendard","Malgun Gothic",sans-serif}
+  .star-box .dots i.on{border:2px solid #fff3c0;background:radial-gradient(circle at 34% 24%,#fff,rgba(255,255,255,0) 40%),linear-gradient(180deg,#ff7ac0,#b01860);font-size:20px}
+  .star-box ul.log{list-style:none;margin:0;padding:0;text-align:left}
+  .star-box ul.log li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.18);font-size:17px;line-height:1.4;color:#fff}
+  .star-box ul.log small{grid-column:1;font-size:14px;color:#d9d2ee}
+  .star-box ul.log b{grid-column:2;grid-row:1/3;font-size:18px;white-space:nowrap;color:#8fe9ff}
+  .star-box ul.log b.got{color:#ffd400}`;
   document.head.append(css);
   const box = document.createElement('section');
   box.className = 'star-box';
@@ -52,8 +64,31 @@
         if (!window.confirm('탈퇴하면 남은 타로 보기권 ' + tickets(wallet) + '장과 회원 정보가 바로 지워지고 되돌릴 수 없어요. 탈퇴할까요?')) return;
         member.leave().then(() => { guest(); say('탈퇴했어요.'); }).catch(() => say('탈퇴하지 못했어요. 다시 눌러 주세요.'));
       }));
-    box.replaceChildren(el('h2', '10,000원 타로 보기권'), el('strong', tickets(wallet) + '장', 'stars'),
-      el('p', '타로 1장 풀이를 볼 수 있어요.'), label, small);
+    const n = tickets(wallet), stamps = el('div', '', 'part'), log = el('div', '', 'part'), set = el('div', '', 'part');
+    stamps.hidden = log.hidden = true;
+    set.append(label, small);
+    box.replaceChildren(el('p', (wallet.nickname ? wallet.nickname + '님의 ' : '') + '내 공간', 'hello'), el('h2', '남은 10,000원 타로 보기권'), el('strong', n + '장', 'stars'),
+      el('p', n ? '타로 1장 풀이를 볼 수 있어요.' : '보기권을 다 쓰셨어요.'),
+      button(n ? '타로 보러 가기' : '타로 화면으로 가기', 'main-btn', () => { location.href = 'tarot/index.html'; }), stamps, log, set);
+    member.rouletteStatus().then(s => {
+      const on = !s.can_spin && s.stamps === 0 ? 5 : s.stamps || 0, dots = el('div', '', 'dots');
+      for (let i = 1; i <= 5; i++) dots.append(el('i', i <= on ? '★' : String(i), i <= on ? 'on' : ''));
+      dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', '출석 도장 5개 중 ' + on + '개');
+      stamps.append(el('h3', '내 출석 도장'), dots, el('p', on === 5 ? '5개를 다 모으셨어요!' : (5 - on) + '개 더 모으면 타로 보기권 1장!'));
+      if (s.can_spin) stamps.append(button('오늘의 행운 룰렛 돌리기', 'main-btn', () => { location.href = 'tarot/index.html?luck=1'; }));
+      stamps.hidden = false;
+    }).catch(() => {});
+    member.history().then(rows => {
+      if (!Array.isArray(rows) || !rows.length) return;
+      const list = el('ul', '', 'log');
+      rows.forEach(r => {
+        const li = el('li'), got = r.amount > 0, count = Math.max(1, Math.round(Math.abs(r.amount) / 100));
+        const name = { signup: '가입 선물', roulette: '행운 룰렛 당첨', attendance: '출석 도장 5개 선물', 'tarot:daily': '오늘의 타로 봄', 'tarot:normal': '타로 3장 풀이 봄', 'tarot:special': '타로 5장 풀이 봄' }[r.reason] || (got ? '받음' : '사용');
+        li.append(el('span', name), el('b', (got ? '+' : '−') + count + '장', got ? 'got' : ''), el('small', new Date(r.created_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })));
+        list.append(li);
+      });
+      log.append(el('h3', '받고 쓴 기록'), list); log.hidden = false;
+    }).catch(() => {});
   }
 
   if (!member.loggedIn()) return guest();
