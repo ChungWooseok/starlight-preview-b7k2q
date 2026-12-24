@@ -44,7 +44,7 @@ html body[data-screen="result"] a.moneyhome.brand-logo-link{display:none!importa
 
 /* 3d-logo */
 img[src*="logo-main-white.png"]{content:url(brand/logo-main-white-3d.png?v=20261224-orange)}
-img[src*="logo-main-black.png"]{content:url(brand/logo-main-black-3d.png)}
+img[src*="logo-main-black.png"]{content:url(brand/logo-main-black-3d.png?v=20261225)}
 img[src*="logo-tarot-white.png"]{content:url(brand/logo-tarot-white-3d.png)}
 img[src*="logo-tarot-black.png"]{content:url(brand/logo-tarot-black-3d.png)}
 img[src*="mark-only.png"]{content:url(brand/mark-only-3d.png)}
