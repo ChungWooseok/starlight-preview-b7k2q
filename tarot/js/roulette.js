@@ -173,7 +173,7 @@
   /* 풀이권을 다 쓴 손님도 갈 곳이 있게: 룰렛과 결제 전에 볼 수 있는 화면들 */
   function draw() {
     bar.querySelectorAll('.lucky,.lucky-done,.ways').forEach(n => n.remove());
-    bar.querySelectorAll('.stamps,.my-room').forEach(n => n.remove());
+    bar.querySelectorAll('.stamps,.my-room,.bye').forEach(n => n.remove());
     const n = Math.floor(balance / 100), info = bar.querySelector('p:not(.hello)');
     if (info) info.textContent = n ? '타로 풀이권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 풀이권을 이미 쓰셨어요.';
     if (canSpin) bar.append(btn('오늘의 행운 룰렛 돌리기', 'lucky first', open));
@@ -188,6 +188,7 @@
         btn('타로 카드 도감 78장', '', () => document.querySelector('[data-open-guide]')?.click()));
       bar.append(ways);
     }
+    bar.append(btn('로그아웃', 'bye', () => window.dispatchEvent(new Event('saju-logout-ask'))));
     const daily = document.getElementById('daily-roulette-go');
     if (daily) daily.hidden = !(canSpin && !n);
   }
