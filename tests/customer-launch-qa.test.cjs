@@ -40,10 +40,10 @@ test('Birth values begin unselected and missing inputs are rejected, unknown tim
  assert.doesNotMatch(m,/<button[^>]*data-t=/);
 });
 test('Free tarot and optional phone are consistent, catalogue contains no production labels',()=>{
- assert.match(read('support.html'),/10,000원 타로권으로 1장 풀이/);
- assert.match(read('policy.html'),/타로권은 1장 풀이에만 쓸 수 있습니다/);
+ assert.match(read('support.html'),/10,000원 타로 보기권으로 1장 풀이/);
+ assert.match(read('policy.html'),/타로 보기권은 1장 풀이에만 쓸 수 있습니다/);
  assert.match(read('policy.html'),/휴대전화번호\(적은 경우\)/);
- assert.match(read('tarot/index.html'),/가입하면 10,000원 타로권을 드려요/);
+ assert.match(read('tarot/index.html'),/가입하면 10,000원 타로 보기권을 드려요/);
  assert.doesNotMatch(read('tarot/js/card-guide.js'),/새 유화풍 앞면|1번부터 번호순/);
  assert.match(read('tarot/js/moon-credit.js'),/state\.balance-=flow\.cost/);
 });
@@ -83,7 +83,7 @@ test('Tarot rebrand preserves routes, storage keys, prices, and the free reading
   const src=read(f);assert.doesNotMatch(src,/별빛\s*타로|STARLIGHT/,f);
  }
  const t=read('tarot/index.html');assert.match(t,/<title>사주도사 타로<\/title>/);assert.match(t,/<strong>사주도사 타로<\/strong><span>TAROT<\/span>/);
- const m=read('tarot/js/moon-credit.js');assert.match(m,/sajubosal-demo-starlight-b4/);assert.match(m,/10,000원 타로권/);assert.match(m,/결제 준비 중/);
+ const m=read('tarot/js/moon-credit.js');assert.match(m,/sajubosal-demo-starlight-b4/);assert.match(m,/10,000원 타로 보기권/);assert.match(m,/결제 준비 중/);
  assert.match(read('money/index.html'),/class="moneyhome brand-logo-link" href="..\/index.html"[^>]*><img[^>]*logo-main-black\.png[^>]*alt="사주도사\.com"[^>]*><\/a>/);
 });
 

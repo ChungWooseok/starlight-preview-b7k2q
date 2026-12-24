@@ -1,4 +1,4 @@
-/* 사주도사 타로 — 타로권 받기 연출 (2026-12-24)
+/* 사주도사 타로 — 타로 보기권 받기 연출 (2026-12-24)
    지갑 로직은 건드리지 않고 화면 변화를 지켜보다가 위에 덧그린다. 누르면 건너뛴다. */
 (() => {
   'use strict';
@@ -9,7 +9,7 @@
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const muted = () => { try { return localStorage.getItem(MUTE) === '1'; } catch { return false; } };
 
-  /* 타로권 금화: 두꺼운 테, 둘레 영문, 가운데 솟은 10,000 */
+  /* 타로 보기권 금화: 두꺼운 테, 둘레 영문, 가운데 솟은 10,000 */
   let coins = 0;
   function coin() {
     const id = 'sfxc' + (++coins);
@@ -184,7 +184,7 @@
   }
 
   function gift(done) {
-    const s = stage('gift', '<div class="sfx-flash"></div><div class="sfx-rays"></div>' + coin() + '<h2>축하합니다!<br>10,000원 타로권 획득</h2><p>타로 1장 풀이를 볼 수 있어요.<br>현금으로 바꿀 수 없어요.</p><button type="button" class="sfx-go"><span>지금 타로 보러 가기 →</span></button>', done);
+    const s = stage('gift', '<div class="sfx-flash"></div><div class="sfx-rays"></div>' + coin() + '<h2>축하합니다!<br>10,000원<br>타로 보기권 획득</h2><p>타로 1장 풀이를 볼 수 있어요.<br>현금으로 바꿀 수 없어요.</p><button type="button" class="sfx-go"><span>지금 타로 보러 가기 →</span></button>', done);
     if (!calm) for (let i = 0; i < 26; i++) {
       const star = document.createElement('span');
       star.className = 'sfx-star';
