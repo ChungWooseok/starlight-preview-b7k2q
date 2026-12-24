@@ -23,7 +23,7 @@
   document.head.append(css);
 
   function logout() {
-    const done = () => { try { localStorage.removeItem(STORE); /* 부르던 이름이 남으면 아직 로그인된 것처럼 보인다 */ localStorage.setItem('sajudosa-call-name', '-'); localStorage.setItem('sajudosa-pick-account', '1'); } catch {} location.replace(page('bye.html?out=1')); };
+    const done = () => { try { localStorage.removeItem(STORE); /* 부르던 이름이 남으면 아직 로그인된 것처럼 보인다 */ localStorage.setItem('sajudosa-call-name', '-'); localStorage.setItem('sajudosa-pick-account', '1'); } catch {} location.replace(page('bye.html?out=2')); };
     const wait = new Promise(r => setTimeout(r, 2500));
     if (window.SajuMember?.loggedIn()) Promise.race([window.SajuMember.logout(), wait]).then(done, done); else done();
   }

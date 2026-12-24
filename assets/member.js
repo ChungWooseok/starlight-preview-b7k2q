@@ -102,17 +102,17 @@
       .way span,.way small{position:relative;display:block}.way small{font-size:14px;font-weight:700}
       .way:active{transform:translateY(3px)}
       .way:focus-visible{outline:4px solid #7a4ce0;outline-offset:2px}
-      .kakao{background:#fee500;color:#191600;border:0;box-shadow:inset 0 -5px 0 #e8cf00,0 8px 18px rgba(230,190,0,.42)}.kakao::before{content:none}
+      .kakao{background:#fee500;color:#191600;border:0;box-shadow:0 6px 14px rgba(0,0,0,.16)}.kakao::before{content:none}
       .google{background:#fff;color:#1f1f1f;border:3px solid #2f7bf0;box-shadow:0 8px 18px rgba(47,123,240,.38)}.google::before{content:none}
       .google img{position:absolute;left:22px;top:50%;width:32px;height:32.6px;transform:translateY(-50%)}
-      .naver{background:#03c75a;color:#fff;border:0;text-shadow:0 1px 2px rgba(0,70,30,.6);box-shadow:inset 0 -5px 0 #02a84b,0 8px 18px rgba(3,199,90,.4)}.naver::before{content:none}
+      .naver{background:#03c75a;color:#fff;border:0;text-shadow:0 1px 2px rgba(0,70,30,.6);box-shadow:0 6px 14px rgba(0,0,0,.16)}.naver::before{content:none}
       .email{background:#fff;color:#1f1f1f;border:3px solid #b9a4ee;box-shadow:0 8px 18px rgba(110,80,190,.2)}.email::before{content:none}
       .email svg{position:absolute;left:22px;top:50%;width:32px;height:32px;transform:translateY(-50%)}
       .wait{box-shadow:none}
       .google,.email{padding-left:58px;padding-right:18px}.google img,.email svg{left:18px}
       #say{min-height:0;margin:0 0 6px;color:#a3202c;font-weight:800}#say:empty{display:none}
       .no{min-height:46px;padding:6px 20px;border:0;background:none;color:#55555f;font-size:16px;font-weight:700;text-decoration:underline}
-    </style><dialog aria-labelledby="t"><h2 id="t">어떤 방법으로 시작할까요?</h2><p>처음이시면 가입하고 10,000원 타로 풀이권을 드려요.<br>이미 회원이시면 가입할 때 고른 것을 누르세요.</p><div id="ways"></div><p id="say" role="status"></p><button type="button" class="no">닫기</button></dialog>`;
+    </style><dialog aria-labelledby="t"><h2 id="t" tabindex="-1" autofocus style="outline:none">어떤 방법으로 시작할까요?</h2><p>처음이시면 가입하고 10,000원 타로 풀이권을 드려요.<br>이미 회원이시면 가입할 때 고른 것을 누르세요.</p><div id="ways"></div><p id="say" role="status"></p><button type="button" class="no">닫기</button></dialog>`;
     const d = root.querySelector('dialog'), ways = root.getElementById('ways');
     const add = (id, name, on) => {
       const b = document.createElement('button'), t = document.createElement('span'); b.type = 'button'; b.className = 'way ' + id; t.textContent = name + '로 시작하기'; b.append(t);

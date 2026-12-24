@@ -15,7 +15,6 @@ h1{margin:26px 0 10px;font-size:30px;font-weight:900;line-height:1.4;color:#ffd8
 p{margin:0 0 26px;font-size:19px;font-weight:700;line-height:1.7}
 button{display:flex;width:100%;font-family:inherit;cursor:pointer;align-items:center;justify-content:center;min-height:60px;border:1.5px solid #fff3c0;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400);box-shadow:inset 0 -8px 16px rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.4);color:#2a1604;font-size:23px;font-weight:900}
 a{display:inline-block;margin-top:26px;padding:10px;color:#d9cdf5;font-size:16px;font-weight:600;text-decoration:underline}
-#how{margin:20px 0 0;color:#8fe9ff}#how:empty{display:none}
 </style>
 </head>
 <body>
@@ -24,18 +23,14 @@ a{display:inline-block;margin-top:26px;padding:10px;color:#d9cdf5;font-size:16px
 <h1>로그아웃이 끝났어요</h1>
 <p id="msg">이용해 주셔서 고맙습니다.<br>안녕히 가세요!</p>
 <button type="button" id="close">나가기</button>
-<p id="how" role="status"></p>
 <a href="index.html">첫 화면으로</a>
 </main>
 <script>
-/* 나가기: 열린 창을 닫는다. 휴대폰이 닫기를 막으면 어떻게 나가는지 알려 준다. */
+/* 나가기 (2026-12-24 우석님 지시): 사주도사를 완전히 빠져나간다. 창을 닫을 수 있으면 닫고, 안 되면 네이버 첫 화면으로 간다. */
 document.getElementById('close').addEventListener('click', function () {
   if (/KAKAOTALK/i.test(navigator.userAgent)) location.href = /iPhone|iPad/i.test(navigator.userAgent) ? 'kakaoweb://closeBrowser' : 'kakaotalk://inappbrowser/close';
-  window.close();
-  setTimeout(function () {
-    var phone = /Android|iPhone|iPad/i.test(navigator.userAgent);
-    document.getElementById('how').innerHTML = '로그아웃은 이미 되었어요.<br>' + (phone ? '휴대폰 맨 아래 홈 단추를 누르거나 화면을 위로 쓸어 올리면 나가져요.' : '창 위쪽의 X를 누르면 닫혀요.');
-  }, 500);
+  else window.close();
+  setTimeout(function () { location.replace('https://www.naver.com/'); }, 400);
 });
 </script>
 </body>
