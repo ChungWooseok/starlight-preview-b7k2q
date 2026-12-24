@@ -2,15 +2,18 @@
    계산·저장·결제 연결은 원래 입력 양식(#sajuForm)이 그대로 한다. 여기서는 답을 모아 그 양식에 넣고 보낸다. */
 (() => {
   'use strict';
-  const form = document.getElementById('sajuForm'), W = window.SajuWheels, E = window.SajuEngine;
-  if (!form || !W || !E || !window.HTMLDialogElement) return;
+  /* money=true 는 투자 체질 화면(money/index.html). 이 기기에서만 계산하므로 지역·동의를 묻지 않는다. */
+  const money = !!document.getElementById('saju-form');
+  const form = document.getElementById(money ? 'saju-form' : 'sajuForm'), W = window.SajuWheels, E = window.SajuEngine;
+  if (!form || !E || (!W && !money) || !window.HTMLDialogElement) return;
   const $ = id => document.getElementById(id);
   const live = !!window.SAJU_CONFIG?.inicis?.enabled;
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const p2 = n => String(n).padStart(2, '0');
-  const teacher = (window.SAJUBOSAL_TEACHERS || {})[new URLSearchParams(location.search).get('teacher') || 'wolhyang'] || {};
+  const nameBox = $(money ? 'money-name' : 'nameField');
+  const teacher = money ? { name: '태산도사', portrait: 'assets/teachers/t4.webp' } : (window.SAJUBOSAL_TEACHERS || {})[new URLSearchParams(location.search).get('teacher') || 'wolhyang'] || {};
   let called = ''; try { called = localStorage.getItem('sajudosa-call-name') || ''; } catch {}
-  const A = { name: $('nameField').value.trim() || (called === '-' ? '' : called), date: '', cal: '', leap: null, time: null, sex: '', place: '', plan: '', question: '', email: '', phone: '' };
+  const blank = { name: nameBox.value.trim() || (called === '-' ? '' : called), date: '', cal: '', leap: null, time: null, sex: '', place: '', plan: '', question: '', email: '', phone: '' }, A = { ...blank };
 
   const css = el('style');
   css.textContent = `
@@ -127,7 +130,7 @@
       check: () => A.time !== null ? true : say('시간을 고르거나 "시간을 몰라요"를 눌러 주세요.') },
     { title: '성별을 알려 주세요', sub: '운이 흐르는 방향을 계산할 때 써요.', pick: true,
       draw() { body.append(choose('sex', [['male', '남자', 'blue'], ['female', '여자', 'rose']])); }, check: () => A.sex ? true : say('하나를 골라 주세요.') },
-    { title: '어디에서 태어나셨어요?', sub: '지역마다 해 뜨는 시각이 달라서 여쭤봐요.',
+    { title: '어디에서 태어나셨어요?', sub: '지역마다 해 뜨는 시각이 달라서 여쭤봐요.', when: () => !money,
       draw() {
         const n = input('text', A.place, '예: 제주', 40), note = el('p'); n.setAttribute('aria-label', '태어난 지역'); note.style.margin = '12px 0 0';
         const look = () => { A.place = n.value.trim(); const hit = A.place && window.SajuPlaces?.lookup(A.place); note.textContent = !A.place ? '' : hit ? '확인했어요: ' + hit.name : '목록에 없는 곳이라 한국 표준시로 계산해요. 시·군 이름으로 적어 보세요.'; err.textContent = ''; };
@@ -137,16 +140,16 @@
         body.append(n, note, chips); look();
       },
       check: () => A.place ? true : say('태어난 지역을 적어 주세요.') },
-    { title: '어떤 풀이로 볼까요?', sub: '', when: () => !$('readingPlanSelect').hidden, pick: true,
+    { title: '어떤 풀이로 볼까요?', sub: '', when: () => !money && !$('readingPlanSelect').hidden, pick: true,
       draw() { body.append(choose('plan', [['basic', '기본 풀이', 'blue', '24,900원'], ['premium', '종합 풀이', 'gold', '30,000원']])); }, check: () => A.plan ? true : say('하나를 골라 주세요.') },
-    { title: '결과지를 어디로 보내 드릴까요?', sub: '결과지를 다시 볼 수 있는 링크를 보내 드려요.', when: () => live,
+    { title: '결과지를 어디로 보내 드릴까요?', sub: '결과지를 다시 볼 수 있는 링크를 보내 드려요.', when: () => !money && live,
       draw() {
         const m = input('email', A.email, 'name@example.com', 120), t = input('tel', A.phone, '010-1234-5678', 13);
         m.addEventListener('input', () => { A.email = m.value.trim(); }); t.addEventListener('input', () => { const d = t.value.replace(/\D/g, '').slice(0, 11); t.value = A.phone = d.length <= 3 ? d : d.length <= 7 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7); });
         const a = el('label', 'field', '이메일'), b = el('label', 'field', '휴대전화 (선택)'); a.append(m); b.append(t); body.append(a, b);
       },
       check: () => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(A.email) ? say('이메일 주소를 다시 확인해 주세요.') : A.phone && !/^01[016789]-\d{3,4}-\d{4}$/.test(A.phone) ? say('휴대전화 번호를 다시 확인해 주세요.') : true },
-    { title: '지금 가장 궁금한 것은요?', sub: '적지 않아도 됩니다.', last: true,
+    { title: '지금 가장 궁금한 것은요?', sub: '적지 않아도 됩니다.', when: () => !money, last: true,
       draw() { const n = el('textarea'); n.maxLength = 200; n.value = A.question; n.placeholder = '예: 내년에 가게를 옮겨도 될까요?'; n.setAttribute('aria-label', '궁금한 것'); n.addEventListener('input', () => { A.question = n.value; }); body.append(n); },
       check: () => true }
   ];
@@ -166,7 +169,7 @@
   function next() {
     const s = STEPS[at];
     if (!s.check()) return;
-    if (s.last) { history.replaceState({ sajuStep: at, saju: { ...A } }, ''); return sheet(); }
+    if (s === shown().at(-1)) { history.replaceState({ sajuStep: at, saju: { ...A } }, ''); return sheet(); }
     do at++; while (STEPS[at].when && !STEPS[at].when());
     history.pushState({ sajuStep: at, saju: { ...A } }, ''); draw();
   }
@@ -181,19 +184,31 @@
     row('생년월일', (A.cal === 'lunar' ? '음력 ' + (hasLeap() ? (A.leap ? '윤달 ' : '평달 ') : '') : '양력 ') + y + '년 ' + m + '월 ' + d + '일');
     if (A.cal === 'lunar') { const c = E.lunarToSolar(y, m, d, hasLeap() && A.leap); row('양력으로', c.y + '년 ' + c.m + '월 ' + c.d + '일'); }
     row('태어난 시간', A.time ? (+A.time.slice(0, 2) < 12 ? '오전 ' : '오후 ') + (+A.time.slice(0, 2) % 12 || 12) + '시 ' + A.time.slice(3) + '분' : '모름');
-    row('성별', A.sex === 'male' ? '남자' : '여자'); row('태어난 곳', A.place);
+    row('성별', A.sex === 'male' ? '남자' : '여자'); if (!money) row('태어난 곳', A.place);
     const ul = el('ul', 'terms');
     const link = href => { const a = el('a', '', '보기'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
     [['[필수] 개인정보 수집·이용', 'policy.html#privacy'], ['[필수] 이용약관 및 환불 규정', 'policy.html#terms']].forEach(([t, h]) => { const li = el('li'); li.append(el('span', '', t), link(h)); ul.append(li); });
     const li = el('li'), lab = el('label'), ad = el('input'); ad.type = 'checkbox'; lab.append(ad, el('span', '', '[선택] 매달 운세·할인 소식 메일로 받기')); li.append(lab, link('policy.html#privacy-2')); ul.append(li);
-    const go = gem('필수 2개에 동의하고 시작하기', 'gold', () => send(ad.checked, go));
+    const label = money ? '입력 완료' : '필수 2개에 동의하고 시작하기';
+    const go = gem(label, money ? 'rose' : 'gold', () => send(ad.checked, go, label));
     const bad = el('p', 'err'); bad.setAttribute('role', 'alert');
     const stack = el('div', 'stack'); stack.append(go, gem('고칠게요', 'violet', closeSheet));
-    s.append(dl, ul, stack, bad); shade.addEventListener('click', closeSheet);
+    s.append(dl, money ? el('p', '', '적으신 정보는 이 기기에서만 계산해요.') : ul, stack, bad); shade.addEventListener('click', closeSheet);
     box.append(shade, s); go.focus({ preventScroll: true });
   }
 
-  function send(ad, go) {
+  function sendMoney() {
+    const [y, m, d] = ymd(), fire = n => n.dispatchEvent(new Event('change', { bubbles: true })), set = (id, v) => { const n = $(id); n.value = String(v); fire(n); };
+    form.querySelector('[data-cal="' + A.cal + '"]').click(); form.querySelector('[data-sex="' + (A.sex === 'male' ? '남성' : '여성') + '"]').click();
+    set('year', y); set('month', m); set('day', d); $('leap').checked = hasLeap() && A.leap === true;
+    const un = $('time-unknown'); un.checked = !A.time; fire(un);
+    if (A.time) { set('hour', +A.time.slice(0, 2)); set('minute', +A.time.slice(3)); }
+    nameBox.value = A.name; history.pushState(null, '', '#result');
+    form.requestSubmit ? form.requestSubmit() : $('submit-btn').click();
+    if (!$('form-error').hidden) { history.replaceState({ sajuStep: at }, '', '#form'); box.querySelector('.sheet .err').textContent = $('form-error').textContent; }
+  }
+  function send(ad, go, label) {
+    if (money) return sendMoney();
     let [y, m, d] = ymd(), cal = A.cal;
     /* 윤달 생일은 양력으로 바꿔 넣는다. 서버와 결과지에는 윤달 칸이 없어서, 이렇게 해야 끝까지 바른 날짜로 계산된다. */
     if (hasLeap() && A.leap) { const c = E.lunarToSolar(y, m, d, true); y = c.y; m = c.m; d = c.d; cal = 'solar'; }
@@ -207,16 +222,41 @@
     $('agreePrivacy').checked = $('agreeTerms').checked = true; $('agreeAd').checked = ad;
     go.disabled = true; go.textContent = '여는 중이에요';
     form.requestSubmit ? form.requestSubmit() : $('sajuSubmit').click();
-    if ($('payStepWrap').hidden) { go.disabled = false; go.textContent = '필수 2개에 동의하고 시작하기'; box.querySelector('.sheet .err').textContent = $('formStatus').textContent || '다시 눌러 주세요.'; }
+    if ($('payStepWrap').hidden) { go.disabled = false; go.textContent = label; box.querySelector('.sheet .err').textContent = $('formStatus').textContent || '다시 눌러 주세요.'; }
   }
 
-  const leave = () => { location.href = $('returnLink')?.href || 'index.html#teachers'; };
+  const leave = () => { if (money) return $('go-intro').click(); location.href = $('returnLink')?.href || 'index.html#teachers'; };
   back.addEventListener('click', () => history.back());
   exit.addEventListener('click', leave);
   box.addEventListener('cancel', e => { e.preventDefault(); if (box.querySelector('.sheet')) closeSheet(); else if (at) history.back(); else leave(); });
+  document.body.append(box);
+  const open = () => { if (!box.open) box.showModal(); document.documentElement.style.overflow = 'hidden'; closeSheet(); draw(); };
+  const hide = () => { closeSheet(); if (box.open) box.close(); document.documentElement.style.overflow = ''; };
+  if (money) {
+    /* 화면 전환은 원래 페이지가 하고(body[data-screen]), 입력 차례가 되면 이 창을 덮는다. */
+    let returning = false, first = true;
+    const follow = () => {
+      if (document.body.dataset.screen !== 'form') return hide();
+      if (box.open) return;
+      if (!returning) {
+        Object.assign(A, blank, first ? {} : { name: nameBox.value.trim() }); at = 0; first = false;
+        history.replaceState(null, '', '#intro'); history.pushState({ sajuStep: 0 }, '', '#form');
+      }
+      returning = false; open();
+    };
+    new MutationObserver(follow).observe(document.body, { attributes: true, attributeFilter: ['data-screen'] });
+    window.addEventListener('popstate', e => {
+      const step = e.state?.sajuStep;
+      if (step === undefined) { if (location.hash === '#intro' && document.body.dataset.screen !== 'intro') $('go-intro').click(); return; }
+      at = step;
+      if (box.open) { closeSheet(); draw(); } else { returning = true; $('go-form').click(); history.replaceState(e.state, '', '#form'); }
+    });
+    follow();
+    return;
+  }
   window.addEventListener('popstate', e => { closeSheet(); at = e.state?.sajuStep || 0; draw(); });
   window.addEventListener('pageshow', e => { if (e.persisted) { closeSheet(); draw(); } });
   /* 결제 화면에서 뒤로 왔을 때만 적던 자리로 돌아간다. 새로 들어온 주문은 늘 빈칸에서 시작한다. */
   if (history.state?.saju) { Object.assign(A, history.state.saju); at = history.state.sajuStep || 0; }
-  document.body.append(box); box.showModal(); document.documentElement.style.overflow = 'hidden'; draw();
+  open();
 })();
