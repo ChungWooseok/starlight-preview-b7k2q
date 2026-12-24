@@ -1,4 +1,4 @@
-/* 내 보관함 — 남은 타로 보기권, 광고 수신 동의, 로그아웃, 탈퇴 */
+/* 내 보관함 — 남은 타로 풀이권, 광고 수신 동의, 로그아웃, 탈퇴 */
 (() => {
   'use strict';
   const member = window.SajuMember, main = document.querySelector('main');
@@ -38,12 +38,12 @@
   const button = (text, cls, run) => { const b = el('button', text, cls); b.type = 'button'; b.addEventListener('click', run); return b; };
   const say = text => { let p = box.querySelector('.msg'); if (!p) { p = el('p', '', 'msg'); box.append(p); } p.textContent = text; };
 
-  /* 서버 잔액 100 = 타로 보기권 1장 */
+  /* 서버 잔액 100 = 타로 풀이권 1장 */
   const tickets = w => Math.floor(w.balance / 100);
   const signIn = () => member.login(new URL('tarot/index.html', location.href).href, 'kakao');
   function guest() {
-    box.replaceChildren(el('h2', '내 타로 보기권'), el('p', '처음이시면 가입하고 10,000원 타로 보기권을 받으세요. 이미 회원이시면 로그인하세요.'),
-      button('처음이에요 · 가입하고 보기권 받기', 'main-btn', signIn), button('이미 회원이에요 · 로그인', 'main-btn sub-btn', signIn));
+    box.replaceChildren(el('h2', '내 타로 풀이권'), el('p', '처음이시면 가입하고 10,000원 타로 풀이권을 받으세요. 이미 회원이시면 로그인하세요.'),
+      button('처음이에요 · 가입하고 풀이권 받기', 'main-btn', signIn), button('이미 회원이에요 · 로그인', 'main-btn sub-btn', signIn));
     member.google().then(on => { if (on && !member.loggedIn() && !box.querySelector('.google')) box.append(button('구글로 가입 · 로그인', 'main-btn sub-btn google', () => member.login(new URL('tarot/index.html', location.href).href, 'google'))); });
   }
   function mine(wallet) {
@@ -62,20 +62,20 @@
     small.append(
       button('로그아웃', '', () => member.logout().then(guest)),
       button('회원 탈퇴', '', () => {
-        if (!window.confirm('탈퇴하면 남은 타로 보기권 ' + tickets(wallet) + '장과 회원 정보가 바로 지워지고 되돌릴 수 없어요. 탈퇴할까요?')) return;
+        if (!window.confirm('탈퇴하면 남은 타로 풀이권 ' + tickets(wallet) + '장과 회원 정보가 바로 지워지고 되돌릴 수 없어요. 탈퇴할까요?')) return;
         member.leave().then(() => { guest(); say('탈퇴했어요.'); }).catch(() => say('탈퇴하지 못했어요. 다시 눌러 주세요.'));
       }));
     const n = tickets(wallet), stamps = el('div', '', 'part'), log = el('div', '', 'part'), set = el('div', '', 'part');
     stamps.hidden = log.hidden = true;
     set.append(label, small);
-    box.replaceChildren(el('p', (wallet.nickname ? wallet.nickname + '님의 ' : '') + '타로 보관함', 'hello'), el('h2', '남은 10,000원 타로 보기권'), el('strong', n + '장', 'stars'),
-      el('p', n ? '타로 1장 풀이를 볼 수 있어요.' : '보기권을 다 쓰셨어요.'),
+    box.replaceChildren(el('p', (wallet.nickname ? wallet.nickname + '님의 ' : '') + '타로 보관함', 'hello'), el('h2', '남은 10,000원 타로 풀이권'), el('strong', n + '장', 'stars'),
+      el('p', n ? '타로 1장 풀이를 볼 수 있어요.' : '풀이권을 다 쓰셨어요.'),
       button(n ? '타로 보러 가기' : '타로 화면으로 가기', 'main-btn', () => { location.href = 'tarot/index.html'; }), stamps, log, set);
     member.rouletteStatus().then(s => {
       const on = !s.can_spin && s.stamps === 0 ? 5 : s.stamps || 0, dots = el('div', '', 'dots');
       for (let i = 1; i <= 5; i++) dots.append(el('i', i <= on ? '★' : String(i), i <= on ? 'on' : ''));
       dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', '출석 도장 5개 중 ' + on + '개');
-      stamps.append(el('h3', '내 출석 도장'), dots, el('p', on === 5 ? '5개를 다 모으셨어요!' : (5 - on) + '개 더 모으면 타로 보기권 1장!'));
+      stamps.append(el('h3', '내 출석 도장'), dots, el('p', on === 5 ? '5개를 다 모으셨어요!' : (5 - on) + '개 더 모으면 타로 풀이권 1장!'));
       if (s.can_spin) stamps.append(button('오늘의 행운 룰렛 돌리기', 'main-btn', () => { location.href = 'tarot/index.html?luck=1'; }));
       stamps.hidden = false;
     }).catch(() => {});
@@ -86,7 +86,7 @@
       const total = el('p', '지금까지 ' + sum(1) + '장 획득 · ' + sum(-1) + '장 사용 · ' + n + '장 남음', 'total');
       rows.slice(0, 50).forEach(r => {
         const li = el('li'), got = r.amount > 0, count = Math.max(1, Math.round(Math.abs(r.amount) / 100));
-        const name = { signup: '가입 선물', roulette: '행운 룰렛 당첨', attendance: '출석 도장 5개', 'tarot:daily': '오늘의 운세 타로', 'tarot:normal': '타로 3장 풀이', 'tarot:special': '타로 5장 풀이' }[r.reason] || '타로 보기권';
+        const name = { signup: '가입 선물', roulette: '행운 룰렛 당첨', attendance: '출석 도장 5개', 'tarot:daily': '오늘의 운세 타로', 'tarot:normal': '타로 3장 풀이', 'tarot:special': '타로 5장 풀이' }[r.reason] || '타로 풀이권';
         li.append(el('span', name), el('b', count + '장 ' + (got ? '획득' : '사용'), got ? 'got' : ''), el('small', new Date(r.created_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })));
         list.append(li);
       });
@@ -95,9 +95,9 @@
   }
 
   if (!member.loggedIn()) return guest();
-  box.replaceChildren(el('p', '내 타로 보기권을 불러오는 중이에요.'));
+  box.replaceChildren(el('p', '내 타로 풀이권을 불러오는 중이에요.'));
   member.wallet().then(w => (w.joined ? mine(w) : guest())).catch(() => {
     if (!member.loggedIn()) return guest();
-    box.replaceChildren(el('p', '내 타로 보기권을 불러오지 못했어요. 새로고침해 주세요.'));
+    box.replaceChildren(el('p', '내 타로 풀이권을 불러오지 못했어요. 새로고침해 주세요.'));
   });
 })();

@@ -1,4 +1,4 @@
-/* 타로 — 카카오 로그인 뒤 동의 화면과 서버 타로 보기권 표시 */
+/* 타로 — 카카오 로그인 뒤 동의 화면과 서버 타로 풀이권 표시 */
 (() => {
   'use strict';
   const member = window.SajuMember, credits = window.StarlightDemoCredits;
@@ -42,11 +42,11 @@
   const google = () => member.login(location.origin + location.pathname, 'google');
   const line = (text, cls) => { const p = document.createElement('p'); p.textContent = text; p.className = cls || ''; return p; };
   const press = (text, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', join); return b; };
-  function showGuest() { bar.replaceChildren(line('처음 오셨어요?'), press('가입하고 10,000원 타로 보기권 받기', 'first'), line('이미 회원이세요?'), press('카카오로 로그인', 'again'));
+  function showGuest() { bar.replaceChildren(line('처음 오셨어요?'), press('가입하고 10,000원 타로 풀이권 받기', 'first'), line('이미 회원이세요?'), press('카카오로 로그인', 'again'));
     member.google().then(on => { if (!on || member.loggedIn() || bar.querySelector('.google')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'google'; b.textContent = '구글로 가입 · 로그인'; b.addEventListener('click', google); bar.append(b); }); }
   function showMember(balance, nickname) {
     const n = Math.floor(balance / 100);
-    bar.replaceChildren(line((nickname ? nickname + '님, ' : '') + '로그인되어 있어요', 'hello'), line(n ? '타로 보기권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 보기권을 이미 쓰셨어요.'));
+    bar.replaceChildren(line((nickname ? nickname + '님, ' : '') + '로그인되어 있어요', 'hello'), line(n ? '타로 풀이권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 풀이권을 이미 쓰셨어요.'));
     window.dispatchEvent(new CustomEvent('saju-member-shown', { detail: balance }));
   }
   if (nav) { nav.prepend(bar); if (member.loggedIn()) bar.replaceChildren(line('로그인을 확인하고 있어요.')); else showGuest(); }
@@ -80,12 +80,12 @@
     const d = document.createElement('dialog');
     d.id = 'member-consent';
     d.setAttribute('aria-labelledby', 'member-consent-title');
-    d.innerHTML = '<h2 id="member-consent-title">10,000원<br>타로 보기권 받기 전에</h2><p>필수 두 가지만 표시해 주세요.</p>'
+    d.innerHTML = '<h2 id="member-consent-title">10,000원<br>타로 풀이권 받기 전에</h2><p>필수 두 가지만 표시해 주세요.</p>'
       + '<label><input type="checkbox" id="mc-age"><span>[필수] 만 14세 이상입니다</span></label>'
       + '<label><input type="checkbox" id="mc-terms"><span>[필수] 이용약관에 동의하고, 개인정보(카카오·구글의 닉네임(이름)·이메일·프로필 사진) 수집·이용에 동의합니다. 탈퇴할 때까지 보관합니다.</span></label>'
-      + '<label><input type="checkbox" id="mc-ads"><span>[선택] 운세 소식·혜택(광고)을 이메일로 받기<br>동의하지 않아도 타로 보기권을 드려요.</span></label>'
+      + '<label><input type="checkbox" id="mc-ads"><span>[선택] 운세 소식·혜택(광고)을 이메일로 받기<br>동의하지 않아도 타로 풀이권을 드려요.</span></label>'
       + '<div class="links"><a href="../policy.html#terms" target="_blank" rel="noopener">이용약관</a><a href="../policy.html#privacy" target="_blank" rel="noopener">개인정보처리방침</a></div>'
-      + '<button type="button" class="go" disabled>동의하고 10,000원 타로 보기권 받기</button><button type="button" class="no">동의하지 않고 나가기</button><p role="alert" hidden></p>';
+      + '<button type="button" class="go" disabled>동의하고 10,000원 타로 풀이권 받기</button><button type="button" class="no">동의하지 않고 나가기</button><p role="alert" hidden></p>';
     document.body.append(d);
     const q = s => d.querySelector(s), go = q('.go'), no = q('.no'), alert = q('[role=alert]');
     const fail = text => { alert.textContent = text; alert.hidden = false; go.disabled = !(q('#mc-age').checked && q('#mc-terms').checked); no.disabled = false; };
@@ -124,7 +124,7 @@
       credits.setWallet(w.balance, false);
       showMember(w.balance, w.nickname);
       const n = Math.floor(w.balance / 100);
-      const have = n ? '타로 보기권 ' + n + '장이 있어요.' : '타로 보기권은 이미 쓰셨어요.';
+      const have = n ? '타로 풀이권 ' + n + '장이 있어요.' : '타로 풀이권은 이미 쓰셨어요.';
       const plain = () => notice('다시 오셨네요!', ['이미 회원이라 로그인했어요.', have]);
       if (clicked) member.rouletteStatus().then(s => s.can_spin
         ? notice('다시 오셨네요!', [have, '행운권 추첨을 하시겠어요?'], null, { label: '네, 추첨할게요', run: () => window.dispatchEvent(new Event('saju-roulette-open')) })

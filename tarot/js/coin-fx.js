@@ -1,4 +1,4 @@
-/* 사주도사 타로 — 타로 보기권 받기 연출 (2026-12-24)
+/* 사주도사 타로 — 타로 풀이권 받기 연출 (2026-12-24)
    지갑 로직은 건드리지 않고 화면 변화를 지켜보다가 위에 덧그린다. 누르면 건너뛴다. */
 (() => {
   'use strict';
@@ -9,7 +9,7 @@
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const muted = () => { try { return localStorage.getItem(MUTE) === '1'; } catch { return false; } };
 
-  /* 타로 보기권 금화: 두꺼운 테, 둘레 영문, 가운데 솟은 10,000 */
+  /* 타로 풀이권 금화: 두꺼운 테, 둘레 영문, 가운데 솟은 10,000 */
   let coins = 0;
   function coin() {
     const id = 'sfxc' + (++coins);
@@ -105,6 +105,24 @@
   @keyframes sfxFall{to{transform:translateY(112vh) rotate(360deg)}}
   @keyframes sfxDrop{0%{transform:translateY(-170px);animation-timing-function:cubic-bezier(.4,0,.6,1)}55%{transform:translateY(-6px)}68%{transform:translateY(-12px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}100%{transform:translateY(124px)}}
   @keyframes sfxShake{20%{transform:translateY(10px)}45%{transform:translateY(-6px) rotate(-2deg)}70%{transform:translateY(4px) rotate(2deg)}}
+  .sfx.letter{padding:14px;background:rgba(12,8,28,.86)}
+  .sfx.letter .sfx-card{display:flex;flex-direction:column;width:min(400px,100%);max-height:100%;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:sfxCard .45s cubic-bezier(.2,1.2,.4,1) both}
+  @keyframes sfxCard{from{transform:translateY(60px) scale(.9);opacity:0}}
+  .sfx.letter img{display:block;flex:0 0 auto;width:100%;height:min(300px,34vh);object-fit:contain;background:#ffd91f}
+  .sfx.letter .sfx-note{flex:0 1 auto;min-height:0;padding:16px 18px 4px;overflow-y:auto}
+  html body .sfx.letter .sfx-note h2{margin:0 0 6px!important;padding:0;font-family:"Pretendard","Malgun Gothic",sans-serif;font-size:24px;font-weight:900;color:#17171c!important;-webkit-text-fill-color:#17171c!important;text-shadow:none}
+  html body .sfx.letter .sfx-note p{margin:0 0 12px!important;padding:0;font-size:16px;line-height:1.5;color:#44444f!important;-webkit-text-fill-color:#44444f!important}
+  .sfx.letter .sfx-how{margin:0 0 12px;padding:14px 16px;border-radius:16px;background:#fff7d6;text-align:left}
+  html body .sfx.letter .sfx-how *{color:#4a2508!important;-webkit-text-fill-color:#4a2508!important;text-shadow:none}
+  .sfx.letter .sfx-how em{display:block;font:700 14px/1.4 "Pretendard","Malgun Gothic",sans-serif;opacity:.75}.sfx.letter .sfx-how b{display:block;margin:0 0 10px;font-size:19px;font-weight:900}
+  .sfx.letter .sfx-how ol{margin:4px 0 0;padding:0;list-style:none;counter-reset:n}
+  .sfx.letter .sfx-how li{position:relative;margin:0 0 8px;padding-left:36px;font-size:17px;font-weight:800;line-height:1.45;counter-increment:n}
+  .sfx.letter .sfx-how li::before{content:counter(n);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;background:#ffd21f;font-size:15px;line-height:25px;text-align:center}
+  .sfx.letter .sfx-how small{position:static;font-size:14px;font-weight:600;opacity:1}
+  html body .sfx.letter .sfx-note p.sfx-safe{font-size:14px;margin-bottom:6px!important}
+  .sfx.letter .sfx-end{flex:0 0 auto;padding:10px 18px 10px;box-shadow:0 -6px 14px rgba(0,0,0,.08)}
+  html body .sfx.letter button.sfx-go{width:100%;margin:0;padding:16px 10px;font-size:20px}
+  html body .sfx.letter button.sfx-later{display:block;min-height:42px;margin:4px auto 0;padding:6px 18px;border:0!important;background:none!important;box-shadow:none!important;filter:none!important;color:#5b5b66!important;-webkit-text-fill-color:#5b5b66!important;font:700 16px/1.2 "Pretendard","Malgun Gothic",sans-serif;text-decoration:underline;cursor:pointer}
   @media (prefers-reduced-motion:reduce){.sfx *,.sfx{animation:none!important;transition:none!important}}`;
   document.head.appendChild(css);
 
@@ -175,6 +193,8 @@
     el.addEventListener('click', e => {
       const button = e.target.closest('button');
       if (!button) { if (kind !== 'gift') close(); return; }
+      if (button.classList.contains('sfx-open')) { push(letter); close(); return; }
+      if (button.classList.contains('sfx-later')) { close(); return; }
       if (button.classList.contains('sfx-go')) { close(); $('open-daily')?.click(); return; }
       try { localStorage.setItem(MUTE, muted() ? '0' : '1'); } catch {}
       button.textContent = muted() ? '소리 켜기' : '소리 끄기';
@@ -183,8 +203,15 @@
     return { el, close, later: (ms, fn) => timers.push(setTimeout(fn, ms)) };
   }
 
+  /* 가입 축하 쿠폰 (2026-12-24 우석님 지시): 노란 쿠폰 그림 밑에 환영 글 */
+  function letter(done) {
+    const s = stage('gift', '<div class="sfx-card"><img src="img/gift-coupon.webp" width="800" height="800" alt="10,000원 타로 풀이권 도착"><div class="sfx-note"><h2>가입을 축하드립니다!</h2><p>사주도사가 드리는 선물이에요.</p><div class="sfx-how"><em>쿠폰 이름</em><b>10,000원 타로 풀이권 1장</b><em>사용법</em><ol><li>아래 노란 단추를 누르세요.</li><li>고민이나 소원을 적으세요.<br><small>안 적으셔도 돼요.</small></li><li>카드 1장을 고르세요.<br><small>이때 풀이권 1장이 쓰여요.</small></li><li>바로 풀이가 나와요.</li></ol></div><p class="sfx-safe">나중에 쓰시려면 첫 화면의<br><b>오늘의 운세 타로</b>를 누르세요.</p><p class="sfx-safe">다 써도 저절로 결제되지 않아요.<br>현금으로 바꿀 수는 없어요.</p></div><div class="sfx-end"><button type="button" class="sfx-go"><span>오늘의 운세 타로 보기</span></button><button type="button" class="sfx-later" style="box-shadow:none!important;background:none!important;border:0!important;filter:none!important">나중에 볼게요</button></div></div>', done);
+    s.el.classList.add('letter');
+    s.el.querySelector('.sfx-mute').remove();
+    s.el.querySelector('.sfx-go').focus({ preventScroll: true });
+  }
   function gift(done) {
-    const s = stage('gift', '<div class="sfx-flash"></div><div class="sfx-rays"></div>' + coin() + '<h2>축하합니다!<br>10,000원<br>타로 보기권 획득</h2><p>타로 1장 풀이를 볼 수 있어요.<br>현금으로 바꿀 수 없어요.</p><button type="button" class="sfx-go"><span>지금 타로 보러 가기 →</span></button>', done);
+    const s = stage('gift', '<div class="sfx-flash"></div><div class="sfx-rays"></div>' + coin() + '<h2>축하합니다!<br>10,000원<br>타로 풀이권 획득</h2><button type="button" class="sfx-go sfx-open"><span>쿠폰 열어 보기 →</span></button>', done);
     if (!calm) for (let i = 0; i < 26; i++) {
       const star = document.createElement('span');
       star.className = 'sfx-star';

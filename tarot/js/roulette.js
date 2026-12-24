@@ -1,11 +1,11 @@
-/* 행운 룰렛 (2026-12-24 우석님 지시) — 회원 하루 한 번. 다섯 칸 중 한 칸(20%)이 타로 보기권.
+/* 행운 룰렛 (2026-12-24 우석님 지시) — 회원 하루 한 번. 다섯 칸 중 한 칸(20%)이 타로 풀이권.
    추첨은 서버(spin_roulette)가 하고, 화면은 서버가 정한 칸에 멈춘다. 서버 준비 전에는 룰렛이 보이지 않는다. */
 (() => {
   'use strict';
   const member = window.SajuMember, credits = window.StarlightDemoCredits, bar = document.getElementById('member-bar');
   if (!member?.enabled || !credits || !bar) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SLOTS = [['타로', '보기권'], ['다음', '기회에'], ['다음', '기회에'], ['다음', '기회에'], ['다음', '기회에']];
+  const SLOTS = [['타로', '풀이권'], ['다음', '기회에'], ['다음', '기회에'], ['다음', '기회에'], ['다음', '기회에']];
   const COLORS = ['#ffd400', '#7a3fb0', '#1f56a8', '#a83262', '#2f7d62'];
   const css = document.createElement('style');
   const B = 'html body #member-bar#member-bar#member-bar ', D = 'html body #roulette-dialog#roulette-dialog ';
@@ -41,12 +41,12 @@
   const btn = (text, cls, run) => { const b = make('button', text, cls); b.type = 'button'; b.addEventListener('click', run); return b; };
   /* 화면 공통 노란 단추 모양보다 유리 단추 모양이 앞서게 직접 넣는다 */
   const shine = b => { b.style.setProperty('background', 'linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400)', 'important'); return b; };
-  /* 출석 도장: 룰렛을 돌린 날마다 하나, 다섯 개면 타로 보기권 1장 (서버가 센다) */
+  /* 출석 도장: 룰렛을 돌린 날마다 하나, 다섯 개면 타로 풀이권 1장 (서버가 센다) */
   function stampRow() {
     const row = make('div', '', 'stamps'), dots = make('div', '', 'dots');
     for (let i = 1; i <= 5; i++) dots.append(make('i', i <= stamps ? '★' : String(i), i <= stamps ? 'on' : ''));
     dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', '출석 도장 5개 중 ' + stamps + '개');
-    row.append(dots, make('p', stamps === 5 ? '출석 도장 5개를 다 모으셨어요!' : '출석 도장 ' + (5 - stamps) + '개 더 모으면 보기권 1장!'));
+    row.append(dots, make('p', stamps === 5 ? '출석 도장 5개를 다 모으셨어요!' : '출석 도장 ' + (5 - stamps) + '개 더 모으면 풀이권 1장!'));
     return row;
   }
   function wheel() {
@@ -109,7 +109,7 @@
     const title = make('h2', '오늘의 행운 룰렛'); title.id = 'roulette-title';
     const lead = make('p', '하루에 한 번 돌릴 수 있어요.');
     const box = make('div', '', 'wheel'); box.innerHTML = '<i></i>' + wheel();
-    const odds = make('p', '다섯 칸 중 한 칸이 타로 보기권이에요. (당첨 확률 20%)', 'odds');
+    const odds = make('p', '다섯 칸 중 한 칸이 타로 풀이권이에요. (당첨 확률 20%)', 'odds');
     const close = btn('닫기', '', () => d.close());
     const go = shine(btn('룰렛 돌리기', 'main', spin));
     lead.setAttribute('aria-live', 'polite');
@@ -130,7 +130,7 @@
           credits.setWallet(r.balance, false);
           d.querySelector('.stamps').replaceWith(stampRow());
           if (r.won || r.bonus) {
-            title.textContent = r.won ? '당첨! 축하합니다!' : '출석 5번 축하!'; title.className = 'win'; lead.textContent = r.won && r.bonus ? '출석 5번 선물까지, 타로 보기권 2장을 드려요.' : '타로 보기권 1장을 드려요.'; lead.className = 'word prize'; jackpot(d);
+            title.textContent = r.won ? '당첨! 축하합니다!' : '출석 5번 축하!'; title.className = 'win'; lead.textContent = r.won && r.bonus ? '출석 5번 선물까지, 타로 풀이권 2장을 드려요.' : '타로 풀이권 1장을 드려요.'; lead.className = 'word prize'; jackpot(d);
             go.replaceWith(shine(btn('지금 타로 보러 가기 →', 'main', () => { d.close(); document.getElementById('open-daily')?.click(); })));
           } else {
             title.textContent = '다음 기회에!'; lead.textContent = '아쉽지만 내일 또 도전해 주세요.';
@@ -141,12 +141,12 @@
     }
     document.body.append(d); d.showModal();
   }
-  /* 보기권을 다 쓴 손님도 갈 곳이 있게: 룰렛과 결제 전에 볼 수 있는 화면들 */
+  /* 풀이권을 다 쓴 손님도 갈 곳이 있게: 룰렛과 결제 전에 볼 수 있는 화면들 */
   function draw() {
     bar.querySelectorAll('.lucky,.lucky-done,.ways').forEach(n => n.remove());
     bar.querySelectorAll('.stamps,.my-room').forEach(n => n.remove());
     const n = Math.floor(balance / 100), info = bar.querySelector('p:not(.hello)');
-    if (info) info.textContent = n ? '타로 보기권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 보기권을 이미 쓰셨어요.';
+    if (info) info.textContent = n ? '타로 풀이권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 풀이권을 이미 쓰셨어요.';
     if (canSpin) bar.append(btn('오늘의 행운 룰렛 돌리기', 'lucky first', open));
     else if (canSpin === false) bar.append(make('p', '오늘 룰렛은 돌리셨어요. 내일 또 오세요!', 'lucky-done'));
     if (canSpin !== null) bar.append(stampRow());

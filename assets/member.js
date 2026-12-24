@@ -1,4 +1,4 @@
-/* 사주도사 회원 — 카카오 로그인과 타로 보기권(서버 잔액 100 = 1장). saju-config.js, member-config.js 다음에 불러옵니다. */
+/* 사주도사 회원 — 카카오 로그인과 타로 풀이권(서버 잔액 100 = 1장). saju-config.js, member-config.js 다음에 불러옵니다. */
 (() => {
   'use strict';
   const base = String(window.SAJU_CONFIG?.apiBase || '').replace(/\/+$/, '');
@@ -92,7 +92,7 @@
     wallet: () => rpc('my_wallet'),
     join: marketing => rpc('join_member', { p_age: true, p_terms: true, p_marketing: !!marketing }),
     spend: (tier, request) => rpc('spend_stars', { p_tier: tier, p_request: request }),
-    /* 내 보기권을 받고 쓴 기록. 서버가 본인 것만 내준다. */
+    /* 내 풀이권을 받고 쓴 기록. 서버가 본인 것만 내준다. */
     history: () => ask('/rest/v1/star_ledger?select=amount,reason,created_at&order=created_at.desc,id.desc&limit=1000', null, 'GET'),
     rouletteStatus: () => rpc('roulette_status'),
     spin: () => rpc('spin_roulette'),
