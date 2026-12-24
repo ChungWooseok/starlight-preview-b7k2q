@@ -9,7 +9,8 @@
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const p2 = n => String(n).padStart(2, '0');
   const teacher = (window.SAJUBOSAL_TEACHERS || {})[new URLSearchParams(location.search).get('teacher') || 'wolhyang'] || {};
-  const A = { name: $('nameField').value.trim(), date: '', cal: '', leap: null, time: null, sex: '', place: '', plan: '', question: '', email: '', phone: '' };
+  let called = ''; try { called = localStorage.getItem('sajudosa-call-name') || ''; } catch {}
+  const A = { name: $('nameField').value.trim() || (called === '-' ? '' : called), date: '', cal: '', leap: null, time: null, sex: '', place: '', plan: '', question: '', email: '', phone: '' };
 
   const css = el('style');
   css.textContent = `
