@@ -283,3 +283,10 @@ html body :is(#lumina,#starlight-main,#reading-topics,#card-guide,#credit-checko
  color:#000!important;-webkit-text-fill-color:#000!important
  }
 }
+
+/* 2026-12-24 우석님 지시: 결제 요약의 이름과 내용을 가깝게 붙여 제목 아래 가운데로 모은다 */
+@layer sajuglass{
+ html body #lumina table.bm-bill{display:table!important;width:auto!important;min-width:0!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important;table-layout:auto!important;border-collapse:collapse!important}
+ html body #lumina table.bm-bill :is(th,td){width:auto!important;padding:7px 0!important;font-size:clamp(17px,4.4vw,20px)!important;line-height:1.45!important;text-align:left!important;vertical-align:top!important}
+ html body #lumina table.bm-bill th{padding-right:20px!important;white-space:nowrap!important}
+}
