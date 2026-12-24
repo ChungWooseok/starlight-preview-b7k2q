@@ -1,0 +1,20 @@
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.45.4';
+const base=Deno.env.get('SUPABASE_URL')||'',secret=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')||'';
+const allowed=(Deno.env.get('ADMIN_EMAILS')||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+const origins=['https://xn--hq1bt8vba426f.com','https://www.xn--hq1bt8vba426f.com','https://사주도사.com'];
+Deno.serve(async(req)=>{
+ const origin=req.headers.get('origin')||'';
+ const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Vary':'Origin','Access-Control-Allow-Origin':origins.includes(origin)?origin:origins[0],'Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS'};
+ const reply=(status:number,body:unknown)=>new Response(JSON.stringify(body),{status,headers});
+ if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
+ if(req.method!=='POST')return reply(405,{ok:false});
+ if(!base||!secret||!allowed.length)return reply(503,{ok:false,message:'관리자 허용목록 설정을 확인해 주세요.'});
+ const token=(req.headers.get('authorization')||'').match(/^Bearer\s+([^\s]+)$/i)?.[1];
+ if(!token)return reply(401,{ok:false,message:'로그인이 필요합니다.'});
+ const client=createClient(base,secret,{auth:{persistSession:false,autoRefreshToken:false}});
+ const {data,error}=await client.auth.getUser(token);
+ if(error||!data.user?.email_confirmed_at)return reply(401,{ok:false,message:'인증을 확인하지 못했습니다.'});
+ const email=(data.user.email||'').toLowerCase();
+ if(!allowed.includes(email))return reply(403,{ok:false,message:'관리자로 등록된 구글 계정이 아닙니다.'});
+ return reply(200,{ok:true,email});
+});
