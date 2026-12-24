@@ -23,7 +23,30 @@
   #member-consent button.go:disabled{opacity:.45;cursor:default}
   #member-consent button.no{margin-top:8px;min-height:46px;border:0!important;background:transparent!important;color:#6f6757!important;-webkit-text-fill-color:#6f6757!important;font-size:15px;font-weight:600}
   #member-consent [role=alert]{margin:10px 0 0;font-size:15px;color:#a8282f!important;-webkit-text-fill-color:#a8282f!important}`;
+  css.textContent += `
+  html body #member-bar#member-bar{box-sizing:border-box;width:100%;margin:0 0 22px;padding:18px 14px;border:2px solid #d8b66a;border-radius:16px;background:#2a1a45;text-align:center;word-break:keep-all}
+  html body #member-bar#member-bar p{margin:0 0 8px!important;font-size:17px!important;line-height:1.55!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-align:center!important}
+  html body #member-bar#member-bar p:last-child{margin-bottom:0!important}
+  html body #member-bar#member-bar p.hello{font-size:20px!important;font-weight:800!important;color:#ffd400!important;-webkit-text-fill-color:#ffd400!important}
+  html body #member-bar#member-bar#member-bar button{display:block!important;box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:54px!important;margin:0 0 16px!important;padding:10px!important;border:2px solid #d4a922!important;border-radius:12px!important;background:#ffd400!important;box-shadow:none!important;filter:none!important;color:#17120b!important;-webkit-text-fill-color:#17120b!important;font:800 18px/1.35 "Pretendard","Malgun Gothic",sans-serif!important;text-shadow:none!important;text-align:center!important;white-space:normal!important}
+  html body #member-bar#member-bar#member-bar button.again{margin-bottom:0!important;border-color:#cdbb90!important;background:#fff!important}
+  html body #member-bar#member-bar#member-bar button::before,html body #member-bar#member-bar#member-bar button::after{content:none!important}
+  html body #daily-login-go[hidden]{display:none!important}`;
   document.head.append(css);
+
+  /* 첫 화면 위쪽: 처음 온 손님과 이미 회원인 손님을 나눠서 안내 (2026-12-24 우석님 지시) */
+  const nav = document.getElementById('tarot-entry'), bar = document.createElement('div');
+  bar.id = 'member-bar';
+  const join = () => member.login(location.origin + location.pathname);
+  const line = (text, cls) => { const p = document.createElement('p'); p.textContent = text; p.className = cls || ''; return p; };
+  const press = (text, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', join); return b; };
+  function showGuest() { bar.replaceChildren(line('처음 오셨어요?'), press('가입하고 10,000원 타로 보기권 받기', 'first'), line('이미 회원이세요?'), press('카카오로 로그인', 'again')); }
+  function showMember(balance, nickname) {
+    const n = Math.floor(balance / 100);
+    bar.replaceChildren(line((nickname ? nickname + '님, ' : '') + '로그인되어 있어요', 'hello'), line(n ? '타로 보기권 ' + n + '장이 있어요. 아래 "오늘의 타로"를 누르세요.' : '타로 보기권을 이미 쓰셨어요.'));
+  }
+  if (nav) { nav.prepend(bar); if (member.loggedIn()) bar.replaceChildren(line('로그인을 확인하고 있어요.')); else showGuest(); }
+  document.getElementById('daily-login-go')?.addEventListener('click', join);
 
   function notice(title, text, retry) {
     const d = document.createElement('dialog');
@@ -58,11 +81,12 @@
         const result = await member.join(q('#mc-ads').checked);
         d.close(); d.remove();
         credits.setWallet(result.balance, result.gifted);
+        showMember(result.balance);
       } catch { fail('연결이 잠시 끊겼어요. 다시 눌러 주세요.'); }
     });
     no.addEventListener('click', async () => {
       go.disabled = no.disabled = true;
-      try { await member.leave(); d.close(); d.remove(); status('가입하지 않았어요. 타로는 가입한 뒤에 볼 수 있어요.'); }
+      try { await member.leave(); d.close(); d.remove(); showGuest(); status('가입하지 않았어요. 타로는 가입한 뒤에 볼 수 있어요.'); }
       catch { fail('지우지 못했어요. 다시 눌러 주세요.'); }
     });
     d.showModal();
@@ -78,7 +102,14 @@
     else notice('카카오 연결이 끊겼어요', '아래 버튼을 한 번 더 눌러 주세요. (안내 번호: ' + member.loginError() + ')', login);
   }
   else if (member.loggedIn()) member.wallet().then(w => {
-    if (w.joined) credits.setWallet(w.balance, false);
+    let clicked = false;
+    try { clicked = sessionStorage.getItem('sajudosa-login-click') === '1'; sessionStorage.removeItem('sajudosa-login-click'); } catch {}
+    if (w.joined) {
+      credits.setWallet(w.balance, false);
+      showMember(w.balance, w.nickname);
+      const n = Math.floor(w.balance / 100);
+      if (clicked) notice('다시 오셨네요!', '이미 회원이라 로그인했어요. ' + (n ? '타로 보기권 ' + n + '장이 있어요.' : '타로 보기권은 이미 쓰셨어요.'));
+    }
     else consent();
   }).catch(e => notice('가입을 확인하지 못했어요', '연결이 잠시 끊겼어요. 아래 버튼을 눌러 주세요. (안내 번호: ' + (e?.status || '연결') + ')', () => member.loggedIn() ? location.reload() : login()));
 })();

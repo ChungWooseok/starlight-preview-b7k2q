@@ -45,7 +45,7 @@
     $('lum-balance-label').textContent=state.joined?'내 타로 보기권':'가입하면 받는';
     $('lum-balance-value').textContent=state.joined?tickets()+'장':'10,000원 타로 보기권';
     $('lum-join').hidden=state.joined;
-    if(member)$('lum-join').textContent='카카오로 가입하고 10,000원 타로 보기권 받기';
+    if(member)$('lum-join').textContent='카카오로 가입 · 로그인';
   }
   function join(){if(member){if(!state.joined)member.login();return;}if(state.joined)return;state={joined:true,balance:100};save();paint();$('lum-status').textContent='10,000원 타로 보기권을 받았어요. 타로 1장 풀이를 볼 수 있어요.';}
   function show(focus=false){
@@ -324,10 +324,11 @@
     const d=$('daily-join-dialog'),lines=d.querySelectorAll('p'),button=$('daily-join-go');
     const lack=state.joined&&state.balance<DAILY_COST;
     $('daily-join-title').textContent='오늘의 타로 1장 (10,000원)';
-    lines[0].textContent=message||(lack?'10,000원 타로 보기권을 이미 쓰셨어요.':state.joined?'10,000원 타로 보기권 '+tickets()+'장이 있어요.':'가입하면 10,000원 타로 보기권을 드려요.');
-    lines[1].textContent=lack?'다시 보려면 10,000원이 필요하고, 지금은 결제 준비 중이에요.':'카드를 고르면 타로 보기권 1장을 써요.';
+    lines[0].textContent=message||(lack?'10,000원 타로 보기권을 이미 쓰셨어요.':state.joined?'10,000원 타로 보기권 '+tickets()+'장이 있어요.':'처음이시면 가입하고 10,000원 타로 보기권을 받으세요.');
+    const signin=$('daily-login-go');if(signin)signin.hidden=!member||state.joined;
+    lines[1].textContent=!state.joined&&member?'이미 회원이시면 로그인만 하시면 돼요.':lack?'다시 보려면 10,000원이 필요하고, 지금은 결제 준비 중이에요.':'카드를 고르면 타로 보기권 1장을 써요.';
     button.disabled=lack;
-    button.textContent=lack?'결제 준비 중':state.joined?'카드 고르기':member?'카카오로 가입하고 타로 보기권 받기':'타로 보기권 받고 카드 고르기';
+    button.textContent=lack?'결제 준비 중':state.joined?'카드 고르기':member?'처음이에요 · 가입하고 보기권 받기':'타로 보기권 받고 카드 고르기';
     if(!d.open)d.showModal();
   }
   function spendDaily(){

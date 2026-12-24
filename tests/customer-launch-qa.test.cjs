@@ -111,7 +111,12 @@ test('2026-12-24 Kakao sign-up recovers when the return trip fails',()=>{
  assert.match(read('tarot/js/member-ui.js'),/sajudosa-login-retry/);
 });
 
-test('2026-12-24 every customer page has an exit button with logout',()=>{
+test('2026-12-24 every customer page shows a logout button to signed-in members',()=>{
  for(const f of ['index.html','teacher.html','saju.html','pay.html','result.html','archive.html','support.html','policy.html','money/index.html','tarot/index.html'])assert.match(read(f),/assets\/exit\.js\?v=/,f);
- assert.match(read('assets/exit.js'),/로그아웃하고 나가기/);assert.match(read('bye.html'),/사주도사 다시 들어가기/);
+ assert.match(read('assets/exit.js'),/로그아웃하시겠어요\?/);assert.match(read('bye.html'),/사주도사 다시 들어가기/);
+});
+
+test('2026-12-24 new visitors and existing members get separate buttons',()=>{
+ const m=read('tarot/js/member-ui.js');assert.match(m,/처음 오셨어요\?/);assert.match(m,/이미 회원이세요\?/);assert.match(m,/카카오로 로그인/);
+ assert.match(read('tarot/index.html'),/id="daily-login-go" hidden>이미 회원이에요 · 로그인/);
 });

@@ -12,6 +12,7 @@
   .star-box label{display:flex;gap:10px;align-items:center;justify-content:center;margin:8px 0 14px;font-size:16px}
   .star-box input{width:22px;height:22px;accent-color:#ffd400}
   .star-box .main-btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:52px;border:2px solid #d4a922;border-radius:10px;background:#ffd400;color:#111;font:800 17px/1.3 inherit;cursor:pointer}
+  .star-box .sub-btn{margin-top:10px;background:#fff;border-color:#cdbb90}
   .star-box .small{display:flex;justify-content:center;gap:22px;margin-top:12px}
   .star-box .small button{border:0;background:none;color:#d9d2ee;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px}`;
   document.head.append(css);
@@ -26,9 +27,10 @@
 
   /* 서버 잔액 100 = 타로 보기권 1장 */
   const tickets = w => Math.floor(w.balance / 100);
+  const signIn = () => member.login(new URL('tarot/index.html', location.href).href);
   function guest() {
-    box.replaceChildren(el('h2', '내 타로 보기권'), el('p', '카카오로 가입하면 10,000원 타로 보기권을 드려요.'),
-      button('카카오로 가입하고 10,000원 타로 보기권 받기', 'main-btn', () => member.login(new URL('tarot/index.html', location.href).href)));
+    box.replaceChildren(el('h2', '내 타로 보기권'), el('p', '처음이시면 가입하고 10,000원 타로 보기권을 받으세요. 이미 회원이시면 로그인하세요.'),
+      button('처음이에요 · 가입하고 보기권 받기', 'main-btn', signIn), button('이미 회원이에요 · 로그인', 'main-btn sub-btn', signIn));
   }
   function mine(wallet) {
     const label = document.createElement('label'), check = document.createElement('input');

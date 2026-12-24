@@ -1,4 +1,4 @@
-/* 나가기 버튼 (2026-12-24 우석님 지시) — 모든 화면 오른쪽 위. 로그인한 손님은 로그아웃하고 나갈 수 있다. */
+/* 로그아웃 버튼 (2026-12-24 우석님 지시) — 로그인한 손님에게만 모든 화면 오른쪽 위에 보인다. */
 (() => {
   'use strict';
   const STORE = 'sajudosa-member-v1', here = document.currentScript.src;
@@ -18,29 +18,27 @@
   @media print{#site-exit{display:none!important}}`;
   document.head.append(css);
 
-  function leave(out) {
-    if (out) {
-      const done = () => { try { localStorage.removeItem(STORE); } catch {} location.href = page('bye.html?out=1'); };
-      const wait = new Promise(r => setTimeout(r, 2500));
-      if (window.SajuMember?.loggedIn()) Promise.race([window.SajuMember.logout(), wait]).then(done, done); else done();
-    } else location.href = page('bye.html');
+  function logout() {
+    const done = () => { try { localStorage.removeItem(STORE); } catch {} location.href = page('bye.html?out=1'); };
+    const wait = new Promise(r => setTimeout(r, 2500));
+    if (window.SajuMember?.loggedIn()) Promise.race([window.SajuMember.logout(), wait]).then(done, done); else done();
   }
   function ask() {
     const d = document.createElement('dialog'), h = document.createElement('h2');
     d.id = 'exit-dialog';
-    h.textContent = '사주도사에서 나가시겠어요?';
+    h.textContent = '로그아웃하시겠어요?';
     d.append(h);
     const add = (text, cls, run) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', () => { run ? run() : d.close(); }); d.append(b); };
-    if (loggedIn()) { add('로그아웃하고 나가기', 'main', () => leave(true)); add('로그인한 채로 나가기', '', () => leave(false)); }
-    else add('나가기', 'main', () => leave(false));
+    add('로그아웃', 'main', logout);
     add('취소', '');
     d.addEventListener('close', () => d.remove());
     document.body.append(d);
     d.showModal();
   }
+  if (!loggedIn()) return;
   const b = document.createElement('button');
-  b.type = 'button'; b.id = 'site-exit'; b.textContent = '나가기';
-  b.addEventListener('click', ask);
+  b.type = 'button'; b.id = 'site-exit'; b.textContent = '로그아웃';
+  b.addEventListener('click', () => loggedIn() ? ask() : location.reload());
   const strip = document.querySelector('.preview-note');
   if (strip) { if (getComputedStyle(strip).position === 'static') strip.style.position = 'relative'; strip.append(b); }
   else { document.body.append(b); }

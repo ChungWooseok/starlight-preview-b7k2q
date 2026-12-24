@@ -75,6 +75,7 @@
     loginDenied: () => loginDenied,
     loggedIn: () => !!session,
     login(back) {
+      try { sessionStorage.setItem('sajudosa-login-click', '1'); } catch {}
       location.assign(base + '/auth/v1/authorize?provider=kakao&redirect_to=' + encodeURIComponent(back || location.origin + location.pathname));
     },
     async logout() {
