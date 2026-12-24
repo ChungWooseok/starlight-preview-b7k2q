@@ -85,6 +85,8 @@
     wallet: () => rpc('my_wallet'),
     join: marketing => rpc('join_member', { p_age: true, p_terms: true, p_marketing: !!marketing }),
     spend: (tier, request) => rpc('spend_stars', { p_tier: tier, p_request: request }),
+    rouletteStatus: () => rpc('roulette_status'),
+    spin: () => rpc('spin_roulette'),
     setMarketing: on => rpc('set_marketing', { p_marketing: !!on }),
     async leave() { await rpc('leave_member'); keep(null); }
   });

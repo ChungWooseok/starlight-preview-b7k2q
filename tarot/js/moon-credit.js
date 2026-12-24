@@ -331,11 +331,12 @@
     button.textContent=lack?'결제 준비 중':state.joined?'카드 고르기':member?'처음이에요 · 가입하고 보기권 받기':'타로 보기권 받고 카드 고르기';
     if(!d.open)d.showModal();
   }
+  const told=()=>window.dispatchEvent(new CustomEvent('saju-wallet',{detail:state.balance}));
   function spendDaily(){
     if(!canDaily()){askDaily();return Promise.resolve(false);}
     if(!member){state.balance-=DAILY_COST;save();paint();return Promise.resolve(true);}
     return member.spend('daily',dailyRequest||=newId()).then(r=>{
-      state.balance=r.balance;paint();
+      state.balance=r.balance;paint();told();
       if(!r.ok){askDaily();return false;}
       dailyRequest=null;return true;
     }).catch(()=>{askDaily('연결이 잠시 끊겼어요. 두 번 빠지지 않아요.');return false;});

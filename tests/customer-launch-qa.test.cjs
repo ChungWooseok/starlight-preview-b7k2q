@@ -120,3 +120,8 @@ test('2026-12-24 new visitors and existing members get separate buttons',()=>{
  const m=read('tarot/js/member-ui.js');assert.match(m,/처음 오셨어요\?/);assert.match(m,/이미 회원이세요\?/);assert.match(m,/카카오로 로그인/);
  assert.match(read('tarot/index.html'),/id="daily-login-go" hidden>이미 회원이에요 · 로그인/);
 });
+
+test('2026-12-24 roulette is drawn by the server and shows honest odds',()=>{
+ const r=read('tarot/js/roulette.js');assert.match(r,/당첨 확률 20%/);assert.match(r,/member\.spin\(\)/);assert.doesNotMatch(r.replace(/\/\*[\s\S]*?\*\//g,''),/별빛|무료/);
+ assert.match(read('policy.html'),/당첨 확률은 20%/);
+});

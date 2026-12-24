@@ -44,18 +44,28 @@
   function showMember(balance, nickname) {
     const n = Math.floor(balance / 100);
     bar.replaceChildren(line((nickname ? nickname + '님, ' : '') + '로그인되어 있어요', 'hello'), line(n ? '타로 보기권 ' + n + '장이 있어요. 아래 "오늘의 타로"를 누르세요.' : '타로 보기권을 이미 쓰셨어요.'));
+    window.dispatchEvent(new CustomEvent('saju-member-shown', { detail: balance }));
   }
   if (nav) { nav.prepend(bar); if (member.loggedIn()) bar.replaceChildren(line('로그인을 확인하고 있어요.')); else showGuest(); }
   document.getElementById('daily-login-go')?.addEventListener('click', join);
 
-  function notice(title, text, retry) {
+  /* yes가 있으면 '네 / 다음에 하기' 두 버튼으로 묻는다 */
+  function notice(title, text, retry, yes) {
     const d = document.createElement('dialog');
     d.id = 'member-notice';
-    d.innerHTML = '<h2></h2><p></p><form method="dialog"><button type="submit" class="go">확인</button></form>';
+    d.innerHTML = '<i class="orb" aria-hidden="true"></i><h2></h2><form method="dialog"><button type="submit" class="go">확인</button></form>';
     d.querySelector('h2').textContent = title;
-    d.querySelector('p').textContent = text;
-    if (retry) d.querySelector('.go').textContent = '다시 이어서 하기';
-    d.addEventListener('close', () => { d.remove(); if (retry) retry(); });
+    [].concat(text).forEach((t, i) => d.querySelector('form').before(line(t, i ? 'hi' : '')));
+    const go = d.querySelector('.go');
+    if (retry) go.textContent = '다시 이어서 하기';
+    if (yes) {
+      go.textContent = yes.label; go.value = 'yes';
+      const no = document.createElement('button');
+      no.type = 'submit'; no.value = 'no'; no.textContent = '다음에 하기'; go.after(no);
+    }
+    /* 화면 공통 노란 단추 모양보다 유리 단추 모양이 앞서게 직접 넣는다 */
+    go.style.setProperty('background', 'linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400)', 'important');
+    d.addEventListener('close', () => { d.remove(); if (retry) retry(); if (yes && d.returnValue === 'yes') yes.run(); });
     document.body.append(d);
     d.showModal();
   }
@@ -108,7 +118,11 @@
       credits.setWallet(w.balance, false);
       showMember(w.balance, w.nickname);
       const n = Math.floor(w.balance / 100);
-      if (clicked) notice('다시 오셨네요!', '이미 회원이라 로그인했어요. ' + (n ? '타로 보기권 ' + n + '장이 있어요.' : '타로 보기권은 이미 쓰셨어요.'));
+      const have = n ? '타로 보기권 ' + n + '장이 있어요.' : '타로 보기권은 이미 쓰셨어요.';
+      const plain = () => notice('다시 오셨네요!', ['이미 회원이라 로그인했어요.', have]);
+      if (clicked) member.rouletteStatus().then(s => s.can_spin
+        ? notice('다시 오셨네요!', [have, '행운권 추첨을 하시겠어요?'], null, { label: '네, 추첨할게요', run: () => window.dispatchEvent(new Event('saju-roulette-open')) })
+        : plain()).catch(plain);
     }
     else consent();
   }).catch(e => notice('가입을 확인하지 못했어요', '연결이 잠시 끊겼어요. 아래 버튼을 눌러 주세요. (안내 번호: ' + (e?.status || '연결') + ')', () => member.loggedIn() ? location.reload() : login()));
