@@ -14,7 +14,7 @@
   #hello,#hello *{box-sizing:border-box}
   html body #hello{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:#17171c;font-family:"Pretendard","Malgun Gothic",sans-serif;text-align:center;word-break:keep-all}
   html body #hello[open]{display:flex;flex-direction:column;align-items:center}
-  #hello .in{flex:1;width:100%;max-width:520px;padding:52px 22px 10px;overflow-y:auto}
+  #hello .in{flex:0 1 auto;width:100%;max-width:520px;padding:clamp(40px,11vh,150px) 22px 8px;overflow-y:auto}
   #hello img{display:block;width:210px;height:auto;margin:0 auto 34px}
   html body #hello h2{margin:0 0 8px;color:#17171c;font-family:inherit;font-size:28px;font-weight:900;line-height:1.35;letter-spacing:-.02em}
   #hello p{margin:0 0 20px;color:#5b5b66;font-size:17px;line-height:1.55}

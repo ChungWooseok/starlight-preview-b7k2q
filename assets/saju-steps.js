@@ -27,7 +27,7 @@
   #saju-steps .top b{text-align:center;font-size:17px;font-weight:800}
   #saju-steps .bar{width:calc(100% - 44px);max-width:476px;height:7px;margin:6px 0 0;border-radius:9px;background:#ececf1;overflow:hidden}
   #saju-steps .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffb52e,#e8407f,#7a4bea);transition:width .25s}
-  #saju-steps .body{flex:1;width:100%;max-width:520px;overflow-y:auto;padding:22px 22px 12px}
+  #saju-steps .body{flex:0 1 auto;width:100%;max-width:520px;overflow-y:auto;padding:clamp(20px,4vh,60px) 22px 4px}
   #saju-steps .face{display:block;width:92px;height:92px;margin:0 auto 14px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 4px #fff,0 0 0 6px #e6c566,0 8px 18px rgba(0,0,0,.18)}
   #saju-steps h2{margin:0 0 8px;color:#17171c;font-family:inherit;font-size:27px;font-weight:900;line-height:1.35;letter-spacing:-.02em;text-align:center;outline:none}
   #saju-steps p{margin:0 0 16px;color:#5b5b66;font-size:17px;line-height:1.55;text-align:center}

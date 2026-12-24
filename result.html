@@ -793,6 +793,13 @@
 
           <div id="resultContent" hidden>
             <p class="sample-print-label" id="samplePrintLabel" hidden>시험 결과지 · 실제 결제 및 발행 없음</p>
+            <section class="chap" id="chapWish" hidden>
+              <h2>적어 주신 글에 대한 답</h2>
+              <p class="glance-note" id="wishQuote" style="font-weight:700"></p>
+              <p id="wishVerdict" style="margin:14px 0 12px;font-size:clamp(23px,6.2vw,30px);line-height:1.4;font-weight:900;text-indent:0;text-align:center;word-break:keep-all"></p>
+              <div id="wishParas"></div>
+            </section>
+
             <section class="chart-card" id="chartCard" aria-labelledby="chartTitle">
               <h2 id="chartTitle">사주 명식표</h2>
               <p class="chart-birth" id="chartBirth"></p>
@@ -940,7 +947,7 @@
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js"></script>
-  <script src="assets/saju-reading.js?v=20261223-typo"></script>
+  <script src="assets/saju-reading.js?v=20261224-wish1"></script>
   <script src="assets/saju-personal.js"></script>
   <script src="assets/saju-story.js?v=20261223-typo"></script>
 <script src="assets/voice-player.js"></script>
@@ -1430,6 +1437,14 @@
     if (facts.unknownNote) notes.appendChild(h('p', 'note-box', facts.unknownNote));
     (facts.engineNotes || []).forEach(function (n) { notes.appendChild(h('p', 'note-box', n)); });
 
+    /* 적어 주신 글에 맨 먼저 답한다 (2026-12-24 우석님 지시) */
+    var wish = window.SajuReading.buildWishAnswer ? window.SajuReading.buildWishAnswer(facts, teacherId, inp.question) : null;
+    if (wish) {
+      $('wishQuote').textContent = '“' + wish.quote + '”';
+      $('wishVerdict').textContent = wish.verdict; $('wishVerdict').hidden = !wish.verdict;
+      wish.paras.forEach(function (text) { $('wishParas').appendChild(h('p', '', text)); });
+      $('chapWish').hidden = false;
+    }
     /* ── 풀이 7장 ── */
     var dailyFortune = window.SajuReading.buildDaily(facts, teacherId, undefined, inp.question);
     $('dailyDate').textContent = dailyFortune.date + ' · ' + dailyFortune.gz + '일 · 한국 표준시 기준';

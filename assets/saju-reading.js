@@ -501,7 +501,7 @@
       lead='몸이나 마음에 불편함이 있다면 운세보다 현재 상태를 확인하는 것이 먼저예요. 어떤 병인지, 치료 결과나 시기를 사주만으로 판단할 수 없어요.';
       action='증상이 언제 시작됐는지, 얼마나 자주 나타나는지, 무엇을 할 때 심해지는지 적어 의료진에게 상담하세요. 심한 증상이나 위급한 상황이라면 기다리지 말고 응급진료를 받으세요. 임신이나 치료에 관한 결정도 전문적인 진료 결과를 기준으로 삼으세요.';
       end='건강은 운에 맡겨 두지 말고 손님의 몸이 보내는 신호를 귀하게 여기세요. 필요한 도움을 받는 것이 먼저예요.';
-    } else if(/사업|창업|가게|매출|장사|고객|폐업|투자사업/.test(q)){
+    } else if(isBusiness(q)){
       topic='사업과 경영';
       lead='사업이 잘될지 고민하신다면, 먼저 사업의 현금흐름과 고객 반응을 살펴봐야 해요. 사주가 매출이나 성공을 보장하지는 않아요.';
       action='매출에서 재료비, 임대료, 광고비, 수수료를 빼고 실제 이익이 남는지 적어 보세요. 시작 전이라면 큰 돈을 투입하기 전에 소규모로 수요를 확인하세요. 운영 중이라면 재구매율, 현금 잔고, 가장 손해가 나는 항목부터 한 가지씩 개선하세요.';
@@ -538,6 +538,42 @@
     return {quote:t(end),paras:p,closing:closing,recognized:topic!=='손님의 고민',topic:topic};
   }
 
+  function isBusiness(q) {
+    return /사업|창업|가게|매출|장사|고객|폐업|투자사업/.test(q) || /대박|번창|사이트|쇼핑몰|매장|홍보|손님|개업|신상품/.test(q) && !/로또|복권|주식|코인/.test(q);
+  }
+  /* 결과지 맨 앞의 답 (2026-12-24 우석님 지시, 작성: Claude): 적어 주신 글에 먼저 답하고, 2027년 세운과 일간을 근거로 붙인다. 결과를 약속하지 않는다. */
+  var WISH_BUSINESS = {
+    same: ['함께할 사람을 잘 고르면 판이 커지는 해', '비슷한 일을 하는 사람이 늘어나는 기운이라 경쟁도 있고 도움도 있어요. 혼자 다 하려 하기보다 역할과 몫을 분명히 나눈 사람과 손잡을 때 힘이 붙어요.', '우리만 줄 수 있는 것 한 가지를 한 문장으로 적어 첫 화면과 광고에 똑같이 쓰세요.'],
+    help: ['서두르기보다 실력으로 알려지는 해', '배우고 다듬는 기운이 들어와요. 한 번에 크게 터뜨리기보다 상품의 질과 믿음을 쌓을 때 손님이 손님을 데려오는 흐름이에요.', '손님이 가장 자주 묻는 것 세 가지에 답을 만들어 두고, 후기를 하나씩 모으세요.'],
+    grow: ['만든 것을 세상에 내보이기 좋은 해', '재주를 밖으로 펼치는 기운이 들어와요. 숨겨 두고 다듬기만 하기보다 자주 보여 주고 알릴 때 반응이 돌아오는 흐름이에요.', '하나를 완벽하게 만들기보다 짧은 소개 글이나 영상을 정해진 요일마다 꾸준히 올리세요.'],
+    win: ['돈이 되는 쪽으로 눈이 밝아지는 해', '재물을 다루는 기운이 들어와요. 기회가 보이는 만큼 나가는 돈도 커지기 쉬워서, 남는 돈을 아는 사람이 끝까지 웃는 흐름이에요.', '상품마다 팔고 나서 실제로 남는 돈을 계산하고, 가장 많이 남는 것부터 앞에 세우세요.'],
+    press: ['일이 많아지는 만큼 믿음이 쌓이는 해', '책임을 다지는 기운이 들어와요. 할 일과 신경 쓸 규칙이 늘어 버겁게 느껴질 수 있지만, 약속을 지킨 만큼 이름에 믿음이 쌓이는 흐름이에요.', '벌여 놓은 일 가운데 돈이 되는 한 가지를 먼저 끝내고, 결제·환불·고객 답변부터 빈틈없이 해 두세요.']
+  };
+  var WISH_OTHER = {
+    same: ['곁의 사람과 함께 풀어 가는 해', '혼자 품고 있기보다 뜻이 맞는 사람과 나눌 때 길이 보이는 흐름이에요.', '이 바람을 믿는 사람 한 명에게 말하고, 도와줄 수 있는 것 하나를 부탁해 보세요.'],
+    help: ['차근차근 준비가 쌓이는 해', '배우고 도움받는 기운이 들어와요. 당장 눈에 보이지 않아도 안에서 힘이 차오르는 흐름이에요.', '바라는 일에 필요한 것 하나를 골라 이번 주에 십 분씩 익혀 보세요.'],
+    grow: ['마음먹은 것을 밖으로 꺼내는 해', '생각만 하던 일을 행동으로 옮길 힘이 들어와요. 작게라도 시작할 때 움직이는 흐름이에요.', '바라는 일의 첫걸음을 오늘 할 수 있는 크기로 줄여 바로 해 보세요.'],
+    win: ['바라던 것을 손에 잡히게 만드는 해', '막연한 바람을 현실의 계획으로 바꾸는 기운이 들어와요. 구체적일수록 가까워지는 흐름이에요.', '언제까지, 무엇을, 얼마나 할지 숫자로 한 줄 적어 보세요.'],
+    press: ['무게를 견디며 단단해지는 해', '책임이 늘어 쉽지 않게 느껴질 수 있지만, 하나씩 해낸 만큼 자리가 잡히는 흐름이에요.', '다 떠안지 말고, 바라는 일에 꼭 필요한 한 가지만 남겨 먼저 끝내세요.']
+  };
+  /* 운세로 결론을 말하면 안 되는 이야기 */
+  var WISH_QUIET = /죽|돌아가[셨시]|장례|사별|잃었|때리|맞았|폭력|학대|무서|협박|성추행|성폭|경찰|소송|재판|자해/;
+  function buildWishAnswer(f, teacherId, question) {
+    var q = String(question || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+    if (!q) return null;
+    var formal = ['cheongun','taesan','cheongi'].indexOf(teacherId) >= 0;
+    var t = function (s) { return formal ? s.replace(/이에요\./g,'입니다.').replace(/예요\./g,'입니다.').replace(/보세요\./g,'보십시오.').replace(/세요\./g,'십시오.').replace(/있어요/g,'있습니다').replace(/들어와요\./g,'들어옵니다.').replace(/붙어요\./g,'붙습니다.') : s; };
+    if (WISH_QUIET.test(q)) return {quote:q, verdict:'', paras:[t('적어 주신 일은 운세로 답을 정할 수 있는 일이 아니에요. 지금 위험하거나 많이 힘드시다면 가까운 분과 전문 기관의 도움을 먼저 받으세요.')]};
+    var reply = buildQuestionReply(f, teacherId, q), topic = reply && reply.topic, y = f.year2027 || {};
+    var table = topic === '사업과 경영' ? WISH_BUSINESS : topic === '손님의 고민' || topic !== '건강과 몸의 문제' && topic !== '돈과 재물' && topic !== '헤어진 인연과 재회' && topic !== '마음이 거절된 인연' && /좋겠|소원|기원|바라|바랍|바란|이루어|행복|잘되|잘 되/.test(q) ? WISH_OTHER : null, row = table && table[y.stemRel];
+    if (!row) return {quote:q, verdict:'', paras:reply.paras.slice(0, 3)};
+    return {quote:q, verdict:'2027년은 ' + row[0] + (formal ? '입니다' : '예요'), paras:[
+      t(row[1]),
+      t('사주로 보면 손님은 ' + f.dayStem + '(' + f.dayHanja + ') 일간이고, 2027년 ' + y.gz + '년은 손님께 ‘' + y.stemGod + '’의 해예요. 위 답은 이 관계를 바탕으로 읽은 것이에요.'),
+      t('먼저 하실 일: ' + row[2]),
+      t('사주가 결과를 약속해 주는 것은 아니에요. 힘을 줄 때와 아낄 때를 아는 데 쓰세요.')]};
+  }
+
   function buildReading(f, teacherId) {
     var voice = pickVoice(teacherId);
     if (!voice) throw new Error('도사 말투를 불러오지 못했습니다.');
@@ -559,7 +595,7 @@
   }
 
   global.SajuReading = {
-    buildFacts: buildFacts, normalizeRecipientName: normalizeRecipientName, buildReading: buildReading, buildClosing: buildClosing, buildRelationship: buildRelationship, buildDaily: buildDaily, buildQuestionReply: buildQuestionReply, kstDay: kstDay, pickVoice: pickVoice,
+    buildFacts: buildFacts, normalizeRecipientName: normalizeRecipientName, buildReading: buildReading, buildClosing: buildClosing, buildRelationship: buildRelationship, buildDaily: buildDaily, buildWishAnswer: buildWishAnswer, buildQuestionReply: buildQuestionReply, kstDay: kstDay, pickVoice: pickVoice,
     yearGz: yearGz, hanjaOf: hanjaOf, gzLabel: gzLabel, rel: rel, josa: josa, hae: hae, eul: eul, ieyo: ieyo,
     CAN: CAN, JI: JI, HANJA_CAN: HANJA_CAN, HANJA_JI: HANJA_JI, ELEM: ELEM, EL_ORDER: EL_ORDER,
     EL_WORD: EL_WORD, EL_HANJA: EL_HANJA, SEASON: SEASON, TONE_LABEL: TONE_LABEL, REL_WORD: REL_WORD, GOD_GROUP: GOD_GROUP

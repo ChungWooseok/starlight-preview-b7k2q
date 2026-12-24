@@ -135,3 +135,8 @@ test('2026-12-24 birth questions come one at a time, ask leap months, and never 
  const s=read('assets/saju-steps.js');assert.match(read('saju.html'),/assets\/saju-steps\.js\?v=/);
  assert.match(s,/음력 평달/);assert.match(s,/음력 윤달/);assert.match(s,/when: \(\) => !known/);assert.match(s,/필수만 동의하고 시작하기/);assert.match(s,/입력 완료/);assert.doesNotMatch(s,/ad\.checked = true/);assert.match(read('tarot/index.html'),/js\/wish-answer\.js/);
 });
+
+test('2026-12-24 saju result answers the submitted wish first and never promises an outcome',()=>{
+ const r=read('assets/saju-reading.js');assert.match(r,/buildWishAnswer: buildWishAnswer/);assert.match(r,/약속해 주는 것은 아니에요/);
+ const h=read('result.html');assert.ok(h.indexOf('id="chapWish"')>0&&h.indexOf('id="chapWish"')<h.indexOf('id="chartCard"'));
+});
