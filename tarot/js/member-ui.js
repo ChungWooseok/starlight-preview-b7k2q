@@ -12,12 +12,6 @@
   #member-consent::backdrop,#member-notice::backdrop{background:rgba(8,8,19,.82)}
   :is(#member-consent,#member-notice) h2{margin:0 0 8px;font-size:25px;line-height:1.4;color:#1b2234!important;-webkit-text-fill-color:#1b2234!important;text-align:center;text-shadow:none!important}
   :is(#member-consent,#member-notice) p{margin:0 0 16px;font-size:17px;line-height:1.65;color:#1b2234!important;-webkit-text-fill-color:#1b2234!important;text-align:center}
-  #member-consent label{display:flex;gap:12px;align-items:flex-start;padding:14px 4px;border-top:1px solid #e3d5b5;font-size:17px;line-height:1.55;cursor:pointer;text-align:left}
-  html body #member-consent label.all{margin:0 0 10px;padding:16px 14px;border:2px solid #d4a922;border-radius:14px;background:#fff1b8;font-size:15px}
-  #member-consent label.all b{font-size:21px;font-weight:900}
-  html body #member-consent label.all input{flex-basis:30px;width:30px;height:30px}
-  #member-consent input{flex:0 0 24px;width:24px;height:24px;margin:1px 0 0;accent-color:#8a2e1c}
-  #member-consent label span{color:#1b2234!important;-webkit-text-fill-color:#1b2234!important}
   #member-consent .links{display:flex;justify-content:center;gap:18px;margin:4px 0 16px;font-size:15px}
   html body #member-consent#member-consent .links a{display:inline!important;padding:4px 0!important;margin:0!important;min-height:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:none!important;text-shadow:none!important;color:#7c2b31!important;-webkit-text-fill-color:#7c2b31!important;text-decoration:underline!important}
   html body #member-consent#member-consent button{box-shadow:none!important;filter:none!important}
@@ -38,13 +32,15 @@
   html body #daily-login-go[hidden]{display:none!important}`;
   css.textContent += `
   html body #member-consent#member-consent{width:min(460px,calc(100% - 16px));max-height:calc(100dvh - 12px);padding:22px 16px 0}
-  #member-consent#member-consent label:not(.all){padding:11px 4px;font-size:16px;line-height:1.5}
+  #member-consent .terms{margin:0 0 10px;padding:0;list-style:none;text-align:left}
+  #member-consent .terms li{padding:11px 4px;border-top:1px solid #e3d5b5;font-size:16px;line-height:1.5;color:#1b2234!important;-webkit-text-fill-color:#1b2234!important}
+  html body #member-consent#member-consent button.must{min-height:54px;margin:0 0 4px;font-size:19px}
   #member-consent#member-consent .links{margin:0 0 8px}
   #member-consent .foot{position:sticky;bottom:0;margin:0 -16px;padding:12px 16px 8px;background:linear-gradient(180deg,rgba(255,250,241,0),#fffaf1 12px)}
   html body #member-consent#member-consent button.go{position:relative;overflow:hidden;min-height:112px;margin:0 0 12px;padding:12px 10px 14px;color:#3a2000!important;-webkit-text-fill-color:#3a2000!important;text-shadow:0 1px 0 rgba(255,250,200,.9)!important}
   html body #member-consent#member-consent button.go::before{content:""!important;display:block!important;position:absolute;left:7%;right:7%;top:5px;width:auto;height:36%;border-radius:40px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.08))!important;pointer-events:none}
   #member-consent button.go :is(small,b){position:relative;display:block;color:inherit!important;-webkit-text-fill-color:inherit!important}
-  #member-consent button.go small{font-size:17px;font-weight:800;line-height:1.3}
+  #member-consent button.go small{font-size:16px;font-weight:800;line-height:1.3}
   #member-consent button.go b{font-size:27px;font-weight:900;line-height:1.25;letter-spacing:-.02em}
   html body #member-consent#member-consent button.go:disabled{opacity:1;filter:saturate(.35) brightness(1.08)!important}
   html body #member-consent#member-consent button.go:not(:disabled){animation:mcGlow 1.7s ease-in-out infinite}
@@ -97,13 +93,12 @@
     const d = document.createElement('dialog');
     d.id = 'member-consent';
     d.setAttribute('aria-labelledby', 'member-consent-title');
-    d.innerHTML = '<h2 id="member-consent-title">10,000원<br>타로 풀이권 받기 전에</h2><p>아래를 한 번만 눌러 주세요.</p>'
-      + '<label class="all"><input type="checkbox" id="mc-all"><span><b>모두 동의합니다</b><br>[선택] 광고 이메일 받기도 들어 있어요. 필요 없는 것은 빼셔도 돼요.</span></label>'
-      + '<label><input type="checkbox" id="mc-age"><span>[필수] 만 14세 이상입니다</span></label>'
-      + '<label><input type="checkbox" id="mc-terms"><span>[필수] 이용약관에 동의하고, 개인정보(카카오·구글의 닉네임(이름)·이메일·프로필 사진) 수집·이용에 동의합니다. 탈퇴할 때까지 보관합니다.</span></label>'
-      + '<label><input type="checkbox" id="mc-ads"><span>[선택] 운세 소식·혜택(광고)을 이메일로 받기<br>동의하지 않아도 타로 풀이권을 드려요.</span></label>'
+    d.innerHTML = '<h2 id="member-consent-title">10,000원<br>타로 풀이권 받기 전에</h2><p>큰 단추 한 번이면 끝나요.</p>'
+      + '<ul class="terms"><li>[필수] 만 14세 이상입니다</li>'
+      + '<li>[필수] 이용약관에 동의하고, 개인정보(카카오·구글의 닉네임(이름)·이메일·프로필 사진) 수집·이용에 동의합니다. 탈퇴할 때까지 보관합니다.</li>'
+      + '<li>[선택] 운세 소식·혜택(광고)을 이메일로 받기. 동의하지 않아도 타로 풀이권을 드려요.</li></ul>'
       + '<div class="links"><a href="../policy.html#terms" target="_blank" rel="noopener">이용약관</a><a href="../policy.html#privacy" target="_blank" rel="noopener">개인정보처리방침</a></div>'
-      + '<div class="foot"><p role="alert" hidden></p><button type="button" class="go" disabled><small>동의하고</small><b>10,000원<br>타로 풀이권 받기</b></button><button type="button" class="no">동의하지 않고 나가기</button></div>';
+      + '<div class="foot"><p role="alert" hidden></p><button type="button" class="go"><small>모두 동의하고 (광고 메일 받기 포함)</small><b>10,000원<br>타로 풀이권 받기</b></button><button type="button" class="must">필수만 동의하고 받기</button><button type="button" class="no">동의하지 않고 나가기</button></div>';
     document.body.append(d);
     /* 화면 공통 단추 모양보다 앞서도록 유리구슬 모양을 직접 넣는다 */
     const own = (el, rules) => Object.entries(rules).forEach(([k, v]) => el.style.setProperty(k, v, 'important'));
@@ -111,33 +106,33 @@
       background: 'radial-gradient(ellipse 60% 26% at 50% 97%,rgba(255,255,210,.95),transparent),linear-gradient(180deg,#fff08a 0,#ffd21a 38%,#ffb300 70%,#ef8f00 100%)',
       'box-shadow': 'inset 0 -9px 16px rgba(150,70,0,.42),inset 0 3px 5px rgba(255,255,255,.95),0 6px 0 #a85e00,0 14px 24px rgba(120,60,0,.45)',
       border: '2px solid #fff2b0', 'border-radius': '46px' });
+    own(d.querySelector('.must'), { background: 'linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 46%,transparent 52%),linear-gradient(180deg,#8a5be8,#4c1fa6)', 'box-shadow': 'inset 0 -6px 12px rgba(0,0,0,.22),0 6px 14px rgba(60,20,130,.35)', border: '1.5px solid #fff', 'border-radius': '99px', color: '#fff', '-webkit-text-fill-color': '#fff' });
     own(d.querySelector('.no'), { background: 'none', border: '0', 'box-shadow': 'none', filter: 'none' });
     d.querySelectorAll('.links a').forEach(a => own(a, { background: 'none', border: '0', 'box-shadow': 'none', filter: 'none' }));
-    const q = s => d.querySelector(s), go = q('.go'), no = q('.no'), alert = q('[role=alert]');
-    const fail = text => { alert.textContent = text; alert.hidden = false; go.disabled = !(q('#mc-age').checked && q('#mc-terms').checked); no.disabled = false; };
+    const q = s => d.querySelector(s), go = q('.go'), must = q('.must'), no = q('.no'), alert = q('[role=alert]');
+    const lock = on => { go.disabled = must.disabled = no.disabled = on; };
+    const fail = text => { alert.textContent = text; alert.hidden = false; lock(false); };
     d.addEventListener('cancel', e => e.preventDefault());
-    /* 미리 체크해 두면 동의가 무효가 될 수 있어(개인정보 처리 동의 안내서), 손님이 한 번 눌러 전부 고르게 한다 */
-    const all = q('#mc-all'), each = ['#mc-age', '#mc-terms', '#mc-ads'].map(q);
-    d.addEventListener('change', e => {
-      if (e.target === all) each.forEach(box => { box.checked = all.checked; });
-      else all.checked = each.every(box => box.checked);
-      go.disabled = !(q('#mc-age').checked && q('#mc-terms').checked);
-    });
-    go.addEventListener('click', async () => {
-      go.disabled = no.disabled = true;
+    /* 2026-12-24 우석님 지시: 손님이 하나씩 체크하지 않게 한다. 미리 체크해 두면 동의가 무효가 될 수 있어,
+       체크칸 대신 무엇에 동의하는지 적힌 단추를 한 번 누르는 것으로 받는다. */
+    const agree = async ads => {
+      lock(true);
       try {
-        const result = await member.join(q('#mc-ads').checked);
+        const result = await member.join(ads);
         d.close(); d.remove();
         credits.setWallet(result.balance, result.gifted);
         showMember(result.balance);
       } catch { fail('연결이 잠시 끊겼어요. 다시 눌러 주세요.'); }
-    });
+    };
+    go.addEventListener('click', () => agree(true));
+    must.addEventListener('click', () => agree(false));
     no.addEventListener('click', async () => {
-      go.disabled = no.disabled = true;
+      lock(true);
       try { await member.leave(); d.close(); d.remove(); showGuest(); status('가입하지 않았어요. 타로는 가입한 뒤에 볼 수 있어요.'); }
       catch { fail('지우지 못했어요. 다시 눌러 주세요.'); }
     });
     d.showModal();
+    go.focus({ preventScroll: true });
   }
 
   /* 카카오에서 넘어오다 끊기면 한 번은 저절로 다시 잇고, 또 실패하면 이유 번호와 다시 가입 버튼을 보여 준다. */
