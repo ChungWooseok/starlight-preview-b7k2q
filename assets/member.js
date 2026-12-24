@@ -105,14 +105,15 @@
       .way span,.way small{position:relative;display:block}.way small{font-size:14px;font-weight:700}
       .way:active{transform:translateY(3px)}
       .way:focus-visible{outline:4px solid #7a4ce0;outline-offset:2px}
-      .kakao{background:#fee500;color:#191600;border:0;box-shadow:0 6px 14px rgba(0,0,0,.16)}.kakao::before{content:none}
+      .kakao{background:#fee500;color:rgba(0,0,0,.85);border:0;box-shadow:0 6px 14px rgba(0,0,0,.16)}.kakao::before{content:none}
+      .kakao svg{position:absolute;left:18px;top:50%;width:34px;height:32px;transform:translateY(-50%)}
       .google{background:#fff;color:#1f1f1f;border:3px solid #2f7bf0;box-shadow:0 8px 18px rgba(47,123,240,.38)}.google::before{content:none}
       .google img{position:absolute;left:22px;top:50%;width:32px;height:32.6px;transform:translateY(-50%)}
       .naver{background:#03c75a;color:#fff;border:0;text-shadow:0 1px 2px rgba(0,70,30,.6);box-shadow:0 6px 14px rgba(0,0,0,.16)}.naver::before{content:none}
       .email{background:#fff;color:#1f1f1f;border:3px solid #b9a4ee;box-shadow:0 8px 18px rgba(110,80,190,.2)}.email::before{content:none}
       .email svg{position:absolute;left:22px;top:50%;width:32px;height:32px;transform:translateY(-50%)}
       .wait{box-shadow:none}
-      .google,.email{padding-left:58px;padding-right:18px}.google img,.email svg{left:18px}
+      .kakao,.google,.email{padding-left:58px;padding-right:18px}.google img,.email svg{left:18px}
       #say{min-height:0;margin:0 0 6px;color:#a3202c;font-weight:800}#say:empty{display:none}
       .no{min-height:46px;padding:6px 20px;border:0;background:none;color:#55555f;font-size:16px;font-weight:700;text-decoration:underline}
     </style><dialog aria-labelledby="t"><h2 id="t" tabindex="-1" autofocus style="outline:none">어떤 방법으로 시작할까요?</h2><p>처음이시면 가입하고 10,000원 타로 풀이권을 드려요.<br>이미 회원이시면 가입할 때 고른 것을 누르세요.</p><div id="ways"></div><p id="say" role="status"></p><button type="button" class="no">닫기</button></dialog>`;
@@ -122,6 +123,8 @@
       if (id === 'google') { /* 구글이 제공하는 원본 마크. 규칙에 따라 흰 바탕에 원래 색 그대로 쓴다 */
         const g = new Image(); g.alt = ''; g.referrerPolicy = 'no-referrer'; g.onerror = () => g.remove(); g.src = 'https://developers.google.com/static/identity/images/g-logo.png'; b.append(g);
       }
+      /* 카카오 말풍선. 카카오 규정: 심볼 없이 단추를 만들 수 없고, 모양·비율·색(#000)을 바꿀 수 없다. 공식 단추에서 잰 모양이다 */
+      if (id === 'kakao') b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 49 46" aria-hidden="true"><path d="M24.500 0C38 0 49 8.500 49 19S38 38 24.500 38Q22.900 38 21.400 37.900L9.200 45.700Q7.700 46.300 7.900 44.800L10.500 34.600C4.100 31.200 0 25.500 0 19 0 8.500 11 0 24.500 0Z" fill="#000"/></svg>');
       if (id === 'email') b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="4" fill="#7a4ce0"/><path d="M4.500 9.500 16 18.500 27.500 9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>');
       const note = text => { const s = document.createElement('small'); s.textContent = text; b.append(s); };
       let ready = on; const set = ok => { ready = ok; b.classList.toggle('wait', !ok); b.setAttribute('aria-disabled', String(!ok)); b.querySelector('small')?.remove(); if (!ok) note('준비 중이에요'); else if (id === 'google' && inApp) note('누르면 인터넷 앱으로 열려요'); else if (last === id) note('지난번에 이걸로 들어오셨어요'); };
