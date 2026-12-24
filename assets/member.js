@@ -148,8 +148,8 @@
       ? fetch(base + '/auth/v1/settings', { headers: { apikey: key } }).then(r => r.json()).then(async s => {
         if (s?.external?.google !== true) return false;
         /* 켜져만 있고 비밀번호가 빠졌으면 손님이 검은 오류 화면을 보게 된다. 넘어갈 주소가 실제로 나오는지 먼저 확인한다. */
-        const res = await fetch(base + '/auth/v1/authorize?provider=google&skip_http_redirect=true', { headers: { apikey: key } });
-        return res.ok;
+        const res = await fetch(base + '/auth/v1/authorize?provider=google', { redirect: 'manual' });
+        return res.type === 'opaqueredirect'; /* 구글로 넘기는 답이면 정상, 아니면 오류 글이 온다 */
       }).catch(() => false)
       : Promise.resolve(false),
     choose,
