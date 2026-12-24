@@ -166,6 +166,14 @@
       try { await call('/auth/v1/logout', {}, await token()); } catch {}
       keep(null);
     },
+    /* 내 로그인 표에 적힌 이메일. 네이버 이메일은 연락용이라 preferred_username 에 들어 있다. */
+    email() {
+      try {
+        const raw = atob((session || read()).access.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'));
+        const me = JSON.parse(new TextDecoder().decode(Uint8Array.from(raw, c => c.charCodeAt(0)))), more = me.user_metadata || {};
+        return [me.email, more.email, more.preferred_username].find(v => /^[^\s@]+@[^\s@]+$/.test(v || '')) || '';
+      } catch { return ''; }
+    },
     wallet: () => rpc('my_wallet'),
     join: marketing => rpc('join_member', { p_age: true, p_terms: true, p_marketing: !!marketing }),
     spend: (tier, request) => rpc('spend_stars', { p_tier: tier, p_request: request }),

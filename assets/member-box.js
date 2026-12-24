@@ -27,7 +27,10 @@
   .star-box ul.log li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.18);font-size:17px;line-height:1.4;color:#fff}
   .star-box ul.log small{grid-column:1;font-size:14px;color:#d9d2ee}
   .star-box ul.log b{grid-column:2;grid-row:1/3;font-size:18px;white-space:nowrap;color:#8fe9ff}
-  .star-box ul.log b.got{color:#ffd400}`;
+  .star-box ul.log b.got{color:#ffd400}
+  .star-box dl.me{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0 0 12px;text-align:left;font-size:17px;line-height:1.4}
+  .star-box dl.me dt{color:#d9d2ee}
+  .star-box dl.me dd{margin:0;font-weight:800;color:#fff;overflow-wrap:anywhere}`;
   document.head.append(css);
   const box = document.createElement('section');
   box.className = 'star-box';
@@ -66,6 +69,10 @@
       }));
     const n = tickets(wallet), stamps = el('div', '', 'part'), log = el('div', '', 'part'), set = el('div', '', 'part');
     stamps.hidden = log.hidden = true;
+    const mail = member.email?.() || '', info = el('dl', '', 'me');
+    for (const [k, v] of [['별명', wallet.nickname], ['이메일', mail]]) if (v) info.append(el('dt', k), el('dd', v));
+    if (info.children.length) set.append(el('h3', '내 회원 정보'), info);
+    if (mail) set.append(el('p', '이메일은 회원 안내에 쓰고, 운세 소식·혜택(광고)은 아래에서 동의하신 분께만 보내요.'));
     set.append(label, small);
     box.replaceChildren(el('p', (wallet.nickname ? wallet.nickname + '님의 ' : '') + '타로 보관함', 'hello'), el('h2', '남은 10,000원 타로 풀이권'), el('strong', n + '장', 'stars'),
       el('p', n ? '타로 1장 풀이를 볼 수 있어요.' : '풀이권을 다 쓰셨어요.'),
