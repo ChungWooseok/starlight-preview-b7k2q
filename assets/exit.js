@@ -7,7 +7,11 @@
   const css = document.createElement('style');
   css.textContent = `
   html body #site-exit-row#site-exit-row{display:block!important;position:static!important;box-sizing:border-box!important;width:100%!important;margin:0!important;padding:28px 16px calc(28px + env(safe-area-inset-bottom))!important;border:0!important;background:none!important;text-align:center!important}
-  html body #site-exit#site-exit#site-exit{position:static!important;display:inline-block!important;width:auto!important;height:auto!important;min-width:min(320px,100%)!important;min-height:64px!important;margin:0!important;padding:12px 26px!important;border:2px solid #ffe9a8!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 46%,transparent 52%),linear-gradient(180deg,#e8407f,#9c1248)!important;box-shadow:0 5px 14px rgba(0,0,0,.35)!important;filter:none!important;transform:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:900 22px/1.3 "Pretendard","Malgun Gothic",sans-serif!important;text-shadow:0 1px 2px rgba(0,0,0,.6)!important;cursor:pointer!important}
+  html body :is(#site-exit,#site-exit-mid):is(#site-exit,#site-exit-mid):is(#site-exit,#site-exit-mid){position:static!important;display:inline-block!important;width:auto!important;height:auto!important;min-width:min(320px,100%)!important;min-height:64px!important;margin:0!important;padding:12px 26px!important;border:2px solid #ffe9a8!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 46%,transparent 52%),linear-gradient(180deg,#e8407f,#9c1248)!important;box-shadow:0 5px 14px rgba(0,0,0,.35)!important;filter:none!important;transform:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:900 22px/1.3 "Pretendard","Malgun Gothic",sans-serif!important;text-shadow:0 1px 2px rgba(0,0,0,.6)!important;cursor:pointer!important}
+  /* 타로 첫 화면: 가운데 금색 팔각 문양 자리에 로그아웃 (2026-12-24 우석님 지시). 이때 맨 아래 것은 감춘다 */
+  html body #site-exit-spot{margin:28px 0!important;text-align:center!important}
+  html body #starlight-main:not(.entry-view) #site-exit-spot,html body #starlight-main.entry-view #site-exit-spot + .bm-emb1{display:none!important}
+  html body:has(#starlight-main.entry-view #site-exit-spot) #site-exit-row#site-exit-row#site-exit-row{display:none!important}
   /* 유리 구슬·보석 느낌의 안내 창 (로그아웃 확인, 로그인 안내) */
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice){box-sizing:border-box;width:min(400px,calc(100% - 32px));max-height:calc(100dvh - 24px);overflow-y:auto;padding:28px 20px 20px;border:2px solid #f0cf7a;border-radius:28px;background:radial-gradient(circle at 12% 4%,rgba(255,120,200,.42),transparent 42%),radial-gradient(circle at 94% 22%,rgba(80,180,255,.4),transparent 44%),radial-gradient(circle at 50% 108%,rgba(255,205,70,.28),transparent 48%),linear-gradient(165deg,#4b2286,#1a0f3c);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 0 34px rgba(255,255,255,.12),0 22px 60px rgba(0,0,0,.6);color:#fff;text-align:center;word-break:keep-all;font-family:"Pretendard","Malgun Gothic",sans-serif}
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice)::backdrop{background:rgba(8,5,24,.82)}
@@ -74,4 +78,13 @@
   row.id = 'site-exit-row'; row.append(b);
   const foot = [...document.querySelectorAll('footer')].filter(f => f.offsetParent && !f.closest('dialog,template')).pop();
   if (foot) foot.append(row); else document.body.append(row);
+  const emblem = [...document.querySelectorAll('#starlight-main .bm-emb1')].find(e => e.nextElementSibling?.classList.contains('bm-menu'));
+  if (emblem) {
+    const spot = document.createElement('div'), mid = document.createElement('button');
+    spot.id = 'site-exit-spot'; mid.type = 'button'; mid.id = 'site-exit-mid'; mid.textContent = '로그아웃';
+    mid.addEventListener('click', () => b.click());
+    /* 타로 화면의 파란 단추 모양보다 앞서게 직접 넣는다. 파란 단추들 사이에서 눈에 띄어야 한다 */
+    for (const [k, v] of [['background', 'linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 46%,transparent 52%),linear-gradient(180deg,#e8407f,#9c1248)'], ['border', '2px solid #ffe9a8']]) mid.style.setProperty(k, v, 'important');
+    spot.append(mid); emblem.before(spot);
+  }
 })();

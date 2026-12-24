@@ -9,7 +9,7 @@
   const COLORS = ['#ffd400', '#7a3fb0', '#1f56a8', '#a83262', '#2f7d62'];
   const css = document.createElement('style');
   const B = 'html body #member-bar#member-bar#member-bar ', D = 'html body #roulette-dialog#roulette-dialog ';
-  css.textContent = B + `button.my-room{margin:14px 0 0!important}
+  css.textContent = B + `button:is(.my-room,.bye){margin:14px 0 0!important}
   ` + B + `button.lucky{margin:14px 0 0!important}
   ${B}.ways{display:grid;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(216,182,106,.5)}
   ${B}.ways button{min-height:48px!important;margin:0!important;font-size:17px!important}
