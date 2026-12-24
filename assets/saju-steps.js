@@ -1,0 +1,221 @@
+/* 사주 입력을 한 화면에 하나씩 묻는다 (2026-12-24 우석님 지시: 흰 바탕, 검은 글씨, 색깔 있는 보석 단추).
+   계산·저장·결제 연결은 원래 입력 양식(#sajuForm)이 그대로 한다. 여기서는 답을 모아 그 양식에 넣고 보낸다. */
+(() => {
+  'use strict';
+  const form = document.getElementById('sajuForm'), W = window.SajuWheels, E = window.SajuEngine;
+  if (!form || !W || !E || !window.HTMLDialogElement) return;
+  const $ = id => document.getElementById(id);
+  const live = !!window.SAJU_CONFIG?.inicis?.enabled;
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const p2 = n => String(n).padStart(2, '0');
+  const teacher = (window.SAJUBOSAL_TEACHERS || {})[new URLSearchParams(location.search).get('teacher') || 'wolhyang'] || {};
+  const A = { name: $('nameField').value.trim(), date: '', cal: '', leap: null, time: null, sex: '', place: '', plan: '', question: '', email: '', phone: '' };
+
+  const css = el('style');
+  css.textContent = `
+  #saju-steps,#saju-steps *{box-sizing:border-box}
+  html body #saju-steps{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:#17171c;font-family:"Pretendard","Malgun Gothic",sans-serif;word-break:keep-all;overflow:hidden}
+  html body #saju-steps[open]{display:flex;flex-direction:column;align-items:center}
+  #saju-steps .top{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;width:100%;max-width:520px;padding:8px 6px 0}
+  #saju-steps .top button{width:52px;height:52px;border:0;background:none;color:#17171c;font-size:28px;line-height:1;cursor:pointer}
+  #saju-steps .top b{text-align:center;font-size:17px;font-weight:800}
+  #saju-steps .bar{width:calc(100% - 44px);max-width:476px;height:7px;margin:6px 0 0;border-radius:9px;background:#ececf1;overflow:hidden}
+  #saju-steps .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffb52e,#e8407f,#7a4bea);transition:width .25s}
+  #saju-steps .body{flex:1;width:100%;max-width:520px;overflow-y:auto;padding:22px 22px 12px}
+  #saju-steps .face{display:block;width:92px;height:92px;margin:0 auto 14px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 4px #fff,0 0 0 6px #e6c566,0 8px 18px rgba(0,0,0,.18)}
+  #saju-steps h2{margin:0 0 8px;color:#17171c;font-family:inherit;font-size:27px;font-weight:900;line-height:1.35;letter-spacing:-.02em;text-align:center;outline:none}
+  #saju-steps p{margin:0 0 16px;color:#5b5b66;font-size:17px;line-height:1.55;text-align:center}
+  #saju-steps .err{min-height:26px;margin:12px 0 0;color:#c4212f;font-weight:700}
+  #saju-steps :is(input[type=text],input[type=email],input[type=tel],textarea,select){display:block;width:100%;min-height:64px;margin:0;padding:12px 14px;border:2px solid #d3d3dc;border-radius:18px;background:#fff;color:#17171c;-webkit-text-fill-color:#17171c;font:800 24px/1.3 "Pretendard","Malgun Gothic",sans-serif;text-align:center;appearance:none}
+  #saju-steps textarea{min-height:130px;font-size:19px;font-weight:600;text-align:left;resize:none}
+  #saju-steps :is(input,textarea,select):focus{border-color:#7a4bea;outline:3px solid rgba(122,75,234,.2)}
+  #saju-steps ::placeholder{color:#b5b5c0;-webkit-text-fill-color:#b5b5c0;font-weight:600}
+  #saju-steps label.field{display:block;margin:0 0 16px;font-size:17px;font-weight:800}
+  #saju-steps label.field>:is(input,select){margin-top:7px}
+  #saju-steps .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px}
+  #saju-steps .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:16px 0 0}
+  #saju-steps .chips button{min-height:46px;padding:8px 17px;border:1.5px solid #d3d3dc;border-radius:99px;background:#fff;color:#17171c;font:700 17px/1.2 "Pretendard","Malgun Gothic",sans-serif;cursor:pointer}
+  #saju-steps .gem{--c:#ffd633,#f0a400;display:block;width:100%;min-height:62px;padding:12px 14px;border:1.5px solid rgba(255,255,255,.85);border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.1) 46%,transparent 52%),linear-gradient(180deg,var(--c));box-shadow:inset 0 -8px 15px rgba(0,0,0,.16),0 8px 18px rgba(40,20,70,.24);color:#fff;font:900 21px/1.3 "Pretendard","Malgun Gothic",sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.55);cursor:pointer}
+  #saju-steps .gem.gold{color:#2a1604;text-shadow:none}
+  #saju-steps .gem.blue{--c:#3c8bff,#1444b0}#saju-steps .gem.rose{--c:#ff5c9a,#b0144f}#saju-steps .gem.green{--c:#2fc48d,#0a7450}#saju-steps .gem.violet{--c:#9a66ff,#4c1fb0}
+  #saju-steps .two .gem{min-height:112px;border-radius:26px;font-size:25px}
+  #saju-steps .gem small{display:block;font-size:16px;font-weight:700}
+  #saju-steps .gem.on{outline:4px solid #17171c;outline-offset:3px}
+  #saju-steps .gem:active{transform:translateY(2px)}
+  #saju-steps .stack{display:grid;gap:12px}
+  #saju-steps .foot{width:100%;max-width:520px;padding:10px 22px calc(16px + env(safe-area-inset-bottom))}
+  #saju-steps .shade{position:absolute;inset:0;z-index:2;background:rgba(15,10,30,.5);animation:stFade .2s}
+  #saju-steps .sheet{position:absolute;z-index:3;left:50%;bottom:0;width:100%;max-width:520px;max-height:92%;overflow-y:auto;padding:26px 22px calc(18px + env(safe-area-inset-bottom));border-radius:30px 30px 0 0;background:#fff;box-shadow:0 -12px 40px rgba(0,0,0,.25);transform:translateX(-50%);animation:stUp .28s cubic-bezier(.2,.8,.2,1)}
+  @keyframes stUp{from{transform:translate(-50%,100%)}}@keyframes stFade{from{opacity:0}}
+  @media(prefers-reduced-motion:reduce){#saju-steps .sheet,#saju-steps .shade{animation:none}}
+  #saju-steps .sheet h2{font-size:24px}
+  #saju-steps dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0 0 16px;padding:15px 16px;border-radius:18px;background:#f5f4f9;font-size:17px;line-height:1.45}
+  #saju-steps dt{color:#6b6b77}#saju-steps dd{margin:0;font-weight:800;text-align:right}
+  #saju-steps .terms{margin:0 0 16px;padding:0;list-style:none;font-size:17px;line-height:1.45}
+  #saju-steps .terms li{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid #ececf1}
+  #saju-steps .terms span{flex:1}
+  #saju-steps .terms a{flex:none;padding:6px 0;color:#5b5b66;font-size:15px;text-decoration:underline}
+  #saju-steps .terms label{display:flex;flex:1;gap:10px;align-items:center;cursor:pointer}
+  #saju-steps .terms input{flex:none;width:26px;height:26px;accent-color:#7a4bea}`;
+  document.head.append(css);
+
+  const box = el('dialog'); box.id = 'saju-steps';
+  const top = el('div', 'top'), back = el('button', '', '←'), exit = el('button', '', '✕'), bar = el('div', 'bar'), fill = el('i');
+  back.type = exit.type = 'button'; back.setAttribute('aria-label', '이전'); exit.setAttribute('aria-label', '닫기');
+  const who = el('b', '', teacher.name || '사주도사');
+  top.append(back, who, exit); bar.append(fill);
+  const body = el('div', 'body'), foot = el('div', 'foot');
+  box.append(top, bar, body, foot);
+
+  const err = el('p', 'err'); err.setAttribute('role', 'alert');
+  const say = t => { err.textContent = t; return false; };
+  const gem = (text, cls, run, small) => { const b = el('button', 'gem ' + cls, text); b.type = 'button'; if (small) b.append(el('small', '', small)); b.addEventListener('click', run); return b; };
+  const input = (type, value, hint, max) => { const n = el('input'); n.type = type; n.value = value; n.placeholder = hint; n.maxLength = max; n.autocomplete = 'off'; n.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); foot.querySelector('.gem')?.click(); } }); return n; };
+  const ymd = () => [+A.date.slice(0, 4), +A.date.slice(4, 6), +A.date.slice(6, 8)];
+  const hasLeap = () => { const [y, m] = ymd(); return A.cal === 'lunar' && E.lunarToSolar(y, m, 1, true).ok; };
+  function choose(key, items) {
+    const two = el('div', 'two');
+    items.forEach(([v, t, cls, small]) => { const b = gem(t, cls + (A[key] === v ? ' on' : ''), () => { A[key] = v; next(); }, small); two.append(b); });
+    return two;
+  }
+
+  const STEPS = [
+    { title: '무슨 이름으로 불러드릴까요?', sub: '결과지에 이 이름으로 불러 드려요.', face: true,
+      draw() { const n = input('text', A.name, '예: 홍길동', 20); n.setAttribute('aria-label', '이름'); n.addEventListener('input', () => { A.name = n.value.trim(); }); body.append(n); },
+      check: () => A.name ? true : say('이름이나 별명을 적어 주세요.') },
+    { title: '생년월일을 알려 주세요', sub: '숫자 여덟 개만 누르세요. 예: 19650315',
+      draw() {
+        const show = d => d.length <= 4 ? d : d.length <= 6 ? d.slice(0, 4) + '.' + d.slice(4) : d.slice(0, 4) + '.' + d.slice(4, 6) + '.' + d.slice(6);
+        const n = input('text', show(A.date), '1965.03.15', 10); n.inputMode = 'numeric'; n.setAttribute('aria-label', '생년월일 여덟 자리');
+        n.addEventListener('input', () => { const d = n.value.replace(/\D/g, '').slice(0, 8); if (d !== A.date) A.leap = null; A.date = d; n.value = show(d); err.textContent = ''; }); body.append(n);
+      },
+      check() {
+        if (A.date.length !== 8) return say('여덟 자리를 모두 눌러 주세요. 예: 19650315');
+        const [y, m, d] = ymd(), now = new Date();
+        if (y < 1900 || y > now.getFullYear()) return say('태어난 해를 다시 확인해 주세요.');
+        if (m < 1 || m > 12 || d < 1 || d > 31) return say('월과 일을 다시 확인해 주세요.');
+        return true;
+      } },
+    { title: '양력인가요, 음력인가요?', sub: '방금 적으신 생일이 어느 쪽인지 골라 주세요.', pick: true,
+      draw() { body.append(choose('cal', [['solar', '양력', 'gold'], ['lunar', '음력', 'violet']])); },
+      check() {
+        if (!A.cal) return say('하나를 골라 주세요.');
+        const [y, m, d] = ymd();
+        if (A.cal === 'solar') { const t = new Date(Date.UTC(y, m - 1, d)); if (t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) return say('양력 달력에 없는 날짜예요. 이전으로 가서 고쳐 주세요.'); if (t > new Date()) return say('아직 오지 않은 날짜예요. 이전으로 가서 고쳐 주세요.'); }
+        else if (!E.lunarToSolar(y, m, d, false).ok && !E.lunarToSolar(y, m, d, true).ok) return say('음력 달력에 없는 날짜예요. 이전으로 가서 고쳐 주세요.');
+        return true;
+      } },
+    { title: '평달인가요, 윤달인가요?', sub: '태어난 해에는 같은 달이 두 번 있었어요. 잘 모르시면 평달을 고르세요.', when: hasLeap, pick: true,
+      draw() { body.append(choose('leap', [[false, '평달', 'green', '대부분 평달이에요'], [true, '윤달', 'rose']])); },
+      check() {
+        if (A.leap === null) return say('하나를 골라 주세요.');
+        const [y, m, d] = ymd();
+        return E.lunarToSolar(y, m, d, A.leap).ok || say('그 달에는 ' + d + '일이 없어요. 날짜나 평달·윤달을 다시 확인해 주세요.');
+      } },
+    { title: '태어난 시간은요?', sub: '모르셔도 괜찮아요.',
+      draw() {
+        const pickList = (name, from, to, fmt, value) => { const l = el('label', 'field', name), s = el('select'); s.append(new Option('선택', '')); for (let i = from; i <= to; i++) s.append(new Option(fmt(i), i)); s.value = value; l.append(s); return [l, s]; };
+        const t = A.time ? A.time.split(':') : ['', ''];
+        const [hl, h] = pickList('시', 0, 23, i => (i < 12 ? '오전 ' : '오후 ') + (i % 12 || 12) + '시', t[0] === '' ? '' : +t[0]);
+        const [ml, m] = pickList('분', 0, 59, i => p2(i) + '분', t[1] === '' ? '' : +t[1]);
+        const put = () => { if (h.value !== '' && m.value === '') m.value = '0'; A.time = h.value === '' ? null : p2(h.value) + ':' + p2(m.value || 0); err.textContent = ''; };
+        h.addEventListener('change', put); m.addEventListener('change', put);
+        const two = el('div', 'two'); two.append(hl, ml);
+        body.append(two, gem('시간을 몰라요', 'violet', () => { A.time = ''; next(); }));
+      },
+      check: () => A.time !== null ? true : say('시간을 고르거나 "시간을 몰라요"를 눌러 주세요.') },
+    { title: '성별을 알려 주세요', sub: '운이 흐르는 방향을 계산할 때 써요.', pick: true,
+      draw() { body.append(choose('sex', [['male', '남자', 'blue'], ['female', '여자', 'rose']])); }, check: () => A.sex ? true : say('하나를 골라 주세요.') },
+    { title: '어디에서 태어나셨어요?', sub: '지역마다 해 뜨는 시각이 달라서 여쭤봐요.',
+      draw() {
+        const n = input('text', A.place, '예: 제주', 40), note = el('p'); n.setAttribute('aria-label', '태어난 지역'); note.style.margin = '12px 0 0';
+        const look = () => { A.place = n.value.trim(); const hit = A.place && window.SajuPlaces?.lookup(A.place); note.textContent = !A.place ? '' : hit ? '확인했어요: ' + hit.name : '목록에 없는 곳이라 한국 표준시로 계산해요. 시·군 이름으로 적어 보세요.'; err.textContent = ''; };
+        n.addEventListener('input', look);
+        const chips = el('div', 'chips');
+        ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '제주'].forEach(c => { const b = el('button', '', c); b.type = 'button'; b.addEventListener('click', () => { n.value = c; look(); }); chips.append(b); });
+        body.append(n, note, chips); look();
+      },
+      check: () => A.place ? true : say('태어난 지역을 적어 주세요.') },
+    { title: '어떤 풀이로 볼까요?', sub: '', when: () => !$('readingPlanSelect').hidden, pick: true,
+      draw() { body.append(choose('plan', [['basic', '기본 풀이', 'blue', '24,900원'], ['premium', '종합 풀이', 'gold', '30,000원']])); }, check: () => A.plan ? true : say('하나를 골라 주세요.') },
+    { title: '결과지를 어디로 보내 드릴까요?', sub: '결과지를 다시 볼 수 있는 링크를 보내 드려요.', when: () => live,
+      draw() {
+        const m = input('email', A.email, 'name@example.com', 120), t = input('tel', A.phone, '010-1234-5678', 13);
+        m.addEventListener('input', () => { A.email = m.value.trim(); }); t.addEventListener('input', () => { const d = t.value.replace(/\D/g, '').slice(0, 11); t.value = A.phone = d.length <= 3 ? d : d.length <= 7 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7); });
+        const a = el('label', 'field', '이메일'), b = el('label', 'field', '휴대전화 (선택)'); a.append(m); b.append(t); body.append(a, b);
+      },
+      check: () => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(A.email) ? say('이메일 주소를 다시 확인해 주세요.') : A.phone && !/^01[016789]-\d{3,4}-\d{4}$/.test(A.phone) ? say('휴대전화 번호를 다시 확인해 주세요.') : true },
+    { title: '지금 가장 궁금한 것은요?', sub: '적지 않아도 됩니다.', last: true,
+      draw() { const n = el('textarea'); n.maxLength = 200; n.value = A.question; n.placeholder = '예: 내년에 가게를 옮겨도 될까요?'; n.setAttribute('aria-label', '궁금한 것'); n.addEventListener('input', () => { A.question = n.value; }); body.append(n); },
+      check: () => true }
+  ];
+  let at = 0;
+  const shown = () => STEPS.filter(s => !s.when || s.when());
+  function draw() {
+    const s = STEPS[at], all = shown();
+    body.replaceChildren(); foot.replaceChildren(); err.textContent = '';
+    fill.style.width = Math.round((all.indexOf(s) + 1) / all.length * 100) + '%';
+    if (s.face && teacher.portrait) { const i = el('img', 'face'); i.src = teacher.portrait; i.alt = ''; body.append(i); }
+    const h = el('h2', '', s.title); h.tabIndex = -1; body.append(h); if (s.sub) body.append(el('p', '', s.sub));
+    s.draw(); body.append(err);
+    if (!s.pick) foot.append(gem(s.last ? '입력 완료' : '다음', s.last ? 'rose' : 'gold', next));
+    back.style.visibility = at ? 'visible' : 'hidden';
+    body.scrollTop = 0; h.focus({ preventScroll: true });
+  }
+  function next() {
+    const s = STEPS[at];
+    if (!s.check()) return;
+    if (s.last) { history.replaceState({ sajuStep: at, saju: { ...A } }, ''); return sheet(); }
+    do at++; while (STEPS[at].when && !STEPS[at].when());
+    history.pushState({ sajuStep: at, saju: { ...A } }, ''); draw();
+  }
+  const closeSheet = () => box.querySelectorAll('.shade,.sheet').forEach(n => n.remove());
+
+  function sheet() {
+    closeSheet();
+    const [y, m, d] = ymd(), shade = el('div', 'shade'), s = el('div', 'sheet');
+    s.setAttribute('role', 'group'); s.setAttribute('aria-label', '입력 확인과 동의');
+    s.append(el('h2', '', A.name + '님, 맞는지 봐 주세요'));
+    const dl = el('dl'), row = (k, v) => dl.append(el('dt', '', k), el('dd', '', v));
+    row('생년월일', (A.cal === 'lunar' ? '음력 ' + (hasLeap() ? (A.leap ? '윤달 ' : '평달 ') : '') : '양력 ') + y + '년 ' + m + '월 ' + d + '일');
+    if (A.cal === 'lunar') { const c = E.lunarToSolar(y, m, d, hasLeap() && A.leap); row('양력으로', c.y + '년 ' + c.m + '월 ' + c.d + '일'); }
+    row('태어난 시간', A.time ? (+A.time.slice(0, 2) < 12 ? '오전 ' : '오후 ') + (+A.time.slice(0, 2) % 12 || 12) + '시 ' + A.time.slice(3) + '분' : '모름');
+    row('성별', A.sex === 'male' ? '남자' : '여자'); row('태어난 곳', A.place);
+    const ul = el('ul', 'terms');
+    const link = href => { const a = el('a', '', '보기'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+    [['[필수] 개인정보 수집·이용', 'policy.html#privacy'], ['[필수] 이용약관 및 환불 규정', 'policy.html#terms']].forEach(([t, h]) => { const li = el('li'); li.append(el('span', '', t), link(h)); ul.append(li); });
+    const li = el('li'), lab = el('label'), ad = el('input'); ad.type = 'checkbox'; lab.append(ad, el('span', '', '[선택] 매달 운세·할인 소식 메일로 받기')); li.append(lab, link('policy.html#privacy-2')); ul.append(li);
+    const go = gem('필수 2개에 동의하고 시작하기', 'gold', () => send(ad.checked, go));
+    const bad = el('p', 'err'); bad.setAttribute('role', 'alert');
+    const stack = el('div', 'stack'); stack.append(go, gem('고칠게요', 'violet', closeSheet));
+    s.append(dl, ul, stack, bad); shade.addEventListener('click', closeSheet);
+    box.append(shade, s); go.focus({ preventScroll: true });
+  }
+
+  function send(ad, go) {
+    let [y, m, d] = ymd(), cal = A.cal;
+    /* 윤달 생일은 양력으로 바꿔 넣는다. 서버와 결과지에는 윤달 칸이 없어서, 이렇게 해야 끝까지 바른 날짜로 계산된다. */
+    if (hasLeap() && A.leap) { const c = E.lunarToSolar(y, m, d, true); y = c.y; m = c.m; d = c.d; cal = 'solar'; }
+    const set = (id, v) => { $(id).value = v; };
+    const radio = (name, v) => { const r = form.querySelector('input[name="' + name + '"][value="' + v + '"]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };
+    radio('calendar', cal); radio('gender', A.sex); if (A.plan) radio('readingPlan', A.plan);
+    const un = $('unknownTime'); un.checked = !A.time; un.dispatchEvent(new Event('change', { bubbles: true }));
+    const T = A.time ? { birthHour: +A.time.slice(0, 2), birthMinute: +A.time.slice(3) } : {};
+    Object.entries({ birthYear: y, birthMonth: m, birthDay: d, ...T }).forEach(([k, v]) => { const st = W.state[k], i = st.values.indexOf(v); if (i >= 0) W.snapTo(st, st.cycle ? i + 2 * st.cycle : i, false); $(k).value = k === 'birthHour' || k === 'birthMinute' ? p2(v) : String(v); });
+    set('nameField', A.name); set('birthPlace', A.place); set('questionField', A.question); set('orderEmail', A.email); set('orderPhone', A.phone);
+    $('agreePrivacy').checked = $('agreeTerms').checked = true; $('agreeAd').checked = ad;
+    go.disabled = true; go.textContent = '여는 중이에요';
+    form.requestSubmit ? form.requestSubmit() : $('sajuSubmit').click();
+    if ($('payStepWrap').hidden) { go.disabled = false; go.textContent = '필수 2개에 동의하고 시작하기'; box.querySelector('.sheet .err').textContent = $('formStatus').textContent || '다시 눌러 주세요.'; }
+  }
+
+  const leave = () => { location.href = $('returnLink')?.href || 'index.html#teachers'; };
+  back.addEventListener('click', () => history.back());
+  exit.addEventListener('click', leave);
+  box.addEventListener('cancel', e => { e.preventDefault(); if (box.querySelector('.sheet')) closeSheet(); else if (at) history.back(); else leave(); });
+  window.addEventListener('popstate', e => { closeSheet(); at = e.state?.sajuStep || 0; draw(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) { closeSheet(); draw(); } });
+  /* 결제 화면에서 뒤로 왔을 때만 적던 자리로 돌아간다. 새로 들어온 주문은 늘 빈칸에서 시작한다. */
+  if (history.state?.saju) { Object.assign(A, history.state.saju); at = history.state.sajuStep || 0; }
+  document.body.append(box); box.showModal(); document.documentElement.style.overflow = 'hidden'; draw();
+})();

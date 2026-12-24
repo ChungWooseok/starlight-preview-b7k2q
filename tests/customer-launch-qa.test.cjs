@@ -130,3 +130,8 @@ test('2026-12-24 daily tarot asks for the worry or wish only once',()=>{
  const w=read('tarot/js/benchmark-intro-wallet.js');assert.doesNotMatch(w,/하나만 고르시면|ASKS/);assert.match(w,/daily-personal-input/);
  assert.match(read('tarot/js/spread-reading.js'),/마음속 소원/);
 });
+
+test('2026-12-24 birth questions come one at a time, ask leap months, and never pre-check consent',()=>{
+ const s=read('assets/saju-steps.js');assert.match(read('saju.html'),/assets\/saju-steps\.js\?v=/);
+ assert.match(s,/평달인가요, 윤달인가요/);assert.match(s,/입력 완료/);assert.doesNotMatch(s,/ad\.checked = true/);
+});
