@@ -36,6 +36,7 @@
   html body #roulette-dialog .dots i{box-sizing:border-box;width:52px;height:52px}
   html body #roulette-dialog .dots i.on{font-size:30px}
   html body #member-bar#member-bar#member-bar .stamps p{font-size:clamp(21px,5.6vw,34px)!important;font-weight:900!important;line-height:1.35!important;color:#ffd400!important;-webkit-text-fill-color:#ffd400!important}
+  html body #member-bar#member-bar .dots i.on,html body #roulette-dialog#roulette-dialog .dots i.on{border:0;background:url(../assets/stamp-bead.svg?v=1) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 0 9px rgba(255,60,50,.65));font-size:0!important;color:transparent}
   @media (max-width:599px){html body #member-bar .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}html body #member-bar .dots i{width:calc((100% - 16px)/3)}}
   ${D}.stamps p{margin:0!important}
   ${D}.wheel{position:relative;width:min(290px,76vw);margin:26px auto 18px}

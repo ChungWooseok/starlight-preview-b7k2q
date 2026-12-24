@@ -49,6 +49,7 @@
   html body .star-box.star-box .stamp-hero .dots{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.8vw,20px);margin:8px 0 22px}
   html body .star-box.star-box .stamp-hero .dots i{width:100%;height:auto;aspect-ratio:1;border-width:4px;font-size:clamp(34px,6.4vw,62px)}
   html body .star-box.star-box .stamp-hero .dots i.on{border-width:5px;font-size:clamp(66px,11.5vw,112px);box-shadow:0 0 26px rgba(255,90,180,.8),0 8px 20px rgba(0,0,0,.5)}
+  html body .star-box.star-box .stamp-hero .dots i.on{border:0;background:url(assets/stamp-bead.svg?v=1) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 0 12px rgba(255,60,50,.65));font-size:0!important;color:transparent}
   html body .star-box.star-box .stamp-hero .dots i.gift{border-color:#ffd400;color:#ffd400;font-size:clamp(26px,4.4vw,42px)}
   html body .star-box.star-box .stamp-hero p.more{margin:0 0 8px;font-size:clamp(25px,6.8vw,42px)!important;font-weight:900;line-height:1.35;color:#ffd400}
   html body .star-box.star-box .stamp-hero .main-btn{min-height:56px!important;font-size:20px!important}
