@@ -23,24 +23,9 @@
   ${D}p.prize{min-height:0;color:#8fe9ff!important;-webkit-text-fill-color:#8fe9ff!important}
   @keyframes luckPop{0%{transform:scale(.3)}100%{transform:none}}
   html body :is(#member-bar,#roulette-dialog) .stamps{margin:14px 0 4px}
-  html body :is(#member-bar,#roulette-dialog) .dots{display:flex;justify-content:center;gap:9px;margin-bottom:8px}
-  html body :is(#member-bar,#roulette-dialog) .dots i{display:grid;place-items:center;width:38px;height:38px;border:2px dashed rgba(255,255,255,.6);border-radius:50%;color:#fff;font:800 16px/1 "Pretendard","Malgun Gothic",sans-serif}
-  html body :is(#member-bar,#roulette-dialog) .dots i.on{border:2px solid #fff3c0;background:radial-gradient(circle at 34% 24%,#fff,rgba(255,255,255,0) 40%),linear-gradient(180deg,#ff7ac0,#b01860);box-shadow:0 4px 10px rgba(0,0,0,.4);font-size:20px}
   /* 2026-12-24 우석님 지시: 출석 도장을 크게 */
-  html body #member-bar .stamps{margin:22px 0 8px;padding:20px 12px;border:2px solid #ffd400;border-radius:20px;background:radial-gradient(circle at 50% 0,rgba(255,120,200,.35),transparent 62%),linear-gradient(170deg,#4b2286,#1d1140)}
-  html body #member-bar .dots{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.6vw,18px);margin-bottom:16px}
-  html body #member-bar .dots i{box-sizing:border-box;width:100%;height:auto;aspect-ratio:1;border-width:3px;font-size:clamp(28px,5vw,52px)}
-  html body #member-bar .dots i.on{border-width:4px;font-size:clamp(50px,9.5vw,94px);box-shadow:0 0 22px rgba(255,90,180,.75),0 6px 16px rgba(0,0,0,.5)}
-  html body :is(#member-bar,#roulette-dialog) .dots i.gift{display:flex;flex-direction:column;align-items:center;justify-content:center;border-color:#ffd400;color:#ffd400;line-height:1.1;letter-spacing:-.04em;white-space:nowrap}
-  html body :is(#member-bar,#roulette-dialog) .dots i.gift small{font-size:.7em;line-height:1.2;letter-spacing:-.05em;color:#fff}
-  html body #member-bar .dots i.gift{font-size:clamp(16px,3.4vw,34px)}
-  html body #roulette-dialog .dots i.gift{font-size:13px}
-  html body #roulette-dialog .dots i.gift small:first-child{display:none}
-  html body #roulette-dialog .dots i{box-sizing:border-box;width:52px;height:52px}
-  html body #roulette-dialog .dots i.on{font-size:30px}
-  html body #member-bar#member-bar#member-bar .stamps p{font-size:clamp(21px,5.6vw,34px)!important;font-weight:900!important;line-height:1.35!important;color:#ffd400!important;-webkit-text-fill-color:#ffd400!important}
-  html body #member-bar#member-bar .dots i.on,html body #roulette-dialog#roulette-dialog .dots i.on{border:0;background:url(../assets/stamp-bead.svg?v=1) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 0 9px rgba(255,60,50,.65));font-size:0!important;color:transparent}
-  @media (max-width:599px){html body #member-bar .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}html body #member-bar .dots i{width:calc((100% - 16px)/3)}}
+  html body #member-bar .stamps{margin:22px 0 8px;padding:20px 12px}
+  html body #member-bar#member-bar#member-bar .stamps p{font-size:clamp(21px,5.6vw,34px)!important;line-height:1.35!important}
   ${D}.stamps p{margin:0!important}
   ${D}.wheel{position:relative;width:min(290px,76vw);margin:26px auto 18px}
   ${D}.wheel svg{display:block;width:100%;height:auto;border-radius:50%;box-shadow:0 0 0 7px #d8b66a,0 12px 30px rgba(0,0,0,.55)}
@@ -58,10 +43,10 @@
   const shine = b => { b.style.setProperty('background', 'linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400)', 'important'); return b; };
   /* 출석 도장: 룰렛을 돌린 날마다 하나, 다섯 개면 타로 풀이권 1장 (서버가 센다) */
   function stampRow() {
-    const row = make('div', '', 'stamps'), dots = make('div', '', 'dots');
-    for (let i = 1; i <= 5; i++) { const d = make('i', i <= stamps ? '★' : i === 5 ? '' : String(i), i <= stamps ? 'on' : i === 5 ? 'gift' : ''); if (i === 5 && stamps < 5) d.append(make('small', '타로 풀이'), make('b', '10,000'), make('small', '원권')); dots.append(d); }
+    const row = make('div', '', 'stamps glass-card'), dots = make('div', '', 'dots glass-dots');
+    for (let i = 1; i <= 5; i++) { const d = make('i', i === 5 && stamps < 5 ? '' : String(i), i <= stamps ? 'on' : i === 5 ? 'gift' : ''); if (i === 5 && stamps < 5) d.append(make('small', '타로 풀이'), make('b', '10,000'), make('small', '원권')); dots.append(d); }
     dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', '출석 도장 5개 중 ' + stamps + '개');
-    row.append(dots, make('p', stamps === 5 ? '출석 도장 5개를 다 모으셨어요!' : (5 - stamps) + '번만 더 오면 10,000원 타로 풀이권!'));
+    row.append(dots, make('p', stamps === 5 ? '출석 도장 5개를 다 모으셨어요!' : (5 - stamps) + '번만 더 오면 10,000원 타로 풀이권!', 'more'));
     return row;
   }
   function wheel() {

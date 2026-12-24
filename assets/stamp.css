@@ -1,0 +1,26 @@
+/* 출석 도장 — 2026-12-24 우석님이 올려 주신 유리 버튼 느낌: 밝은 바탕, 옆으로 흐르는 맑은 색,
+   절반에서 끊기는 흰 빛, 아래로 지는 부드러운 그림자. 보관함·타로 첫 화면·룰렛 창이 함께 쓴다. */
+html body .glass-dots.glass-dots.glass-dots{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:clamp(10px,2.4vw,26px)!important;margin:6px 0 34px!important}
+html body .glass-dots.glass-dots.glass-dots i{--a:#dfe4ec;--b:#bcc5d3;--line:#aab4c4;--ink:#8590a2;
+ position:relative!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;height:auto!important;aspect-ratio:1!important;margin:0!important;
+ border:2px solid var(--line)!important;border-radius:50%!important;
+ background:linear-gradient(180deg,rgba(255,255,255,.74) 0,rgba(255,255,255,.66) 14%,rgba(255,255,255,.26) 50%,transparent 50.4%) padding-box,linear-gradient(90deg,var(--a),var(--b)) border-box!important;
+ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45),0 16px 16px -4px rgba(0,0,0,.38),0 26px 26px -6px rgba(0,0,0,.2)!important;
+ color:var(--ink)!important;font:500 clamp(34px,6.6vw,66px)/1 "Pretendard","Malgun Gothic",sans-serif!important;letter-spacing:0!important;white-space:nowrap!important;filter:none!important}
+html body .glass-dots.glass-dots.glass-dots i.on{--a:#ff5b4f;--b:#ec0036;--line:#d8123c;--ink:#fff}
+html body .glass-dots.glass-dots.glass-dots i.gift{--a:#7a4bff;--b:#2b98f6;--line:#5b62f2;--ink:#fff;font-size:clamp(18px,3.35vw,32px)!important;font-weight:800!important;letter-spacing:-.04em!important}
+html body .glass-dots.glass-dots.glass-dots i :is(small,b){display:block!important;margin:0!important;color:#fff!important;line-height:1.2!important;text-shadow:0 1px 3px rgba(30,20,110,.75)!important}
+html body .glass-dots.glass-dots.glass-dots i small{font-size:.66em!important;font-weight:700!important;letter-spacing:-.04em!important}
+/* 도장 칸 바탕은 밝게 — 유리와 그림자가 살아난다 */
+html body .glass-card.glass-card.glass-card.glass-card{border:0!important;border-radius:24px!important;background:linear-gradient(180deg,#fafafc,#ececf0)!important;box-shadow:0 12px 30px rgba(0,0,0,.35)!important}
+html body .glass-card.glass-card.glass-card.glass-card h3{color:#2a1a4a!important;-webkit-text-fill-color:#2a1a4a!important}
+html body .glass-card.glass-card.glass-card.glass-card p{color:#4a4458!important;-webkit-text-fill-color:#4a4458!important;text-shadow:none!important}
+html body .glass-card.glass-card.glass-card.glass-card.glass-card p.more{font-weight:900!important;color:#d8002f!important;-webkit-text-fill-color:#d8002f!important}
+@media (max-width:599px){html body .glass-dots.glass-dots.glass-dots{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:22px 12px!important}html body .glass-dots.glass-dots.glass-dots i{width:calc((100% - 24px)/3)!important}}
+/* 룰렛 창은 작은 한 줄 */
+html body #roulette-dialog .glass-card.glass-card.glass-card.glass-card{margin:16px 0 4px!important;padding:14px 10px 12px!important}
+html body #roulette-dialog .glass-dots.glass-dots.glass-dots{display:grid!important;gap:8px!important;margin:0 0 20px!important}
+html body #roulette-dialog .glass-dots.glass-dots.glass-dots i{width:100%!important;font-size:26px!important;border-width:1.5px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 8px 8px -3px rgba(0,0,0,.38)!important}
+html body #roulette-dialog .glass-dots.glass-dots.glass-dots i.gift{font-size:15px!important}
+html body #roulette-dialog .glass-dots.glass-dots.glass-dots i.gift small:first-child{display:none!important}
+html body :is(#member-bar,#roulette-dialog):is(#member-bar,#roulette-dialog):is(#member-bar,#roulette-dialog):is(#member-bar,#roulette-dialog) .glass-card p.more{color:#d8002f!important;-webkit-text-fill-color:#d8002f!important;font-weight:900!important}
