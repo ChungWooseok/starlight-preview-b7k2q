@@ -21,7 +21,8 @@
   #member-consent .links{display:flex;justify-content:center;gap:18px;margin:4px 0 16px;font-size:15px}
   html body #member-consent#member-consent .links a{display:inline!important;padding:4px 0!important;margin:0!important;min-height:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:none!important;text-shadow:none!important;color:#7c2b31!important;-webkit-text-fill-color:#7c2b31!important;text-decoration:underline!important}
   html body #member-consent#member-consent button{box-shadow:none!important;filter:none!important}
-  :is(#member-consent,#member-notice) button{display:block;width:100%;min-height:54px;border-radius:12px;font:800 19px/1.3 inherit;font-family:inherit;cursor:pointer;box-shadow:none!important;text-shadow:none!important;transform:none!important}
+  :is(#member-consent,#member-notice) button{display:block;width:100%;min-height:54px;border-radius:12px;font:800 19px/1.3 inherit;font-family:inherit;cursor:pointer;box-shadow:none!important;text-shadow:none!important;}
+  #member-notice button{transform:none!important}
   :is(#member-consent,#member-notice) button.go{border:2px solid #d4a922!important;background:#ffd400!important;color:#17120b!important;-webkit-text-fill-color:#17120b!important}
   #member-consent button.go:disabled{opacity:.45;cursor:default}
   #member-consent button.no{margin-top:8px;min-height:46px;border:0!important;background:transparent!important;color:#6f6757!important;-webkit-text-fill-color:#6f6757!important;font-size:15px;font-weight:600}
@@ -36,6 +37,22 @@
   html body #member-bar#member-bar#member-bar button::before,html body #member-bar#member-bar#member-bar button::after{content:none!important}
   html body #member-bar#member-bar#member-bar button.google{margin:12px 0 0!important}
   html body :is(#daily-login-go,#daily-google-go)[hidden]{display:none!important}`;
+  css.textContent += `
+  html body #member-consent#member-consent{width:min(460px,calc(100% - 16px));max-height:calc(100dvh - 12px);padding:22px 16px 0}
+  #member-consent#member-consent label:not(.all){padding:11px 4px;font-size:16px;line-height:1.5}
+  #member-consent#member-consent .links{margin:0 0 8px}
+  #member-consent .foot{position:sticky;bottom:0;margin:0 -16px;padding:12px 16px 8px;background:linear-gradient(180deg,rgba(255,250,241,0),#fffaf1 12px)}
+  html body #member-consent#member-consent button.go{position:relative;overflow:hidden;min-height:112px;margin:0 0 12px;padding:12px 10px 14px;color:#3a2000!important;-webkit-text-fill-color:#3a2000!important;text-shadow:0 1px 0 rgba(255,250,200,.9)!important}
+  html body #member-consent#member-consent button.go::before{content:""!important;display:block!important;position:absolute;left:7%;right:7%;top:5px;width:auto;height:36%;border-radius:40px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.08))!important;pointer-events:none}
+  #member-consent button.go :is(small,b){position:relative;display:block;color:inherit!important;-webkit-text-fill-color:inherit!important}
+  #member-consent button.go small{font-size:17px;font-weight:800;line-height:1.3}
+  #member-consent button.go b{font-size:27px;font-weight:900;line-height:1.25;letter-spacing:-.02em}
+  html body #member-consent#member-consent button.go:disabled{opacity:1;filter:saturate(.35) brightness(1.08)!important}
+  html body #member-consent#member-consent button.go:not(:disabled){animation:mcGlow 1.7s ease-in-out infinite}
+  html body #member-consent#member-consent button.go:not(:disabled):active{transform:translateY(4px)!important}
+  @keyframes mcGlow{50%{filter:brightness(1.09) saturate(1.12)}}
+  html body #member-consent#member-consent button.no{margin:0;min-height:40px;text-decoration:underline}
+  @media (prefers-reduced-motion:reduce){html body #member-consent#member-consent button.go{animation:none!important}}`;
   document.head.append(css);
 
   /* 첫 화면 위쪽: 처음 온 손님과 이미 회원인 손님을 나눠서 안내 (2026-12-24 우석님 지시) */
@@ -89,8 +106,16 @@
       + '<label><input type="checkbox" id="mc-terms"><span>[필수] 이용약관에 동의하고, 개인정보(카카오·구글의 닉네임(이름)·이메일·프로필 사진) 수집·이용에 동의합니다. 탈퇴할 때까지 보관합니다.</span></label>'
       + '<label><input type="checkbox" id="mc-ads"><span>[선택] 운세 소식·혜택(광고)을 이메일로 받기<br>동의하지 않아도 타로 풀이권을 드려요.</span></label>'
       + '<div class="links"><a href="../policy.html#terms" target="_blank" rel="noopener">이용약관</a><a href="../policy.html#privacy" target="_blank" rel="noopener">개인정보처리방침</a></div>'
-      + '<button type="button" class="go" disabled>동의하고 10,000원 타로 풀이권 받기</button><button type="button" class="no">동의하지 않고 나가기</button><p role="alert" hidden></p>';
+      + '<div class="foot"><p role="alert" hidden></p><button type="button" class="go" disabled><small>동의하고</small><b>10,000원<br>타로 풀이권 받기</b></button><button type="button" class="no">동의하지 않고 나가기</button></div>';
     document.body.append(d);
+    /* 화면 공통 단추 모양보다 앞서도록 유리구슬 모양을 직접 넣는다 */
+    const own = (el, rules) => Object.entries(rules).forEach(([k, v]) => el.style.setProperty(k, v, 'important'));
+    own(d.querySelector('.go'), {
+      background: 'radial-gradient(ellipse 60% 26% at 50% 97%,rgba(255,255,210,.95),transparent),linear-gradient(180deg,#fff08a 0,#ffd21a 38%,#ffb300 70%,#ef8f00 100%)',
+      'box-shadow': 'inset 0 -9px 16px rgba(150,70,0,.42),inset 0 3px 5px rgba(255,255,255,.95),0 6px 0 #a85e00,0 14px 24px rgba(120,60,0,.45)',
+      border: '2px solid #fff2b0', 'border-radius': '46px' });
+    own(d.querySelector('.no'), { background: 'none', border: '0', 'box-shadow': 'none', filter: 'none' });
+    d.querySelectorAll('.links a').forEach(a => own(a, { background: 'none', border: '0', 'box-shadow': 'none', filter: 'none' }));
     const q = s => d.querySelector(s), go = q('.go'), no = q('.no'), alert = q('[role=alert]');
     const fail = text => { alert.textContent = text; alert.hidden = false; go.disabled = !(q('#mc-age').checked && q('#mc-terms').checked); no.disabled = false; };
     d.addEventListener('cancel', e => e.preventDefault());
