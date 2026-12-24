@@ -2,7 +2,7 @@
    계산·저장·결제 연결은 원래 입력 양식(#sajuForm)이 그대로 한다. 여기서는 답을 모아 그 양식에 넣고 보낸다. */
 (() => {
   'use strict';
-  /* money=true 는 투자 체질 화면(money/index.html). 이 기기에서만 계산하므로 지역·동의를 묻지 않는다. */
+  /* money=true 는 투자 체질 화면(money/index.html). 이 기기에서만 계산하므로 동의를 묻지 않는다. */
   const money = !!document.getElementById('saju-form');
   const form = document.getElementById(money ? 'saju-form' : 'sajuForm'), W = window.SajuWheels, E = window.SajuEngine;
   if (!form || !E || (!W && !money) || !window.HTMLDialogElement) return;
@@ -139,7 +139,7 @@
       check: () => A.time !== null ? true : say('시간을 고르거나 "시간을 몰라요"를 눌러 주세요.') },
     { title: '성별을 알려 주세요', sub: '운이 흐르는 방향을 계산할 때 써요.', pick: true,
       draw() { body.append(choose('sex', [['male', '남자', 'blue'], ['female', '여자', 'rose']])); }, check: () => A.sex ? true : say('하나를 골라 주세요.') },
-    { title: '어디에서 태어나셨어요?', sub: '', when: () => !money, /* 2026-12-25 우석님 지시: 왜 묻는지 모르는 손님이 많으니 이유를 크게 알린다 */
+    { title: '어디에서 태어나셨어요?', sub: '', when: () => !money || A.time !== '', /* 2026-12-25 우석님 지시: 왜 묻는지 모르는 손님이 많으니 이유를 크게 알린다 */
       draw() {
         const n = input('text', A.place, '예: 제주', 40), note = el('p'); n.setAttribute('aria-label', '태어난 지역'); note.style.margin = '12px 0 0';
         const look = () => { A.place = n.value.trim(); const hit = A.place && window.SajuPlaces?.lookup(A.place); note.textContent = !A.place ? '' : hit ? '확인했어요: ' + hit.name : '목록에 없는 곳이라 한국 표준시로 계산해요. 시·군 이름으로 적어 보세요.'; err.textContent = ''; };
@@ -195,7 +195,7 @@
     row('생년월일', (A.cal === 'lunar' ? '음력 ' + (A.leap ? '윤달 ' : '평달 ') : '양력 ') + y + '년 ' + m + '월 ' + d + '일');
     if (A.cal === 'lunar') { const c = E.lunarToSolar(y, m, d, hasLeap() && A.leap); row('양력으로', c.y + '년 ' + c.m + '월 ' + c.d + '일'); }
     row('태어난 시간', A.time ? (+A.time.slice(0, 2) < 12 ? '오전 ' : '오후 ') + (+A.time.slice(0, 2) % 12 || 12) + '시 ' + A.time.slice(3) + '분' : '모름');
-    row('성별', A.sex === 'male' ? '남자' : '여자'); if (!money) row('태어난 곳', A.place);
+    row('성별', A.sex === 'male' ? '남자' : '여자'); if (!money || A.time) row('태어난 곳', A.place);
     const ul = el('ul', 'terms');
     const link = href => { const a = el('a', '', '보기'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
     [['[필수] 개인정보 수집·이용', 'policy.html#privacy'], ['[필수] 이용약관 및 환불 규정', 'policy.html#terms'], ['[선택] 매달 운세·할인 소식(광고) 메일로 받기', 'policy.html#privacy-2']].forEach(([t, h]) => { const li = el('li'); li.append(el('span', '', t), link(h)); ul.append(li); });
@@ -215,6 +215,7 @@
     set('year', y); set('month', m); set('day', d); $('leap').checked = hasLeap() && A.leap === true;
     const un = $('time-unknown'); un.checked = !A.time; fire(un);
     if (A.time) { set('hour', +A.time.slice(0, 2)); set('minute', +A.time.slice(3)); }
+    $('birth-place').value = A.time ? A.place : '';
     nameBox.value = A.name; history.pushState(null, '', '#result');
     form.requestSubmit ? form.requestSubmit() : $('submit-btn').click();
     if (!$('form-error').hidden) { history.replaceState({ sajuStep: at }, '', '#form'); box.querySelector('.sheet .err').textContent = $('form-error').textContent; }

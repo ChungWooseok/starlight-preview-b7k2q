@@ -37,17 +37,24 @@
     const mi = el('select'); mi.setAttribute('aria-label', '태어난 분'); for (let i = 0; i < 60; i++) mi.append(new Option(p2(i) + '분', p2(i)));
     const half = () => { mi.hidden = h.value === '' || h.value === 'x'; };
     if (old.y) { h.value = old.time ? old.time.slice(0, 2) : 'x'; if (old.time) mi.value = old.time.slice(3); } h.addEventListener('change', half); half(); mi.style.marginTop = '9px';
+    /* 태어난 곳: 시간을 아는 분께만 묻는다. 유료 풀이와 같은 사주가 나오게 하려고 받는다. */
+    const place = text(old.place || '', '예: 제주', 40, '태어난 곳'), hit = el('p', 'tiny'), chips = el('div', 'chips');
+    const look = () => { const v = place.value.trim(), h = v && window.SajuPlaces.lookup(v); hit.textContent = !v ? '' : h ? '확인했어요: ' + h.name : '목록에 없는 곳이라 한국 표준시로 계산해요. 시·군 이름으로 적어 보세요.'; };
+    place.addEventListener('input', look); look();
+    ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '제주'].forEach(c => { const b = el('button', '', c); b.type = 'button'; b.addEventListener('click', () => { place.value = c; look(); }); chips.append(b); });
+    const where = el('fieldset', '', el('legend', '', '태어난 곳'), el('p', 'why', el('b', '', '왜 여쭤보나요?'), '태어난 곳마다 해 뜨는 시간이 조금씩 달라요. 정확한 시를 계산하려고 여쭤봅니다.'), place, hit, chips);
+    const far = () => { where.hidden = h.value === 'x'; }; h.addEventListener('change', far); far();
     const err = el('p', 'err'); err.setAttribute('role', 'alert');
     const form = el('form', '', el('fieldset', '', el('legend', '', '이름'), name), el('fieldset', '', el('legend', '', '생년월일 (숫자 여덟 개)'), date),
       el('fieldset', '', el('legend', '', '양력인가요, 음력인가요?'), opts('cal', [['solar', '양력'], ['lunar', '음력 평달'], ['leap', '음력 윤달']], old.y ? (old.cal === 'solar' ? 'solar' : old.leap ? 'leap' : 'lunar') : '')),
-      el('fieldset', '', el('legend', '', '태어난 시간'), h, mi), el('fieldset', '', el('legend', '', '성별'), opts('sex', [['male', '남자'], ['female', '여자']], old.sex || '')), err);
+      el('fieldset', '', el('legend', '', '태어난 시간'), h, mi), where, el('fieldset', '', el('legend', '', '성별'), opts('sex', [['male', '남자'], ['female', '여자']], old.sex || '')), err);
     const go = btn('내 만세력 보기', 'red', () => {}); go.type = 'submit'; form.append(go, el('p', 'tiny', '적으신 생일은 이 기기에만 저장하고, 서버로 보내지 않아요.')); form.noValidate = true;
     form.addEventListener('submit', e => {
       e.preventDefault();
       const d = date.value.replace(/\D/g, ''), cal = form.elements.cal.value, sex = form.elements.sex.value;
-      const bad = !name.value.trim() ? '이름이나 별명을 적어 주세요.' : d.length !== 8 ? '생년월일 여덟 자리를 모두 적어 주세요. 예: 19650315' : !cal ? '양력인지 음력인지 골라 주세요.' : !h.value ? '태어난 시간을 고르거나 "시간을 몰라요"를 골라 주세요.' : !sex ? '성별을 골라 주세요.' : '';
+      const bad = !name.value.trim() ? '이름이나 별명을 적어 주세요.' : d.length !== 8 ? '생년월일 여덟 자리를 모두 적어 주세요. 예: 19650315' : !cal ? '양력인지 음력인지 골라 주세요.' : !h.value ? '태어난 시간을 고르거나 "시간을 몰라요"를 골라 주세요.' : h.value !== 'x' && !place.value.trim() ? '태어난 곳을 적어 주세요.' : !sex ? '성별을 골라 주세요.' : '';
       if (bad) { err.textContent = bad; return; }
-      const b = { name: name.value.trim(), cal: cal === 'solar' ? 'solar' : 'lunar', leap: cal === 'leap', y: +d.slice(0, 4), m: +d.slice(4, 6), d: +d.slice(6), time: h.value === 'x' ? '' : h.value + ':' + mi.value, sex };
+      const b = { name: name.value.trim(), cal: cal === 'solar' ? 'solar' : 'lunar', leap: cal === 'leap', y: +d.slice(0, 4), m: +d.slice(4, 6), d: +d.slice(6), time: h.value === 'x' ? '' : h.value + ':' + mi.value, place: h.value === 'x' ? '' : place.value.trim(), sex };
       const r = M.build(b, new Date());
       if (!r.ok) { err.textContent = r.message; return; }
       if (r.base.solar > new Date().toLocaleDateString('sv-SE')) { err.textContent = '아직 오지 않은 날짜예요. 다시 확인해 주세요.'; return; }
@@ -55,15 +62,6 @@
       view(b, r);
     });
     show(el('section', 'card', el('h1', '', '내 만세력'), el('p', 'mid', '태어난 날과 시간을 알려 주세요.'), form));
-  }
-
-  /* 태어난 지역의 시차(서울 기준 약 32분)를 넣으면 글자가 바뀌는 사람에게만 알린다. 유료 결과지는 지역까지 넣어 계산하기 때문이다. */
-  function nearEdge(b, r) {
-    if (!b.time) return '';
-    const s = r.base.solar.split('-').map(Number), t = new Date(Date.UTC(s[0], s[1] - 1, s[2], +b.time.slice(0, 2), +b.time.slice(3) - 32));
-    const x = E.compute({ calendarType: 'solar', year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate(), birthTime: p2(t.getUTCHours()) + ':' + p2(t.getUTCMinutes()), sex: b.sex });
-    const diff = x.ok ? [['year', '년주'], ['month', '월주'], ['day', '일주'], ['hour', '시주']].filter(k => x.pillars[k[0]] !== r.base.pillars[k[0]]).map(k => k[1]) : [];
-    return diff.length ? '태어난 시간이 글자가 바뀌는 때와 가까워요. 여기는 시계에 적힌 시간 그대로 본 것이고, 태어난 지역의 해 뜨는 시각까지 따지면 ' + diff.join('와 ') + '가 달라질 수 있어요. 도사의 사주 풀이는 태어난 지역까지 넣어서 계산해요.' : '';
   }
 
   function flow(list, label) {
@@ -93,12 +91,12 @@
     const words = el('dl'), seen = new Set(), word = (k, t) => { if (t && !seen.has(k)) { seen.add(k); words.append(el('dt', '', k), el('dd', '', t)); } };
     cols.forEach(c => { word(c.top, GOD[c.top]); word(c.low, GOD[c.low]); }); word('지장간', '땅 글자 속에 숨어 있는 하늘 글자예요. 겉으로 안 보이는 속마음과 재주를 봐요.');
     cols.forEach(c => { word(c.stage, STAGE[c.stage]); word(c.sal, SAL[c.sal]); }); word('공망', '비어 있는 자리라는 뜻이에요. ' + r.voids.join('·') + ' 글자가 비어 있어요. 나쁜 뜻만은 아니고, 욕심을 덜어 내라는 자리로도 봐요.');
-    const more = el('details', '', el('summary', '', '어려운 말, 쉽게 풀어 보기'), words), note = nearEdge(b, r);
+    const more = el('details', '', el('summary', '', '어려운 말, 쉽게 풀어 보기'), words), note = el('div'); note.innerHTML = window.SajuPlaces.card(r.base.place);
     const bars = el('ul', 'bars'); r.elems.forEach(x => bars.append(el('li', '', el('div', 't ' + x.e, el('b', '', { 목: '木', 화: '火', 토: '土', 금: '金', 수: '水' }[x.e])), el('div', '', el('strong', '', KIN[x.kin][0] + ' (' + x.kin + ')'), el('small', '', KIN[x.kin][1])), el('span', 'tag ' + x.level, x.level))));
     const rel = el('ul', 'rel'); r.relations.forEach(x => rel.append(el('li', '', el('strong', '', x.name), el('em', '', x.at.join(' ↔ ')), el('span', '', REL[x.kind]))));
     const zero = r.elems.filter(x => !x.n), top = [...r.elems].sort((p, q) => q.n - p.n)[0], hook = zero.length ? KIN[zero[0].kin][0] + '의 자리가 비어 있네요. 무엇으로 채우면 좋을까요?' : KIN[top.kin][0] + '의 기운이 가장 크네요. 올해 이 힘을 어디에 쓰면 좋을까요?';
-    show(el('section', 'card mid', el('h1', '', b.name + '님의 만세력'), el('p', '', '양력 ' + s[0] + '년 ' + s[1] + '월 ' + s[2] + '일 ' + (b.time || '시간 모름'), el('br'), l ? '음력 ' + (l.leap ? '윤달 ' : '') + l.date.split('-').map(Number).map((n, i) => n + '년월일'[i]).join(' ') : '', el('br'), b.sex === 'male' ? '남자' : '여자'), btn('다른 생일로 보기', 'clear', ask)),
-      el('section', 'card', el('h2', '', '내 사주 네 기둥'), el('p', 'sub', '태어난 해, 달, 날, 시를 두 글자씩 적은 여덟 글자예요.'), four, note ? el('p', 'note', note) : '', more),
+    show(el('section', 'card mid', el('h1', '', b.name + '님의 만세력'), el('p', '', '양력 ' + s[0] + '년 ' + s[1] + '월 ' + s[2] + '일 ' + (b.time || '시간 모름') + (b.time && b.place ? ' · ' + b.place : ''), el('br'), l ? '음력 ' + (l.leap ? '윤달 ' : '') + l.date.split('-').map(Number).map((n, i) => n + '년월일'[i]).join(' ') : '', el('br'), b.sex === 'male' ? '남자' : '여자'), btn('다른 생일로 보기', 'clear', ask)),
+      el('section', 'card', el('h2', '', '내 사주 네 기둥'), el('p', 'sub', '태어난 해, 달, 날, 시를 두 글자씩 적은 여덟 글자예요.'), note, four, more),
       el('section', 'card', el('h2', '', '다섯 기운(오행)'), el('p', 'sub', '여덟 글자에 나무·불·흙·쇠·물이 얼마나 들었는지 봐요. 화살표는 서로 도와주는 방향이에요.'), ring(r.elems), bars),
       el('section', 'card', el('h2', '', '글자끼리의 사이'), r.relations.length ? rel : el('p', '', '서로 크게 부딪히거나 묶인 글자가 없어요.')),
       el('section', 'card', el('h2', '', '십 년마다 바뀌는 큰 운(대운)'), el('p', 'sub', r.dae.length ? '만 ' + r.base.daewoon.startAge + '세에 시작해 십 년마다 바뀌어요. 빨간 테두리가 지금이에요. (' + r.base.daewoon.direction + ')' : (r.base.daewoon.note || '계산할 수 없어요.')), r.dae.length ? flow(r.dae, '대운') : ''),
@@ -109,6 +107,6 @@
 
   if (!member.loggedIn()) return guest();
   show(el('section', 'card mid', el('p', '', '내 만세력을 여는 중이에요.')));
-  member.wallet().then(w => { if (!w.joined) return guest(); const b = read(), r = b && M.build(b, new Date()); r && r.ok ? view(b, r) : ask(); })
+  member.wallet().then(w => { if (!w.joined) return guest(); const b = read(), r = b && (b.place || !b.time) && M.build(b, new Date()); /* 태어난 곳 없이 저장된 옛 생일은 한 번 더 묻는다 */ r && r.ok ? view(b, r) : ask(); })
     .catch(() => member.loggedIn() ? show(el('section', 'card mid', el('p', '', '연결이 잠시 끊겼어요.'), btn('다시 열기', 'red', () => location.reload()))) : guest());
 })();

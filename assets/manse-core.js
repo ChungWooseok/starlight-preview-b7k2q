@@ -44,7 +44,7 @@
     return out;
   }
   function build(birth, now) {
-    var E = g.SajuEngine, r = E.compute({ calendarType: birth.cal, isLeapMonth: !!birth.leap, year: birth.y, month: birth.m, day: birth.d, birthTime: birth.time || '', isTimeUnknown: !birth.time, sex: birth.sex });
+    var E = g.SajuEngine, r = g.SajuPlaces.compute(E, { calendarType: birth.cal, isLeapMonth: !!birth.leap, year: birth.y, month: birth.m, day: birth.d, birthTime: birth.time || '', isTimeUnknown: !birth.time, sex: birth.sex }, birth.place);
     if (!r.ok) return r;
     var day = r.pillars.day[0], voids = empty(r.pillars.day), Y = now.getFullYear(), M = now.getMonth() + 1;
     var god = function (c) { return E.tenGod(day, c); };

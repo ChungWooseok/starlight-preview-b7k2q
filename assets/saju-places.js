@@ -68,5 +68,32 @@
   function datalistOptions() {
     return PLACES.map(function (p) { return p.name; });
   }
-  global.SajuPlaces = { list: PLACES, lookup: lookup, correctionMinutes: correctionMinutes, datalistOptions: datalistOptions };
+  /* 만세력·투자 체질이 유료 결과지(saju-reading.js)와 같은 규칙으로 계산하게 하는 한 곳 (2026-12-25 우석님 결정).
+     시차를 넣은 때로 기둥을 세우고, 보여 줄 생일(solar·lunar·input)은 손님이 적은 그대로 돌려준다. */
+  function compute(engine, input, placeText) {
+    var base = engine.compute(input), hit = lookup(placeText), t = /^(\d{1,2}):(\d{2})$/.exec(input.birthTime || '');
+    if (!base.ok || !hit || !t || input.isTimeUnknown) return base;
+    var s = base.solar.split('-').map(Number), total = Math.round(+t[1] * 60 + +t[2] + (hit.lon - 135) * 4);
+    var at = new Date(Date.UTC(s[0], s[1] - 1, s[2]) + total * 60000), p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    var time = p2(at.getUTCHours()) + ':' + p2(at.getUTCMinutes());
+    var r = engine.compute({ calendarType: 'solar', year: at.getUTCFullYear(), month: at.getUTCMonth() + 1, day: at.getUTCDate(), birthTime: time, sex: input.sex });
+    if (!r.ok) return r;
+    r.solar = base.solar; r.lunar = base.lunar; r.input = base.input;
+    r.place = { name: hit.name, short: hit.short, minutes: Math.round((hit.lon - 135) * 4), time: time, from: p2(+t[1]) + ':' + t[2],
+      day: total < 0 ? '전날 ' : total >= 1440 ? '다음 날 ' : '',
+      changed: [['year', '년주'], ['month', '월주'], ['day', '일주'], ['hour', '시주']].filter(function (k) { return base.pillars[k[0]] !== r.pillars[k[0]]; }).map(function (k) { return k[1]; }) };
+    return r;
+  }
+  /* 모든 풀이 결과에 붙이는 "이렇게 계산했습니다" 상자 (2026-12-25 우석님 지시: 그냥 본 것이 아니라 시차를 계산해 뺐다는 것을 손님이 알게 한다).
+     들어가는 글자는 모두 이 표와 계산에서 나온 것이라 손님이 적은 글이 섞이지 않는다. */
+  function card(p) {
+    if (!p) return '';
+    var cell = function (k, v, on) { return '<div class="tc' + (on ? ' on' : '') + '"><span>' + k + '</span><b>' + v + '</b></div>'; }, m = Math.abs(p.minutes);
+    return '<div class="time-card"><strong>태어난 곳의 시차까지 계산했습니다</strong>'
+      + '<p>태어난 곳마다 해가 뜨는 시간이 다릅니다. 그래서 그 시차를 계산해서 뺀 시간으로 사주를 본 결과입니다.</p>'
+      + '<div class="tcs">' + cell('적어 주신 시간', p.from) + cell(p.short + ' 시차', '−' + m + '분') + cell('사주를 본 시간', (p.day ? '<small>' + p.day + '</small>' : '') + p.time, true) + '</div>'
+      + '<p>' + (p.changed.length ? '이 계산으로 ' + p.changed.join('와 ') + '가 달라졌습니다. 태어난 곳을 묻지 않는 곳에서 본 사주와는 다를 수 있습니다.' : '계산해 보니 시차를 빼도 사주 여덟 글자는 그대로입니다.') + '</p></div>';
+  }
+  if (global.document) { var css = global.document.createElement('style'); css.textContent = '.time-card.time-card{container-type:inline-size;margin:16px 0;padding:18px 16px;border-radius:18px;background:#f1ecff;color:#2a1a4a;text-align:center;word-break:keep-all;break-inside:avoid;font-family:"Pretendard","Malgun Gothic",sans-serif}.time-card.time-card>strong{display:block;margin:0 0 8px;color:#6a34e0;font-size:20px;line-height:1.4;font-weight:900}.time-card.time-card p{margin:0!important;color:#2a1a4a;font-size:17px;line-height:1.6;font-weight:600;text-align:center;text-indent:0}.time-card .tcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.time-card .tc{display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:11px 4px;border-radius:14px;background:#fff;color:#2a1a4a}.time-card .tc span{font-size:14px;line-height:1.3;font-weight:700;color:#5b5570}.time-card .tc b{font-size:22px;line-height:1.25;font-weight:900;color:inherit}.time-card .tc b small{display:block;font-size:13px;font-weight:800}.time-card .tc.on{background:#6a34e0;color:#fff}.time-card .tc.on span{color:#fff}.time-card .tc{min-width:0}@container (max-width:270px){.time-card .tcs{grid-template-columns:1fr}.time-card .tc{flex-direction:row;align-items:center;padding:10px 12px;text-align:left}.time-card .tc b{text-align:right;white-space:nowrap}}'; (global.document.head || global.document.documentElement).append(css); }
+  global.SajuPlaces = { card: card, compute: compute, list: PLACES, lookup: lookup, correctionMinutes: correctionMinutes, datalistOptions: datalistOptions };
 })(typeof window !== 'undefined' ? window : this);

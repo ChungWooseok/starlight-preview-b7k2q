@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const w={};w.window=w;const c=vm.createContext(w);for(const f of ['saju-data.js','saju-engine.js','manse-core.js'])vm.runInContext(fs.readFileSync('assets/'+f,'utf8'),c);
+const w={};w.window=w;const c=vm.createContext(w);for(const f of ['saju-data.js','saju-engine.js','saju-places.js','manse-core.js','saju-reading.js'])vm.runInContext(fs.readFileSync('assets/'+f,'utf8'),c);
 const M=w.SajuManse,now=new Date(2026,11,24),plain=v=>JSON.parse(JSON.stringify(v));
 /* 다른 만세력 앱과 한 칸씩 맞춰 본 답 */
 test('Manse matches an independent almanac for a known birth',()=>{
@@ -17,4 +17,25 @@ test('Manse matches an independent almanac for a known birth',()=>{
 test('Manse month pillars agree with the engine across years and unknown time stays honest',()=>{
  for(let y=1990;y<2040;y++)for(let m=1;m<=12;m++){const e=w.SajuEngine.compute({calendarType:'solar',year:y,month:m,day:20,birthTime:'12:00',sex:'male'});assert.equal(M.monthGz(y,m),e.pillars.month,y+'-'+m);if(m>2)assert.equal(M.yearGz(y),e.pillars.year);}
  const r=M.build({cal:'lunar',y:1965,m:10,d:13,time:'',sex:'female'},now);assert.equal(r.rows.length,3);assert.equal(r.rows[2].gz,'계해');assert.equal(Math.round(r.elems.reduce((t,x)=>t+x.pct,0)),100);
+});
+
+test('Almanac, paid reading and investment page give the same pillars for the same birth and place (owner decision 2026-12-25)',()=>{
+ const P=['서울','부산','제주','울릉도','없는곳',''],cals=['solar','lunar'];let n=0,moved=0;
+ for(let k=0;k<1500;k++){
+  const b={cal:cals[k%2],y:1930+(k*37)%90,m:1+(k*7)%12,d:1+(k*11)%28,time:String((k*5)%24).padStart(2,'0')+':'+String((k*13)%60).padStart(2,'0'),sex:k%3?'male':'female',place:P[k%6]};
+  const a=M.build(b,now);assert.ok(a.ok);const f=w.SajuReading.buildFacts({...b,name:'검수'});
+  const m=w.SajuPlaces.compute(w.SajuEngine,{calendarType:b.cal,year:b.y,month:b.m,day:b.d,birthTime:b.time,isTimeUnknown:false,sex:b.sex==='male'?'남성':'여성'},b.place);
+  assert.deepEqual(plain(a.base.pillars),plain(f.P),JSON.stringify(b));assert.deepEqual(plain(m.pillars),plain(f.P));
+  assert.equal(a.base.daewoon.startAge,f.dwStartAge);assert.equal(m.daewoon.startAge,f.dwStartAge);
+  const s=f.solar;assert.equal(a.base.solar,[s.y,String(s.m).padStart(2,'0'),String(s.d).padStart(2,'0')].join('-'));n++;if(a.base.place&&a.base.place.changed.includes('시주'))moved++;
+ }
+ assert.ok(n===1500&&moved>50,n+' '+moved);
+ const j=M.build({cal:'solar',y:1965,m:11,d:5,time:'00:30',sex:'male',place:'제주'},now);assert.deepEqual(plain(j.rows.map(x=>x.gz)),['을사','병술','임술','경자']);assert.equal(j.base.place.time,'23:56');
+});
+
+test('Every reading result explains the birthplace time correction with its numbers (owner request 2026-12-25)',()=>{
+ const c=(time,place)=>w.SajuPlaces.card(M.build({cal:'solar',y:1965,m:11,d:5,time,sex:'male',place},now).base.place);
+ const a=c('00:30','제주');for(const t of ['시차를 계산해서 뺀 시간으로 사주를 본 결과입니다','00:30','−34분','전날 ','23:56','일주와 시주가 달라졌습니다'])assert.ok(a.includes(t),t);
+ assert.match(c('12:00','서울'),/여덟 글자는 그대로입니다/);assert.equal(c('','제주'),'');assert.equal(c('12:00','없는곳'),'');
+ assert.match(fs.readFileSync('result.html','utf8'),/id="timeCard"/);assert.match(fs.readFileSync('money/index.html','utf8'),/SajuPlaces\.card\(r\.place\)/);assert.match(fs.readFileSync('assets/manse.js','utf8'),/SajuPlaces\.card\(r\.base\.place\)/);
 });

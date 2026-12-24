@@ -803,6 +803,7 @@
             <section class="chart-card" id="chartCard" aria-labelledby="chartTitle">
               <h2 id="chartTitle">사주 명식표</h2>
               <p class="chart-birth" id="chartBirth"></p>
+              <div id="timeCard"></div>
               <div class="pillar-grid" id="pillarGrid"></div>
               <div class="ohaeng" id="ohaengBox">
                 <h3>오행 분포</h3>
@@ -946,7 +947,7 @@
 <script src="assets/saju-extra.js?v=2"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
-  <script src="assets/saju-places.js"></script>
+  <script src="assets/saju-places.js?v=20261225-card2"></script>
   <script src="assets/saju-reading.js?v=20261225-place2"></script>
   <script src="assets/saju-personal.js"></script>
   <script src="assets/saju-story.js?v=20261223-typo"></script>
@@ -1368,8 +1369,12 @@
     birthLine += ' · ' + (facts.timeUnknown ? '태어난 시각 모름' : facts.rawTimeLabel + '생');
     if (facts.sex) birthLine += ' · ' + facts.sex;
     if (facts.placeName) birthLine += ' · ' + facts.placeName;
-    if (facts.adj) birthLine += ' → 평균태양시 ' + facts.adjTime;
+    if (facts.adj) birthLine += ' → 시차를 뺀 시간 ' + facts.adjTime;
     $('chartBirth').textContent = birthLine;
+
+    /* 시차를 계산해 뺀 결과라는 설명 (2026-12-25 우석님 지시) */
+    var spot = facts.timeUnknown || !window.SajuPlaces ? null : window.SajuPlaces.compute(window.SajuEngine, { calendarType: 'solar', year: facts.solar.y, month: facts.solar.m, day: facts.solar.d, birthTime: facts.inputTime, sex: facts.sex }, facts.placeName).place;
+    $('timeCard').innerHTML = spot && spot.time === facts.adjTime ? window.SajuPlaces.card(spot) : '';
 
     var grid = $('pillarGrid');
     clear(grid);
@@ -1431,7 +1436,7 @@
 
     var notes = $('chartNotes');
     clear(notes);
-    if (facts.corrNote) notes.appendChild(h('p', 'note-box', facts.corrNote));
+    if (facts.corrNote && !$('timeCard').innerHTML) notes.appendChild(h('p', 'note-box', facts.corrNote));
     if (facts.termLabel) notes.appendChild(h('p', 'note-box', facts.termLabel));
     if (facts.boundaryNote) notes.appendChild(h('p', 'warn-box', facts.boundaryNote));
     if (facts.unknownNote) notes.appendChild(h('p', 'note-box', facts.unknownNote));

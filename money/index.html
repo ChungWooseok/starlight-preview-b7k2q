@@ -341,6 +341,7 @@ html body #saju-form #submit-btn:active{transform:translateY(2px)}
     <p class="mini-note">정보는 이 기기에서만 계산합니다. 출생 시각은 24시간제입니다.</p><form id="saju-form" novalidate>
       <fieldset class="field">
         <legend><label for="money-name">이름</label></legend>
+        <input id="birth-place" name="birthPlace" type="hidden">
         <input id="money-name" name="name" type="text" lang="ko" inputmode="text" autocomplete="name" maxlength="20" placeholder="예: 홍길동" aria-describedby="money-name-hint">
         <p class="money-name-hint" id="money-name-hint">입력한 이름은 결과지에 표시됩니다. 미리보기는 생략할 수 있습니다.</p>
       </fieldset>
@@ -411,6 +412,7 @@ html body #saju-form #submit-btn:active{transform:translateY(2px)}
 
 <script src="assets/saju-data.js"></script>
 <script src="assets/saju-engine.js"></script>
+<script src="../assets/saju-places.js?v=20261225-card2"></script>
 <script>
 (function(){
 'use strict';
@@ -792,7 +794,7 @@ const dob=new Date(r.solar+'T00:00:00Z'),now=new Date(),minor=Date.UTC(dob.getUT
 const customerName=String(rec.input.name||'').trim().slice(0,20);
 const customerTitle=customerName?esc(customerName)+(customerName.endsWith('님')?'의':' 님의')+' 금전운 수첩':'한눈에 보는 나의 돈 사주';
 page(customerTitle,animal+', '+hook[0],'<div class="seal"><img src="'+tc.img+'" alt=""><div>금전운 전문 · '+tc.name+'<strong>'+t.full+'</strong></div></div>'+para(voice)+box('이 사주의 네 기둥','년주 '+p.year+' · 월주 '+p.month+' · 일주 '+p.day+' · 시주 '+(p.hour||'시각 미상(여섯 글자)')+' — 일간은 '+r.dayStem+'('+r.dayStemElement+'), 오행은 '+ELEM_ORDER.map(e=>e+(c[e]||0)).join('·')+'개입니다.')+box('2027년, 한 가지만 기억한다면',hook[1])+box('돈을 대하는 속도 · '+fast,'돈 그릇을 읽는 열쇠는 ‘'+focus+'’입니다. '+mon.best.m+'월에는 잘 지킨 약속을, '+mon.worst.m+'월에는 놓친 조건을 돌아봅니다.')+para('명식의 연지로 읽은 띠입니다. 입춘 무렵에는 평소 알고 계신 띠와 다를 수 있습니다.'+(minor?' 이 내용은 성인 기준입니다. 보호자와 용돈 관리 이야기로만 읽어 주세요.':'')),'이 풀이로 주가나 손실 회복 여부를 알 수 없습니다. 맞지 않는 대목은 지우고 내 경험을 기준으로 읽으세요.');
-page('네 기둥으로 돌아보는 돈 이야기','양력 '+r.solar+' · '+(r.input.birthTime||'태어난 시 미상')+' · '+rec.input.sex,join(['year','month','day','hour'].map((k,i)=>{let a=p[k];return box(['년주 · 어릴 적 배운 돈','월주 · 일터와 수입','일주 · 나의 선택','시주 · 미래의 살림'][i]+'　'+(a||'보류'),a?a[0]+josaKo(a[0],'은','는')+' '+root[stems.indexOf(a[0])][0]+', '+a[1]+josaKo(a[1],'은','는')+' '+branchWords[branches.indexOf(a[1])]+josaKo(branchWords[branches.indexOf(a[1])],'을','를')+' 떠올리게 합니다. '+['집에서 가장 자주 들은 돈 이야기는 무엇이었나요?','내 일이 주는 보람과 수입을 어떻게 구별하나요?','최근에 남의 조언과 내 생각이 갈린 장면을 떠올리세요.','오래 지키고 싶은 생활의 모습을 적어보세요.'][i]:'시각을 짐작해 채우지 않습니다. 나머지 여섯 글자만으로 읽습니다.')})), '절입 기준 · '+r.term.name+' / '+r.term.kst.slice(0,16).replace('T',' ')+(r.pillarsConfirmed===false?' · 경계 시각이라 명식 확정 보류':''));
+page('네 기둥으로 돌아보는 돈 이야기','양력 '+r.solar+' · '+(r.input.birthTime||'태어난 시 미상')+' · '+rec.input.sex,SajuPlaces.card(r.place)+join(['year','month','day','hour'].map((k,i)=>{let a=p[k];return box(['년주 · 어릴 적 배운 돈','월주 · 일터와 수입','일주 · 나의 선택','시주 · 미래의 살림'][i]+'　'+(a||'보류'),a?a[0]+josaKo(a[0],'은','는')+' '+root[stems.indexOf(a[0])][0]+', '+a[1]+josaKo(a[1],'은','는')+' '+branchWords[branches.indexOf(a[1])]+josaKo(branchWords[branches.indexOf(a[1])],'을','를')+' 떠올리게 합니다. '+['집에서 가장 자주 들은 돈 이야기는 무엇이었나요?','내 일이 주는 보람과 수입을 어떻게 구별하나요?','최근에 남의 조언과 내 생각이 갈린 장면을 떠올리세요.','오래 지키고 싶은 생활의 모습을 적어보세요.'][i]:'시각을 짐작해 채우지 않습니다. 나머지 여섯 글자만으로 읽습니다.')})), '절입 기준 · '+r.term.name+' / '+r.term.kst.slice(0,16).replace('T',' ')+(r.pillarsConfirmed===false?' · 경계 시각이라 명식 확정 보류':''));
 page('내 마음이 먼저 보는 것',r.dayStem+'('+r.dayStemElement+') 일간의 상징은 '+stem[0]+'입니다.',box('힘을 쓰는 자리','내가 자연스럽게 하는 일은 '+stem[1]+'입니다. 이 힘은 남들이 지나치는 장면을 붙잡아 줍니다. 최근 한 달, 이 힘 덕분에 덜 불안했던 순간을 찾아보세요.')+box('시야가 좁아지는 순간','마음이 급해지면 '+stem[2]+'에 기대고 싶어집니다. 그럴 때는 '+stem[3]+'부터 살펴보세요.')+box('일주 '+p.day+'로 읽는 질문','일지는 ‘'+branchWords[branches.indexOf(p.day[1])]+'’입니다. '+scene[1]+'는 장면이 익숙한가요? 그렇지 않다면 내가 달리 행동한 이유가 오히려 좋은 단서입니다.'),'내가 지키고 싶은 원칙 하나와 그 원칙이 나를 힘들게 한 예외 하나를 나란히 적으세요.');
 function dist(labels,values,start){return join(labels.map((e,i)=>{let v=values[i],m=meaning[start+i];return bar(m[0],100*v/(start?n-1:n),v+'글자')+para(m[v>=3?3:v?2:1])}))}
 page('오행으로 보는 돈의 쓰임','명식 '+n+'글자에서 목·화·토·금·수가 맡은 역할을 읽습니다.',dist(ELEM_ORDER,counts,0),'세 글자 이상은 자주 등장하는 상징, 한두 글자는 일상의 단서입니다. 없는 글자도 능력의 부족을 뜻하지 않습니다.');
@@ -845,6 +847,7 @@ $('saju-form').addEventListener('submit',function(ev){
     isLeapMonth:state.cal==='lunar' && $('leap').checked,
     isTimeUnknown:unknown,
     birthTime:unknown?null:(pad2(+hh)+':'+pad2(+mi)),
+    place:unknown?'':$('birth-place').value.trim(),
     sex:state.sex
   };
   var res=runMoneyInput(input, state.teacher);
@@ -861,13 +864,14 @@ var MONEY_STORE_KEY='sajudosa_money_state_v1';
 function saveMoneyState(input, teacher){ try{ sessionStorage.setItem(MONEY_STORE_KEY, JSON.stringify({input:input, teacher:teacher, ts:Date.now()})); }catch(e){} }
 function readMoneyState(){ try{ var s=JSON.parse(sessionStorage.getItem(MONEY_STORE_KEY)||'null'); return (s&&s.input&&s.teacher)?s:null; }catch(e){ return null; } }
 function runMoneyInput(input, teacher){
-  var r=SajuEngine.compute(input);
+  var r=SajuPlaces.compute(SajuEngine,input,input.place); /* 유료 사주·만세력과 같은 지역 시차 */
   if(!r.ok) return {ok:false, error:(r.message||'입력한 생년월일을 다시 확인해 주세요.')};
   var dg=diagnose(r);
   var mon=monthly2027(r, dg.typeKey);
   // 명식 보조 문구
   var note='양력 '+r.solar+'생 기준 · 적용 절입: '+r.term.name+'('+r.term.kst.replace('T',' ')+')';
   if(r.lunar) note+=' · 음력 '+r.lunar.date;
+  if(r.place) note+=' · 태어난 곳('+r.place.name+')의 시차를 넣어 '+r.place.time+'으로 계산';
   if(r.input.isTimeUnknown) note+=' · 태어난 시를 몰라 시주(時柱)는 제외하고 여섯 글자로 계산했습니다.';
   if(r.notes && r.notes.length) note+=' '+r.notes.map(function(n){ return n.text; }).join(' ');
   var rec={engine:r, input:input, teacher:teacher||'taesan', typeKey:dg.typeKey, ec:dg.ec, g:dg.g, monthly:mon, pillarNote:note};
@@ -913,7 +917,7 @@ document.querySelector('.moneyhome').addEventListener('click',function(e){if(e.c
 
 })();
 </script>
-<script src="../assets/saju-steps.js?v=20261225-place2"></script>
+<script src="../assets/saju-steps.js?v=20261225-same"></script>
 <script src="../assets/exit.js?v=20261224-m1"></script>
 </body>
 </html>
