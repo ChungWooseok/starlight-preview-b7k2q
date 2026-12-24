@@ -280,7 +280,7 @@ test('Home entrances use equal tracks and clearly distinguish free and paid prod
 test('Tarot entry: daily (100), plain reading guide, then reading (free) and catalogue',()=>{
  const html=read('tarot/index.html'),js=read('tarot/js/benchmark-intro-wallet.js');
  const menu=section(html,'<nav id="tarot-entry"','</nav>');
- assert.match(menu,/<b>오늘의 타로 1장<\/b>[\s\S]*?10,000원[\s\S]*?id="tarot-reading-guide"[\s\S]*?마음에 둔 일 하나[\s\S]*?한 장씩[\s\S]*?3장 또는 5장[\s\S]*?<b>나의 고민 풀이<\/b>[\s\S]*?3장 20,000원 · 5장 30,000원[\s\S]*?카드 도감/);
+ assert.match(menu,/<b>오늘의 운세 타로<\/b>[\s\S]*?10,000원[\s\S]*?id="tarot-reading-guide"[\s\S]*?마음에 둔 일 하나[\s\S]*?한 장씩[\s\S]*?3장 또는 5장[\s\S]*?<b>나의 고민 풀이<\/b>[\s\S]*?3장 20,000원 · 5장 30,000원[\s\S]*?카드 도감/);
  assert.equal((html.match(/id="tarot-reading-guide"/g)||[]).length,1);
  assert.doesNotMatch(js,/const hello = document\.createElement/);
  assert.match(html,/#starlight-main\.entry-view #starlight-route\{display:none!important\}/);

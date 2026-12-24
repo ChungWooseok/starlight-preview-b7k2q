@@ -86,7 +86,7 @@
       const total = el('p', '지금까지 ' + sum(1) + '장 획득 · ' + sum(-1) + '장 사용 · ' + n + '장 남음', 'total');
       rows.slice(0, 50).forEach(r => {
         const li = el('li'), got = r.amount > 0, count = Math.max(1, Math.round(Math.abs(r.amount) / 100));
-        const name = { signup: '가입 선물', roulette: '행운 룰렛 당첨', attendance: '출석 도장 5개', 'tarot:daily': '오늘의 타로', 'tarot:normal': '타로 3장 풀이', 'tarot:special': '타로 5장 풀이' }[r.reason] || '타로 보기권';
+        const name = { signup: '가입 선물', roulette: '행운 룰렛 당첨', attendance: '출석 도장 5개', 'tarot:daily': '오늘의 운세 타로', 'tarot:normal': '타로 3장 풀이', 'tarot:special': '타로 5장 풀이' }[r.reason] || '타로 보기권';
         li.append(el('span', name), el('b', count + '장 ' + (got ? '획득' : '사용'), got ? 'got' : ''), el('small', new Date(r.created_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })));
         list.append(li);
       });

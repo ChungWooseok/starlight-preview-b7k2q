@@ -146,7 +146,7 @@
     bar.querySelectorAll('.lucky,.lucky-done,.ways').forEach(n => n.remove());
     bar.querySelectorAll('.stamps,.my-room').forEach(n => n.remove());
     const n = Math.floor(balance / 100), info = bar.querySelector('p:not(.hello)');
-    if (info) info.textContent = n ? '타로 보기권 ' + n + '장이 있어요. 아래 "오늘의 타로"를 누르세요.' : '타로 보기권을 이미 쓰셨어요.';
+    if (info) info.textContent = n ? '타로 보기권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 보기권을 이미 쓰셨어요.';
     if (canSpin) bar.append(btn('오늘의 행운 룰렛 돌리기', 'lucky first', open));
     else if (canSpin === false) bar.append(make('p', '오늘 룰렛은 돌리셨어요. 내일 또 오세요!', 'lucky-done'));
     if (canSpin !== null) bar.append(stampRow());
@@ -163,9 +163,16 @@
     if (daily) daily.hidden = !(canSpin && !n);
   }
   document.getElementById('daily-roulette-go')?.addEventListener('click', open);
+  /* 첫 화면의 '오늘의 운세 타로'를 누르고 온 손님은 바로 그 창을 연다 */
+  function today() {
+    if (!new URLSearchParams(location.search).get('today')) return;
+    history.replaceState(null, '', location.pathname);
+    if (!document.querySelector('dialog[open]')) document.getElementById('open-daily')?.click();
+  }
+  if (!member.loggedIn() && !member.loginError()) setTimeout(today, 0);
   window.addEventListener('saju-roulette-open', () => { if (canSpin !== false) open(); });
   window.addEventListener('saju-member-shown', e => {
-    balance = e.detail; draw();
+    balance = e.detail; draw(); setTimeout(today, 0);
     member.rouletteStatus().then(s => { canSpin = !!s.can_spin; stamps = !canSpin && s.stamps === 0 ? 5 : s.stamps || 0; draw();
       /* 다른 화면에서 로그아웃하려다 추첨하러 온 손님 */
       if (canSpin && new URLSearchParams(location.search).get('luck')) { history.replaceState(null, '', location.pathname); if (!document.querySelector('dialog[open]')) open(); }

@@ -46,7 +46,7 @@
     member.google().then(on => { if (!on || member.loggedIn() || bar.querySelector('.google')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'google'; b.textContent = '구글로 가입 · 로그인'; b.addEventListener('click', google); bar.append(b); }); }
   function showMember(balance, nickname) {
     const n = Math.floor(balance / 100);
-    bar.replaceChildren(line((nickname ? nickname + '님, ' : '') + '로그인되어 있어요', 'hello'), line(n ? '타로 보기권 ' + n + '장이 있어요. 아래 "오늘의 타로"를 누르세요.' : '타로 보기권을 이미 쓰셨어요.'));
+    bar.replaceChildren(line((nickname ? nickname + '님, ' : '') + '로그인되어 있어요', 'hello'), line(n ? '타로 보기권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 보기권을 이미 쓰셨어요.'));
     window.dispatchEvent(new CustomEvent('saju-member-shown', { detail: balance }));
   }
   if (nav) { nav.prepend(bar); if (member.loggedIn()) bar.replaceChildren(line('로그인을 확인하고 있어요.')); else showGuest(); }
