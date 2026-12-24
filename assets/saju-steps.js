@@ -13,6 +13,8 @@
   const nameBox = $(money ? 'money-name' : 'nameField');
   const teacher = money ? { name: '태산도사', portrait: 'assets/teachers/t4.webp' } : (window.SAJUBOSAL_TEACHERS || {})[new URLSearchParams(location.search).get('teacher') || 'wolhyang'] || {};
   let called = ''; try { called = localStorage.getItem('sajudosa-call-name') || ''; } catch {}
+  /* 첫 화면에서 부를 이름을 정한 손님에게는 이름을 다시 묻지 않는다 (2026-12-24 우석님 지시) */
+  let known = !!called && called !== '-';
   const blank = { name: nameBox.value.trim() || (called === '-' ? '' : called), date: '', cal: '', leap: null, time: null, sex: '', place: '', plan: '', question: '', email: '', phone: '' }, A = { ...blank };
 
   const css = el('style');
@@ -47,6 +49,8 @@
   #saju-steps .gem.on{outline:4px solid #17171c;outline-offset:3px}
   #saju-steps .gem:active{transform:translateY(2px)}
   #saju-steps .stack{display:grid;gap:12px}
+  #saju-steps .gem.big{min-height:84px;font-size:25px}#saju-steps .gem.big small{font-size:15px}
+  #saju-steps .fix{min-height:46px;border:0;background:none;color:#5b5b66;font:700 17px/1.2 "Pretendard","Malgun Gothic",sans-serif;text-decoration:underline;cursor:pointer}
   #saju-steps .foot{width:100%;max-width:520px;padding:10px 22px calc(16px + env(safe-area-inset-bottom))}
   #saju-steps .shade{position:absolute;inset:0;z-index:2;background:rgba(15,10,30,.5);animation:stFade .2s}
   #saju-steps .sheet{position:absolute;z-index:3;left:50%;bottom:0;width:100%;max-width:520px;max-height:92%;overflow-y:auto;padding:26px 22px calc(18px + env(safe-area-inset-bottom));border-radius:30px 30px 0 0;background:#fff;box-shadow:0 -12px 40px rgba(0,0,0,.25);transform:translateX(-50%);animation:stUp .28s cubic-bezier(.2,.8,.2,1)}
@@ -59,8 +63,7 @@
   #saju-steps .terms li{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid #ececf1}
   #saju-steps .terms span{flex:1}
   #saju-steps .terms a{flex:none;padding:6px 0;color:#5b5b66;font-size:15px;text-decoration:underline}
-  #saju-steps .terms label{display:flex;flex:1;gap:10px;align-items:center;cursor:pointer}
-  #saju-steps .terms input{flex:none;width:26px;height:26px;accent-color:#7a4bea}`;
+`;
   document.head.append(css);
 
   const box = el('dialog'); box.id = 'saju-steps';
@@ -84,14 +87,15 @@
   }
 
   const STEPS = [
-    { title: '무슨 이름으로 불러드릴까요?', sub: '결과지에 이 이름으로 불러 드려요.', face: true,
+    { title: '무슨 이름으로 불러드릴까요?', sub: '결과지에 이 이름으로 불러 드려요.', face: true, when: () => !known,
       draw() { const n = input('text', A.name, '예: 홍길동', 20); n.setAttribute('aria-label', '이름'); n.addEventListener('input', () => { A.name = n.value.trim(); }); body.append(n); },
-      check: () => A.name ? true : say('이름이나 별명을 적어 주세요.') },
-    { title: '생년월일을 알려 주세요', sub: '숫자 여덟 개만 누르세요. 예: 19650315',
+      check() { if (!A.name) return say('이름이나 별명을 적어 주세요.'); if (!called) try { localStorage.setItem('sajudosa-call-name', A.name); } catch {} return true; } },
+    { title: () => A.name + '님, 생년월일을 알려 주시겠어요?', face: () => known, sub: '숫자 여덟 개만 누르세요. 예: 19650315',
       draw() {
         const show = d => d.length <= 4 ? d : d.length <= 6 ? d.slice(0, 4) + '.' + d.slice(4) : d.slice(0, 4) + '.' + d.slice(4, 6) + '.' + d.slice(6);
         const n = input('text', show(A.date), '1965.03.15', 10); n.inputMode = 'numeric'; n.setAttribute('aria-label', '생년월일 여덟 자리');
         n.addEventListener('input', () => { const d = n.value.replace(/\D/g, '').slice(0, 8); if (d !== A.date) A.leap = null; A.date = d; n.value = show(d); err.textContent = ''; }); body.append(n);
+        if (known) { const c = el('div', 'chips'), b = el('button', '', '다른 분을 볼래요 · 이름 바꾸기'); b.type = 'button'; b.addEventListener('click', () => { known = false; A.name = ''; at = 0; history.replaceState({ sajuStep: 0, saju: { ...A } }, ''); draw(); }); c.append(b); body.append(c); }
       },
       check() {
         if (A.date.length !== 8) return say('여덟 자리를 모두 눌러 주세요. 예: 19650315');
@@ -100,21 +104,25 @@
         if (m < 1 || m > 12 || d < 1 || d > 31) return say('월과 일을 다시 확인해 주세요.');
         return true;
       } },
-    { title: '양력인가요, 음력인가요?', sub: '방금 적으신 생일이 어느 쪽인지 골라 주세요.', pick: true,
-      draw() { body.append(choose('cal', [['solar', '양력', 'gold'], ['lunar', '음력', 'violet']])); },
+    /* 2026-12-24 우석님 지시: 양력·음력과 평달·윤달을 한 화면에서 모두 확인한다 */
+    { title: '양력인가요, 음력인가요?', sub: '방금 적으신 생일이 어느 쪽인지 골라 주세요. 음력인데 잘 모르시면 평달을 고르세요.', pick: true,
+      draw() {
+        const list = el('div', 'stack');
+        [['solar', false, '양력', 'gold', '달력에 크게 적힌 날짜'], ['lunar', false, '음력 평달', 'green', '음력 생일은 대부분 평달이에요'], ['lunar', true, '음력 윤달', 'rose', '같은 달이 한 번 더 있던 해의 둘째 달']].forEach(([cal, leap, t, cls, small]) =>
+          list.append(gem(t, cls + (A.cal === cal && !!A.leap === leap ? ' on' : ''), () => { A.cal = cal; A.leap = leap; next(); }, small)));
+        body.append(list);
+      },
       check() {
         if (!A.cal) return say('하나를 골라 주세요.');
         const [y, m, d] = ymd();
-        if (A.cal === 'solar') { const t = new Date(Date.UTC(y, m - 1, d)); if (t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) return say('양력 달력에 없는 날짜예요. 이전으로 가서 고쳐 주세요.'); if (t > new Date()) return say('아직 오지 않은 날짜예요. 이전으로 가서 고쳐 주세요.'); }
-        else if (!E.lunarToSolar(y, m, d, false).ok && !E.lunarToSolar(y, m, d, true).ok) return say('음력 달력에 없는 날짜예요. 이전으로 가서 고쳐 주세요.');
-        return true;
-      } },
-    { title: '평달인가요, 윤달인가요?', sub: '태어난 해에는 같은 달이 두 번 있었어요. 잘 모르시면 평달을 고르세요.', when: hasLeap, pick: true,
-      draw() { body.append(choose('leap', [[false, '평달', 'green', '대부분 평달이에요'], [true, '윤달', 'rose']])); },
-      check() {
-        if (A.leap === null) return say('하나를 골라 주세요.');
-        const [y, m, d] = ymd();
-        return E.lunarToSolar(y, m, d, A.leap).ok || say('그 달에는 ' + d + '일이 없어요. 날짜나 평달·윤달을 다시 확인해 주세요.');
+        if (A.cal === 'solar') { const t = new Date(Date.UTC(y, m - 1, d)); if (t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) return say('양력 달력에 없는 날짜예요. 이전으로 가서 고쳐 주세요.'); if (t > new Date()) return say('아직 오지 않은 날짜예요. 이전으로 가서 고쳐 주세요.'); return true; }
+        if (A.leap && !hasLeap()) {
+          const had = [...Array(12).keys()].map(i => i + 1).find(i => E.lunarToSolar(y, i, 1, true).ok);
+          return say(y + '년에는 윤' + m + '월이 없었어요. ' + (had ? '그해 윤달은 ' + had + '월이에요. ' : '') + '음력 평달인지 확인해 주세요.');
+        }
+        const c = E.lunarToSolar(y, m, d, A.leap);
+        if (!c.ok) return say('그 달에는 ' + d + '일이 없어요. 날짜나 평달·윤달을 다시 확인해 주세요.');
+        return new Date(Date.UTC(c.y, c.m - 1, c.d)) <= new Date() || say('아직 오지 않은 날짜예요. 이전으로 가서 고쳐 주세요.');
       } },
     { title: '태어난 시간은요?', sub: '모르셔도 괜찮아요.',
       draw() {
@@ -153,17 +161,18 @@
       draw() { const n = el('textarea'); n.maxLength = 200; n.value = A.question; n.placeholder = '예: 내년에 가게를 옮겨도 될까요?'; n.setAttribute('aria-label', '궁금한 것'); n.addEventListener('input', () => { A.question = n.value; }); body.append(n); },
       check: () => true }
   ];
-  let at = 0;
+  const start = () => known ? 1 : 0;
+  let at = start();
   const shown = () => STEPS.filter(s => !s.when || s.when());
   function draw() {
     const s = STEPS[at], all = shown();
     body.replaceChildren(); foot.replaceChildren(); err.textContent = '';
     fill.style.width = Math.round((all.indexOf(s) + 1) / all.length * 100) + '%';
-    if (s.face && teacher.portrait) { const i = el('img', 'face'); i.src = teacher.portrait; i.alt = ''; body.append(i); }
-    const h = el('h2', '', s.title); h.tabIndex = -1; body.append(h); if (s.sub) body.append(el('p', '', s.sub));
+    if ((typeof s.face === 'function' ? s.face() : s.face) && teacher.portrait) { const i = el('img', 'face'); i.src = teacher.portrait; i.alt = ''; body.append(i); }
+    const h = el('h2', '', typeof s.title === 'function' ? s.title() : s.title); h.tabIndex = -1; body.append(h); if (s.sub) body.append(el('p', '', s.sub));
     s.draw(); body.append(err);
     if (!s.pick) foot.append(gem(s.last ? '입력 완료' : '다음', s.last ? 'rose' : 'gold', next));
-    back.style.visibility = at ? 'visible' : 'hidden';
+    back.style.visibility = at > start() ? 'visible' : 'hidden';
     body.scrollTop = 0; h.focus({ preventScroll: true });
   }
   function next() {
@@ -181,18 +190,19 @@
     s.setAttribute('role', 'group'); s.setAttribute('aria-label', '입력 확인과 동의');
     s.append(el('h2', '', A.name + '님, 맞는지 봐 주세요'));
     const dl = el('dl'), row = (k, v) => dl.append(el('dt', '', k), el('dd', '', v));
-    row('생년월일', (A.cal === 'lunar' ? '음력 ' + (hasLeap() ? (A.leap ? '윤달 ' : '평달 ') : '') : '양력 ') + y + '년 ' + m + '월 ' + d + '일');
+    row('생년월일', (A.cal === 'lunar' ? '음력 ' + (A.leap ? '윤달 ' : '평달 ') : '양력 ') + y + '년 ' + m + '월 ' + d + '일');
     if (A.cal === 'lunar') { const c = E.lunarToSolar(y, m, d, hasLeap() && A.leap); row('양력으로', c.y + '년 ' + c.m + '월 ' + c.d + '일'); }
     row('태어난 시간', A.time ? (+A.time.slice(0, 2) < 12 ? '오전 ' : '오후 ') + (+A.time.slice(0, 2) % 12 || 12) + '시 ' + A.time.slice(3) + '분' : '모름');
     row('성별', A.sex === 'male' ? '남자' : '여자'); if (!money) row('태어난 곳', A.place);
     const ul = el('ul', 'terms');
     const link = href => { const a = el('a', '', '보기'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
-    [['[필수] 개인정보 수집·이용', 'policy.html#privacy'], ['[필수] 이용약관 및 환불 규정', 'policy.html#terms']].forEach(([t, h]) => { const li = el('li'); li.append(el('span', '', t), link(h)); ul.append(li); });
-    const li = el('li'), lab = el('label'), ad = el('input'); ad.type = 'checkbox'; lab.append(ad, el('span', '', '[선택] 매달 운세·할인 소식 메일로 받기')); li.append(lab, link('policy.html#privacy-2')); ul.append(li);
-    const label = money ? '입력 완료' : '필수 2개에 동의하고 시작하기';
-    const go = gem(label, money ? 'rose' : 'gold', () => send(ad.checked, go, label));
+    [['[필수] 개인정보 수집·이용', 'policy.html#privacy'], ['[필수] 이용약관 및 환불 규정', 'policy.html#terms'], ['[선택] 매달 운세·할인 소식(광고) 메일로 받기', 'policy.html#privacy-2']].forEach(([t, h]) => { const li = el('li'); li.append(el('span', '', t), link(h)); ul.append(li); });
+    /* 2026-12-24 우석님 지시: 체크칸 없이 한 번에 시작한다. 미리 체크는 동의로 인정받기 어려워, 단추 이름에 무엇에 동의하는지 적는다. */
+    const go = money ? gem('입력 완료', 'rose', () => send(false, go)) : gem('모두 동의하고 시작하기', 'gold big', () => send(true, go), '선택인 소식·할인 메일 받기도 포함');
     const bad = el('p', 'err'); bad.setAttribute('role', 'alert');
-    const stack = el('div', 'stack'); stack.append(go, gem('고칠게요', 'violet', closeSheet));
+    const stack = el('div', 'stack'); stack.append(go);
+    if (!money) { const only = gem('필수만 동의하고 시작하기', 'violet', () => send(false, only)); stack.append(only); }
+    const fix = el('button', 'fix', '← 적은 것을 고칠게요'); fix.type = 'button'; fix.addEventListener('click', closeSheet); stack.append(fix);
     s.append(dl, money ? el('p', '', '적으신 정보는 이 기기에서만 계산해요.') : ul, stack, bad); shade.addEventListener('click', closeSheet);
     box.append(shade, s); go.focus({ preventScroll: true });
   }
@@ -207,7 +217,8 @@
     form.requestSubmit ? form.requestSubmit() : $('submit-btn').click();
     if (!$('form-error').hidden) { history.replaceState({ sajuStep: at }, '', '#form'); box.querySelector('.sheet .err').textContent = $('form-error').textContent; }
   }
-  function send(ad, go, label) {
+  function send(ad, go) {
+    const label = [...go.childNodes];
     if (money) return sendMoney();
     let [y, m, d] = ymd(), cal = A.cal;
     /* 윤달 생일은 양력으로 바꿔 넣는다. 서버와 결과지에는 윤달 칸이 없어서, 이렇게 해야 끝까지 바른 날짜로 계산된다. */
@@ -222,13 +233,13 @@
     $('agreePrivacy').checked = $('agreeTerms').checked = true; $('agreeAd').checked = ad;
     go.disabled = true; go.textContent = '여는 중이에요';
     form.requestSubmit ? form.requestSubmit() : $('sajuSubmit').click();
-    if ($('payStepWrap').hidden) { go.disabled = false; go.textContent = label; box.querySelector('.sheet .err').textContent = $('formStatus').textContent || '다시 눌러 주세요.'; }
+    if ($('payStepWrap').hidden) { go.disabled = false; go.replaceChildren(...label); box.querySelector('.sheet .err').textContent = $('formStatus').textContent || '다시 눌러 주세요.'; }
   }
 
   const leave = () => { if (money) return $('go-intro').click(); location.href = $('returnLink')?.href || 'index.html#teachers'; };
   back.addEventListener('click', () => history.back());
   exit.addEventListener('click', leave);
-  box.addEventListener('cancel', e => { e.preventDefault(); if (box.querySelector('.sheet')) closeSheet(); else if (at) history.back(); else leave(); });
+  box.addEventListener('cancel', e => { e.preventDefault(); if (box.querySelector('.sheet')) closeSheet(); else if (at > start()) history.back(); else leave(); });
   document.body.append(box);
   const open = () => { if (!box.open) box.showModal(); document.documentElement.style.overflow = 'hidden'; closeSheet(); draw(); };
   const hide = () => { closeSheet(); if (box.open) box.close(); document.documentElement.style.overflow = ''; };
@@ -239,8 +250,8 @@
       if (document.body.dataset.screen !== 'form') return hide();
       if (box.open) return;
       if (!returning) {
-        Object.assign(A, blank, first ? {} : { name: nameBox.value.trim() }); at = 0; first = false;
-        history.replaceState(null, '', '#intro'); history.pushState({ sajuStep: 0 }, '', '#form');
+        Object.assign(A, blank, first ? {} : { name: nameBox.value.trim() || A.name }); at = start(); first = false;
+        history.replaceState(null, '', '#intro'); history.pushState({ sajuStep: at }, '', '#form');
       }
       returning = false; open();
     };
@@ -254,9 +265,9 @@
     follow();
     return;
   }
-  window.addEventListener('popstate', e => { closeSheet(); at = e.state?.sajuStep || 0; draw(); });
+  window.addEventListener('popstate', e => { closeSheet(); at = e.state?.sajuStep ?? start(); draw(); });
   window.addEventListener('pageshow', e => { if (e.persisted) { closeSheet(); draw(); } });
   /* 결제 화면에서 뒤로 왔을 때만 적던 자리로 돌아간다. 새로 들어온 주문은 늘 빈칸에서 시작한다. */
-  if (history.state?.saju) { Object.assign(A, history.state.saju); at = history.state.sajuStep || 0; }
+  if (history.state?.saju) { Object.assign(A, history.state.saju); at = history.state.sajuStep ?? start(); if (!at) known = false; }
   open();
 })();

@@ -113,7 +113,8 @@
       '<p>뽑으신 카드는 ‘' + esc(name) + '’이에요. 이 카드가 가진 기본 뜻' + (key ? '(' + esc(key) + ')' : '') +
       '을 바탕으로, 카드 그림이 보여주는 것과 오늘 해볼 한 가지를 이어서 읽었어요.</p>' +
       '<p>카드는 앞날을 맞히는 도구가 아니라 마음을 돌아보게 하는 거울이에요. 큰 결정은 내 상황을 함께 살펴보고 정하세요.</p>';
-    glance.hidden = false; why.hidden = false;
+    /* 소원을 적은 손님은 맨 위에서 답을 바로 보므로 요약을 되풀이하지 않는다 */
+    glance.hidden = !!$('daily-personal-result'); why.hidden = false;
   }
   function ask() { return ($('daily-personal-input')?.value || '').replace(/\s+/g, ' ').trim().slice(0, 160); }
   function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }

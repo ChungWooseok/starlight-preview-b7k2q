@@ -103,6 +103,30 @@
       o.connect(v).connect(audio.destination); o.start(at); o.stop(at + 1);
     });
   }
+  /* 돌아가는 소리: 화면 속도와 똑같이 칸막이를 지날 때마다 '딱'. 처음엔 따라라락, 끝에는 딱… 딱… */
+  function ticks(turn, ms) {
+    const at = (s, p, q) => 3 * (1 - s) * (1 - s) * s * p + 3 * (1 - s) * s * s * q + s * s * s, out = [];
+    let peg = 18, last = -1;
+    for (let s = 0; s <= 1; s += .0005) {
+      if (at(s, .7, 1) * turn < peg) continue;
+      const t = at(s, .12, .12) * ms / 1000;
+      while (at(s, .7, 1) * turn >= peg) peg += 18;
+      if (t - last >= .034) { out.push(t); last = t; }
+    }
+    return out;
+  }
+  function rattle(turn, ms) {
+    try { if (localStorage.getItem('sajudosa-fx-mute') === '1') return; } catch {}
+    if (!audio || calm) return;
+    const len = Math.floor(audio.sampleRate * .03), buf = audio.createBuffer(1, len, audio.sampleRate), data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) { const t = i / audio.sampleRate; data[i] = (Math.random() * 2 - 1) * Math.exp(-t * 420) * .7 + Math.sin(t * 6.283 * 1500) * Math.exp(-t * 190) * .6; }
+    const list = ticks(turn, ms), start = audio.currentTime + .02;
+    list.forEach((t, i) => {
+      const n = audio.createBufferSource(), v = audio.createGain();
+      n.buffer = buf; n.playbackRate.value = i % 2 ? 1 : 1.12; v.gain.value = .45 + .4 * i / list.length;
+      n.connect(v).connect(audio.destination); n.start(start + t);
+    });
+  }
   function open() {
     document.getElementById('daily-join-dialog')?.close?.();
     const d = make('dialog'); d.id = 'roulette-dialog'; d.setAttribute('aria-labelledby', 'roulette-title');
@@ -124,7 +148,7 @@
         const slot = r.won ? 0 : 1 + Math.floor(Math.random() * 4);
         const g = box.querySelector('svg g'), turn = 360 * 6 - slot * 72 + (Math.random() * 40 - 20), ms = calm ? 300 : 4600;
         g.style.transformOrigin = '100px 100px'; g.style.transition = 'transform ' + ms + 'ms cubic-bezier(.12,.7,.12,1)';
-        g.getBoundingClientRect(); g.style.transform = 'rotate(' + turn + 'deg)';
+        g.getBoundingClientRect(); g.style.transform = 'rotate(' + turn + 'deg)'; rattle(turn, ms);
         setTimeout(() => {
           busy = false; close.disabled = false;
           credits.setWallet(r.balance, false);

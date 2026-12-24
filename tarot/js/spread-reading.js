@@ -212,5 +212,5 @@ window.StarlightSpread=Object.freeze({interpret,practical,month,daily,orientatio
    el.style.setProperty('text-shadow','none','important');
  });
  return sec;
-},composeHangul,enableKoreanQuestion,rejectionMonth});
+},composeHangul,enableKoreanQuestion,rejectionMonth,tone:(cards,c,reversed)=>row(cards,c,reversed)[0]});
 })();
