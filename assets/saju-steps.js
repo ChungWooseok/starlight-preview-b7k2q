@@ -198,7 +198,7 @@
     const link = href => { const a = el('a', '', '보기'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
     [['[필수] 개인정보 수집·이용', 'policy.html#privacy'], ['[필수] 이용약관 및 환불 규정', 'policy.html#terms'], ['[선택] 매달 운세·할인 소식(광고) 메일로 받기', 'policy.html#privacy-2']].forEach(([t, h]) => { const li = el('li'); li.append(el('span', '', t), link(h)); ul.append(li); });
     /* 2026-12-24 우석님 지시: 체크칸 없이 한 번에 시작한다. 미리 체크는 동의로 인정받기 어려워, 단추 이름에 무엇에 동의하는지 적는다. */
-    const go = money ? gem('입력 완료', 'rose', () => send(false, go)) : gem('모두 동의하고 시작하기', 'gold big', () => send(true, go), '선택인 소식·할인 메일 받기도 포함');
+    const go = money ? gem('입력 완료', 'rose', () => send(false, go)) : gem('전체 동의하고 시작하기', 'gold big', () => send(true, go), '선택인 소식·할인 메일 받기도 포함');
     const bad = el('p', 'err'); bad.setAttribute('role', 'alert');
     const stack = el('div', 'stack'); stack.append(go);
     if (!money) { const only = gem('필수만 동의하고 시작하기', 'violet', () => send(false, only)); stack.append(only); }
