@@ -45,9 +45,9 @@
     $('lum-balance-label').textContent=state.joined?'내 타로 풀이권':'가입하면 받는';
     $('lum-balance-value').textContent=state.joined?tickets()+'장':'10,000원 타로 풀이권';
     $('lum-join').hidden=state.joined;
-    if(member)$('lum-join').textContent='카카오로 가입 · 로그인';
+    if(member)$('lum-join').textContent='가입하고 10,000원 타로 풀이권 받기';
   }
-  function join(){if(member){if(!state.joined)member.login();return;}if(state.joined)return;state={joined:true,balance:100};save();paint();$('lum-status').textContent='10,000원 타로 풀이권을 받았어요. 타로 1장 풀이를 볼 수 있어요.';}
+  function join(){if(member){if(!state.joined)member.choose();return;}if(state.joined)return;state={joined:true,balance:100};save();paint();$('lum-status').textContent='10,000원 타로 풀이권을 받았어요. 타로 1장 풀이를 볼 수 있어요.';}
   function show(focus=false){
     const flow=catalog[pending], balance=state.joined?state.balance:100, lack=flow.cost-balance;
     const title=$('lum-next'), button=$('lum-primary');
@@ -172,7 +172,7 @@
   });
   $('lum-primary').addEventListener('click',()=>{
     if(!pending)return;
-    const flow=catalog[pending];if(member&&!state.joined){member.login();return;}join();
+    const flow=catalog[pending];if(member&&!state.joined){member.choose();return;}join();
     if(state.balance<flow.cost){show();return;}
     pending=null;
     $('lum-order').hidden=true;$('lum-outcome').hidden=true;
@@ -367,7 +367,7 @@
     d.addEventListener('close',()=>{d.remove();next();});
     document.body.append(d);d.showModal();
   }
-  function joinDaily(){if(member){if(!state.joined)member.login();return;}join();}
+  function joinDaily(){if(member){if(!state.joined)member.choose();return;}join();}
   /* 회원 방식에서 isJoined 는 화면을 막지 않고, 타로 풀이권 확인은 canDaily·spendDaily 가 합니다. */
   window.StarlightDemoCredits=Object.freeze({isJoined:()=>member?true:state.joined,join:joinDaily,canDaily,askDaily,spendDaily,setWallet,setReadingTopic:value=>{topic=value;}});
   paint();

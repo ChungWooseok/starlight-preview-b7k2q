@@ -40,11 +40,10 @@
 
   /* 서버 잔액 100 = 타로 풀이권 1장 */
   const tickets = w => Math.floor(w.balance / 100);
-  const signIn = () => member.login(new URL('tarot/index.html', location.href).href, 'kakao');
+  const signIn = () => member.choose(new URL('tarot/index.html', location.href).href);
   function guest() {
     box.replaceChildren(el('h2', '내 타로 풀이권'), el('p', '처음이시면 가입하고 10,000원 타로 풀이권을 받으세요. 이미 회원이시면 로그인하세요.'),
       button('처음이에요 · 가입하고 풀이권 받기', 'main-btn', signIn), button('이미 회원이에요 · 로그인', 'main-btn sub-btn', signIn));
-    member.google().then(on => { if (on && !member.loggedIn() && !box.querySelector('.google')) box.append(button('구글로 가입 · 로그인', 'main-btn sub-btn google', () => member.login(new URL('tarot/index.html', location.href).href, 'google'))); });
   }
   function mine(wallet) {
     const label = document.createElement('label'), check = document.createElement('input');

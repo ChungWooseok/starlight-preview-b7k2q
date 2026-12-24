@@ -117,7 +117,8 @@ test('2026-12-24 every customer page shows a logout button to signed-in members'
 });
 
 test('2026-12-24 new visitors and existing members get separate buttons',()=>{
- const m=read('tarot/js/member-ui.js');assert.match(m,/처음 오셨어요\?/);assert.match(m,/이미 회원이세요\?/);assert.match(m,/카카오로 로그인/);
+ const m=read('tarot/js/member-ui.js');assert.match(m,/처음 오셨어요\?/);assert.match(m,/이미 회원이세요\?/);assert.match(m,/member\.choose/);
+ const c=read('assets/member.js');for(const w of ['카카오','구글','네이버'])assert.ok(c.includes("'"+w+"'"),w);assert.match(c,/로 시작하기/);
  assert.match(read('tarot/index.html'),/id="daily-login-go" hidden>이미 회원이에요 · 로그인/);
 });
 

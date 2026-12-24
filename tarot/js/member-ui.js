@@ -35,8 +35,7 @@
   html body #member-bar#member-bar#member-bar button{display:block!important;box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:54px!important;margin:0 0 16px!important;padding:10px!important;border:2px solid #d4a922!important;border-radius:12px!important;background:#ffd400!important;box-shadow:none!important;filter:none!important;color:#17120b!important;-webkit-text-fill-color:#17120b!important;font:800 18px/1.35 "Pretendard","Malgun Gothic",sans-serif!important;text-shadow:none!important;text-align:center!important;white-space:normal!important}
   html body #member-bar#member-bar#member-bar button.again{margin-bottom:0!important;border-color:#cdbb90!important;background:#fff!important}
   html body #member-bar#member-bar#member-bar button::before,html body #member-bar#member-bar#member-bar button::after{content:none!important}
-  html body #member-bar#member-bar#member-bar button.google{margin:12px 0 0!important}
-  html body :is(#daily-login-go,#daily-google-go)[hidden]{display:none!important}`;
+  html body #daily-login-go[hidden]{display:none!important}`;
   css.textContent += `
   html body #member-consent#member-consent{width:min(460px,calc(100% - 16px));max-height:calc(100dvh - 12px);padding:22px 16px 0}
   #member-consent#member-consent label:not(.all){padding:11px 4px;font-size:16px;line-height:1.5}
@@ -58,12 +57,11 @@
   /* 첫 화면 위쪽: 처음 온 손님과 이미 회원인 손님을 나눠서 안내 (2026-12-24 우석님 지시) */
   const nav = document.getElementById('tarot-entry'), bar = document.createElement('div');
   bar.id = 'member-bar';
-  const join = () => member.login(location.origin + location.pathname, 'kakao');
-  const google = () => member.login(location.origin + location.pathname, 'google');
+  /* 가입도 로그인도 같은 창에서 카카오·구글·네이버를 고른다 */
+  const join = () => member.choose(location.origin + location.pathname);
   const line = (text, cls) => { const p = document.createElement('p'); p.textContent = text; p.className = cls || ''; return p; };
   const press = (text, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', join); return b; };
-  function showGuest() { bar.replaceChildren(line('처음 오셨어요?'), press('가입하고 10,000원 타로 풀이권 받기', 'first'), line('이미 회원이세요?'), press('카카오로 로그인', 'again'));
-    member.google().then(on => { if (!on || member.loggedIn() || bar.querySelector('.google')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'google'; b.textContent = '구글로 가입 · 로그인'; b.addEventListener('click', google); bar.append(b); }); }
+  function showGuest() { bar.replaceChildren(line('처음 오셨어요?'), press('가입하고 10,000원 타로 풀이권 받기', 'first'), line('이미 회원이세요?'), press('로그인', 'again')); }
   function showMember(balance, nickname) {
     const n = Math.floor(balance / 100);
     bar.replaceChildren(line((nickname ? nickname + '님, ' : '') + '로그인되어 있어요', 'hello'), line(n ? '타로 풀이권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 풀이권을 이미 쓰셨어요.'));
@@ -71,9 +69,6 @@
   }
   if (nav) { nav.prepend(bar); if (member.loggedIn()) bar.replaceChildren(line('로그인을 확인하고 있어요.')); else showGuest(); }
   document.getElementById('daily-login-go')?.addEventListener('click', join);
-  const dg = document.getElementById('daily-google-go');
-  dg?.addEventListener('click', google);
-  if (dg && !member.loggedIn()) member.google().then(on => { dg.hidden = !on; });
 
   /* yes가 있으면 '네 / 다음에 하기' 두 버튼으로 묻는다 */
   function notice(title, text, retry, yes) {
