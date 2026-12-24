@@ -153,7 +153,12 @@
           busy = false; close.disabled = false;
           credits.setWallet(r.balance, false);
           d.querySelector('.stamps').replaceWith(stampRow());
-          if (r.won || r.bonus) {
+          if (r.already) {
+            /* 같은 날 다시 눌린 경우: 서버는 새로 뽑지 않고 아까 결과를 돌려준다. 새 당첨처럼 보이지 않게 한다. */
+            const n = Math.floor(r.balance / 100);
+            title.textContent = '오늘은 이미 돌리셨어요'; lead.textContent = (r.won ? '오늘 결과는 당첨이었어요. 풀이권은 한 번만 드려요.' : '오늘 결과는 다음 기회에였어요.') + ' 지금 풀이권은 ' + n + '장이에요.';
+            go.replaceWith(make('p', '내일 또 한 번 돌릴 수 있어요.'));
+          } else if (r.won || r.bonus) {
             title.textContent = r.won ? '당첨! 축하합니다!' : '출석 5번 축하!'; title.className = 'win'; lead.textContent = r.won && r.bonus ? '출석 5번 선물까지, 타로 풀이권 2장을 드려요.' : '타로 풀이권 1장을 드려요.'; lead.className = 'word prize'; jackpot(d);
             go.replaceWith(shine(btn('지금 타로 보러 가기 →', 'main', () => { d.close(); document.getElementById('open-daily')?.click(); })));
           } else {
