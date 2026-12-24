@@ -69,6 +69,8 @@
   }
   if (nav) { nav.prepend(bar); if (member.loggedIn()) bar.replaceChildren(line('로그인을 확인하고 있어요.')); else showGuest(); }
   document.getElementById('daily-login-go')?.addEventListener('click', join);
+  /* 첫 화면에서 '가입 · 로그인'을 누르고 온 손님에게는 고르는 창을 바로 연다 */
+  if (new URLSearchParams(location.search).get('login')) { history.replaceState(null, '', location.pathname); if (!member.loggedIn() && !member.loginError()) setTimeout(join, 0); }
 
   /* yes가 있으면 '네 / 다음에 하기' 두 버튼으로 묻는다 */
   function notice(title, text, retry, yes) {

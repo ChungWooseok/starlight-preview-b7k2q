@@ -11,6 +11,8 @@
   css.textContent = `
   html body .hello-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;margin:0;padding:16px 12px 0;color:#fff;font:900 22px/1.35 "Pretendard","Malgun Gothic",sans-serif;text-align:center;word-break:keep-all}
   html body .hello-line button{padding:6px 2px;border:0;background:none;color:#e6d9b8;font:600 14px/1.2 "Pretendard","Malgun Gothic",sans-serif;text-decoration:underline;cursor:pointer}
+  html body .hello-line .state{flex-basis:100%;color:#bfeccd;font-size:16px;font-weight:700}
+  html body .hello-line a.state{flex:0 1 auto;margin:6px auto 2px;padding:12px 30px;border:1.5px solid #fff3c0;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.1) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400);box-shadow:inset 0 -6px 12px rgba(0,0,0,.16),0 6px 14px rgba(0,0,0,.35);color:#2a1604;font-size:19px;font-weight:900;text-decoration:none}
   #hello,#hello *{box-sizing:border-box}
   html body #hello{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:#17171c;font-family:"Pretendard","Malgun Gothic",sans-serif;text-align:center;word-break:keep-all}
   html body #hello[open]{display:flex;flex-direction:column;align-items:center}
@@ -28,10 +30,17 @@
   function greet() {
     document.querySelector('.hello-line')?.remove();
     const name = read();
-    if (!name || name === '-') return;
-    const line = el('div', 'hello-line'), change = el('button', '', '이름 바꾸기');
-    change.type = 'button'; change.addEventListener('click', ask);
-    line.append(el('span', '', name + '님, 무엇을 볼까요?'), change); menu.before(line);
+    const line = el('div', 'hello-line');
+    if (name && name !== '-') {
+      const change = el('button', '', '이름 바꾸기');
+      change.type = 'button'; change.addEventListener('click', ask);
+      line.append(el('span', '', name + '님, 무엇을 볼까요?'), change);
+    }
+    /* 로그인했는지 첫 화면에서 바로 알 수 있게 한다 (2026-12-24) */
+    let member = false; try { member = !!localStorage.getItem('sajudosa-member-v1'); } catch {}
+    if (member) line.append(el('span', 'state', '로그인되어 있어요'));
+    else { const a = el('a', 'state', '가입 · 로그인'); a.href = 'tarot/index.html?login=1'; line.append(a); }
+    menu.before(line);
   }
   function ask() {
     const d = el('dialog'), box = el('div', 'in'), foot = el('div', 'foot'), logo = el('img'), h = el('h2', '', '무슨 이름으로 불러드릴까요?'), input = el('input'), go = el('button', 'go', '시작하기'), skip = el('button', 'skip', '건너뛰기');

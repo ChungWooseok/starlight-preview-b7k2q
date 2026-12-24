@@ -23,7 +23,7 @@
   document.head.append(css);
 
   function logout() {
-    const done = () => { try { localStorage.removeItem(STORE); } catch {} location.href = page('bye.html?out=1'); };
+    const done = () => { try { localStorage.removeItem(STORE); /* 부르던 이름이 남으면 아직 로그인된 것처럼 보인다 */ localStorage.removeItem('sajudosa-call-name'); } catch {} location.href = page('bye.html?out=1'); };
     const wait = new Promise(r => setTimeout(r, 2500));
     if (window.SajuMember?.loggedIn()) Promise.race([window.SajuMember.logout(), wait]).then(done, done); else done();
   }
