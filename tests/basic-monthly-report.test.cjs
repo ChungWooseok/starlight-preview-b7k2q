@@ -63,7 +63,7 @@ test('unchanged production verification gate and matching plan text',()=>{
   for(const p of ['teacher.html','saju.html','assets/saju-flow.js']) {
     const a=read(p);
     assert.match(a,/월별 핵심 운세/);assert.match(a,/월별 상세 풀이/);
-    assert.match(a,/10,000원/);assert.match(a,/30,000원/);
+    assert.match(a,/24,900원/);assert.match(a,/30,000원/);
   }
 });
 

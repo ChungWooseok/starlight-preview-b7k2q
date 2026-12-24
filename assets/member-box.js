@@ -1,4 +1,4 @@
-/* 내 보관함 — 남은 별빛, 광고 수신 동의, 로그아웃, 탈퇴 */
+/* 내 보관함 — 남은 타로권, 광고 수신 동의, 로그아웃, 탈퇴 */
 (() => {
   'use strict';
   const member = window.SajuMember, main = document.querySelector('main');
@@ -24,9 +24,11 @@
   const button = (text, cls, run) => { const b = el('button', text, cls); b.type = 'button'; b.addEventListener('click', run); return b; };
   const say = text => { let p = box.querySelector('.msg'); if (!p) { p = el('p', '', 'msg'); box.append(p); } p.textContent = text; };
 
+  /* 서버 잔액 100 = 타로권 1장 */
+  const tickets = w => Math.floor(w.balance / 100);
   function guest() {
-    box.replaceChildren(el('h2', '내 별빛'), el('p', '카카오로 가입하면 타로에서 쓰는 100별빛을 드려요.'),
-      button('카카오로 가입하고 100별빛 받기', 'main-btn', () => member.login(new URL('tarot/index.html', location.href).href)));
+    box.replaceChildren(el('h2', '내 타로권'), el('p', '카카오로 가입하면 1만 원 타로권을 드려요.'),
+      button('카카오로 가입하고 1만 원 타로권 받기', 'main-btn', () => member.login(new URL('tarot/index.html', location.href).href)));
   }
   function mine(wallet) {
     const label = document.createElement('label'), check = document.createElement('input');
@@ -44,17 +46,17 @@
     small.append(
       button('로그아웃', '', () => member.logout().then(guest)),
       button('회원 탈퇴', '', () => {
-        if (!window.confirm('탈퇴하면 남은 별빛 ' + wallet.balance + '개와 회원 정보가 바로 지워지고 되돌릴 수 없어요. 탈퇴할까요?')) return;
+        if (!window.confirm('탈퇴하면 남은 타로권 ' + tickets(wallet) + '장과 회원 정보가 바로 지워지고 되돌릴 수 없어요. 탈퇴할까요?')) return;
         member.leave().then(() => { guest(); say('탈퇴했어요.'); }).catch(() => say('탈퇴하지 못했어요. 다시 눌러 주세요.'));
       }));
-    box.replaceChildren(el('h2', '남은 별빛'), el('strong', wallet.balance + '별빛', 'stars'),
-      el('p', '타로에서 쓸 수 있어요.'), label, small);
+    box.replaceChildren(el('h2', '1만 원 타로권'), el('strong', tickets(wallet) + '장', 'stars'),
+      el('p', '타로 1장 풀이를 볼 수 있어요.'), label, small);
   }
 
   if (!member.loggedIn()) return guest();
-  box.replaceChildren(el('p', '내 별빛을 불러오는 중이에요.'));
+  box.replaceChildren(el('p', '내 타로권을 불러오는 중이에요.'));
   member.wallet().then(w => (w.joined ? mine(w) : guest())).catch(() => {
     if (!member.loggedIn()) return guest();
-    box.replaceChildren(el('p', '내 별빛을 불러오지 못했어요. 새로고침해 주세요.'));
+    box.replaceChildren(el('p', '내 타로권을 불러오지 못했어요. 새로고침해 주세요.'));
   });
 })();

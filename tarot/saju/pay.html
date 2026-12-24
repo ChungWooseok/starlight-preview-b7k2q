@@ -114,7 +114,7 @@ body.asking{overflow:hidden}
   .buybar .btn{min-width:146px;font-size:16px}
 }
 </style>
-<script src="site-config.js?v=35"></script>
+<script src="site-config.js?v=20261224-ticket"></script>
 <link rel="stylesheet" href="css/v33.css?v=35">
 <link rel="stylesheet" href="css/v34.css?v=35">
   <link rel="stylesheet" href="css/quick-nav.css?v=1">
@@ -256,7 +256,7 @@ body.asking{overflow:hidden}
   var FALLBACK = {
     order: ['basic', 'full'],
     basic: {
-      name: '기본 사주', price: 10000, priceText: '10,000원', tag: '핵심 항목',
+      name: '기본 사주', price: 24900, priceText: '24,900원', tag: '핵심 항목',
       short: '여덟 글자와 올해 흐름까지',
       features: ['내 사주 여덟 글자(네 기둥)와 다섯 기운의 비율', '지금 10년 흐름과 올해의 흐름', '타고난 바탕·성격 핵심 풀이', '고르신 고민에 맞춘 조언'],
       notIncluded: ['재물·직업·연애·건강 항목별 긴 풀이', '앞으로 3년 자세히, 생활 조언 전체', 'PDF 결과지 저장']
@@ -434,7 +434,7 @@ body.asking{overflow:hidden}
         if(window.SB_TESTPAY!==true||!SBBench.saveReceipt(order)){
           $('askYes').disabled=false;$('askYes').textContent='예, 시험 결제';
           $('askBody').hidden=false;$('procBox').hidden=true;
-          window.alert('시험 기록을 저장할 수 없어요. 이 탭에서 무료 풀이로 돌아가 다시 확인해 주세요. 청구되지 않았습니다.');
+          window.alert('시험 기록을 저장할 수 없어요. 이 탭에서 짧은 풀이로 돌아가 다시 확인해 주세요. 청구되지 않았습니다.');
           return;
         }
         location.assign(APPLY_URL+'&bench=1&receipted=1');return;
@@ -460,5 +460,5 @@ body.asking{overflow:hidden}
 <script src="js/quick-nav.js?v=2" defer></script>
 <script src="../js/customer-feedback.js?v=2" defer></script>
 <script src="js/ui-unified.js?v=25"></script>
-<script src="../js/chunk-text.js?v=3"></script><script src="js/benchmark-saju.js?v=109"></script></body>
+<script src="../js/chunk-text.js?v=3"></script><script src="js/benchmark-saju.js?v=20261224-ticket"></script></body>
 </html>

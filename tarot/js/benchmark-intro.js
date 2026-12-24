@@ -208,7 +208,7 @@
     nx.setAttribute('aria-label', '다음 단계');
     nx.innerHTML = '<h3>다음에는 무엇을 볼까요</h3>' +
       '<a href="index.html" class="bm-n1"><b>다른 타로 풀이 보기</b><span>사랑·직업·금전 등 3장·5장 풀이</span></a>' +
-      '<a href="../index.html#teachers" class="bm-n2"><b>내 사주 보기 (100별빛) (300별빛)</b><span>여섯 도사 중 원하는 분을 골라 보세요</span></a>' +
+      '<a href="../index.html#teachers" class="bm-n2"><b>내 사주 보기 (24,900원부터)</b><span>여섯 도사 중 원하는 분을 골라 보세요</span></a>' +
       '<button type="button" class="bm-n3"><b>카드 도감 보기</b><span>78장의 뜻을 하나씩</span></button>';
     resultSec.appendChild(nx);
     nx.querySelector('.bm-n3').addEventListener('click', () => { const g = document.querySelector('[data-open-guide]'); if (g) g.click(); });
@@ -232,7 +232,7 @@
       nx.setAttribute('aria-label', '다음 단계');
       nx.innerHTML = '<h3>다음에는 무엇을 볼까요</h3>' +
         '<a href="index.html" class="bm-n1"><b>다른 타로 풀이 보기</b><span>사랑·직업·금전·사업·건강·인간관계</span></a>' +
-        '<a href="../index.html#teachers" class="bm-n2"><b>내 사주 보기 (100별빛) (300별빛)</b><span>여섯 도사 중 원하는 분을 골라 보세요</span></a>' +
+        '<a href="../index.html#teachers" class="bm-n2"><b>내 사주 보기 (24,900원부터)</b><span>여섯 도사 중 원하는 분을 골라 보세요</span></a>' +
         '<button type="button" class="bm-n3"><b>카드 도감 보기</b><span>78장의 뜻을 하나씩</span></button>';
       out.appendChild(nx);
       nx.querySelector('.bm-n3').addEventListener('click', () => { const g = document.querySelector('[data-open-guide]'); if (g) g.click(); });

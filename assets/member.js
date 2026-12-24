@@ -1,4 +1,4 @@
-/* 사주도사 회원 — 카카오 로그인과 별빛(서버 잔액). saju-config.js, member-config.js 다음에 불러옵니다. */
+/* 사주도사 회원 — 카카오 로그인과 타로권(서버 잔액 100 = 1장). saju-config.js, member-config.js 다음에 불러옵니다. */
 (() => {
   'use strict';
   const base = String(window.SAJU_CONFIG?.apiBase || '').replace(/\/+$/, '');

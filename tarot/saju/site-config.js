@@ -10,8 +10,8 @@ window.SB_PRODUCTS = {
   basic: {
     key: 'basic',
     name: '기본 사주',
-    price: 10000,
-    priceText: '10,000원',
+    price: 24900,
+    priceText: '24,900원',
     tag: '핵심 항목',
     line: '내 사주 여덟 글자와 지금 흐름, 올해의 흐름까지 한 장으로',
     short: '여덟 글자와 올해 흐름까지',   // 값 고르기 화면의 작은 카드에 들어가는 한 줄

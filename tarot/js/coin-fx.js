@@ -1,4 +1,4 @@
-/* 사주도사 타로 — 별빛 받기 · 별빛 넣기 연출 (2026-12-23)
+/* 사주도사 타로 — 타로권 받기 연출 (2026-12-24)
    지갑 로직은 건드리지 않고 화면 변화를 지켜보다가 위에 덧그린다. 누르면 건너뛴다. */
 (() => {
   'use strict';
@@ -9,17 +9,15 @@
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const muted = () => { try { return localStorage.getItem(MUTE) === '1'; } catch { return false; } };
 
-  /* 별빛 금화: 두꺼운 테, 둘레 영문, 가운데 솟은 100 */
+  /* 타로권 금화: 두꺼운 테, 둘레 영문, 가운데 솟은 1만원 */
   let coins = 0;
   function coin() {
     const id = 'sfxc' + (++coins);
     const grad = (name, x1, y1, x2, y2, stops) => '<linearGradient id="' + id + name + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '">'
       + stops.map(p => '<stop offset="' + p[0] + '" stop-color="' + p[1] + '"/>').join('') + '</linearGradient>';
-    const ring = '<text font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14.5"><textPath href="#' + id + 'p" textLength="441" lengthAdjust="spacing">STARLIGHT TAROT ★ STARLIGHT TAROT ★</textPath></text>';
-    /* 100: 글꼴에 기대지 않고 직접 그린 숫자 (가는 획·굵은 획, 정중앙) */
-    const zero = x => 'M' + x + ' 76.5a15 23.5 0 1 0 .01 0zM' + x + ' 79.5a6 20.5 0 1 0 .01 0z';
-    const d = 'M74 77V117Q74 120 79 120.5V123H60V120.5Q65 120 65 117V86Q62 89 56.5 90V87.5Q64 85 68.5 77z' + zero(98) + zero(130.5);
-    const digits = fill => '<path fill-rule="evenodd" d="' + d + '" ' + fill + '/>';
+    const ring = '<text font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14.5"><textPath href="#' + id + 'p" textLength="441" lengthAdjust="spacing">SAJUDOSA TAROT ★ SAJUDOSA TAROT ★</textPath></text>';
+    /* 가운데 솟은 글자 '1만원' */
+    const digits = fill => '<text x="101" y="113" text-anchor="middle" font-family="Pretendard,\'Noto Sans KR\',\'Malgun Gothic\',sans-serif" font-weight="900" font-size="37" letter-spacing="-1.5" ' + fill + '>1만원</text>';
     const side = [5, 4, 3, 2, 1].map(n => '<g transform="translate(' + (n * .45).toFixed(2) + ' ' + (n * .9).toFixed(2) + ')">' + digits('fill="' + (n > 2 ? '#8a4f00' : '#a96600') + '"') + '</g>').join('');
     const num = '<g transform="translate(-1 -1.5)"><g opacity=".35" transform="translate(3.5 7)">' + digits('fill="#5a3200"') + '</g>' + side
       + '<g filter="url(#' + id + 'e)">' + digits('fill="url(#' + id + 'n)"') + '</g></g>';
@@ -177,7 +175,7 @@
     el.addEventListener('click', e => {
       const button = e.target.closest('button');
       if (!button) { if (kind !== 'gift') close(); return; }
-      if (button.classList.contains('sfx-go')) return close();
+      if (button.classList.contains('sfx-go')) { close(); $('open-daily')?.click(); return; }
       try { localStorage.setItem(MUTE, muted() ? '0' : '1'); } catch {}
       button.textContent = muted() ? '소리 켜기' : '소리 끄기';
     });
@@ -186,7 +184,7 @@
   }
 
   function gift(done) {
-    const s = stage('gift', '<div class="sfx-flash"></div><div class="sfx-rays"></div>' + coin() + '<h2>축하합니다!<br>100별빛 선물</h2><p>이 100별빛으로<br>타로를 한 번 봐 드려요</p><button type="button" class="sfx-go"><span>확인하고 타로 보기</span></button>', done);
+    const s = stage('gift', '<div class="sfx-flash"></div><div class="sfx-rays"></div>' + coin() + '<h2>축하합니다!<br>1만 원 타로권 획득</h2><p>타로 1장 풀이를 볼 수 있어요.<br>현금으로 바꿀 수 없어요.</p><button type="button" class="sfx-go"><span>지금 타로 보러 가기 →</span></button>', done);
     if (!calm) for (let i = 0; i < 26; i++) {
       const star = document.createElement('span');
       star.className = 'sfx-star';
@@ -199,7 +197,7 @@
   }
 
   function insert(done) {
-    const s = stage('insert', '<h2>별빛을 넣습니다</h2><div class="sfx-chute">' + coin() + '</div><div class="sfx-box"><i></i><span>사주도사 타로</span></div><div class="sfx-door l"></div><div class="sfx-door r"></div>', done);
+    const s = stage('insert', '<h2>카드를 준비합니다</h2><div class="sfx-chute">' + coin() + '</div><div class="sfx-box"><i></i><span>사주도사 타로</span></div><div class="sfx-door l"></div><div class="sfx-door r"></div>', done);
     s.later(1000, () => { s.el.classList.add('clunk'); clunk(); });
     s.later(1450, () => s.el.classList.add('shut'));
     /* 문이 닫힌 뒤 배경을 걷고 문을 열어 카드 화면을 드러낸다 */
@@ -211,11 +209,11 @@
     s.later(2650, s.close);
   }
 
-  let had = /^\d/.test(value.textContent.trim());
+  let had = /^\d+장/.test(value.textContent.trim());
   new MutationObserver(() => {
-    const has = /^100별빛/.test(value.textContent.trim());
+    const has = /^1장/.test(value.textContent.trim());
     if (has && !had && value.dataset.gift !== 'off') push(gift);
-    had = had || /^\d/.test(value.textContent.trim());
+    had = had || /^\d+장/.test(value.textContent.trim());
   }).observe(value, { childList: true, characterData: true, subtree: true });
 
   let picking = false;

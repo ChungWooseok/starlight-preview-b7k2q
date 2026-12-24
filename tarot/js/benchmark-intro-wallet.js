@@ -136,13 +136,10 @@
     const num = (re, s) => { const m = s.match(re); return m ? m[1] : null; };
     const sum = () => {
       const s = detail.textContent || '';
-      const cards = num(/카드 (\d)장/, s), cost = num(/자리별 풀이 \d개 · (\d+)별빛/, s);
+      const cards = num(/카드 (\d)장/, s), cost = num(/자리별 풀이 \d개 · ([\d,]+원)/, s);
       if (!cards || !cost) { box.hidden = true; return; }
-      const bal = num(/내 별빛 (\d+)/, s);
-            const rows = [['풀이', '카드 ' + cards + '장 · 자리별 풀이 ' + cards + '개'], ['필요한 별빛', cost + '별빛']];
-      if (bal) rows.push(['내 별빛', bal + '별빛']);
+            const rows = [['풀이', '카드 ' + cards + '장 · 자리별 풀이 ' + cards + '개'], ['가격', cost]];
       rows.push(['정기결제', '아니에요']);
-      rows.push(['별빛 값', '100별빛 = 10,000원']);
       box.innerHTML = rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('');
       box.hidden = false;
     };
@@ -165,13 +162,45 @@
     menu.innerHTML = '<h2>한 가지 고민을 선택하세요</h2>' +
       '<p class="bm-menu-sub">마음에 걸리는 주제를 누르면 바로 시작해요.</p><div class="bm-kinds">' +
       kinds.map(k => '<button type="button" data-k="' + k[0] + '"><b>' + k[1] + '</b><span>' + k[2] + '</span></button>').join('') + '</div>' +
-      '<ul class="bm-price"><li><b>3장 풀이</b><span><em>100별빛</em> · 자리별 풀이 3개</span></li><li><b>5장 스페셜</b><span><em>300별빛</em> · 자리별 풀이 5개</span></li><li><b>오늘의 타로</b><span><em>100별빛</em> · 카드 한 장</span></li></ul>' +
+      '<ul class="bm-price"><li><b>오늘의 타로</b><span><em>10,000원</em> · 카드 한 장</span></li><li><b>3장 풀이</b><span><em>20,000원</em> · 자리별 풀이 3개</span></li><li><b>5장 스페셜</b><span><em>30,000원</em> · 자리별 풀이 5개</span></li></ul>' +
       '<a class="bm-saju" href="../index.html#teachers"><span class="bm-saju-ask">내 사주도 보고 싶다면</span><strong class="bm-saju-name">사주도사 (유료) →</strong></a>';
     nav.insertAdjacentElement('afterend', menu);
     menu.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
       $('entry-topics').click();
       setTimeout(() => { const t = document.querySelector('[data-topic="' + b.dataset.k + '"]'); if (t) t.click(); }, 60);
     }));
+  }
+  /* 2026-12-24 우석님 지시: 타로는 지금 상황까지만, 마지막은 질문으로 끝내고 답은 사주도사로 잇는다. 이 안내가 결과의 맨 끝이다. */
+  const SAJU = t => '../saju.html?teacher=' + t + '&plan=basic#sajuForm';
+  const ASK = {
+    daily: ['오늘의 이 흐름, 언제까지 이어질까요?', '../index.html#teachers'],
+    love: ['이 마음, 언제쯤 움직일까요?', SAJU('wolha')],
+    relationship: ['이 관계, 언제쯤 편안해질까요?', SAJU('wolha')],
+    work: ['지금은 버틸 때일까요, 움직일 때일까요?', SAJU('cheongun')],
+    business: ['다음 한 걸음, 언제가 좋을까요?', SAJU('cheongun')],
+    money: ['돈의 흐름, 언제쯤 달라질까요?', SAJU('wolhyang')],
+    health: ['내년엔 언제 쉬어 가면 좋을까요?', SAJU('cheonsu')]
+  };
+  const askStyle = document.createElement('style');
+  askStyle.textContent = `html body .bm-ask{display:block;margin:26px 0 0;padding:28px 18px 22px;border:2px solid #d8b66a;border-radius:18px;background:linear-gradient(160deg,#3a1d5c,#1d1238);text-align:center;word-break:keep-all}
+html body .bm-ask p{margin:0 0 10px!important;font-size:18px!important;line-height:1.7!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-align:center!important}
+html body .bm-ask p.bm-ask-q{margin:20px 0!important;font-size:27px!important;font-weight:800!important;line-height:1.45!important;color:#ffd400!important;-webkit-text-fill-color:#ffd400!important}
+html body .bm-ask.bm-ask a.bm-ask-go{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%!important;min-height:62px!important;margin:18px 0 12px!important;padding:12px 14px!important;border:2px solid #d4a922!important;border-radius:14px!important;background:#ffd400!important;box-shadow:0 8px 18px rgba(0,0,0,.4)!important;text-decoration:none!important;font-size:20px!important;font-weight:800!important;line-height:1.35!important;color:#17120b!important;-webkit-text-fill-color:#17120b!important;text-shadow:none!important}
+html body .bm-ask p.bm-ask-note{margin:0!important;font-size:14px!important}
+html body #toSaju#toSaju{display:none!important}`;
+  document.head.append(askStyle);
+  function askBox() {
+    const box = document.createElement('section');
+    box.className = 'bm-ask';
+    box.setAttribute('data-no-chunk', '');
+    box.setAttribute('aria-label', '사주도사에서 답 찾기');
+    box.innerHTML = '<p>카드는 지금 당신이 서 있는 자리를 보여주었습니다.</p><p>그런데 카드가 답하지 않은 질문이 하나 남았습니다.</p><p class="bm-ask-q"></p><p>그 답은 사주도사에서 확인해 보세요.</p>' +
+      '<a class="bm-ask-go">사주도사에서 답&nbsp;찾기&nbsp;→</a><p class="bm-ask-note">결제 전에 미리보기를 하실 수 있어요. 결제는 곧 열립니다.</p>';
+    const set = id => { const a = ASK[id] || ASK.daily; box.querySelector('.bm-ask-q').textContent = a[0]; box.querySelector('.bm-ask-go').href = a[1]; };
+    set('daily');
+    const go = box.querySelector('.bm-ask-go');
+    [['background', '#ffd400'], ['color', '#17120b'], ['-webkit-text-fill-color', '#17120b'], ['text-shadow', 'none'], ['font-size', '19px'], ['filter', 'none'], ['white-space', 'normal']].forEach(p => go.style.setProperty(p[0], p[1], 'important'));
+    return { box, set };
   }
   /* 8. 결과 다음 단계: 풀이를 본 뒤 어디로 갈지 (경쟁업체는 결과 아래에서 다른 풀이·재방문으로 이어 줌) */
   const resultSec = $('result');
@@ -181,11 +210,10 @@
     nx.setAttribute('aria-label', '다음 단계');
     nx.innerHTML = '<h3>다음에는 무엇을 볼까요</h3>' +
       '<a href="index.html" class="bm-n1"><b>다른 타로 풀이 보기</b><span>사랑·직업·금전 등 3장·5장 풀이</span></a>' +
-      '<a href="../index.html#teachers" class="bm-n2"><b>내 사주 보기 (100별빛) (300별빛)</b><span style="white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.65">카드는 지금의 고민을 봤습니다. 타고난 흐름과 2027년 운은 사주에서 볼 수 있어요.<br>100별빛(1만 원)부터, 결제는 준비 중입니다.</span></a>' +
       '<button type="button" class="bm-n3"><b>카드 도감 보기</b><span>78장의 뜻을 하나씩</span></button>';
-    resultSec.appendChild(nx);
+    resultSec.append(nx, askBox().box);
     nx.querySelector('.bm-n3').addEventListener('click', () => { const g = document.querySelector('[data-open-guide]'); if (g) g.click(); });
-    const sync = () => { nx.hidden = !(main.classList.contains('result-view')); };
+    const sync = () => { nx.hidden = nx.nextElementSibling.hidden = !(main.classList.contains('result-view')); };
     new MutationObserver(sync).observe(main, { attributes: true, attributeFilter: ['class'] });
     sync();
   }
@@ -218,9 +246,10 @@
       nx.setAttribute('aria-label', '다음 단계');
       nx.innerHTML = '<h3>다음에는 무엇을 볼까요</h3>' +
         '<a href="index.html" class="bm-n1"><b>다른 타로 풀이 보기</b><span>사랑·직업·금전·사업·건강·인간관계</span></a>' +
-        '<a href="../index.html#teachers" class="bm-n2"><b>내 사주 보기 (100별빛) (300별빛)</b><span style="white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.65">카드는 지금의 고민을 봤습니다. 타고난 흐름과 2027년 운은 사주에서 볼 수 있어요.<br>100별빛(1만 원)부터, 결제는 준비 중입니다.</span></a>' +
         '<button type="button" class="bm-n3"><b>카드 도감 보기</b><span>78장의 뜻을 하나씩</span></button>';
-      out.appendChild(nx);
+      const ask = askBox();
+      out.append(nx, ask.box);
+      window.addEventListener('tarot-reading-shown', e => ask.set(e.detail));
       nx.querySelector('.bm-n3').addEventListener('click', () => { const g = document.querySelector('[data-open-guide]'); if (g) g.click(); });
     }
   }

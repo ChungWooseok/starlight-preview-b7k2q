@@ -1,4 +1,4 @@
-/* 사주도사 타로 크레딧(포인트) 지갑 — 2026-12-22 실전 준비본 */
+/* 사주도사 타로권 지갑 — 2026-12-24 우석님 지시: 서버 잔액 100 = 1만 원 타로권 1장, 타로권은 1장 풀이에만 사용 */
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
@@ -6,8 +6,8 @@
   const TOPUP_CREDITS=100, TOPUP_WON=10000;
   const won=n=>new Intl.NumberFormat('ko-KR').format(n)+'원';
   const catalog={
-    normal:{title:'타로 보기',cost:100,positions:['지금 상황','막히는 이유','다음에 할 일']},
-    special:{title:'스페셜 타로',cost:300,positions:['지금 상황','막히는 이유','놓친 관점','다른 선택','다음에 할 일']}
+    normal:{title:'타로 보기',cost:200,price:20000,positions:['지금 상황','막히는 이유','다음에 할 일']},
+    special:{title:'스페셜 타로',cost:300,price:30000,positions:['지금 상황','막히는 이유','놓친 관점','다른 선택','다음에 할 일']}
   };
   const guidance=['지금 상황과 맞닿아 있는 부분 하나를 골라보세요.','이 해석이 내 선택을 어렵게 하는 이유와 닮았는지 살펴보세요.','평소 지나치던 사실 한 가지를 다시 보세요.','원래 계획과 다른, 작은 대안 하나를 적어보세요.','오늘 무리 없이 할 수 있는 행동 하나만 정해 보세요.'];
   const cards=JSON.parse($('deck').textContent);
@@ -40,33 +40,24 @@
     }catch{fallback()}
   }
   function save(){if(member)return;try{sessionStorage.setItem(stateKey,JSON.stringify(state));}catch{}}
+  const tickets=()=>Math.floor(state.balance/100);
   function paint(){
-    $('lum-balance-label').textContent=state.joined?'내 별빛':member?'가입하면 받는':'가입 없이 받는';
-    $('lum-balance-value').textContent=state.joined?state.balance+'별빛':'선물 100별빛';
+    $('lum-balance-label').textContent=state.joined?'내 타로권':'가입하면 받는';
+    $('lum-balance-value').textContent=state.joined?tickets()+'장':'1만 원 타로권';
     $('lum-join').hidden=state.joined;
-    if(member)$('lum-join').textContent='카카오로 가입하고 100별빛 받기';
+    if(member)$('lum-join').textContent='카카오로 가입하고 1만 원 타로권 받기';
   }
-  function join(){if(member){if(!state.joined)member.login();return;}if(state.joined)return;state={joined:true,balance:100};save();paint();$('lum-status').textContent='선물 100별빛을 받았어요. 타로에서만 쓸 수 있어요.';}
+  function join(){if(member){if(!state.joined)member.login();return;}if(state.joined)return;state={joined:true,balance:100};save();paint();$('lum-status').textContent='1만 원 타로권을 받았어요. 타로 1장 풀이를 볼 수 있어요.';}
   function show(focus=false){
     const flow=catalog[pending], balance=state.joined?state.balance:100, lack=flow.cost-balance;
     const title=$('lum-next'), button=$('lum-primary');
     $('lum-order').hidden=false;
     $('lum-fiat').hidden=true;
-    const n=flow.positions.length, ticket='카드 '+n+'장 · 자리별 풀이 '+n+'개 · '+flow.cost+'별빛. ';
-    button.disabled=false;
-    if(lack>0){
-      title.textContent=lack+'별빛이 더 필요해요';
-      $('lum-detail').textContent=ticket+'내 별빛 '+balance+'. 100별빛 10,000원, 300별빛 30,000원이며 구매는 지금 결제 준비 중이에요.';
-      button.textContent='결제 준비 중';button.disabled=true;
-    }else if(!state.joined){
-      title.textContent='선물 100별빛부터 받아보세요';
-      $('lum-detail').textContent=ticket+(member?'카카오로 가입하면 100별빛을 드려 한 번 무료로 볼 수 있어요.':'가입 없이 100별빛을 받아 한 번 무료로 볼 수 있어요.')+' 선물 별빛은 타로 전용이에요.';
-      button.textContent=member?'카카오로 가입하고 100별빛 받기':'100별빛 받고 보기';
-    }else{
-      title.textContent=flow.title+' 열기';
-      $('lum-detail').textContent=ticket+'결과가 열릴 때 '+flow.cost+'별빛을 써요.';
-      button.textContent=flow.cost+'별빛 쓰고 보기';
-    }
+    const n=flow.positions.length;
+    $('lum-detail').textContent='카드 '+n+'장 · 자리별 풀이 '+n+'개 · '+won(flow.price)+'. '+(lack>0?(state.joined?'1만 원 타로권은 타로 1장 풀이에 쓸 수 있어요.':'가입하면 드리는 1만 원 타로권은 타로 1장 풀이에 쓸 수 있어요.')+' 이 풀이는 지금 결제 준비 중이에요.':'카드를 고르면 결과가 열려요.');
+    title.textContent=flow.title+' '+won(flow.price);
+    button.disabled=lack>0;
+    button.textContent=lack>0?'결제 준비 중':'카드 고르기';
     if(focus)title.focus();
   }
   let resultPage=0;
@@ -298,20 +289,20 @@
     state.balance-=flow.cost;save();paint();
     showResult(flow,chosenCards,question);
   }
-  /* 회원: 서버에서 별빛을 뺀 뒤에만 결과를 엽니다. 같은 요청 번호라 다시 눌러도 두 번 빠지지 않습니다. */
+  /* 회원: 서버에서 타로권을 뺀 뒤에만 결과를 엽니다. 같은 요청 번호라 다시 눌러도 두 번 빠지지 않습니다. */
   const requests={};
   const newId=()=>crypto.randomUUID?.()||'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
   function spendThenShow(flow,chosenCards,question){
     const tier=flow===catalog.special?'special':'normal', status=$('lum-status');
-    status.textContent='별빛을 확인하는 중이에요.';
+    status.textContent='이용권을 확인하는 중이에요.';
     member.spend(tier,requests[tier]||=newId()).then(r=>{
       state.balance=r.balance;paint();
-      if(!r.ok){status.textContent='별빛이 모자라요. 남은 별빛 '+r.balance;return;}
+      if(!r.ok){status.textContent='이 풀이는 지금 결제 준비 중이에요.';return;}
       delete requests[tier];showResult(flow,chosenCards,question);
     }).catch(()=>{
       const again=document.createElement('button');again.type='button';again.className='lum-pick-go';again.textContent='다시 시도';
       again.addEventListener('click',()=>spendThenShow(flow,chosenCards,question));
-      status.textContent='연결이 잠시 끊겼어요. 별빛은 두 번 빠지지 않아요.';status.append(again);
+      status.textContent='연결이 잠시 끊겼어요. 두 번 빠지지 않아요.';status.append(again);
     });
   }
   function showResult(flow,chosenCards,question){
@@ -319,23 +310,24 @@
     try{window.StarlightDeep?.render({picked,topic,cards,directions,personal,positions});}catch(e){}
     $('lum-outcome').hidden=false;$('lum-out-title').textContent=(topic?.name?topic.name+' 리딩':flow.title)+' 결과';
     $('lum-result-tag').textContent='사주도사 타로 · 카드 '+flow.positions.length+'장';
-    $('lum-result-ledger').textContent=flow.cost+'별빛 사용 · 남은 별빛 '+state.balance;
+    $('lum-result-ledger').textContent=won(flow.price)+' 풀이';
     $('lum-status').textContent='';
+    window.dispatchEvent(new CustomEvent('tarot-reading-shown',{detail:topic?.id}));
     $('lum-out-title').focus();
   }
   function setWallet(balance,gifted){$('lum-balance-value').dataset.gift=gifted?'on':'off';state={joined:true,balance};paint();if(pending)show();}
-  /* 2026-12-23 우석님 지시: 오늘의 타로 한 장도 100별빛. */
+  /* 2026-12-23 우석님 지시: 오늘의 타로 한 장은 타로권 1장(10,000원). */
   const DAILY_COST=100;
   let dailyRequest=null;
   const canDaily=()=>state.joined&&state.balance>=DAILY_COST;
   function askDaily(message){
     const d=$('daily-join-dialog'),lines=d.querySelectorAll('p'),button=$('daily-join-go');
     const lack=state.joined&&state.balance<DAILY_COST;
-    $('daily-join-title').textContent='오늘의 타로 (100별빛)';
-    lines[0].textContent=message||(lack?'남은 별빛 '+state.balance+'. 100별빛이 필요해요.':state.joined?'남은 별빛 '+state.balance+'.':member?'카카오로 가입하면 100별빛을 드려요.':'선물 100별빛으로 볼 수 있어요.');
-    lines[1].textContent=lack?'별빛 구매는 지금 결제 준비 중이에요.':'카드를 고르면 100별빛을 써요.';
+    $('daily-join-title').textContent='오늘의 타로 1장 (10,000원)';
+    lines[0].textContent=message||(lack?'1만 원 타로권을 이미 쓰셨어요.':state.joined?'1만 원 타로권 '+tickets()+'장이 있어요.':'가입하면 1만 원 타로권을 드려요.');
+    lines[1].textContent=lack?'다시 보려면 10,000원이 필요하고, 지금은 결제 준비 중이에요.':'카드를 고르면 타로권 1장을 써요.';
     button.disabled=lack;
-    button.textContent=lack?'결제 준비 중':state.joined?'카드 고르기':member?'카카오로 가입하고 100별빛 받기':'100별빛 받고 카드 고르기';
+    button.textContent=lack?'결제 준비 중':state.joined?'카드 고르기':member?'카카오로 가입하고 타로권 받기':'타로권 받고 카드 고르기';
     if(!d.open)d.showModal();
   }
   function spendDaily(){
@@ -345,10 +337,10 @@
       state.balance=r.balance;paint();
       if(!r.ok){askDaily();return false;}
       dailyRequest=null;return true;
-    }).catch(()=>{askDaily('연결이 잠시 끊겼어요. 별빛은 두 번 빠지지 않아요.');return false;});
+    }).catch(()=>{askDaily('연결이 잠시 끊겼어요. 두 번 빠지지 않아요.');return false;});
   }
   function joinDaily(){if(member){if(!state.joined)member.login();return;}join();}
-  /* 회원 방식에서 isJoined 는 화면을 막지 않고, 별빛 확인은 canDaily·spendDaily 가 합니다. */
+  /* 회원 방식에서 isJoined 는 화면을 막지 않고, 타로권 확인은 canDaily·spendDaily 가 합니다. */
   window.StarlightDemoCredits=Object.freeze({isJoined:()=>member?true:state.joined,join:joinDaily,canDaily,askDaily,spendDaily,setWallet,setReadingTopic:value=>{topic=value;}});
   paint();
 })();

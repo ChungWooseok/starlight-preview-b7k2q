@@ -1672,7 +1672,7 @@ a.is-picked .kf-nav-check{background:#fffdf7 var(--cf-tick) no-repeat center/21p
       <h1>사주 풀이 결과<span class="test-flag">시험판</span></h1>
     </div>
     <ol class="stepper" aria-label="신청 단계">
-      <li><i>✓</i><span class="paid-only">결제</span><span class="free-only">무료</span></li>
+      <li><i>✓</i><span class="paid-only">결제</span><span class="free-only">미리보기</span></li>
       <li><i>✓</i>정보 넣기</li>
       <li><i>✓</i>확인</li>
       <li class="cur" aria-current="step"><i>4</i>결과 보기</li>
@@ -3479,7 +3479,7 @@ window.SB_CAL={
    ['생년월일',calName+' '+dp[0]+'년 '+(+dp[1])+'월 '+(+dp[2])+'일'],
    ['태어난 시',requestBirthHour(order.input)],
    ['상품','사주 풀이 · '+(OPTS[order.option]||'')+(order.priceText||prod.priceText?' ('+(order.priceText||prod.priceText)+')':'')],
-   ['결제',order.testPay?'시험 결제 완료 · 실제 청구 없음':(order.freeTest?'시험 기간 무료':(paidOK?'결제 완료':'결제 전'))],
+   ['결제',order.testPay?'시험 결제 완료 · 실제 청구 없음':(order.freeTest?'시험 기간':(paidOK?'결제 완료':'결제 전'))],
    ['궁금한 분야',order.field]]
     .forEach(function(r){info.append(el('dt',null,r[0]),el('dd',null,r[1]));});
   renderPickTop();
@@ -4036,6 +4036,6 @@ window.SB_CAL={
 </script>
 
 <script src="js/ui-unified.js?v=25"></script>
-<script src="../js/chunk-text.js?v=3"></script><link rel="stylesheet" href="css/benchmark-saju.css?v=96"><script src="js/benchmark-saju.js?v=109"></script>
+<script src="../js/chunk-text.js?v=3"></script><link rel="stylesheet" href="css/benchmark-saju.css?v=96"><script src="js/benchmark-saju.js?v=20261224-ticket"></script>
 </body>
 </html>
