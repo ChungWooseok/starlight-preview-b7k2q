@@ -23,7 +23,7 @@
   document.head.append(css);
 
   function logout() {
-    const done = () => { try { localStorage.removeItem(STORE); /* 부르던 이름이 남으면 아직 로그인된 것처럼 보인다 */ localStorage.removeItem('sajudosa-call-name'); } catch {} location.href = page('bye.html?out=1'); };
+    const done = () => { try { localStorage.removeItem(STORE); /* 부르던 이름이 남으면 아직 로그인된 것처럼 보인다 */ localStorage.setItem('sajudosa-call-name', '-'); localStorage.setItem('sajudosa-pick-account', '1'); } catch {} location.replace(page('bye.html?out=1')); };
     const wait = new Promise(r => setTimeout(r, 2500));
     if (window.SajuMember?.loggedIn()) Promise.race([window.SajuMember.logout(), wait]).then(done, done); else done();
   }
@@ -62,6 +62,8 @@
     d.showModal();
   }
   if (!loggedIn()) return;
+  /* 로그아웃한 뒤 휴대폰 뒤로 가기로 돌아왔을 때 옛 로그인 화면이 남아 있지 않게 한다 */
+  window.addEventListener('pageshow', e => { if (e.persisted && !loggedIn()) location.reload(); });
   const b = document.createElement('button');
   b.type = 'button'; b.id = 'site-exit'; b.textContent = '로그아웃';
   b.addEventListener('click', () => loggedIn() ? ask() : location.reload());

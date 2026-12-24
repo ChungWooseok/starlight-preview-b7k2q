@@ -102,7 +102,7 @@
       .way span,.way small{position:relative;display:block}.way small{font-size:14px;font-weight:700}
       .way:active{transform:translateY(3px)}
       .way:focus-visible{outline:4px solid #7a4ce0;outline-offset:2px}
-      .kakao{background:linear-gradient(180deg,#fff04a,#ffe600 45%,#ffd800);color:#191600;box-shadow:inset 0 -5px 9px rgba(190,140,0,.22),0 8px 18px rgba(230,185,0,.45)}
+      .kakao{background:#fee500;color:#191600;border:0;box-shadow:inset 0 -5px 0 #e8cf00,0 8px 18px rgba(230,190,0,.42)}.kakao::before{content:none}
       .google{background:#fff;color:#1f1f1f;border:3px solid #2f7bf0;box-shadow:0 8px 18px rgba(47,123,240,.38)}.google::before{content:none}
       .google img{position:absolute;left:22px;top:50%;width:32px;height:32.6px;transform:translateY(-50%)}
       .naver{background:#03c75a;color:#fff;border:0;text-shadow:0 1px 2px rgba(0,70,30,.6);box-shadow:inset 0 -5px 0 #02a84b,0 8px 18px rgba(3,199,90,.4)}.naver::before{content:none}
@@ -157,7 +157,9 @@
       try { provider ||= sessionStorage.getItem('sajudosa-login-with'); } catch {}
       if (!Object.hasOwn(PROVIDERS, provider || '')) provider = 'kakao';
       try { sessionStorage.setItem('sajudosa-login-click', '1'); sessionStorage.setItem('sajudosa-login-with', provider); localStorage.setItem(LAST, provider); } catch {}
-      location.assign(base + '/auth/v1/authorize?provider=' + encodeURIComponent(PROVIDERS[provider]) + '&redirect_to=' + encodeURIComponent(back || location.origin + location.pathname));
+      /* 로그아웃한 뒤 첫 로그인은 전 계정으로 저절로 들어가지 않고 계정을 고르게 한다 */
+      let again = ''; try { if (localStorage.getItem('sajudosa-pick-account')) { again = '&prompt=select_account'; localStorage.removeItem('sajudosa-pick-account'); } } catch {}
+      location.assign(base + '/auth/v1/authorize?provider=' + encodeURIComponent(PROVIDERS[provider]) + again + '&redirect_to=' + encodeURIComponent(back || location.origin + location.pathname));
     },
     async logout() {
       try { await call('/auth/v1/logout', {}, await token()); } catch {}
