@@ -99,7 +99,7 @@
     [523, 659, 784, 1047, 1319, 1568, 2093].forEach((f, i) => {
       const o = audio.createOscillator(), v = audio.createGain(), at = audio.currentTime + i * .09;
       o.type = 'triangle'; o.frequency.value = f;
-      v.gain.setValueAtTime(0, at); v.gain.linearRampToValueAtTime(.16, at + .02); v.gain.exponentialRampToValueAtTime(.001, at + .9);
+      v.gain.setValueAtTime(0, at); v.gain.linearRampToValueAtTime(.09, at + .02); v.gain.exponentialRampToValueAtTime(.001, at + .9);
       o.connect(v).connect(audio.destination); o.start(at); o.stop(at + 1);
     });
   }
@@ -123,7 +123,7 @@
     const list = ticks(turn, ms), start = audio.currentTime + .02;
     list.forEach((t, i) => {
       const n = audio.createBufferSource(), v = audio.createGain();
-      n.buffer = buf; n.playbackRate.value = i % 2 ? 1 : 1.12; v.gain.value = .45 + .4 * i / list.length;
+      n.buffer = buf; n.playbackRate.value = i % 2 ? 1 : 1.12; v.gain.value = .3 + .25 * i / list.length;
       n.connect(v).connect(audio.destination); n.start(start + t);
     });
   }

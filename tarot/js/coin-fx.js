@@ -142,7 +142,7 @@
     o.type = type; o.frequency.setValueAtTime(freq, t);
     if (end) o.frequency.exponentialRampToValueAtTime(end, t + len);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(gain, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(gain * 0.55, t + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t + len);
     o.connect(g).connect(c.destination); o.start(t); o.stop(t + len + 0.02);
   }
