@@ -104,3 +104,9 @@ test('Approved fan mark replaces tarot circle while main brand and five navigati
  assert.doesNotMatch(t,/assets\/brand\/mark-only\.png/);
  assert.equal((t.match(/class="tarot-fan-mark"/g)||[]).length,3);
 });
+
+test('2026-12-24 Kakao sign-up recovers when the return trip fails',()=>{
+ assert.match(read('index.html'),/id="kakao-return-1224"[\s\S]*?location\.replace\('tarot\/index\.html'\+location\.search\+location\.hash\)/);
+ assert.match(read('assets/member.js'),/e\.status === 401 \|\| !e\.status\) && n < 3/);
+ assert.match(read('tarot/js/member-ui.js'),/sajudosa-login-retry/);
+});

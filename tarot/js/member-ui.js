@@ -25,13 +25,14 @@
   #member-consent [role=alert]{margin:10px 0 0;font-size:15px;color:#a8282f!important;-webkit-text-fill-color:#a8282f!important}`;
   document.head.append(css);
 
-  function notice(title, text) {
+  function notice(title, text, retry) {
     const d = document.createElement('dialog');
     d.id = 'member-notice';
     d.innerHTML = '<h2></h2><p></p><form method="dialog"><button type="submit" class="go">확인</button></form>';
     d.querySelector('h2').textContent = title;
     d.querySelector('p').textContent = text;
-    d.addEventListener('close', () => d.remove());
+    if (retry) d.querySelector('.go').textContent = '다시 이어서 하기';
+    d.addEventListener('close', () => { d.remove(); if (retry) retry(); });
     document.body.append(d);
     d.showModal();
   }
@@ -67,9 +68,17 @@
     d.showModal();
   }
 
-  if (member.loginError()) notice('가입을 마치지 못했어요', '카카오 로그인이 취소되었거나 연결이 끊겼어요. 다시 눌러 주세요.');
+  /* 카카오에서 넘어오다 끊기면 한 번은 저절로 다시 잇고, 또 실패하면 이유 번호와 다시 가입 버튼을 보여 준다. */
+  const TRIED = 'sajudosa-login-retry';
+  const tried = () => { try { return Date.now() - Number(sessionStorage.getItem(TRIED) || 0) < 120000; } catch { return true; } };
+  const login = () => member.login(location.origin + location.pathname);
+  if (member.loginError() && !member.loggedIn()) {
+    if (member.loginDenied()) notice('가입을 취소하셨어요', '다시 하시려면 가입 버튼을 눌러 주세요.');
+    else if (!tried()) { try { sessionStorage.setItem(TRIED, String(Date.now())); } catch {} status('카카오와 다시 연결하는 중이에요.'); login(); }
+    else notice('카카오 연결이 끊겼어요', '아래 버튼을 한 번 더 눌러 주세요. (안내 번호: ' + member.loginError() + ')', login);
+  }
   else if (member.loggedIn()) member.wallet().then(w => {
     if (w.joined) credits.setWallet(w.balance, false);
     else consent();
-  }).catch(() => status('내 타로 보기권을 불러오지 못했어요. 새로고침해 주세요.'));
+  }).catch(e => notice('가입을 확인하지 못했어요', '연결이 잠시 끊겼어요. 아래 버튼을 눌러 주세요. (안내 번호: ' + (e?.status || '연결') + ')', () => member.loggedIn() ? location.reload() : login()));
 })();

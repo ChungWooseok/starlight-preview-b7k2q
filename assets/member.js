@@ -5,7 +5,7 @@
   const key = String(window.SAJU_MEMBER?.anonKey || '').trim();
   const STORE = 'sajudosa-member-v1';
   const enabled = !!(base && key) && !/^sb_secret_/.test(key);
-  let session = null, loginError = '';
+  let session = null, loginError = '', loginDenied = false;
 
   const read = () => { try { return JSON.parse(localStorage.getItem(STORE)); } catch { return null; } };
   function keep(s) {
@@ -20,7 +20,10 @@
     const query = new URLSearchParams(location.search);
     const failed = hash.get('error') || query.get('error');
     if (hash.get('access_token') && hash.get('refresh_token')) keep(toSession(Object.fromEntries(hash)));
-    else if (failed) loginError = hash.get('error_description') || query.get('error_description') || failed;
+    else if (failed) {
+      loginError = hash.get('error_code') || query.get('error_code') || failed;
+      loginDenied = failed === 'access_denied';
+    }
     else return;
     history.replaceState(null, '', location.pathname);
   }
@@ -50,9 +53,16 @@
   }
 
   async function rpc(name, args) {
-    const t = await token();
-    try { return await call('/rest/v1/rpc/' + name, args, t); }
-    catch (e) { if (e.status === 401) keep(null); throw e; }
+    /* 로그인 직후에는 서버 시계 차이로 잠깐 401이 나거나 앱 전환 중 연결이 끊길 수 있어, 바로 로그아웃하지 않고 세 번 더 시도한다. */
+    for (let n = 0; ; n++) {
+      const t = await token();
+      try { return await call('/rest/v1/rpc/' + name, args, t); }
+      catch (e) {
+        if ((e.status === 401 || !e.status) && n < 3) { await new Promise(r => setTimeout(r, 700 * (n + 1))); continue; }
+        if (e.status === 401) keep(null);
+        throw e;
+      }
+    }
   }
 
   if (enabled) { session = read(); capture(); }
@@ -60,6 +70,7 @@
   window.SajuMember = Object.freeze({
     enabled,
     loginError: () => loginError,
+    loginDenied: () => loginDenied,
     loggedIn: () => !!session,
     login(back) {
       location.assign(base + '/auth/v1/authorize?provider=kakao&redirect_to=' + encodeURIComponent(back || location.origin + location.pathname));
