@@ -102,11 +102,6 @@
     document.body.append(d);
     /* 화면 공통 단추 모양보다 앞서도록 유리구슬 모양을 직접 넣는다 */
     const own = (el, rules) => Object.entries(rules).forEach(([k, v]) => el.style.setProperty(k, v, 'important'));
-    own(d.querySelector('.go'), {
-      background: 'radial-gradient(ellipse 60% 26% at 50% 97%,rgba(255,255,210,.95),transparent),linear-gradient(180deg,#fff08a 0,#ffd21a 38%,#ffb300 70%,#ef8f00 100%)',
-      'box-shadow': 'inset 0 -9px 16px rgba(150,70,0,.42),inset 0 3px 5px rgba(255,255,255,.95),0 6px 0 #a85e00,0 14px 24px rgba(120,60,0,.45)',
-      border: '2px solid #fff2b0', 'border-radius': '46px' });
-    own(d.querySelector('.must'), { background: 'linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 46%,transparent 52%),linear-gradient(180deg,#8a5be8,#4c1fa6)', 'box-shadow': 'inset 0 -6px 12px rgba(0,0,0,.22),0 6px 14px rgba(60,20,130,.35)', border: '1.5px solid #fff', 'border-radius': '99px', color: '#fff', '-webkit-text-fill-color': '#fff' });
     own(d.querySelector('.no'), { background: 'none', border: '0', 'box-shadow': 'none', filter: 'none' });
     d.querySelectorAll('.links a').forEach(a => own(a, { background: 'none', border: '0', 'box-shadow': 'none', filter: 'none' }));
     const q = s => d.querySelector(s), go = q('.go'), must = q('.must'), no = q('.no'), alert = q('[role=alert]');

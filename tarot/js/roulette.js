@@ -39,8 +39,7 @@
   let canSpin = null, balance = 0, stamps = 0;
   const make = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
   const btn = (text, cls, run) => { const b = make('button', text, cls); b.type = 'button'; b.addEventListener('click', run); return b; };
-  /* 화면 공통 노란 단추 모양보다 유리 단추 모양이 앞서게 직접 넣는다 */
-  const shine = b => { b.style.setProperty('background', 'linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400)', 'important'); return b; };
+  const shine = b => b;
   /* 출석 도장: 룰렛을 돌린 날마다 하나, 다섯 개면 타로 풀이권 1장 (서버가 센다) */
   function stampRow() {
     const row = make('div', '', 'stamps glass-card'), dots = make('div', '', 'dots glass-dots');

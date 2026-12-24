@@ -83,8 +83,6 @@
     const spot = document.createElement('div'), mid = document.createElement('button');
     spot.id = 'site-exit-spot'; mid.type = 'button'; mid.id = 'site-exit-mid'; mid.textContent = '로그아웃';
     mid.addEventListener('click', () => b.click());
-    /* 타로 화면의 파란 단추 모양보다 앞서게 직접 넣는다. 파란 단추들 사이에서 눈에 띄어야 한다 */
-    for (const [k, v] of [['background', 'linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 46%,transparent 52%),linear-gradient(180deg,#e8407f,#9c1248)'], ['border', '2px solid #ffe9a8']]) mid.style.setProperty(k, v, 'important');
     spot.append(mid); emblem.before(spot);
   }
 })();
