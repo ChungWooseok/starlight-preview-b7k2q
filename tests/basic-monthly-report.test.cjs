@@ -240,12 +240,20 @@ test('Recipient courtesy suffix appears once in summary, title, and daily readin
  }
 });
 
-test('Paid reading uses the clock time and never asks for or applies a birthplace (owner decision 2026-12-25)',()=>{
- for(const f of ['saju.html','pay.html','result.html','assets/saju-steps.js','assets/saju-reading.js',...['wolha','cheongun','wolhyang','taesan','cheonsu','cheongi'].map(v=>'assets/saju-voice-'+v+'.js')])assert.doesNotMatch(read(f),/평균태양시|birthPlace|SajuPlaces/,f);
- const b={name:'검수',cal:'solar',y:1965,m:11,d:5,time:'00:30',sex:'male'},gz=x=>Object.values(w.SajuReading.buildFacts(x).P).join();
- assert.equal(gz(b),'을사,병술,계해,임자');assert.equal(gz({...b,place:'제주',lon:126.53}),gz(b));
- const on=w.SajuReading.buildFacts({...b,time:'07:00'}),near=w.SajuReading.buildFacts({...b,time:'06:55'});
- assert.match(on.boundaryNote,/^진시가 막 시작되는 07:00에 태어나셨습니다/);assert.match(near.boundaryNote,/^진시가 시작되는 07:00보다 5분 먼저 태어나셨습니다/);
+test('Email and phone share the exact birthplace field width at every viewport',()=>{
+ const html=read('saju.html');
+ assert.match(html,/\.birth-place-entry,[\s\S]*?width:var\(--field-rail-width\);[\s\S]*?max-width:100%/);
+ assert.match(html,/\.contact-entry\{box-sizing:border-box;width:var\(--field-rail-width\);max-width:100%/);
+});
+
+test('Birthplace uses default Korean keyboard composition even with an empty name; lookup refreshes after composition',()=>{
+ const html=read('saju.html'),script=read('assets/saju-name-input.js');
+ assert.match(html,/data-name-language-switch="birthPlace" data-input-kind="region"/);
+ assert.match(html,/placeField\.addEventListener\('saju-hangul-input',lookupPlace\)/);
+ assert.doesNotMatch(html,/const placeKeys = new Map/);
+ const module={exports:{}};vm.runInNewContext(script,{module});
+ assert.equal(module.exports.compose('wpwneh'),'제주도');assert.equal(module.exports.compose('tjdnf'),'서울');
+ assert.match(script,/field.dispatchEvent\(new Event\('saju-hangul-input'/);
 });
 
 test('Checkout display and saved birth use the same honorific-free name',()=>{
@@ -274,4 +282,10 @@ test('Verified result is normalized once, preserving generated extras',()=>{
  const html=read('result.html');
  assert.doesNotMatch(html,/serverReading = normalizeReading\(readingFromServer/);
  assert.match(html,/reading = normalizeReading\(serverReading, facts, teacherId, plan, inp.question\)/);
+});
+
+test('Birthplace question tells customers why it is asked, and the answer really changes the hour (owner request 2026-12-25)',()=>{
+ for(const f of ['saju.html','assets/saju-steps.js'])assert.match(read(f),/태어난 곳마다 해 뜨는 시간이 조금씩 달라요\. 정확한 시를 계산하려고 여쭤봅니다\./,f);
+ const b={name:'검수',cal:'solar',y:1990,m:4,d:15,time:'07:20',sex:'male'},h=x=>w.SajuReading.buildFacts({...b,lon:x}).P.hour.slice(1);
+ assert.equal(h(135),'진');assert.equal(h(126.98),'묘');
 });

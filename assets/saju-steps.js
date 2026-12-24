@@ -15,7 +15,7 @@
   let called = ''; try { called = localStorage.getItem('sajudosa-call-name') || ''; } catch {}
   /* 첫 화면에서 부를 이름을 정한 손님에게는 이름을 다시 묻지 않는다 (2026-12-24 우석님 지시) */
   let known = !!called && called !== '-';
-  const blank = { name: nameBox.value.trim() || (called === '-' ? '' : called), date: '', cal: '', leap: null, time: null, sex: '', plan: '', question: '', email: '', phone: '' }, A = { ...blank };
+  const blank = { name: nameBox.value.trim() || (called === '-' ? '' : called), date: '', cal: '', leap: null, time: null, sex: '', place: '', plan: '', question: '', email: '', phone: '' }, A = { ...blank };
 
   const css = el('style');
   css.textContent = `
@@ -35,6 +35,7 @@
   #saju-steps :is(input[type=text],input[type=email],input[type=tel],textarea,select){display:block;width:100%;min-height:64px;margin:0;padding:12px 14px;border:2px solid #d3d3dc;border-radius:18px;background:#fff;color:#17171c;-webkit-text-fill-color:#17171c;font:800 24px/1.3 "Pretendard","Malgun Gothic",sans-serif;text-align:center;appearance:none}
   #saju-steps textarea{min-height:130px;font-size:19px;font-weight:600;text-align:left;resize:none}
   #saju-steps :is(input,textarea,select):focus{border-color:#7a4bea;outline:3px solid rgba(122,75,234,.2)}
+  #saju-steps .why{margin:0 0 18px;padding:15px 16px;border-radius:18px;background:#f1ecff;color:#2a1a4a;font-size:18px;line-height:1.55;font-weight:600;word-break:keep-all}#saju-steps .why b{display:block;margin-bottom:4px;color:#6a34e0;font-size:18px;font-weight:900}
   #saju-steps ::placeholder{color:#b5b5c0;-webkit-text-fill-color:#b5b5c0;font-weight:600}
   #saju-steps label.field{display:block;margin:0 0 16px;font-size:17px;font-weight:800}
   #saju-steps label.field>:is(input,select){margin-top:7px}
@@ -138,6 +139,17 @@
       check: () => A.time !== null ? true : say('시간을 고르거나 "시간을 몰라요"를 눌러 주세요.') },
     { title: '성별을 알려 주세요', sub: '운이 흐르는 방향을 계산할 때 써요.', pick: true,
       draw() { body.append(choose('sex', [['male', '남자', 'blue'], ['female', '여자', 'rose']])); }, check: () => A.sex ? true : say('하나를 골라 주세요.') },
+    { title: '어디에서 태어나셨어요?', sub: '', when: () => !money, /* 2026-12-25 우석님 지시: 왜 묻는지 모르는 손님이 많으니 이유를 크게 알린다 */
+      draw() {
+        const n = input('text', A.place, '예: 제주', 40), note = el('p'); n.setAttribute('aria-label', '태어난 지역'); note.style.margin = '12px 0 0';
+        const look = () => { A.place = n.value.trim(); const hit = A.place && window.SajuPlaces?.lookup(A.place); note.textContent = !A.place ? '' : hit ? '확인했어요: ' + hit.name : '목록에 없는 곳이라 한국 표준시로 계산해요. 시·군 이름으로 적어 보세요.'; err.textContent = ''; };
+        n.addEventListener('input', look);
+        const chips = el('div', 'chips');
+        ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '제주'].forEach(c => { const b = el('button', '', c); b.type = 'button'; b.addEventListener('click', () => { n.value = c; look(); }); chips.append(b); });
+        const why = el('p'); why.className = 'why'; why.append(el('b', '', '왜 여쭤보나요?'), '태어난 곳마다 해 뜨는 시간이 조금씩 달라요. 정확한 시를 계산하려고 여쭤봅니다.');
+        body.append(why, n, note, chips); look();
+      },
+      check: () => A.place ? true : say('태어난 지역을 적어 주세요.') },
     { title: '어떤 풀이로 볼까요?', sub: '', when: () => !money && !$('readingPlanSelect').hidden, pick: true,
       draw() { body.append(choose('plan', [['basic', '기본 풀이', 'blue', '24,900원'], ['premium', '종합 풀이', 'gold', '30,000원']])); }, check: () => A.plan ? true : say('하나를 골라 주세요.') },
     { title: '결과지를 어디로 보내 드릴까요?', sub: '결과지를 다시 볼 수 있는 링크를 보내 드려요.', when: () => !money && live,
@@ -183,7 +195,7 @@
     row('생년월일', (A.cal === 'lunar' ? '음력 ' + (A.leap ? '윤달 ' : '평달 ') : '양력 ') + y + '년 ' + m + '월 ' + d + '일');
     if (A.cal === 'lunar') { const c = E.lunarToSolar(y, m, d, hasLeap() && A.leap); row('양력으로', c.y + '년 ' + c.m + '월 ' + c.d + '일'); }
     row('태어난 시간', A.time ? (+A.time.slice(0, 2) < 12 ? '오전 ' : '오후 ') + (+A.time.slice(0, 2) % 12 || 12) + '시 ' + A.time.slice(3) + '분' : '모름');
-    row('성별', A.sex === 'male' ? '남자' : '여자');
+    row('성별', A.sex === 'male' ? '남자' : '여자'); if (!money) row('태어난 곳', A.place);
     const ul = el('ul', 'terms');
     const link = href => { const a = el('a', '', '보기'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
     [['[필수] 개인정보 수집·이용', 'policy.html#privacy'], ['[필수] 이용약관 및 환불 규정', 'policy.html#terms'], ['[선택] 매달 운세·할인 소식(광고) 메일로 받기', 'policy.html#privacy-2']].forEach(([t, h]) => { const li = el('li'); li.append(el('span', '', t), link(h)); ul.append(li); });
@@ -219,7 +231,7 @@
     const un = $('unknownTime'); un.checked = !A.time; un.dispatchEvent(new Event('change', { bubbles: true }));
     const T = A.time ? { birthHour: +A.time.slice(0, 2), birthMinute: +A.time.slice(3) } : {};
     Object.entries({ birthYear: y, birthMonth: m, birthDay: d, ...T }).forEach(([k, v]) => { const st = W.state[k], i = st.values.indexOf(v); if (i >= 0) W.snapTo(st, st.cycle ? i + 2 * st.cycle : i, false); $(k).value = k === 'birthHour' || k === 'birthMinute' ? p2(v) : String(v); });
-    set('nameField', A.name); set('questionField', A.question); set('orderEmail', A.email); set('orderPhone', A.phone);
+    set('nameField', A.name); set('birthPlace', A.place); set('questionField', A.question); set('orderEmail', A.email); set('orderPhone', A.phone);
     $('agreePrivacy').checked = $('agreeTerms').checked = true; $('agreeAd').checked = ad;
     go.disabled = true; go.textContent = '여는 중이에요';
     form.requestSubmit ? form.requestSubmit() : $('sajuSubmit').click();

@@ -167,7 +167,7 @@
     var out = [];
     var tline = f.timeUnknown ? '태어난 시각은 모른 채로 ' : f.rawTimeLabel + '에 ';
     out.push(who(f) + ', 살림살이를 살피듯 사주를 차분히 펼쳐 보았어요. ' + f.calInput + ' ' + tline + (f.placeName ? f.placeName + '에서 ' : '') + '태어나신 ' + (f.sex ? f.sex + '분' : '분') + '의 네 기둥은 ' + pillarTxt(f) + '이에요.');
-    if (f.boundary) out.push(f.boundary.when + ' 태어나셔서 시주가 경계에 가까워요. 기록된 출생 시각을 한 번 더 살펴보시면 좋아요.');
+    if (f.boundary) out.push(f.placeName + '에서 태어나셔서 평균태양시로 ' + f.adj.time + '이 되었어요. ' + f.boundary.branch + '시가 되기 ' + f.boundary.minutes + '분 ' + (f.boundary.side === 'before' ? '앞' : '뒤') + '라 시주가 경계에 가까워요. 기록된 출생 시각을 한 번 더 살펴보시면 좋아요.');
     else if (f.timeUnknown) out.push('태어난 시각을 모르시니 시주는 비워 두고, 년·월·일 세 기둥으로만 보았어요.');
     out.push(CORE[f.dayStem]);
     var missTxt = f.missing.length ? ' ' + f.missing.map(function (e) { return R.EL_WORD[e]; }).join('·') + ' 기운은 하나도 없고요.' : '';

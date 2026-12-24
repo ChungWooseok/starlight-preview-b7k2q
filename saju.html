@@ -11,9 +11,9 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#393239">
-  <meta name="description" content="생년월일시를 입력하면 사주 명식표와 2027 신년운세 결과지로 이어집니다.">
+  <meta name="description" content="생년월일시와 출생 지역을 입력하면 사주 명식표와 2027 신년운세 결과지로 이어집니다.">
   <title>사주 정보 입력 | 사주도사</title>
-  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/fonts.css?v=20261225">
   <link rel="stylesheet" href="assets/legal.css?v=checks10">
   <style>
     :root{--night:#393239;--ink:#1b2234;--paper:#f8f3e9;--cream:#fffaf1;--gold:#d8b66a;--gold-light:#f2dda8;--jade:#53695b;--muted:#77766f;--line:rgba(216,182,106,.42);--font-title:"Noto Serif KR","본명조","Nanum Myeongjo",Batang,"AppleMyungjo",serif;--font-body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--serif:var(--font-title);--sans:var(--font-body)}
@@ -238,6 +238,45 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
 }
 </style>
 <style>
+#sajuForm .birth-place-group {
+  margin-block: 24px 28px;
+  padding: clamp(17px,4.5vw,27px) clamp(10px,4vw,24px);
+  border-radius: 12px;
+  border: 1px solid #866957;
+  background: #493735;
+  color: #fff;
+}
+#sajuForm .birth-place-group > label {
+  display: block;
+  text-align: center;
+  font-size: clamp(21px,5.8vw,25px);
+  line-height: 1.3;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 14px;
+}
+#sajuForm .birth-place-entry {
+  margin-inline: auto;
+  max-width: 400px;
+  border: 1px solid #ba9c79;
+  border-radius: 8px;
+  background: #2f2427;
+}
+#sajuForm #birthPlace {
+  min-width: 0;
+  min-height: 49px;
+  padding: 6px 0 6px 10px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #fff;
+  font-size: clamp(13px,3.7vw,17px);
+}
+#sajuForm #birthPlace::placeholder {color:#c8c2c5;opacity:1}
+#sajuForm .birth-place-entry {display:block;background:#493735}
+#sajuForm #birthPlace {padding-inline:12px}
+#sajuForm #placePreview {color:#f5e8e1;margin:9px auto 0;max-width:400px;font-size:13px}
+#sajuForm #placePreview:empty {display:none}
 </style>
 <style>
 #sajuForm .birth-essential {
@@ -422,6 +461,14 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
   pointer-events:none;position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);
   font-size:12px;color:#fff;
 }
+#sajuForm .birth-place-group {
+  padding:0; border:0; background:none; color:var(--form-brown);
+  margin:28px auto 0;
+}
+#sajuForm .birth-place-group > label {color:var(--form-brown);margin-bottom:10px}
+#sajuForm .birth-place-entry {width:min(100%,275px);max-width:none}
+#sajuForm #birthPlace {min-height:var(--short-field-height)}
+#sajuForm #placePreview {color:var(--form-brown);max-width:275px}
 #sajuForm .birth-consent-mark {
   display:block;width:43px;height:43px;margin:48px auto 52px;
   background:#ab7f48;mask:url(assets/octagon-mark.png) center/contain no-repeat;
@@ -436,6 +483,11 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
 #sajuForm .birth-time-row,
 #sajuForm .birth-choices,
 #sajuForm .birth-place-entry,
+#sajuForm #placePreview {
+  width:var(--field-rail-width);
+  max-width:100%;
+  margin-inline:auto;
+}
 #sajuForm .birth-date-box .birth-parts {justify-content:space-between;gap:0 !important}
 #sajuForm .birth-date-box .birth-parts label {position:relative}
 #sajuForm .birth-date-box .birth-parts input {padding-inline:2px 16px !important}
@@ -481,6 +533,13 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
 #sajuForm .birth-essential :is(.birth-date-box,.birth-time-row) .birth-parts input {
   padding-inline:2px !important;
 }
+#sajuForm .birth-place-entry {
+  background:transparent;border:3px solid #8d6b56;
+}
+#sajuForm #birthPlace {
+  background:transparent;color:var(--form-brown);
+}
+#sajuForm #birthPlace::placeholder {color:#746e6a;opacity:1}
 </style>
 <style>
 #sajuForm .name-entry {
@@ -517,7 +576,7 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
 </style>
 <style>
 #sajuForm .name-entry {padding-top:clamp(20px,5vw,28px)}
-#sajuForm :is(.name-entry) > label {
+#sajuForm :is(.name-entry,.birth-place-group) > label {
   display:block;text-align:center;
   margin:0 0 8px;
   color:var(--form-brown);
@@ -533,7 +592,7 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
   font:850 clamp(30px,8vw,40px)/1.25 var(--font-title);
 }
 #sajuForm .name-entry {padding-top:0}
-#sajuForm :is(.name-entry > label,.birth-essential .birth-group > legend,.consent > legend,.birth-choices .birth-group > legend) {
+#sajuForm :is(.name-entry > label,.birth-essential .birth-group > legend,.birth-place-group > label,.consent > legend,.birth-choices .birth-group > legend) {
   color:var(--form-brown);
   text-align:center;
   font-family:var(--font-title);
@@ -543,32 +602,32 @@ section.hero{padding:36px 0 190px!important;background:linear-gradient(180deg,#3
 }
 </style>
 <style id="saju-1219-readability">
-#sajuForm .field.name-entry > label,#sajuForm .birth-choices .birth-group > legend,#sajuForm .birth-essential :is(.birth-date-box,.birth-time-box) > legend {
+#sajuForm .field.name-entry > label,#sajuForm .field.birth-place-group > label,#sajuForm .birth-choices .birth-group > legend,#sajuForm .birth-essential :is(.birth-date-box,.birth-time-box) > legend {
   font-family:var(--font-title);
   font-size:calc(clamp(26px,7.2vw,34px) - 3pt) !important;
   font-weight:850;
 }
-#sajuForm .name-entry #nameField {
+#sajuForm .name-entry #nameField,#sajuForm #birthPlace {
   font:750 clamp(18px,4.7vw,23px)/1.35 var(--font-title);
   min-height:52px;
 }
 #sajuForm .name-entry #nameField {
   text-align:center;
 }
-#sajuForm .name-entry #nameHelp {text-align:center}
+#sajuForm .name-entry #nameHelp,#sajuForm #birthPlace {text-align:center}
 #sajuForm .birth-essential :is(.birth-date-box,.birth-time-box) .birth-parts :is(#birthYear,#birthMonth,#birthDay,#birthHour,#birthMinute) {
   font-family:var(--font-title)!important;
   font-weight:600!important;
   font-variant-numeric:tabular-nums;
 }
 #sajuForm #sajuFormTitle {font:850 clamp(36px,10vw,48px)/1.3 var(--font-title)!important}
-#sajuForm :is(#nameField,#birthYear,#birthMonth,#birthDay,#birthHour,#birthMinute)::placeholder {
+#sajuForm :is(#nameField,#birthPlace,#birthYear,#birthMonth,#birthDay,#birthHour,#birthMinute)::placeholder {
   color:#a59790!important;
   opacity:1!important;
   font:400 clamp(17px,5vw,24px)/1.2 var(--font-title)!important;
   letter-spacing:0!important;
 }
-#sajuForm .name-entry #nameField,
+#sajuForm .name-entry #nameField,#sajuForm #birthPlace,
 #sajuForm .birth-essential :is(.birth-date-box,.birth-time-box) .birth-parts :is(#birthYear,#birthMonth,#birthDay,#birthHour,#birthMinute) {
   font-weight:600!important;
   font-size:clamp(23px,5.8vw,28px) !important;
@@ -620,7 +679,7 @@ html body main > section.hero > .hero-card.wrap:has(> .teacher-portrait) > :is(.
 .hero-card .teacher-portrait{display:block;width:clamp(144px,40vw,315px);aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;flex:none;mask-image:radial-gradient(ellipse closest-side,#000 65%,transparent 100%)}
 html body main > section.hero > .hero-card.wrap:has(> .teacher-portrait) > #planChip{margin-top:20px!important}
 </style><style id="saju-entry-ink">
-html body main #sajuForm input[type="text"][name]:is(#nameField,#birthYear,#birthMonth,#birthDay,#birthHour,#birthMinute):enabled {
+html body main #sajuForm input[type="text"][name]:is(#nameField,#birthPlace,#birthYear,#birthMonth,#birthDay,#birthHour,#birthMinute):enabled {
   background:#fff6c5!important;
   color:#000!important;
   -webkit-text-fill-color:#000!important;
@@ -632,7 +691,7 @@ html body main #sajuForm input[type="text"][name]:is(#nameField,#birthYear,#birt
   letter-spacing:0!important;
   text-shadow:none!important;
 }
-html body main #sajuForm input[type="text"][name]:is(#nameField,#birthYear,#birthMonth,#birthDay,#birthHour,#birthMinute):enabled::placeholder {
+html body main #sajuForm input[type="text"][name]:is(#nameField,#birthPlace,#birthYear,#birthMonth,#birthDay,#birthHour,#birthMinute):enabled::placeholder {
   color:#a59790!important;
   -webkit-text-fill-color:#a59790!important;
   font-weight:400!important;
@@ -876,7 +935,7 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 사주 입력</div>
   <header class="site-header"><div class="header-inner"><a class="brand-logo-link brand" href="index.html" aria-label="사주도사 홈"><img class="brand-logo-new" src="assets/brand/logo-main-white.png?v=20261224-orange" alt="사주도사.com"></a><a class="return-link" id="returnLink" href="index.html#teachers">도사 소개로 돌아가기</a></div></header>
   <main>
-    <section class="hero"><div class="hero-card wrap"><p class="kicker">SAJU READING · BEGIN WITH YOUR BIRTH INFO</p><h1 id="pageTitle">태어난 때의 흐름을 살펴볼 준비</h1><p class="hero-copy">이름과 생년월일시를 넣으면 명식표와 여섯 도사의 2027년 풀이가 담긴 결과지로 이어집니다.</p><span class="teacher-chip" id="teacherChip" hidden></span><a class="teacher-chip" id="moneyChip" href="money/index.html">금전 전문 도사 · 투자 체질 사주(6유형) 보기 →</a></div></section>
+    <section class="hero"><div class="hero-card wrap"><p class="kicker">SAJU READING · BEGIN WITH YOUR BIRTH INFO</p><h1 id="pageTitle">태어난 때의 흐름을 살펴볼 준비</h1><p class="hero-copy">이름과 생년월일시, 출생 지역을 넣으면 명식표와 여섯 도사의 2027년 풀이가 담긴 결과지로 이어집니다.</p><span class="teacher-chip" id="teacherChip" hidden></span><a class="teacher-chip" id="moneyChip" href="money/index.html">금전 전문 도사 · 투자 체질 사주(6유형) 보기 →</a></div></section>
     <section class="wrap form-wrap"><form class="form-card" id="sajuForm" novalidate aria-labelledby="sajuFormTitle">
       <h2 class="saju-form-title" id="sajuFormTitle">사주 입력</h2>
       <div class="birth-essential" aria-label="이름과 출생 정보">
@@ -945,6 +1004,15 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
           </div>
         </fieldset>
       </div>
+      <div class="field birth-place-group">
+        <label for="birthPlace">태어난 지역</label>
+        <p class="field-hint" id="placeWhy">태어난 곳마다 해 뜨는 시간이 조금씩 달라요. 정확한 시를 계산하려고 여쭤봅니다.</p>
+        <div class="birth-place-entry">
+          <input id="birthPlace" lang="ko" inputmode="text" autocapitalize="off" spellcheck="false" name="birthPlace" type="text" placeholder="예: 경상북도 울릉군" required autocomplete="off" aria-describedby="placeWhy placePreview">
+        </div>
+        <button type="button" data-name-language-switch="birthPlace" data-input-kind="region" aria-pressed="false" style="display:block;margin:5px auto 0;padding:3px 0;background:none;border:0;color:inherit;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer">영문 지역 입력</button>
+        <p class="field-hint" id="placePreview" aria-live="polite"></p>
+      </div>
       <div class="field contact-entry">
         <label for="orderEmail">이메일 <span id="emailNeed">(실제 결제 시 필수)</span></label>
         <input id="orderEmail" name="orderEmail" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="예: name@example.com">
@@ -996,11 +1064,12 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
   </footer>
   <script src="teachers.js"></script>
   <script src="assets/saju-config.js"></script>
-  <script src="assets/saju-api.js?v=20261225-clock1"></script>
+  <script src="assets/saju-api.js?v=20261225-place2"></script>
   <script src="assets/saju-flow.js?v=20261224-kakao"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
-  <script src="assets/saju-reading.js?v=20261225-clock1"></script>
+  <script src="assets/saju-places.js"></script>
+  <script src="assets/saju-reading.js?v=20261225-place2"></script>
   <script>
     const profiles = window.SAJUBOSAL_TEACHERS || {};
     const params = new URLSearchParams(location.search);
@@ -1056,6 +1125,25 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
     });
     [emailField,phoneField,document.getElementById('nameField')].forEach(el=>el.addEventListener('input',()=>el.setCustomValidity('')));
 
+    const placeField = document.getElementById('birthPlace');
+    const placePreview = document.getElementById('placePreview');
+    function lookupPlace() {
+      const text = placeField.value.trim();
+      if (!text || !window.SajuPlaces) { placePreview.textContent = ''; return null; }
+      const p = window.SajuPlaces.lookup(text);
+      if (!p) {
+        placePreview.textContent = `‘${text}’은(는) 등록된 지역 이름과 일치하지 않습니다. 한국 표준시(동경 135°) 그대로 계산합니다.`;
+        return null;
+      }
+      const d = Math.round((p.lon - 135) * 4);
+      const dir = d === 0 ? '보정 없음' : `표준시보다 약 ${Math.abs(d)}분 ${d < 0 ? '이른' : '늦은'} 시각으로 보정`;
+      placePreview.textContent = `${p.name} · 동경 ${p.lon}° — ${dir}합니다.`;
+      return p;
+    }
+    // Same two-beolsik input as the name field. Lookup only after conversion or native IME.
+    placeField.addEventListener('compositionend',lookupPlace);
+    placeField.addEventListener('input',event=>{if(!event.isComposing)lookupPlace()});
+    placeField.addEventListener('saju-hangul-input',lookupPlace);
 
     // v2 (2026-12-21): 시·분은 24시간제 드럼 휠 피커가 hidden input에 값을 넣는다.
     const [hour, minute] = ['birthHour', 'birthMinute'].map(id => document.getElementById(id));
@@ -1140,6 +1228,9 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
       const calValue = form.elements.calendar.value === 'lunar' ? 'lunar' : 'solar';
       const gender = form.elements.gender.value;
       const name = document.getElementById('nameField').value.trim();
+      const place = placeField.value.trim();
+      if (!place) { status.hidden = false; status.textContent = '태어난 지역을 입력해 주세요.'; placeField.focus(); return; }
+      const placeHit = lookupPlace();
       const questionEl = document.getElementById('questionField');
       const question = questionEl ? questionEl.value.replace(/\s+/g, ' ').trim().slice(0, 200) : '';
 
@@ -1158,7 +1249,7 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
 
       let facts;
       try {
-        facts = window.SajuReading.buildFacts({ name, cal: calValue, y: year, m: month, d: day, time: time24, sex: gender });
+        facts = window.SajuReading.buildFacts({ name, cal: calValue, y: year, m: month, d: day, time: time24, sex: gender, place, lon: placeHit ? placeHit.lon : '' });
       } catch (err) {
         status.hidden = false;
         status.textContent = (err && err.message) ? err.message : '입력한 생년월일시를 다시 확인해 주세요.';
@@ -1170,9 +1261,10 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
         .map(r => `${r.label} ${r.gz}(${r.stemHanja}${r.branchHanja})`).join(' · ');
       status.hidden = false;
       status.textContent = `명식을 계산했습니다. ${pillarText}` +
+        (facts.adj ? ` · 평균태양시 ${facts.adjTime}` : '') +
         (facts.boundaryNote ? ` · ${facts.boundaryNote}` : '');
       const chosenTeacher = teacherId || 'wolhyang';
-      const birthInfo = { teacher: chosenTeacher, name: facts.name, cal: calValue, y: year, m: month, d: day, time: time24, sex: gender, question };
+      const birthInfo = { teacher: chosenTeacher, name: facts.name, cal: calValue, y: year, m: month, d: day, time: time24, sex: gender, place, lon: placeHit ? placeHit.lon : '', question };
       const checkout = {email,phone,agreePrivacy:document.getElementById('agreePrivacy').checked,agreeTerms:document.getElementById('agreeTerms').checked,agreeAd:document.getElementById('agreeAd').checked};
       const draft = window.SajuFlow && window.SajuFlow.saveOrderBirth(birthInfo, plan, checkout);
       if (!draft) {
@@ -1464,7 +1556,7 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
   }
   window.SajuWheels = { state: state, snapTo: snapTo };
 })();
-</script><script src="assets/saju-name-input.js?v=region-hangul1222"></script><script src="assets/saju-steps.js?v=20261225-clock1"></script>
+</script><script src="assets/saju-name-input.js?v=region-hangul1222"></script><script src="assets/saju-steps.js?v=20261225-place2"></script>
 <script src="assets/exit.js?v=20261224-m1"></script>
 </body>
 </html>

@@ -166,8 +166,9 @@
   V.summary = function (f) {
     var out = [];
     out.push(who(f) + '의 명식을 짚었습니다. ' + f.calInput + ', ' + (f.timeUnknown ? '태어난 시각 미상' : f.rawTimeLabel) + (f.placeName ? ', ' + f.placeName + ' 출생' : '') + (f.sex ? ' · ' + f.sex : '') + ' 기준이며, 명식은 ' + pillarTxt(f) + '입니다.');
-    if (f.boundary) out.push(f.boundary.when + ' 태어나셨습니다. 경계 출생이니 기록된 시각을 다시 확인하십시오.');
+    if (f.boundary) out.push('평균태양시로 보정하면 ' + f.adj.time + '입니다. ' + f.boundary.branch + '시 시작 시각 ' + f.boundary.boundaryLabel + '에서 ' + f.boundary.minutes + '분 ' + (f.boundary.side === 'before' ? '앞' : '뒤') + '입니다. 경계 출생이니 기록된 시각을 다시 확인하십시오.');
     else if (f.timeUnknown) out.push('시각을 모르니 시주는 빼고 년·월·일 세 기둥으로만 보았습니다.');
+    if (!f.placeFound && f.placeName) out.push('출생 지역을 찾지 못해 한국 표준시(동경 135°)로 계산했습니다.');
     out.push(CORE[f.dayStem]);
     var missTxt = f.missing.length ? ' ' + f.missing.map(function (e) { return R.EL_WORD[e]; }).join('·') + ' 기운은 아예 없습니다.' : '';
     out.push('오행은 ' + elCounts(f) + '입니다.' + missTxt + ' 일간을 받쳐 주는 기세 ' + f.support + '개, 밖으로 뻗는 기세 ' + f.drain + '개입니다. ' + STRENGTH_TEXT[f.strength]);

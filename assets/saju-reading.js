@@ -1,6 +1,6 @@
 /* 사주도사 — 명식 사실 계산 + 여섯 도사 풀이 조립
    · 계산은 assets/saju-engine.js(SajuEngine)가 낸 값을 씁니다.
-   · 태어난 시각은 시계에 적힌 한국 시간 그대로 씁니다. 출생지 시차는 넣지 않습니다. (2026-12-25 우석님 결정: 내 만세력·다른 만세력과 같게)
+   · 출생지 경도로 평균태양시를 보정한 뒤 그 시각으로 사주를 계산합니다.
    · 풀이 문장은 assets/saju-voice-*.js 의 여섯 도사 말투 팩(SAJU_VOICES)이 만듭니다. */
 (function (global) {
   'use strict';
@@ -73,12 +73,31 @@
       solar = { y: y, m: m, d: d };
     }
     var placeName = String(inp.place || '').trim();
+    var found = null;
+    if (inp.lon !== undefined && inp.lon !== null && inp.lon !== '' && !isNaN(Number(inp.lon))) {
+      found = { name: placeName || '입력한 지역', short: placeName || '입력한 지역', lon: Number(inp.lon) };
+    } else if (placeName && global.SajuPlaces) {
+      found = global.SajuPlaces.lookup(placeName);
+    }
+    var lon = found ? found.lon : null;
+    var deltaMin = lon != null ? (lon - 135) * 4 : 0;
     var timeRaw = String(inp.time || '').trim();
     var timeKnown = /^\d{1,2}:\d{2}$/.test(timeRaw);
     var hh = 0, mi = 0;
     if (timeKnown) { var tp = timeRaw.split(':'); hh = +tp[0]; mi = +tp[1]; if (hh > 23 || mi > 59) timeKnown = false; }
+    var adj = null;
+    if (timeKnown) {
+      var total = hh * 60 + mi + deltaMin;
+      var dayShift = Math.floor(total / 1440);
+      var adjMin = Math.round(total - dayShift * 1440);
+      if (adjMin >= 1440) { adjMin -= 1440; dayShift++; }
+      if (adjMin < 0) { adjMin += 1440; dayShift--; }
+      var dt = new Date(Date.UTC(solar.y, solar.m - 1, solar.d) + dayShift * 86400000);
+      adj = { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate(), hh: Math.floor(adjMin / 60), mi: adjMin % 60, minutes: adjMin };
+      adj.time = p2(adj.hh) + ':' + p2(adj.mi);
+    }
     var computeInput = timeKnown
-      ? { calendarType: 'solar', year: solar.y, month: solar.m, day: solar.d, birthTime: p2(hh) + ':' + p2(mi), sex: sex }
+      ? { calendarType: 'solar', year: adj.y, month: adj.m, day: adj.d, birthTime: adj.time, sex: sex }
       : { calendarType: 'solar', year: solar.y, month: solar.m, day: solar.d, isTimeUnknown: true, sex: sex };
     var r = engine.compute(computeInput);
     if (!r.ok) throw new Error(r.message || '사주를 계산하지 못했습니다.');
@@ -180,11 +199,11 @@
 
     // 시간 경계(시주가 바뀌는 때) 안내
     var boundary = null;
-    if (timeKnown) {
+    if (timeKnown && adj) {
       var best = null;
       for (var b = 0; b < 12; b++) {
         var startMin = ((23 + 2 * b) % 24) * 60;
-        var diff = hh * 60 + mi - startMin;
+        var diff = adj.minutes - startMin;
         diff = ((diff + 720) % 1440 + 1440) % 1440 - 720;
         if (!best || Math.abs(diff) < Math.abs(best.diff)) best = { branch: JI[b], startMin: startMin, diff: diff };
       }
@@ -194,13 +213,17 @@
     }
     function timeLabelOf(h, mi2) { var ap = h < 12 ? '오전' : '오후'; var h12 = h % 12; if (h12 === 0) h12 = 12; return ap + ' ' + h12 + '시 ' + p2(mi2) + '분'; }
     var rawTimeLabel = timeKnown ? timeLabelOf(hh, mi) : '모름';
-    var corrNote = timeKnown ? '태어난 시각은 시계에 적힌 한국 시간 그대로 계산했습니다.' : '';
-    /* '…에 태어나셨어요'에 이어 붙이는 말. 정각에 태어난 분이 많아서 0분은 따로 적는다. */
+    var adjTimeLabel = adj ? timeLabelOf(adj.hh, adj.mi) : '';
+    var deltaAbs = Math.abs(deltaMin);
+    var deltaWhole = Math.round(deltaAbs);
+    var deltaText = deltaWhole + '분';
+    var corrNote = '';
+    if (timeKnown && found) corrNote = '출생지 ' + (placeName || found.name) + '의 경도(동경 ' + found.lon + '°)로 평균태양시를 보정했습니다. 표준시 ' + p2(hh) + ':' + p2(mi) + ' → 평균태양시 ' + adj.time + ' (' + (deltaMin < 0 ? '약 ' + deltaText + ' 이름' : deltaMin > 0 ? '약 ' + deltaText + ' 늦음' : '보정 없음') + ').';
+    else if (timeKnown && !found && placeName) corrNote = '출생 지역 “‘' + placeName + '’”을(를) 목록에서 찾지 못해 한국 표준시(동경 135°) 그대로 계산했습니다.';
+    else if (timeKnown && !placeName) corrNote = '출생 지역을 넣지 않아 한국 표준시(동경 135°) 그대로 계산했습니다.';
     var boundaryNote = '';
     if (boundary) {
-      boundary.when = boundary.minutes === 0 ? boundary.branch + '시가 막 시작되는 ' + boundary.boundaryLabel + '에'
-        : boundary.branch + '시가 시작되는 ' + boundary.boundaryLabel + '보다 ' + boundary.minutes + '분 ' + (boundary.side === 'before' ? '먼저' : '뒤에');
-      boundaryNote = boundary.when + ' 태어나셨습니다. 시가 바뀌는 때와 가까워서, 태어난 시각 기록이 몇 분만 달라도 시주가 달라질 수 있습니다.';
+      boundaryNote = '평균태양시 ' + adj.time + '은 ' + boundary.branch + '시 시작(' + boundary.boundaryLabel + ') ' + boundary.minutes + '분 ' + (boundary.side === 'before' ? '전' : '지남') + '입니다. 경계 근처 출생이라 기록된 출생 시각이나 출생지에 따라 시주가 달라질 수 있습니다.';
     }
     var unknownNote = !timeKnown ? '태어난 시각을 몰라 시주를 비워 두고, 년·월·일 세 기둥으로 풀이했습니다.' : '';
     var termLabel = '';
@@ -217,7 +240,9 @@
       cal: cal === 'lunar' ? '음력' : '양력', calInput: calInput, solarLabel: '양력 ' + solarLabel,
       solar: solar, raw: { y: y, m: m, d: d, hh: hh, mi: mi },
       rawTimeLabel: rawTimeLabel, timeUnknown: !timeKnown, inputTime: timeKnown ? p2(hh) + ':' + p2(mi) : '',
-      placeName: placeName,
+      placeName: placeName, placeFound: !!found, placeUsed: found ? found.name : '',
+      lon: lon, lonText: lon != null ? '동경 ' + lon + '°' : '', deltaMin: deltaMin, deltaText: deltaText,
+      adj: adj, adjTime: adj ? adj.time : '', adjTimeLabel: adjTimeLabel, adjLabel: adj ? '평균태양시 ' + adj.time : '',
       corrNote: corrNote, boundary: boundary, boundaryNote: boundaryNote, unknownNote: unknownNote, termLabel: termLabel,
       P: P, pillarRows: rows, pillarsConfirmed: r.pillarsConfirmed,
       dayStem: dayStem, dayHanja: HANJA_CAN[CAN.indexOf(dayStem)], dayEl: meEl, dayElWord: EL_WORD[meEl], dayElHanja: EL_HANJA[meEl], dayYY: CAN.indexOf(dayStem) % 2 === 0 ? '양' : '음',
