@@ -40,8 +40,8 @@
   html body #member-consent#member-consent button.go{position:relative;overflow:hidden;min-height:112px;margin:0 0 12px;padding:12px 10px 14px;color:#3a2000!important;-webkit-text-fill-color:#3a2000!important;text-shadow:0 1px 0 rgba(255,250,200,.9)!important}
   html body #member-consent#member-consent button.go::before{content:""!important;display:block!important;position:absolute;left:7%;right:7%;top:5px;width:auto;height:36%;border-radius:40px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.08))!important;pointer-events:none}
   #member-consent button.go :is(small,b){position:relative;display:block;color:inherit!important;-webkit-text-fill-color:inherit!important}
-  #member-consent button.go small{font-size:16px;font-weight:800;line-height:1.3}
-  #member-consent button.go b{font-size:27px;font-weight:900;line-height:1.25;letter-spacing:-.02em}
+  #member-consent button.go small{margin-top:6px;font-size:16px;font-weight:800;line-height:1.3}
+  #member-consent button.go b{font-size:clamp(28px,8.4vw,34px);font-weight:900;line-height:1.25;letter-spacing:-.02em}
   html body #member-consent#member-consent button.go:disabled{opacity:1;filter:saturate(.35) brightness(1.08)!important}
   html body #member-consent#member-consent button.go:not(:disabled){animation:mcGlow 1.7s ease-in-out infinite}
   html body #member-consent#member-consent button.go:not(:disabled):active{transform:translateY(4px)!important}
@@ -98,7 +98,7 @@
       + '<li>[필수] 이용약관에 동의하고, 개인정보(카카오·구글의 닉네임(이름)·이메일·프로필 사진, 네이버의 별명) 수집·이용에 동의합니다. 탈퇴할 때까지 보관합니다.</li>'
       + '<li>[선택] 운세 소식·혜택(광고)을 이메일로 받기. 동의하지 않아도 타로 풀이권을 드려요.</li></ul>'
       + '<div class="links"><a href="../policy.html#terms" target="_blank" rel="noopener">이용약관</a><a href="../policy.html#privacy" target="_blank" rel="noopener">개인정보처리방침</a></div>'
-      + '<div class="foot"><p role="alert" hidden></p><button type="button" class="go"><small>모두 동의하고 (광고 메일 받기 포함)</small><b>10,000원<br>타로 풀이권 받기</b></button><button type="button" class="must">필수만 동의하고 받기</button><button type="button" class="no">동의하지 않고 나가기</button></div>';
+      + '<div class="foot"><p role="alert" hidden></p><button type="button" class="go"><b>전체 동의하고 받기</b><small>10,000원 타로 풀이권 · 광고 메일 받기 포함</small></button><button type="button" class="must">필수만 동의하고 받기</button><button type="button" class="no">동의하지 않고 나가기</button></div>';
     document.body.append(d);
     /* 화면 공통 단추 모양보다 앞서도록 유리구슬 모양을 직접 넣는다 */
     const own = (el, rules) => Object.entries(rules).forEach(([k, v]) => el.style.setProperty(k, v, 'important'));
