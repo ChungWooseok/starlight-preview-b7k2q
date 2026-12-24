@@ -15,7 +15,10 @@
     const id = 'sfxc' + (++coins);
     const grad = (name, x1, y1, x2, y2, stops) => '<linearGradient id="' + id + name + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '">'
       + stops.map(p => '<stop offset="' + p[0] + '" stop-color="' + p[1] + '"/>').join('') + '</linearGradient>';
-    const ring = '<text font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14.5"><textPath href="#' + id + 'p" textLength="441" lengthAdjust="spacing">SAJUDOSA TAROT ★ SAJUDOSA TAROT ★</textPath></text>';
+    /* 별은 10,000과 수평으로 양옆에, 영문은 위아래에 바로 읽히게 둔다 (2026-12-24 우석님 지시) */
+    const arc = (path, length) => '<textPath href="#' + id + path + '" startOffset="50%" text-anchor="middle" textLength="' + length + '" lengthAdjust="spacing">SAJUDOSA TAROT</textPath>';
+    const ring = '<g font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14.5"><text>' + arc('p', 165) + '</text><text>' + arc('q', 180) + '</text>'
+      + [23, 177].map(x => '<text x="' + x + '" y="105.5" text-anchor="middle" font-size="16">★</text>').join('') + '</g>';
     /* 가운데 솟은 글자 '10,000' */
     const digits = fill => '<text x="101" y="111" text-anchor="middle" font-family="Pretendard,\'Noto Sans KR\',\'Malgun Gothic\',sans-serif" font-weight="900" font-size="32" letter-spacing="-1" ' + fill + '>10,000</text>';
     const side = [5, 4, 3, 2, 1].map(n => '<g transform="translate(' + (n * .45).toFixed(2) + ' ' + (n * .9).toFixed(2) + ')">' + digits('fill="' + (n > 2 ? '#8a4f00' : '#a96600') + '"') + '</g>').join('');
@@ -28,13 +31,13 @@
       + grad('s', 0, 0, 1, 0, [[0, 'rgba(255,255,255,0)'], [.35, 'rgba(255,250,200,.55)'], [.5, 'rgba(255,255,255,.65)'], [.65, 'rgba(255,250,200,.55)'], [1, 'rgba(255,255,255,0)']])
       + grad('n', .2, 0, .8, 1, [[0, '#ffffff'], [.3, '#ffea30'], [.55, '#fffbe0'], [.75, '#ffc400'], [1, '#d98c00']])
       + '<filter id="' + id + 'e" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.7" result="h"/><feSpecularLighting in="h" surfaceScale="5" specularConstant="1.1" specularExponent="22" lighting-color="#ffef9a" result="l"><feDistantLight azimuth="270" elevation="42"/></feSpecularLighting><feComposite in="l" in2="SourceAlpha" operator="in" result="c"/><feComposite in="SourceGraphic" in2="c" operator="arithmetic" k2="1" k3="1"/></filter>'
-      + '<path id="' + id + 'p" d="M100 100m0 -72a72 72 0 1 1 -.1 0"/>'
+      + '<path id="' + id + 'p" d="M28 100A72 72 0 0 1 172 100"/><path id="' + id + 'q" d="M17.6 100A82.4 82.4 0 0 0 182.4 100"/>'
       + '<clipPath id="' + id + 'k"><circle cx="100" cy="100" r="97"/></clipPath></defs>'
       + '<circle cx="100" cy="106" r="97" fill="#c07800"/>'
       + '<circle cx="100" cy="100" r="97" fill="url(#' + id + 'r)"/>'
       + '<circle cx="100" cy="100" r="89" fill="url(#' + id + 'b)" stroke="#c77d00" stroke-width="1.2"/>'
       + '<g fill="#fff2a6" transform="translate(.9 1)">' + ring + '</g>'
-      + '<g fill="#a35f00">' + ring.replace('href="#' + id + 'p"', 'href="#' + id + 'p"') + '</g>'
+      + '<g fill="#a35f00">' + ring + '</g>'
       + '<circle cx="100" cy="100" r="62" fill="url(#' + id + 'r)"/>'
       + '<circle cx="100" cy="100" r="57" fill="url(#' + id + 'c)" stroke="#c77d00" stroke-width="1"/>'
       + num
