@@ -166,9 +166,8 @@
   V.summary = function (f) {
     var out = [];
     out.push(who(f) + '의 명식을 계산했습니다. ' + f.calInput + ', ' + (f.timeUnknown ? '태어난 시각은 미상' : f.rawTimeLabel) + (f.placeName ? ', ' + f.placeName + ' 출생' : '') + (f.sex ? ' · ' + f.sex : '') + ' 기준입니다. 명식은 ' + pillarTxt(f) + '입니다.');
-    if (f.boundary) out.push(f.placeName + '의 경도로 평균태양시를 보정하면 ' + f.adj.time + '이 되고, ' + f.boundary.branch + '시 시작 시각인 ' + f.boundary.boundaryLabel + '에서 ' + f.boundary.minutes + '분 ' + (f.boundary.side === 'before' ? '앞' : '뒤') + '입니다. 시주가 경계에 가깝기 때문에, 기록된 출생 시각을 한 번 더 확인할 필요가 있습니다.');
+    if (f.boundary) out.push(f.boundary.when + ' 태어나셨습니다. 시주가 경계에 가깝기 때문에, 기록된 출생 시각을 한 번 더 확인할 필요가 있습니다.');
     else if (f.timeUnknown) out.push('시각을 모르셨기에 시주는 산출하지 않고 년·월·일 세 기둥으로 풀이했습니다.');
-    if (!f.placeFound && f.placeName) out.push('출생 지역을 목록에서 확인하지 못해 한국 표준시(동경 135°) 기준으로 계산했습니다.');
     out.push(CORE[f.dayStem]);
     var missTxt = f.missing.length ? ' ' + f.missing.map(function (e) { return R.EL_WORD[e]; }).join('·') + ' 기운은 없습니다.' : '';
     out.push('오행 분포는 ' + elCounts(f) + '입니다.' + missTxt + ' 일간을 돕는 기운이 ' + f.support + '개, 밖으로 쓰는 기운이 ' + f.drain + '개입니다. ' + STRENGTH_TEXT[f.strength]);

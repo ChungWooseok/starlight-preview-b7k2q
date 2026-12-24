@@ -100,10 +100,10 @@
       button(n ? '타로 보러 가기' : '타로 화면으로 가기', 'main-btn', () => { location.href = 'tarot/index.html'; }), button('내 만세력 보기', 'main-btn', () => { location.href = 'manse.html'; }), set, log);
     member.rouletteStatus().then(s => {
       const on = !s.can_spin && s.stamps === 0 ? 5 : s.stamps || 0, dots = el('div', '', 'dots glass-dots');
-      for (let i = 1; i <= 5; i++) { const d = el('i', i === 5 && on < 5 ? '' : String(i), i <= on ? 'on' : i === 5 ? 'gift' : ''); if (i === 5 && on < 5) d.append(el('small', '타로 풀이'), el('b', '10,000'), el('small', '원권')); dots.append(d); }
+      for (let i = 1; i <= 5; i++) { const d = el('i', i === 5 && on < 5 ? '' : String(i), (i <= on ? 'on' : i === 5 ? 'gift' : '') + (s.can_spin && i === on + 1 ? ' next' : '')); if (i === 5 && on < 5) d.append(el('small', '타로 풀이'), el('b', '10,000'), el('small', '원권')); dots.append(d); }
       dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', '출석 도장 5개 중 ' + on + '개');
       stamps.append(el('h3', '내 출석 도장'), dots, el('p', on === 5 ? '5개를 다 모으셨어요!' : (5 - on) + '번만 더 오면 10,000원 타로 풀이권!', 'more'), el('p', '하루 한 번, 행운 룰렛을 돌리면 도장이 찍혀요.'));
-      if (s.can_spin) stamps.append(button('오늘의 행운 룰렛 돌리기', 'main-btn', () => { location.href = 'tarot/index.html?luck=1'; }));
+      if (s.can_spin) stamps.append(button('룰렛 돌리고 출석 도장 받기', 'main-btn', () => { location.href = 'tarot/index.html?luck=1'; }));
       stamps.hidden = false;
     }).catch(() => {});
     member.history().then(rows => {

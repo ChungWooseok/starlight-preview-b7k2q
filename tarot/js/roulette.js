@@ -43,7 +43,7 @@
   /* 출석 도장: 룰렛을 돌린 날마다 하나, 다섯 개면 타로 풀이권 1장 (서버가 센다) */
   function stampRow() {
     const row = make('div', '', 'stamps glass-card'), dots = make('div', '', 'dots glass-dots');
-    for (let i = 1; i <= 5; i++) { const d = make('i', i === 5 && stamps < 5 ? '' : String(i), i <= stamps ? 'on' : i === 5 ? 'gift' : ''); if (i === 5 && stamps < 5) d.append(make('small', '타로 풀이'), make('b', '10,000'), make('small', '원권')); dots.append(d); }
+    for (let i = 1; i <= 5; i++) { const d = make('i', i === 5 && stamps < 5 ? '' : String(i), (i <= stamps ? 'on' : i === 5 ? 'gift' : '') + (canSpin && i === stamps + 1 ? ' next' : '')); /* next: 오늘 찍을 칸 */ if (i === 5 && stamps < 5) d.append(make('small', '타로 풀이'), make('b', '10,000'), make('small', '원권')); dots.append(d); }
     dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', '출석 도장 5개 중 ' + stamps + '개');
     row.append(dots, make('p', stamps === 5 ? '출석 도장 5개를 다 모으셨어요!' : (5 - stamps) + '번만 더 오면 10,000원 타로 풀이권!', 'more'));
     return row;
@@ -61,9 +61,9 @@
   function luckPanel(state) {
     const box = make('div', '', 'luck-panel ' + state), pic = make(state === 'ready' ? 'button' : 'div', '', 'luck-wheel');
     pic.innerHTML = '<i></i>' + wheel();
-    if (state === 'ready') { pic.type = 'button'; pic.setAttribute('aria-label', '오늘의 행운 룰렛 돌리기'); pic.addEventListener('click', open); }
+    if (state === 'ready') { pic.type = 'button'; pic.setAttribute('aria-label', '룰렛 돌리고 출석 도장 받기'); pic.addEventListener('click', open); }
     box.append(make('p', '오늘의 행운 룰렛', 'luck-title'), pic, make('p', '매일 한 번! 다섯 칸 중 한 칸은 10,000원 타로 풀이권이에요.', 'luck-say'));
-    if (state === 'ready') box.append(btn('오늘의 행운 룰렛 돌리기', 'lucky first', open));
+    if (state === 'ready') box.append(btn('룰렛 돌리고 출석 도장 받기', 'lucky first', open));
     else if (state === 'done') { const b = btn('오늘은 돌리셨어요 · 내일 또 오세요!', 'lucky-done', () => {}); b.disabled = true; box.append(b); }
     else box.append(make('p', '가입하면 매일 돌릴 수 있어요.', 'luck-join'));
     return box;
@@ -145,7 +145,7 @@
     const box = make('div', '', 'wheel'); box.innerHTML = '<i></i>' + wheel();
     const odds = make('p', '다섯 칸 중 한 칸이 타로 풀이권이에요. (당첨 확률 20%)', 'odds');
     const close = btn('닫기', '', () => d.close());
-    const go = shine(btn('룰렛 돌리기', 'main', spin));
+    const go = shine(btn('룰렛 돌리고 출석 도장 받기', 'main', spin));
     lead.setAttribute('aria-live', 'polite');
     d.append(title, lead, box, go, close, stampRow(), odds);
     d.addEventListener('close', () => { d.remove(); draw(); });
@@ -172,7 +172,7 @@
             title.textContent = r.won ? '당첨! 축하합니다!' : '출석 5번 축하!'; title.className = 'win'; lead.textContent = r.won && r.bonus ? '출석 5번 선물까지, 10,000원 타로 풀이권 2장을 드려요.' : '10,000원 타로 풀이권을 드려요.'; lead.className = 'word prize'; jackpot(d);
             go.replaceWith(shine(btn('지금 타로 보러 가기 →', 'main', () => { d.close(); document.getElementById('open-daily')?.click(); })));
           } else {
-            title.textContent = '다음 기회에!'; lead.textContent = '아쉽지만 내일 또 도전해 주세요.';
+            title.textContent = '다음 기회에!'; lead.textContent = '그래도 출석 도장 하나를 받으셨어요!';
             go.replaceWith(make('p', '내일 또 한 번 돌릴 수 있어요.'));
           }
         }, ms + 250);

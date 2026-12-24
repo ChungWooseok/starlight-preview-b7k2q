@@ -84,7 +84,7 @@
       timeLabel: facts.timeUnknown ? '태어난 시각 모름' : (facts.rawTimeLabel || ''),
       sex: facts.sex || '',
       place: facts.placeName || '',
-      adjustedTime: facts.adjTimeLabel || facts.adjTime || '',
+      adjustedTime: '',
       timeAdjustNote: facts.corrNote || '',
       name: facts.name || '',
       question: extra.question || ''

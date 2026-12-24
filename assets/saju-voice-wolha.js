@@ -184,7 +184,7 @@
     var tline = f.timeUnknown ? '태어난 시각은 모르신 채로 ' : f.rawTimeLabel + '에 ';
     out.push(who(f) + ', 달빛을 등불 삼아 사주를 펼쳐 보았어요. ' + f.calInput + ', ' + tline + place + '태어나신 ' + (f.sex ? f.sex + '분' : '분') + '의 명식은 ' + pillarTxt(f) + '이에요.');
     if (f.boundary) {
-      out.push(f.placeName + ' 출생이라 평균태양시로 ' + f.adj.time + '이 되어, ' + f.boundary.branch + '시가 되기 ' + f.boundary.minutes + '분 ' + (f.boundary.side === 'before' ? '앞' : '뒤') + '에서 시주를 잡았어요. 아슬아슬한 자리라 태어난 시각 기록을 한 번 더 살펴보시면 좋아요.');
+      out.push(f.boundary.when + ' 태어나셨어요. 아슬아슬한 자리라 태어난 시각 기록을 한 번 더 살펴보시면 좋아요.');
     } else if (f.timeUnknown) {
       out.push('시각을 모르신다기에 시주는 비워 두고, 해·달·날 세 기둥만으로 조심스럽게 읽었어요.');
     }

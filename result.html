@@ -6,7 +6,7 @@
 /* Only fetch the selected teacher's existing voice pack. The order verification gate
    below remains authoritative; query input is used only as a harmless preload hint. */
 (function(){
-  var paths={wolha:'assets/saju-voice-wolha.js?v=20261223-typo',cheongun:'assets/saju-voice-cheongun.js',wolhyang:'assets/saju-voice-wolhyang.js?v=20261223-typo',taesan:'assets/saju-voice-taesan.js',cheonsu:'assets/saju-voice-cheonsu.js?v=20261223-typo',cheongi:'assets/saju-voice-cheongi.js?v=20261223-typo'};
+  var paths={wolha:'assets/saju-voice-wolha.js?v=20261225-clock1',cheongun:'assets/saju-voice-cheongun.js?v=20261225-clock1',wolhyang:'assets/saju-voice-wolhyang.js?v=20261225-clock1',taesan:'assets/saju-voice-taesan.js?v=20261225-clock1',cheonsu:'assets/saju-voice-cheonsu.js?v=20261225-clock1',cheongi:'assets/saju-voice-cheongi.js?v=20261225-clock1'};
   var pending=Object.create(null);
   function pathFor(id){return Object.prototype.hasOwnProperty.call(paths,id)?paths[id]:null;}
   var hinted=pathFor(new URLSearchParams(location.search).get('teacher'));
@@ -30,7 +30,7 @@
 </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6efe0">
-  <meta name="description" content="생년월일시와 출생 지역으로 풀어 낸 2027 신년운세 결과지입니다. 사주 명식표와 여섯 도사의 깊은 풀이를 담았습니다.">
+  <meta name="description" content="생년월일시로 풀어 낸 2027 신년운세 결과지입니다. 사주 명식표와 여섯 도사의 깊은 풀이를 담았습니다.">
   <title>2027 신년운세 결과지 | 사주도사</title>
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/legal.css?v=chk8">
@@ -787,7 +787,7 @@
 
           <section class="need-info" id="needInfo" hidden>
             <h2>태어난 정보가 필요합니다</h2>
-            <p id="needInfoText">사주 명식과 풀이를 만들려면 이름·생년월일시·출생 지역을 먼저 입력해 주세요.</p>
+            <p id="needInfoText">사주 명식과 풀이를 만들려면 이름·생년월일시·성별을 먼저 입력해 주세요.</p>
             <a class="go" id="needInfoLink" href="saju.html">사주 정보 입력하러 가기 →</a>
           </section>
 
@@ -941,13 +941,12 @@
 
   <script src="teachers.js"></script>
   <script src="assets/saju-config.js"></script>
-  <script src="assets/saju-api.js"></script>
+  <script src="assets/saju-api.js?v=20261225-clock1"></script>
   <script src="assets/saju-flow.js?v=20261224-kakao"></script>
 <script src="assets/saju-extra.js?v=2"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
-  <script src="assets/saju-places.js"></script>
-  <script src="assets/saju-reading.js?v=20261224-wish1"></script>
+  <script src="assets/saju-reading.js?v=20261225-clock1"></script>
   <script src="assets/saju-personal.js"></script>
   <script src="assets/saju-story.js?v=20261223-typo"></script>
 <script src="assets/voice-player.js"></script>
@@ -1368,7 +1367,6 @@
     birthLine += ' · ' + (facts.timeUnknown ? '태어난 시각 모름' : facts.rawTimeLabel + '생');
     if (facts.sex) birthLine += ' · ' + facts.sex;
     if (facts.placeName) birthLine += ' · ' + facts.placeName;
-    if (facts.adj) birthLine += ' → 평균태양시 ' + facts.adjTime;
     $('chartBirth').textContent = birthLine;
 
     var grid = $('pillarGrid');
