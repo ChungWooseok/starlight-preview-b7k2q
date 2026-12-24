@@ -35,7 +35,7 @@ test('Almanac, paid reading and investment page give the same pillars for the sa
 
 test('Every reading result explains the birthplace time correction with its numbers (owner request 2026-12-25)',()=>{
  const c=(time,place)=>w.SajuPlaces.card(M.build({cal:'solar',y:1965,m:11,d:5,time,sex:'male',place},now).base.place);
- const a=c('00:30','제주');for(const t of ['시차를 계산해서 뺀 시간으로 사주를 본 결과입니다','00:30','−34분','전날 ','23:56','일주와 시주가 달라졌습니다'])assert.ok(a.includes(t),t);
+ const a=c('00:30','제주');for(const t of ['이 사주는 태어난 곳마다 해 뜨는 시간이 다르기 때문에, 그 시차를 정확하게 계산해서 뺀 시간으로 풀이한 결과입니다.','00:30','−34분','전날 ','23:56','일주와 시주가 달라졌습니다'])assert.ok(a.includes(t),t);
  assert.match(c('12:00','서울'),/여덟 글자는 그대로입니다/);assert.equal(c('','제주'),'');assert.equal(c('12:00','없는곳'),'');
- assert.match(fs.readFileSync('result.html','utf8'),/id="timeCard"/);assert.match(fs.readFileSync('money/index.html','utf8'),/SajuPlaces\.card\(r\.place\)/);assert.match(fs.readFileSync('assets/manse.js','utf8'),/SajuPlaces\.card\(r\.base\.place\)/);
+ assert.match(fs.readFileSync('result.html','utf8'),/id="timeCard"><\/div>\s*<section class="chap" id="chapWish"/);assert.match(fs.readFileSync('money/index.html','utf8'),/SajuPlaces\.card\(r\.place\)/);assert.match(fs.readFileSync('assets/manse.js','utf8'),/SajuPlaces\.card\(r\.base\.place\)/);
 });
