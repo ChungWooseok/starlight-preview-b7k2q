@@ -57,6 +57,17 @@
         + '<g transform="rotate(' + i * 72 + ' 100 100)" fill="' + dark + '" text-anchor="middle" font-family="Pretendard,\'Malgun Gothic\',sans-serif" font-weight="800"><text x="100" y="37" font-size="15">' + s[0] + '</text><text x="100" y="54" font-size="' + 15 + '">' + s[1] + '</text></g>';
     }).join('') + '</g><circle cx="100" cy="100" r="15" fill="#f3dda0" stroke="#8a6414" stroke-width="2"/></svg>';
   }
+  /* 첫 화면에 룰렛 판을 늘 보여 준다 (2026-12-24 우석님 지시: "룰렛이 안 보이는데"). 돌릴 수 있음 / 오늘 돌림 / 가입 전 */
+  function luckPanel(state) {
+    const box = make('div', '', 'luck-panel ' + state), pic = make(state === 'ready' ? 'button' : 'div', '', 'luck-wheel');
+    pic.innerHTML = '<i></i>' + wheel();
+    if (state === 'ready') { pic.type = 'button'; pic.setAttribute('aria-label', '오늘의 행운 룰렛 돌리기'); pic.addEventListener('click', open); }
+    box.append(make('p', '오늘의 행운 룰렛', 'luck-title'), pic, make('p', '매일 한 번! 다섯 칸 중 한 칸은 10,000원 타로 풀이권이에요.', 'luck-say'));
+    if (state === 'ready') box.append(btn('오늘의 행운 룰렛 돌리기', 'lucky first', open));
+    else if (state === 'done') { const b = btn('오늘은 돌리셨어요 · 내일 또 오세요!', 'lucky-done', () => {}); b.disabled = true; box.append(b); }
+    else box.append(make('p', '가입하면 매일 돌릴 수 있어요.', 'luck-join'));
+    return box;
+  }
   /* 당첨 효과: 가운데서 별이 터지고 위에서 별빛이 쏟아진다. 소리는 타로 화면의 소리 끄기를 따른다. */
   function jackpot(d) {
     try { if (localStorage.getItem('sajudosa-fx-mute') !== '1') chime(); } catch {}
@@ -171,12 +182,11 @@
   }
   /* 풀이권을 다 쓴 손님도 갈 곳이 있게: 룰렛과 결제 전에 볼 수 있는 화면들 */
   function draw() {
-    bar.querySelectorAll('.lucky,.lucky-done,.ways').forEach(n => n.remove());
+    bar.querySelectorAll('.luck-panel,.ways').forEach(n => n.remove());
     bar.querySelectorAll('.stamps,.my-room,.bye').forEach(n => n.remove());
     const n = Math.floor(balance / 100), info = bar.querySelector('p:not(.hello)');
     if (info) info.textContent = n ? '타로 풀이권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 풀이권을 이미 쓰셨어요.';
-    if (canSpin) bar.append(btn('오늘의 행운 룰렛 돌리기', 'lucky first', open));
-    else if (canSpin === false) bar.append(make('p', '오늘 룰렛은 돌리셨어요. 내일 또 오세요!', 'lucky-done'));
+    if (canSpin !== null) bar.append(luckPanel(canSpin ? 'ready' : 'done'));
     if (canSpin !== null) bar.append(stampRow());
     bar.append(btn('내 타로 보관함 열기', 'my-room', () => { location.href = '../archive.html'; }));
     if (!n) {
@@ -191,6 +201,7 @@
     const daily = document.getElementById('daily-roulette-go');
     if (daily) daily.hidden = !(canSpin && !n);
   }
+  if (!member.loggedIn()) bar.append(luckPanel('guest'));
   document.getElementById('daily-roulette-go')?.addEventListener('click', open);
   /* 첫 화면의 '오늘의 운세 타로'를 누르고 온 손님은 바로 그 창을 연다 */
   function today() {
