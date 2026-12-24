@@ -145,3 +145,8 @@ test('2026-12-24 saju result answers the submitted wish first and never promises
 test('2026-12-24 tarot sign-up is one tap, names the optional ad mail, and keeps a required-only choice',()=>{
  const m=read('tarot/js/member-ui.js');assert.match(m,/<b>전체 동의하고 받기<\/b><small>[^<]*광고 메일 받기 포함<\/small>/);assert.match(m,/필수만 동의하고 받기/);assert.doesNotMatch(m,/type="checkbox"/);assert.match(m,/agree\(true\)/);assert.match(m,/agree\(false\)/);
 });
+
+test('2026-12-24 glass buttons never touch transform, which places the tarot card arrows', () => {
+ const css=read('assets/glass.css');assert.match(css,/@layer sajuglass/);assert.doesNotMatch(css,/transform/);
+ for(const f of ['index.html','teacher.html','saju.html','pay.html','result.html','archive.html','support.html','policy.html','bye.html','money/index.html','tarot/index.html'])assert.match(read(f),/assets\/glass\.css\?v=/,f);
+});
