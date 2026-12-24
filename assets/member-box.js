@@ -31,6 +31,28 @@
   .star-box dl.me{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0 0 12px;text-align:left;font-size:17px;line-height:1.4}
   .star-box dl.me dt{color:#d9d2ee}
   .star-box dl.me dd{margin:0;font-weight:800;color:#fff;overflow-wrap:anywhere}`;
+  /* 2026-12-24 우석님 지시: 풀이권·출석 도장·회원 정보를 크게, 이동 단추는 작게 */
+  css.textContent += `
+  html body .star-box.star-box{padding:clamp(24px,5vw,40px) clamp(14px,4vw,36px)}
+  html body .star-box.star-box .hello{margin:0 0 20px;font-size:clamp(25px,6.4vw,36px)!important;line-height:1.35}
+  html body .star-box.star-box .part{margin-top:clamp(26px,5vw,38px);padding-top:clamp(24px,5vw,36px);border-top:2px solid rgba(216,182,106,.6)}
+  html body .star-box.star-box :is(h2,.part h3){margin:0 0 16px;font-size:clamp(25px,6.6vw,38px)!important;font-weight:900!important;line-height:1.3;color:#fff!important}
+  html body .star-box.star-box .part h3{color:#ffd400!important}
+  html body .star-box.star-box .stars{margin:0 0 10px;font-size:clamp(76px,20vw,116px)!important;line-height:1.1}
+  html body .star-box.star-box p{font-size:clamp(18px,4.6vw,23px)!important;line-height:1.55}
+  html body .star-box.star-box .dots{gap:clamp(7px,2vw,18px);margin:4px 0 18px}
+  html body .star-box.star-box .dots i{width:clamp(50px,14.5vw,92px);height:clamp(50px,14.5vw,92px);border-width:3px;font-size:clamp(22px,6vw,36px)}
+  html body .star-box.star-box .dots i.on{border-width:3px;font-size:clamp(29px,8vw,52px);box-shadow:0 5px 14px rgba(0,0,0,.45)}
+  html body .star-box.star-box .main-btn{width:auto!important;min-width:0!important;max-width:100%;min-height:46px!important;margin:14px auto 0!important;padding:8px 24px!important;border:1.5px solid rgba(255,255,255,.75)!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 46%,transparent 52%),linear-gradient(180deg,#2f7be6,#123f9c)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 17px/1.3 "Pretendard","Malgun Gothic",sans-serif!important}
+  html body .star-box.star-box dl.me{width:fit-content;max-width:100%;box-sizing:border-box;margin:0 auto 18px;padding:18px clamp(14px,4vw,30px);border:2px solid #d8b66a;border-radius:16px;background:#1d1838;font-size:clamp(17px,4.4vw,26px)}
+  html body .star-box.star-box label{font-size:clamp(18px,4.6vw,22px);font-weight:700}
+  html body .star-box.star-box input{flex:none;width:28px;height:28px}
+  html body .star-box.star-box ul.log li{padding:14px 4px;font-size:clamp(18px,4.6vw,22px)}
+  html body .star-box.star-box ul.log small{font-size:16px}
+  html body .star-box.star-box ul.log b{font-size:clamp(19px,4.8vw,24px)}
+  html body .star-box.star-box p.total{font-size:clamp(18px,4.6vw,23px)!important}
+  html body .star-box.star-box .small{margin-top:18px}
+  html body .star-box.star-box .small button{font-size:18px;padding:10px}`;
   document.head.append(css);
   const box = document.createElement('section');
   box.className = 'star-box';
@@ -76,7 +98,7 @@
     set.append(label, small);
     box.replaceChildren(el('p', (wallet.nickname ? wallet.nickname + '님의 ' : '') + '타로 보관함', 'hello'), el('h2', '남은 10,000원 타로 풀이권'), el('strong', n + '장', 'stars'),
       el('p', n ? '타로 1장 풀이를 볼 수 있어요.' : '풀이권을 다 쓰셨어요.'),
-      button(n ? '타로 보러 가기' : '타로 화면으로 가기', 'main-btn', () => { location.href = 'tarot/index.html'; }), stamps, log, set);
+      button(n ? '타로 보러 가기' : '타로 화면으로 가기', 'main-btn', () => { location.href = 'tarot/index.html'; }), stamps, set, log);
     member.rouletteStatus().then(s => {
       const on = !s.can_spin && s.stamps === 0 ? 5 : s.stamps || 0, dots = el('div', '', 'dots');
       for (let i = 1; i <= 5; i++) dots.append(el('i', i <= on ? '★' : String(i), i <= on ? 'on' : ''));
