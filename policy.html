@@ -619,7 +619,7 @@
               <thead><tr><th scope="col">시점</th><th scope="col">받는 항목</th></tr></thead>
               <tbody>
                 <tr><th scope="row">카카오·구글 로그인</th><td>닉네임(이름), 이메일 주소, 프로필 사진, 카카오·구글 회원 식별번호</td></tr>
-                <tr><th scope="row">네이버 로그인</th><td>별명, 네이버 회원 식별번호 (이메일 주소와 프로필 사진은 받지 않습니다)</td></tr>
+                <tr><th scope="row">네이버 로그인</th><td>별명, 이메일 주소, 네이버 회원 식별번호 (프로필 사진은 받지 않습니다)</td></tr>
                 <tr><th scope="row">동의 화면·이용 중</th><td>만 14세 이상 확인, 약관·광고 동의 여부와 시각, 타로 풀이권 지급·사용 내역, 룰렛 참여 기록</td></tr>
               </tbody>
             </table>
@@ -673,7 +673,7 @@
                 <tr><th scope="row">카드·간편결제 처리</th><td data-label="맡긴 곳">KG이니시스</td><td data-label="맡긴 정보">결제 정보, 주문 금액</td></tr>
                 <tr><th scope="row">풀이 문장 생성(AI)</th><td data-label="맡긴 곳">OpenAI</td><td data-label="맡긴 정보">생년월일시, 성별, 양력·음력, 이름(또는 이니셜), 질문 내용</td></tr>
                 <tr><th scope="row">결과 안내 메일 발송, 문서 보관</th><td data-label="맡긴 곳">Google(Gmail, Drive)</td><td data-label="맡긴 정보">메일 주소, 결과 링크</td></tr>
-                <tr><th scope="row">회원 로그인·타로 풀이권 기록 보관</th><td data-label="맡긴 곳">Supabase</td><td data-label="맡긴 정보">카카오·구글 닉네임(이름), 이메일, 프로필 사진, 식별번호, 네이버 별명, 식별번호, 동의 기록, 타로 풀이권 내역</td></tr>
+                <tr><th scope="row">회원 로그인·타로 풀이권 기록 보관</th><td data-label="맡긴 곳">Supabase</td><td data-label="맡긴 정보">카카오·구글 닉네임(이름), 이메일, 프로필 사진, 식별번호, 네이버 별명, 이메일, 식별번호, 동의 기록, 타로 풀이권 내역</td></tr>
                 <tr><th scope="row">홈페이지 운영(서버)</th><td data-label="맡긴 곳">호스팅 사업자 (아래 문의처로 알려 드립니다)</td><td data-label="맡긴 정보">접속 기록, 화면 요청 기록</td></tr>
               </tbody>
             </table>
@@ -688,7 +688,7 @@
               <tbody>
                 <tr><th scope="row">OpenAI (AI 문장 생성)</th><td data-label="국가">미국</td><td data-label="언제·어떻게">풀이를 만들 때 인터넷을 통해 전송</td><td data-label="이전 항목">생년월일시, 성별, 양력·음력, 이름, 질문</td><td data-label="목적과 보관">풀이 문장 생성 목적. 회사가 요청한 처리 외에는 보관하지 않도록 설정. 상세 보관 기간은 사업자 정책을 따름</td></tr>
                 <tr><th scope="row">Google LLC (Gmail·Drive)</th><td data-label="국가">미국</td><td data-label="언제·어떻게">결과 안내 메일을 보낼 때, 파일을 보관할 때</td><td data-label="이전 항목">메일 주소, 결과 링크, 결과 파일</td><td data-label="목적과 보관">메일 발송과 보관. 회사가 정한 기간(3장)이 지나면 삭제</td></tr>
-                <tr><th scope="row">Supabase, Inc. (회원 가입하는 분만)</th><td data-label="국가">인도(뭄바이 서버) · 회사 소재지 미국</td><td data-label="언제·어떻게">가입·로그인·타로 풀이권 사용 때 인터넷을 통해 전송</td><td data-label="이전 항목">카카오·구글 닉네임(이름), 이메일, 프로필 사진, 식별번호, 네이버 별명, 식별번호, 동의 기록, 타로 풀이권 내역</td><td data-label="목적과 보관">회원 관리와 타로 풀이권 관리. 탈퇴하면 삭제</td></tr>
+                <tr><th scope="row">Supabase, Inc. (회원 가입하는 분만)</th><td data-label="국가">인도(뭄바이 서버) · 회사 소재지 미국</td><td data-label="언제·어떻게">가입·로그인·타로 풀이권 사용 때 인터넷을 통해 전송</td><td data-label="이전 항목">카카오·구글 닉네임(이름), 이메일, 프로필 사진, 식별번호, 네이버 별명, 이메일, 식별번호, 동의 기록, 타로 풀이권 내역</td><td data-label="목적과 보관">회원 관리와 타로 풀이권 관리. 탈퇴하면 삭제</td></tr>
               </tbody>
             </table>
             <p class="note">이용자는 국외 이전을 <strong>거부할 수 있습니다.</strong> 다만 AI가 문장을 만드는 일이 서비스의 핵심이라, 거부하시면 풀이를 만들어 드릴 수 없습니다. 거부를 원하시면 아래 개인정보 보호책임자에게 알려 주세요. 회원 가입에 필요한 이전(Supabase)은 가입하지 않는 것으로 거부할 수 있습니다.</p>

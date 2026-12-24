@@ -95,7 +95,7 @@
     d.setAttribute('aria-labelledby', 'member-consent-title');
     d.innerHTML = '<h2 id="member-consent-title">10,000원<br>타로 풀이권 받기 전에</h2><p>큰 단추 한 번이면 끝나요.</p>'
       + '<ul class="terms"><li>[필수] 만 14세 이상입니다</li>'
-      + '<li>[필수] 이용약관에 동의하고, 개인정보(카카오·구글의 닉네임(이름)·이메일·프로필 사진, 네이버의 별명) 수집·이용에 동의합니다. 탈퇴할 때까지 보관합니다.</li>'
+      + '<li>[필수] 이용약관에 동의하고, 개인정보(카카오·구글의 닉네임(이름)·이메일·프로필 사진, 네이버의 별명·이메일) 수집·이용에 동의합니다. 탈퇴할 때까지 보관합니다.</li>'
       + '<li>[선택] 운세 소식·혜택(광고)을 이메일로 받기. 동의하지 않아도 타로 풀이권을 드려요.</li></ul>'
       + '<div class="links"><a href="../policy.html#terms" target="_blank" rel="noopener">이용약관</a><a href="../policy.html#privacy" target="_blank" rel="noopener">개인정보처리방침</a></div>'
       + '<div class="foot"><p role="alert" hidden></p><button type="button" class="go"><b>전체 동의하고 받기</b><small>10,000원 타로 풀이권 · 광고 메일 받기 포함</small></button><button type="button" class="must">필수만 동의하고 받기</button><button type="button" class="no">동의하지 않고 나가기</button></div>';
