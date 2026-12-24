@@ -5,14 +5,8 @@
   const member = window.SajuMember, credits = window.StarlightDemoCredits, bar = document.getElementById('member-bar');
   if (!member?.enabled || !credits || !bar) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SLOTS = [['타로', '보기권'], ['웃음', '한마디'], ['인연', '한마디'], ['금전', '한마디'], ['쉼', '한마디']];
+  const SLOTS = [['타로', '보기권'], ['다음', '기회에'], ['다음', '기회에'], ['다음', '기회에'], ['다음', '기회에']];
   const COLORS = ['#ffd400', '#7a3fb0', '#1f56a8', '#a83262', '#2f7d62'];
-  const WORDS = {
-    1: ['오늘 먼저 웃어 준 사람에게 좋은 말이 돌아와요.', '작은 실수 하나쯤은 웃고 넘겨도 괜찮은 날이에요.', '좋아하는 노래 한 곡이 하루의 색을 바꿔 줄 거예요.', '거울 속 나에게 수고했다고 말해 보세요.'],
-    2: ['떠오르는 사람이 있다면 안부 한 줄을 먼저 보내 보세요.', '오늘은 말하기보다 들어 주는 쪽이 인연을 깊게 해요.', '고맙다는 말은 미루지 않을수록 값져요.', '새로 만난 사람의 이름을 한 번 더 불러 보세요.'],
-    3: ['사고 싶은 것은 하룻밤 뒤에 다시 생각해 보세요.', '잊고 있던 구독 하나를 정리하기 좋은 날이에요.', '작은 돈의 자리를 정해 두면 마음이 편해져요.', '오늘 쓴 돈 한 가지만 적어 보세요. 그것이 시작이에요.'],
-    4: ['오늘은 십 분만 일찍 자리에 누워 보세요.', '따뜻한 물 한 잔이 생각보다 큰 쉼이 돼요.', '할 일 하나를 내일로 보내도 괜찮아요.', '창문을 열고 깊게 숨을 세 번 쉬어 보세요.']
-  };
   const css = document.createElement('style');
   const B = 'html body #member-bar#member-bar#member-bar ', D = 'html body #roulette-dialog#roulette-dialog ';
   css.textContent = B + `button.lucky{margin:14px 0 0!important}
@@ -27,6 +21,11 @@
   ${D}h2.win{font-size:32px!important;font-weight:900!important;animation:luckPop .7s cubic-bezier(.2,1.6,.4,1) both}
   ${D}p.prize{min-height:0;color:#8fe9ff!important;-webkit-text-fill-color:#8fe9ff!important}
   @keyframes luckPop{0%{transform:scale(.3)}100%{transform:none}}
+  html body :is(#member-bar,#roulette-dialog) .stamps{margin:14px 0 4px}
+  html body :is(#member-bar,#roulette-dialog) .dots{display:flex;justify-content:center;gap:9px;margin-bottom:8px}
+  html body :is(#member-bar,#roulette-dialog) .dots i{display:grid;place-items:center;width:38px;height:38px;border:2px dashed rgba(255,255,255,.6);border-radius:50%;color:#fff;font:800 16px/1 "Pretendard","Malgun Gothic",sans-serif}
+  html body :is(#member-bar,#roulette-dialog) .dots i.on{border:2px solid #fff3c0;background:radial-gradient(circle at 34% 24%,#fff,rgba(255,255,255,0) 40%),linear-gradient(180deg,#ff7ac0,#b01860);box-shadow:0 4px 10px rgba(0,0,0,.4);font-size:20px}
+  ${D}.stamps p{margin:0!important}
   ${D}.wheel{position:relative;width:min(290px,76vw);margin:26px auto 18px}
   ${D}.wheel svg{display:block;width:100%;height:auto;border-radius:50%;box-shadow:0 0 0 7px #d8b66a,0 12px 30px rgba(0,0,0,.55)}
   ${D}.wheel i{position:absolute;z-index:2;top:-15px;left:50%;width:0;height:0;transform:translateX(-50%);border:15px solid transparent;border-top:28px solid #fff;border-bottom:0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
@@ -36,18 +35,26 @@
   html body #daily-roulette-go[hidden]{display:none!important}`;
   document.head.append(css);
 
-  let canSpin = null, balance = 0;
+  let canSpin = null, balance = 0, stamps = 0;
   const make = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
   const btn = (text, cls, run) => { const b = make('button', text, cls); b.type = 'button'; b.addEventListener('click', run); return b; };
   /* 화면 공통 노란 단추 모양보다 유리 단추 모양이 앞서게 직접 넣는다 */
   const shine = b => { b.style.setProperty('background', 'linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400)', 'important'); return b; };
+  /* 출석 도장: 룰렛을 돌린 날마다 하나, 다섯 개면 타로 보기권 1장 (서버가 센다) */
+  function stampRow() {
+    const row = make('div', '', 'stamps'), dots = make('div', '', 'dots');
+    for (let i = 1; i <= 5; i++) dots.append(make('i', i <= stamps ? '★' : String(i), i <= stamps ? 'on' : ''));
+    dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', '출석 도장 5개 중 ' + stamps + '개');
+    row.append(dots, make('p', stamps === 5 ? '출석 도장 5개를 다 모으셨어요!' : '출석 도장 ' + (5 - stamps) + '개 더 모으면 보기권 1장!'));
+    return row;
+  }
   function wheel() {
     const at = a => [100 + 98 * Math.sin(a), 100 - 98 * Math.cos(a)].map(n => n.toFixed(2)).join(' ');
     const step = Math.PI * 2 / 5;
     return '<svg viewBox="0 0 200 200" aria-hidden="true"><g>' + SLOTS.map((s, i) => {
       const dark = i === 0 ? '#17120b' : '#fff';
       return '<path d="M100 100L' + at((i - .5) * step) + 'A98 98 0 0 1 ' + at((i + .5) * step) + 'z" fill="' + COLORS[i] + '" stroke="#f3dda0" stroke-width="1.5"/>'
-        + '<g transform="rotate(' + i * 72 + ' 100 100)" fill="' + dark + '" text-anchor="middle" font-family="Pretendard,\'Malgun Gothic\',sans-serif" font-weight="800"><text x="100" y="37" font-size="15">' + s[0] + '</text><text x="100" y="54" font-size="' + (i ? 12 : 15) + '">' + s[1] + '</text></g>';
+        + '<g transform="rotate(' + i * 72 + ' 100 100)" fill="' + dark + '" text-anchor="middle" font-family="Pretendard,\'Malgun Gothic\',sans-serif" font-weight="800"><text x="100" y="37" font-size="15">' + s[0] + '</text><text x="100" y="54" font-size="' + 15 + '">' + s[1] + '</text></g>';
     }).join('') + '</g><circle cx="100" cy="100" r="15" fill="#f3dda0" stroke="#8a6414" stroke-width="2"/></svg>';
   }
   /* 당첨 효과: 가운데서 별이 터지고 위에서 별빛이 쏟아진다. 소리는 타로 화면의 소리 끄기를 따른다. */
@@ -105,14 +112,14 @@
     const close = btn('닫기', '', () => d.close());
     const go = shine(btn('룰렛 돌리기', 'main', spin));
     lead.setAttribute('aria-live', 'polite');
-    d.append(title, lead, box, go, close, odds);
+    d.append(title, lead, box, go, close, stampRow(), odds);
     d.addEventListener('close', () => { d.remove(); draw(); });
     let busy = false;
     d.addEventListener('cancel', e => { if (busy) e.preventDefault(); });
     function spin() {
       wake(); busy = true; go.disabled = close.disabled = true; lead.textContent = '두근두근, 어디에 멈출까요?';
       member.spin().then(r => {
-        canSpin = false; balance = r.balance;
+        canSpin = false; balance = r.balance; stamps = r.stamps || stamps;
         const slot = r.won ? 0 : 1 + Math.floor(Math.random() * 4);
         const g = box.querySelector('svg g'), turn = 360 * 6 - slot * 72 + (Math.random() * 40 - 20), ms = calm ? 300 : 4600;
         g.style.transformOrigin = '100px 100px'; g.style.transition = 'transform ' + ms + 'ms cubic-bezier(.12,.7,.12,1)';
@@ -120,13 +127,12 @@
         setTimeout(() => {
           busy = false; close.disabled = false;
           credits.setWallet(r.balance, false);
-          if (r.won) {
-            title.textContent = '당첨! 축하합니다!'; title.className = 'win'; lead.textContent = '타로 보기권 1장을 드려요.'; lead.className = 'word prize'; jackpot(d);
+          d.querySelector('.stamps').replaceWith(stampRow());
+          if (r.won || r.bonus) {
+            title.textContent = r.won ? '당첨! 축하합니다!' : '출석 5번 축하!'; title.className = 'win'; lead.textContent = r.won && r.bonus ? '출석 5번 선물까지, 타로 보기권 2장을 드려요.' : '타로 보기권 1장을 드려요.'; lead.className = 'word prize'; jackpot(d);
             go.replaceWith(shine(btn('지금 타로 보러 가기 →', 'main', () => { d.close(); document.getElementById('open-daily')?.click(); })));
           } else {
-            const list = WORDS[slot];
-            title.textContent = SLOTS[slot][0] + ' 한마디'; lead.className = 'word';
-            lead.textContent = list[Math.floor(Math.random() * list.length)];
+            title.textContent = '다음 기회에!'; lead.textContent = '아쉽지만 내일 또 도전해 주세요.';
             go.replaceWith(make('p', '내일 또 한 번 돌릴 수 있어요.'));
           }
         }, ms + 250);
@@ -137,10 +143,12 @@
   /* 보기권을 다 쓴 손님도 갈 곳이 있게: 룰렛과 결제 전에 볼 수 있는 화면들 */
   function draw() {
     bar.querySelectorAll('.lucky,.lucky-done,.ways').forEach(n => n.remove());
+    bar.querySelector('.stamps')?.remove();
     const n = Math.floor(balance / 100), info = bar.querySelector('p:not(.hello)');
     if (info) info.textContent = n ? '타로 보기권 ' + n + '장이 있어요. 아래 "오늘의 타로"를 누르세요.' : '타로 보기권을 이미 쓰셨어요.';
     if (canSpin) bar.append(btn('오늘의 행운 룰렛 돌리기', 'lucky first', open));
     else if (canSpin === false) bar.append(make('p', '오늘 룰렛은 돌리셨어요. 내일 또 오세요!', 'lucky-done'));
+    if (canSpin !== null) bar.append(stampRow());
     if (!n) {
       const ways = make('div', '', 'ways');
       ways.append(make('p', '결제 전에도 볼 수 있어요'),
@@ -156,7 +164,10 @@
   window.addEventListener('saju-roulette-open', () => { if (canSpin !== false) open(); });
   window.addEventListener('saju-member-shown', e => {
     balance = e.detail; draw();
-    member.rouletteStatus().then(s => { canSpin = !!s.can_spin; draw(); }).catch(() => {});
+    member.rouletteStatus().then(s => { canSpin = !!s.can_spin; stamps = !canSpin && s.stamps === 0 ? 5 : s.stamps || 0; draw();
+      /* 다른 화면에서 로그아웃하려다 추첨하러 온 손님 */
+      if (canSpin && new URLSearchParams(location.search).get('luck')) { history.replaceState(null, '', location.pathname); if (!document.querySelector('dialog[open]')) open(); }
+    }).catch(() => {});
   });
   window.addEventListener('saju-wallet', e => { if (e.detail === balance) return; balance = e.detail; draw(); });
 })();

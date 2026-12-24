@@ -1,4 +1,4 @@
-/* 로그아웃 버튼 (2026-12-24 우석님 지시) — 로그인한 손님에게만 모든 화면 오른쪽 위에 보인다. */
+/* 로그아웃 버튼 (2026-12-24 우석님 지시) — 로그인한 손님에게만 모든 화면 맨 아래에 보인다. */
 (() => {
   'use strict';
   const STORE = 'sajudosa-member-v1', here = document.currentScript.src;
@@ -6,8 +6,8 @@
   const loggedIn = () => { try { return !!localStorage.getItem(STORE); } catch { return false; } };
   const css = document.createElement('style');
   css.textContent = `
-  html body #site-exit#site-exit{position:absolute!important;top:12px!important;right:12px!important;left:auto!important;z-index:60!important;width:auto!important;height:auto!important;min-width:0!important;min-height:36px!important;margin:0!important;padding:6px 14px!important;border:1.5px solid #ffd400!important;border-radius:999px!important;background:#221a2c!important;box-shadow:none!important;filter:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:700 15px/1.3 "Pretendard","Malgun Gothic",sans-serif!important;text-shadow:none!important;cursor:pointer!important}
-  html body .preview-note #site-exit#site-exit{top:50%!important;right:10px!important;transform:translateY(-50%)!important;min-height:0!important;padding:3px 12px!important;font-size:14px!important}
+  html body #site-exit-row#site-exit-row{display:block!important;position:static!important;box-sizing:border-box!important;width:100%!important;margin:0!important;padding:28px 16px calc(28px + env(safe-area-inset-bottom))!important;border:0!important;background:none!important;text-align:center!important}
+  html body #site-exit#site-exit#site-exit{position:static!important;display:inline-block!important;width:auto!important;height:auto!important;min-width:150px!important;min-height:48px!important;margin:0!important;padding:10px 26px!important;border:1.5px solid rgba(255,255,255,.7)!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 46%,transparent 52%),linear-gradient(180deg,#6b5a86,#3a2d55)!important;box-shadow:0 5px 14px rgba(0,0,0,.35)!important;filter:none!important;transform:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 17px/1.3 "Pretendard","Malgun Gothic",sans-serif!important;text-shadow:0 1px 2px rgba(0,0,0,.6)!important;cursor:pointer!important}
   /* 유리 구슬·보석 느낌의 안내 창 (로그아웃 확인, 로그인 안내) */
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice){box-sizing:border-box;width:min(400px,calc(100% - 32px));max-height:calc(100dvh - 24px);overflow-y:auto;padding:28px 20px 20px;border:2px solid #f0cf7a;border-radius:28px;background:radial-gradient(circle at 12% 4%,rgba(255,120,200,.42),transparent 42%),radial-gradient(circle at 94% 22%,rgba(80,180,255,.4),transparent 44%),radial-gradient(circle at 50% 108%,rgba(255,205,70,.28),transparent 48%),linear-gradient(165deg,#4b2286,#1a0f3c);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 0 34px rgba(255,255,255,.12),0 22px 60px rgba(0,0,0,.6);color:#fff;text-align:center;word-break:keep-all;font-family:"Pretendard","Malgun Gothic",sans-serif}
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice)::backdrop{background:rgba(8,5,24,.82)}
@@ -19,9 +19,7 @@
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice) button.main{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 46%,transparent 52%),linear-gradient(180deg,#e8407f,#9c1248)!important}
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice) button.go.go.go{border-color:#fff3c0!important;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400)!important;color:#2a1604!important;-webkit-text-fill-color:#2a1604!important;text-shadow:none!important}
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice) button:active{transform:translateY(2px)!important}
-  /* 타로는 가운데 로고와 겹치지 않게 '돌아가기' 버튼 옆줄에 둔다 */
-  html body:has(#starlight-main) #site-exit#site-exit{top:73px!important}
-  @media print{#site-exit{display:none!important}}`;
+  @media print{#site-exit-row{display:none!important}}`;
   document.head.append(css);
 
   function logout() {
@@ -29,14 +27,35 @@
     const wait = new Promise(r => setTimeout(r, 2500));
     if (window.SajuMember?.loggedIn()) Promise.race([window.SajuMember.logout(), wait]).then(done, done); else done();
   }
+  /* 오늘 룰렛을 아직 안 돌렸으면 나가기 전에 한 번 더 권한다. 확인이 늦거나 안 되면 바로 로그아웃 확인만 묻는다. */
+  const load = name => new Promise((ok, no) => { const t = document.createElement('script'); t.src = page('assets/' + name + '?v=20261224-stamp'); t.onload = ok; t.onerror = no; document.head.append(t); });
+  async function ready() {
+    if (window.SajuMember) return;
+    if (!window.SAJU_CONFIG) await load('saju-config.js');
+    if (!window.SAJU_MEMBER) await load('member-config.js');
+    await load('member.js');
+  }
+  const chance = () => Promise.race([ready().then(() => window.SajuMember.rouletteStatus()).then(s => !!s.can_spin), new Promise(r => setTimeout(r, 2500, false))]).catch(() => false);
+  function toRoulette() {
+    if (document.getElementById('starlight-main')) window.dispatchEvent(new Event('saju-roulette-open'));
+    else location.href = page('tarot/index.html?luck=1');
+  }
+  let asking = false;
   function ask() {
+    if (asking) return;
+    asking = true;
+    chance().then(can => { asking = false; show(can); });
+  }
+  function show(can) {
     const d = document.createElement('dialog'), h = document.createElement('h2');
     d.id = 'exit-dialog';
-    h.textContent = '로그아웃하시겠어요?';
+    h.textContent = can ? '그냥 나가시겠어요?' : '로그아웃하시겠어요?';
     const orb = document.createElement('i'); orb.className = 'orb'; orb.setAttribute('aria-hidden', 'true');
     d.append(orb, h);
+    if (can) for (const [t, c] of [['행운의 타로 추첨권이 있어요!', ''], ['추첨하시겠어요?', 'hi']]) { const p = document.createElement('p'); p.textContent = t; p.className = c; d.append(p); }
     const add = (text, cls, run) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', () => { run ? run() : d.close(); }); d.append(b); };
-    add('로그아웃', 'main', logout);
+    if (can) add('네, 추첨할게요', 'go', () => { d.close(); toRoulette(); });
+    add(can ? '그냥 로그아웃' : '로그아웃', 'main', logout);
     add('취소', '');
     d.addEventListener('close', () => d.remove());
     document.body.append(d);
@@ -46,7 +65,9 @@
   const b = document.createElement('button');
   b.type = 'button'; b.id = 'site-exit'; b.textContent = '로그아웃';
   b.addEventListener('click', () => loggedIn() ? ask() : location.reload());
-  const strip = document.querySelector('.preview-note');
-  if (strip) { if (getComputedStyle(strip).position === 'static') strip.style.position = 'relative'; strip.append(b); }
-  else { document.body.append(b); }
+  /* 화면을 끝까지 내렸을 때 맨 아래에 보인다 (2026-12-24 우석님 지시) */
+  const row = document.createElement('div');
+  row.id = 'site-exit-row'; row.append(b);
+  const foot = [...document.querySelectorAll('footer')].filter(f => f.offsetParent && !f.closest('dialog,template')).pop();
+  if (foot) foot.append(row); else document.body.append(row);
 })();
