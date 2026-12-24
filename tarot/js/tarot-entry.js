@@ -12,7 +12,7 @@
     main.classList.remove('entry-view');
     main.classList.add('daily-design');
     menu.hidden=true;
-    if(!document.getElementById('daily-personal-input'))picker.prepend(window.StarlightSpread.questionField('daily-personal-input','예: 오늘 직장에서 조심할 일이 있을까요?'));
+    if(!document.getElementById('daily-personal-input'))picker.prepend(window.StarlightSpread.questionField('daily-personal-input','예: 우리 가게가 잘됐으면 좋겠어요'));
     picker.tabIndex=-1;
     picker.focus({preventScroll:true});
     requestAnimationFrame(()=>{

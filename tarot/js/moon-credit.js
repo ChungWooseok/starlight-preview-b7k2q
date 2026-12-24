@@ -302,7 +302,7 @@
     }).catch(()=>{
       const again=document.createElement('button');again.type='button';again.className='lum-pick-go';again.textContent='다시 시도';
       again.addEventListener('click',()=>spendThenShow(flow,chosenCards,question));
-      status.textContent='연결이 잠시 끊겼어요. 두 번 빠지지 않아요.';status.append(again);
+      status.textContent='카드를 열지 못했어요. 다시 눌러 주세요. 두 번 계산되지 않아요. ';status.append(again);
     });
   }
   function showResult(flow,chosenCards,question){
@@ -331,15 +331,41 @@
     button.textContent=lack?'결제 준비 중':state.joined?'카드 고르기':member?'처음이에요 · 가입하고 보기권 받기':'타로 보기권 받고 카드 고르기';
     if(!d.open)d.showModal();
   }
+  const DAILY_REQUEST='sajudosa-daily-request';
   const told=()=>window.dispatchEvent(new CustomEvent('saju-wallet',{detail:state.balance}));
   function spendDaily(){
     if(!canDaily()){askDaily();return Promise.resolve(false);}
     if(!member){state.balance-=DAILY_COST;save();paint();return Promise.resolve(true);}
-    return member.spend('daily',dailyRequest||=newId()).then(r=>{
-      state.balance=r.balance;paint();told();
-      if(!r.ok){askDaily();return false;}
-      dailyRequest=null;return true;
-    }).catch(()=>{askDaily('연결이 잠시 끊겼어요. 두 번 빠지지 않아요.');return false;});
+    /* 요청 번호를 남겨 두어, 답을 못 받고 다시 눌러도 보기권은 한 장만 쓰인다. 오류가 나면 고른 카드 그대로 다시 이어 간다. */
+    try{dailyRequest||=sessionStorage.getItem(DAILY_REQUEST);}catch{}
+    dailyRequest||=newId();
+    try{sessionStorage.setItem(DAILY_REQUEST,dailyRequest);}catch{}
+    return new Promise(done=>{
+      const attempt=()=>member.spend('daily',dailyRequest).then(r=>{
+        dailyRequest=null;try{sessionStorage.removeItem(DAILY_REQUEST);}catch{}
+        state.balance=r.balance;paint();told();
+        if(!r.ok)askDaily();
+        done(r.ok);
+      },e=>trouble(e,attempt,()=>done(false)));
+      attempt();
+    });
+  }
+  function trouble(e,again,stop){
+    const d=document.createElement('dialog'),out=!member.loggedIn();
+    d.id='member-notice';
+    const add=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;d.append(n);return n;};
+    add('i','','orb').setAttribute('aria-hidden','true');
+    add('h2',out?'로그인이 풀렸어요':'카드를 열지 못했어요');
+    add('p',out?'다시 로그인하시면 이어서 볼 수 있어요.':'다시 누르시면 고르신 카드로 이어집니다.');
+    if(!out)add('p','보기권은 한 장만 쓰여요.','hi');
+    let next=stop;
+    const press=(text,cls,run)=>{const b=add('button',text,cls);b.type='button';b.addEventListener('click',()=>{next=run;d.close();});return b;};
+    const go=press(out?'다시 로그인':'다시 해 보기','go',out?()=>{stop();member.login(location.origin+location.pathname);}:again);
+    go.style.setProperty('background','linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400)','important');
+    press('닫기','',stop);
+    add('p','안내 번호: '+(e?.status||'연결')+(e?.code?' '+e.code:'')).style.setProperty('font-size','14px','important');
+    d.addEventListener('close',()=>{d.remove();next();});
+    document.body.append(d);d.showModal();
   }
   function joinDaily(){if(member){if(!state.joined)member.login();return;}join();}
   /* 회원 방식에서 isJoined 는 화면을 막지 않고, 타로 보기권 확인은 canDaily·spendDaily 가 합니다. */

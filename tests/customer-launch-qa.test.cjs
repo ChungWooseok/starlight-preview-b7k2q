@@ -107,7 +107,7 @@ test('Approved fan mark replaces tarot circle while main brand and five navigati
 
 test('2026-12-24 Kakao sign-up recovers when the return trip fails',()=>{
  assert.match(read('index.html'),/id="kakao-return-1224"[\s\S]*?location\.replace\('tarot\/index\.html'\+location\.search\+location\.hash\)/);
- assert.match(read('assets/member.js'),/e\.status === 401 \|\| !e\.status\) && n < 3/);
+ assert.match(read('assets/member.js'),/e\.status === 401 \|\| [^)]*!e\.status\) && n < 3/);
  assert.match(read('tarot/js/member-ui.js'),/sajudosa-login-retry/);
 });
 
@@ -124,4 +124,9 @@ test('2026-12-24 new visitors and existing members get separate buttons',()=>{
 test('2026-12-24 roulette is drawn by the server and shows honest odds',()=>{
  const r=read('tarot/js/roulette.js');assert.match(r,/당첨 확률 20%/);assert.match(r,/member\.spin\(\)/);assert.doesNotMatch(r.replace(/\/\*[\s\S]*?\*\//g,''),/별빛|무료/);
  assert.match(read('policy.html'),/당첨 확률은 20%/);
+});
+
+test('2026-12-24 daily tarot asks for the worry or wish only once',()=>{
+ const w=read('tarot/js/benchmark-intro-wallet.js');assert.doesNotMatch(w,/하나만 고르시면|ASKS/);assert.match(w,/daily-personal-input/);
+ assert.match(read('tarot/js/spread-reading.js'),/마음속 소원/);
 });

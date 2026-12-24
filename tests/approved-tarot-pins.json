@@ -78,7 +78,7 @@
       "file": "tarot/js/spread-reading.js",
       "start": "const CARDS=",
       "end": "window.StarlightSpread=",
-      "fingerprint": "7f7663b4db30cd5a"
+      "fingerprint": "65ca01ace8fc71bc"
     }
   ],
   "revisions": [

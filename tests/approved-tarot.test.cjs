@@ -233,7 +233,7 @@ test('Personal question blocks use dark readable ink on white paper in all tarot
   assert.deepEqual(el.style.values.color,[expected,'important']);
   assert.deepEqual(el.style.values['-webkit-text-fill-color'],[expected,'important']);
  }
- assert.match(read('tarot/index.html'),/spread-reading\.js\?v=20261222-2314-contrast/);
+ assert.match(read('tarot/index.html'),/spread-reading\.js\?v=20261224-wish/);
 });
 
 test('Approved Claude story file and storyChapters host stay in site deployments',()=>{

@@ -38,8 +38,7 @@
   }
   /* 첫 화면 안내는 메뉴 사이의 고정 HTML에 있습니다. */
   /* 2. 카드 섞기 장면 (카드를 고르기 직전에 한 번) */
-  /* 질문 고르기(선택) → 카드 섞기: 닷이 제안한 '시작 전 질문 예시' 흐름. 이름·연락처 같은 개인정보는 받지 않는다. */
-  const ASKS = ['사랑·관계', '일·진로', '돈·지출', '건강·휴식', '그냥 오늘의 흐름'];
+  /* 고민·소원 적기(선택) → 카드 섞기. 이름·연락처 같은 개인정보는 받지 않는다. */
   function shuffleScene(skipAsk, count = 1) {
     if (document.querySelector('.bm-shuffle')) return;
     const o = document.createElement('div');
@@ -65,13 +64,17 @@
     };
     o.style.cursor = 'default';
     if (skipAsk) { shuffle(); return; }
+    /* 2026-12-24 우석님 지시: 고민이나 소원은 여기서 한 번만 적는다. 주제를 다시 고르게 하지 않는다. */
+    const field = $('daily-personal-input')?.closest('.tarot-question');
+    if (!field) { shuffle(); return; }
     o.innerHTML =
-      '<p class="bm-say"><span class="bm-guide-name">1단계</span>오늘은 어떤 일이 마음에 걸리세요?<br>하나만 고르시면 그 마음으로 카드를 섞어 드려요.</p>' +
-      '<div class="bm-asks">' + ASKS.map(a => '<button type="button" data-a="' + a + '">' + a + '</button>').join('') + '</div>' +
-      '<button type="button" class="bm-skip bm-ask-skip">건너뛰고 섞기</button>';
-    const pick = a => { try { sessionStorage.setItem('bm-ask', a || ''); } catch (e) {} shuffle(); };
-    o.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => pick(b.dataset.a)));
-    o.querySelector('.bm-ask-skip').addEventListener('click', () => pick(''));
+      '<p class="bm-say"><span class="bm-guide-name">1단계</span>마음에 담아 둔 이야기를 들려주세요.<br>그 마음으로 카드를 섞어 드릴게요.</p>' +
+      '<button type="button" class="bm-skip">카드 섞기</button>';
+    o.insertBefore(field, o.querySelector('.bm-skip'));
+    o.querySelector('.bm-skip').addEventListener('click', () => {
+      field.hidden = true; field.style.display = 'none'; $('chooser').prepend(field); shuffle();
+    });
+    field.hidden = false; field.style.display = '';
   }  function afterOpen() {
     setTimeout(() => {
       if (main.classList.contains('daily-design') && !$('chooser').hidden) shuffleScene();
@@ -112,7 +115,7 @@
       '<p>카드는 앞날을 맞히는 도구가 아니라 마음을 돌아보게 하는 거울이에요. 큰 결정은 내 상황을 함께 살펴보고 정하세요.</p>';
     glance.hidden = false; why.hidden = false;
   }
-  function ask() { try { return sessionStorage.getItem('bm-ask') || ''; } catch (e) { return ''; } }
+  function ask() { return ($('daily-personal-input')?.value || '').replace(/\s+/g, ' ').trim().slice(0, 160); }
   function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
   new MutationObserver(fill).observe(nameEl, { childList: true, characterData: true, subtree: true });
   new MutationObserver(fill).observe($('daily-action'), { childList: true, characterData: true, subtree: true });

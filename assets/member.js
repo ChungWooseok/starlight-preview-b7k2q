@@ -37,7 +37,7 @@
     const text = await res.text();
     let data = null;
     try { data = text ? JSON.parse(text) : null; } catch {}
-    if (!res.ok) throw Object.assign(new Error(data?.message || data?.msg || 'server'), { status: res.status });
+    if (!res.ok) throw Object.assign(new Error(data?.message || data?.msg || 'server'), { status: res.status, code: data?.code || data?.error_code || '' });
     return data;
   }
 
@@ -60,7 +60,7 @@
       const t = await token();
       try { return await call('/rest/v1/rpc/' + name, args, t); }
       catch (e) {
-        if ((e.status === 401 || !e.status) && n < 3) { await new Promise(r => setTimeout(r, 700 * (n + 1))); continue; }
+        if ((e.status === 401 || e.status === 429 || e.status >= 500 || !e.status) && n < 3) { await new Promise(r => setTimeout(r, 700 * (n + 1))); continue; }
         if (e.status === 401) keep(null);
         throw e;
       }
