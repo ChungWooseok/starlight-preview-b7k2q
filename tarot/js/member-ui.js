@@ -13,6 +13,9 @@
   :is(#member-consent,#member-notice) h2{margin:0 0 8px;font-size:25px;line-height:1.4;color:#1b2234!important;-webkit-text-fill-color:#1b2234!important;text-align:center;text-shadow:none!important}
   :is(#member-consent,#member-notice) p{margin:0 0 16px;font-size:17px;line-height:1.65;color:#1b2234!important;-webkit-text-fill-color:#1b2234!important;text-align:center}
   #member-consent label{display:flex;gap:12px;align-items:flex-start;padding:14px 4px;border-top:1px solid #e3d5b5;font-size:17px;line-height:1.55;cursor:pointer;text-align:left}
+  html body #member-consent label.all{margin:0 0 10px;padding:16px 14px;border:2px solid #d4a922;border-radius:14px;background:#fff1b8;font-size:15px}
+  #member-consent label.all b{font-size:21px;font-weight:900}
+  html body #member-consent label.all input{flex-basis:30px;width:30px;height:30px}
   #member-consent input{flex:0 0 24px;width:24px;height:24px;margin:1px 0 0;accent-color:#8a2e1c}
   #member-consent label span{color:#1b2234!important;-webkit-text-fill-color:#1b2234!important}
   #member-consent .links{display:flex;justify-content:center;gap:18px;margin:4px 0 16px;font-size:15px}
@@ -80,7 +83,8 @@
     const d = document.createElement('dialog');
     d.id = 'member-consent';
     d.setAttribute('aria-labelledby', 'member-consent-title');
-    d.innerHTML = '<h2 id="member-consent-title">10,000원<br>타로 풀이권 받기 전에</h2><p>필수 두 가지만 표시해 주세요.</p>'
+    d.innerHTML = '<h2 id="member-consent-title">10,000원<br>타로 풀이권 받기 전에</h2><p>아래를 한 번만 눌러 주세요.</p>'
+      + '<label class="all"><input type="checkbox" id="mc-all"><span><b>모두 동의합니다</b><br>[선택] 광고 이메일 받기도 들어 있어요. 필요 없는 것은 빼셔도 돼요.</span></label>'
       + '<label><input type="checkbox" id="mc-age"><span>[필수] 만 14세 이상입니다</span></label>'
       + '<label><input type="checkbox" id="mc-terms"><span>[필수] 이용약관에 동의하고, 개인정보(카카오·구글의 닉네임(이름)·이메일·프로필 사진) 수집·이용에 동의합니다. 탈퇴할 때까지 보관합니다.</span></label>'
       + '<label><input type="checkbox" id="mc-ads"><span>[선택] 운세 소식·혜택(광고)을 이메일로 받기<br>동의하지 않아도 타로 풀이권을 드려요.</span></label>'
@@ -90,7 +94,13 @@
     const q = s => d.querySelector(s), go = q('.go'), no = q('.no'), alert = q('[role=alert]');
     const fail = text => { alert.textContent = text; alert.hidden = false; go.disabled = !(q('#mc-age').checked && q('#mc-terms').checked); no.disabled = false; };
     d.addEventListener('cancel', e => e.preventDefault());
-    d.addEventListener('change', () => { go.disabled = !(q('#mc-age').checked && q('#mc-terms').checked); });
+    /* 미리 체크해 두면 동의가 무효가 될 수 있어(개인정보 처리 동의 안내서), 손님이 한 번 눌러 전부 고르게 한다 */
+    const all = q('#mc-all'), each = ['#mc-age', '#mc-terms', '#mc-ads'].map(q);
+    d.addEventListener('change', e => {
+      if (e.target === all) each.forEach(box => { box.checked = all.checked; });
+      else all.checked = each.every(box => box.checked);
+      go.disabled = !(q('#mc-age').checked && q('#mc-terms').checked);
+    });
     go.addEventListener('click', async () => {
       go.disabled = no.disabled = true;
       try {
