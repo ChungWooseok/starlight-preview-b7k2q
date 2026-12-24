@@ -75,7 +75,8 @@
   const PROVIDERS = { kakao: 'kakao', google: 'google', naver: 'custom:naver' };
   const LAST = 'sajudosa-login-last';
   /* 네이버는 네이버·Supabase 등록과 서버 SQL까지 끝난 뒤 member-config.js 에 naver: true 를 넣어 켠다 */
-  const naverOn = window.SAJU_MEMBER?.naver === true;
+  const naverOn = window.SAJU_MEMBER?.naver === true
+    || new URLSearchParams(location.search).get('naver') === 'test'; /* 네이버 검수용 화면을 찍을 때만: tarot/?login=1&naver=test (검수 전에는 네이버가 등록된 아이디만 받아 준다) */
 
   /* 구글은 카카오톡·네이버 같은 앱 안 화면의 로그인을 막는다. 휴대폰의 인터넷 앱(크롬 등)으로 같은 창을 열어 준다. */
   function outside(b) {
