@@ -1,4 +1,4 @@
-// Administrator-only, read-only report. No payment or customer mutation.
+// Administrator-only report; records only the current verified admin browser exclusion.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 const base = Deno.env.get('SUPABASE_URL') || '';
 const secret = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
@@ -20,7 +20,14 @@ Deno.serve(async(req)=>{
   if(!b||typeof b.anchor!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(b.anchor)||![7,30,90,180,365].includes(b.days)) return reply(400,{ok:false,message:'조회 조건을 확인해 주세요.'});
   const date=new Date(b.anchor+'T00:00:00Z');
   if(!Number.isFinite(+date)||date.toISOString().slice(0,10)!==b.anchor||b.anchor<'2020-01-01'||b.anchor>new Date(Date.now()+9*3600000).toISOString().slice(0,10)) return reply(400,{ok:false,message:'조회 날짜를 확인해 주세요.'});
+  if(b.visitorId!==undefined){
+    if(typeof b.visitorId!=='string'||!(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(b.visitorId)))return reply(400,{ok:false,message:'방문 식별값 오류'});
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(b.visitorId.toLowerCase()));
+    const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+    const ex=await client.rpc('exclude_site_visit_browser_v1',{p_hash:hash});
+    if(ex.error||ex.data!==true)return reply(503,{ok:false,message:'관리자 방문 제외 확인 실패'});
+  }
   const {data:report,error:err}=await client.rpc('admin_visit_summary_v1',{p_anchor:b.anchor,p_days:b.days});
   if(err||!report||!Array.isArray(report.daily)) return reply(503,{ok:false,message:'방문 통계 조회 실패'});
-  return reply(200,{ok:true,report});
+  return reply(200,{ok:true,report,excluded:b.visitorId!==undefined});
 });

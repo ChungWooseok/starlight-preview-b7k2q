@@ -3,6 +3,7 @@
 const el=id=>document.getElementById(id),panel=el('visit-panel');if(!panel)return;
 const detail=!!el('report-anchor'), anchor=el('report-anchor'), days=el('report-days'), status=el('visit-status'), exportBtn=el('visit-xlsx'), rows=el('visit-rows');
 const kst=()=>new Date(Date.now()+32400000).toISOString().slice(0,10),session=()=>{try{const s=JSON.parse(sessionStorage.getItem('sajudosa_admin_session_v1')||'null');return s?.accessToken&&(!s.expiresAt||Date.parse(s.expiresAt)>Date.now())?s:null;}catch{return null;}};
+const browserId=()=>{try{const k='sajudosa_visit_browser_v1';let id=localStorage.getItem(k);if(!id||!(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))){if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return undefined;id=crypto.randomUUID();localStorage.setItem(k,id);}return id;}catch{return undefined;}};
 let generation=0,current=null;
 const kinds=['day','lifetime','week','month','year'],labels=['일간 방문자','총 방문자','주간 방문자','월간 방문자','연간 방문자'];
 const dayKey=t=>new Date(Date.parse(t)+32400000).toISOString().slice(0,10);
@@ -15,16 +16,17 @@ function render(r){
  const dataAvailable=!!first&&r.anchor>=first;
  current=dataAvailable?r:null;
  kinds.forEach(k=>{const start=startFor(r,k);el('visit-'+k).textContent=dataAvailable?nfmt(Number(r.totals[k])):'—';el('visit-'+k+'-range').textContent=start===r.anchor?start:start+' ~ '+r.anchor;});
- status.textContent=dataAvailable?'첫 수집 기록: '+first+' · 그 이전 방문은 집계되지 않았습니다.':first?'선택일은 방문 기록 수집 시작 전입니다.':'아직 수집된 방문 기록이 없습니다.';
+ status.textContent=dataAvailable?'첫 수집 기록: '+first+' · 관리자 방문 제외 · 그 이전 방문은 집계되지 않았습니다.':first?'선택일은 방문 기록 수집 시작 전입니다.':'아직 수집된 방문 기록이 없습니다.';
  if(rows){rows.replaceChildren(...r.daily.map(d=>{const tr=document.createElement('tr');for(const t of [d.day,first&&d.day>=first?nfmt(Number(d.visitors)):'—']){const td=document.createElement('td');td.textContent=t;tr.append(td);}return tr;}));}
  if(exportBtn)exportBtn.disabled=!dataAvailable;
 }
 async function refresh(){const token=session(),seq=++generation;clear('방문 기록 조회 중…');if(!token){clear('관리자 로그인이 필요합니다.');return;}
  const date=detail?anchor.value:kst(),count=detail?Number(days.value):7;
  if(!date){clear('기준일을 선택해 주세요.');return;}
- try{const res=await window.SajuApi.post('admin-visits',{anchor:date,days:count},{token:token.accessToken,timeout:30000});
+ try{const visitorId=browserId();const res=await window.SajuApi.post('admin-visits',{anchor:date,days:count,...(visitorId?{visitorId}:{})},{token:token.accessToken,timeout:30000});
  if(seq!==generation)return;if(session()?.accessToken!==token.accessToken){clear('관리자 로그인 확인이 필요합니다.');return;}
  if(!res.ok||!res.data?.report){clear(res.status===401||res.status===403?'관리자 로그인 확인이 필요합니다.':'방문 통계를 불러오지 못했습니다. 다시 조회해 주세요.');return;}
+ if(res.data.excluded===true){try{localStorage.setItem('sajudosa_visit_owner_v1','1');}catch{}}
  render(res.data.report);
  }catch{if(seq===generation)clear('방문 통계를 불러오지 못했습니다. 다시 조회해 주세요.');}}
  el('visit-refresh').addEventListener('click',refresh);
