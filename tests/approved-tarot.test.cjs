@@ -28,7 +28,7 @@ test('Only one saju link and a simple two-button pager in tarot results',()=>{
  assert.match(html,/id="lum-card-prev"/);
  assert.match(html,/id="lum-card-page"/);
  assert.match(html,/id="lum-card-next"/);
- assert.match(bm,/class="bm-ask-go">사주도사에서 답&nbsp;찾기&nbsp;→/);
+ assert.match(bm,/class="bm-ask-go" href="\.\.\/index\.html#teachers">내 사주로 이어서 보기<\/a>/);
 });
 test('Purchase safety remains independent of visual changes',()=>{
  const pay=read('pay.html');
@@ -297,13 +297,16 @@ test('Welcome greeting uses the same separated opening and closing quote motif i
 });
 test('The topic picker uses a clear single-question heading',()=>{assert.match(read('tarot/js/benchmark-intro-wallet.js'),/<h2>한 가지 고민을 선택하세요<\/h2>/);});
 test('The bottom saju link describes that it is paid without changing its chooser target',()=>{assert.match(read('tarot/js/benchmark-intro-wallet.js'),/class="bm-saju-name">사주도사 \(유료\) →<\/strong>/);});
-test('2026-12-24 owner: each tarot reading ends with an open question that leads to the matching saju teacher',()=>{
+test('2026-12-25 owner: all tarot readings end with the same approved closing and saju chooser',()=>{
  const b=read('tarot/js/benchmark-intro-wallet.js');
+ const copy="오늘 카드가 보여 준 건 지금 내 앞에 놓인 흐름이에요. 그런데 이 흐름이 왜 나에게 왔는지, 언제 풀리고 어떻게 하면 내 편으로 만들 수 있는지는 카드 한 장으로는 다 보이지 않아요. 그 비밀은 내가 태어난 날, 사주 안에 있습니다. 사주도사가 그 답을 풀어 드릴게요.";
+ assert.ok(b.includes("const SAJU_CLOSING = '"+copy+"';"));
  assert.equal((b.match(/<b>다른 타로 풀이 보기<\/b>/g)||[]).length,2);
- for(const [k,t] of [['love','wolha'],['relationship','wolha'],['work','cheongun'],['business','cheongun'],['money','wolhyang'],['health','cheonsu']])assert.match(b,new RegExp(k+": \\['[^']+\\?', SAJU\\('"+t+"'\\)"));
- assert.match(b,/daily: \['[^']+\?', '\.\.\/index\.html#teachers'\]/);
  assert.match(b,/resultSec\.append\(nx, askBox\(\)\.box\)/);assert.match(b,/out\.append\(nx, ask\.box\)/);
- assert.match(read('tarot/js/moon-credit.js'),/tarot-reading-shown/);
+ assert.match(b,/box\.querySelector\('p'\)\.textContent = SAJU_CLOSING/);
+ assert.match(b,/class="bm-ask-go" href="\.\.\/index\.html#teachers">내 사주로 이어서 보기<\/a>/);
+ assert.doesNotMatch(b,/SAJU\('(?:wolha|cheongun|wolhyang|cheonsu)'\)|ask\.set\(/);
+ assert.match(read('tarot/index.html'),/js\/benchmark-intro-wallet\.js\?v=20261225-common-closing1/);
  assert.match(read('tarot/index.html'),/사주 보러 가기 \(24,900원부터\)/);
 });
 test('2026-12-24 owner: no starlight unit and no "free" wording is shown to customers',()=>{
