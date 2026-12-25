@@ -10,7 +10,7 @@ create table if not exists public.visit_days (
 create table if not exists public.visit_settings (
   id boolean primary key default true check (id),
   show_on_home boolean not null default false,
-  open_date date not null default date '2026-12-24'
+  open_date date not null default date '2026-12-25'
 );
 insert into public.visit_settings (id) values (true) on conflict (id) do nothing;
 
