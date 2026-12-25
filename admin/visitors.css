@@ -1,0 +1,15 @@
+/* 2026-12-25 다트 제작 · 관리자 방문 통계 */
+.visit-panel{margin:20px 0 26px;padding:22px;border:1px solid #37577c;border-radius:18px;background:#14243e;color:#f3f7ff;min-width:0}
+.visit-panel h2{font-size:24px;margin:0 0 10px;color:#f3f7ff}
+.visit-panel p,.visit-panel small{font-size:16px;line-height:1.6;color:#c8ddf5;margin:8px 0}
+.visit-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:15px 0}
+.visit-card{background:linear-gradient(145deg,#24456a,#162b49);border:1px solid #4e7299;border-radius:14px;padding:16px;text-align:center;min-width:0}
+.visit-card h3{margin:0;color:#dbeaff;font-size:17px}
+.visit-card strong{display:block;margin:12px 0 6px;font-size:clamp(25px,3vw,36px);color:#86e4ff;font-weight:800;overflow-wrap:anywhere}
+.visit-card small{display:block;font-size:14px;color:#bfd3ed}
+.visit-panel .visit-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.visit-panel .visit-table{max-height:360px;overflow:auto}
+.visit-panel .visit-table table{width:100%;border-collapse:collapse;font-size:16px;color:#f3f7ff}
+.visit-panel .visit-table th,.visit-panel .visit-table td{padding:10px;border-bottom:1px solid #37577c;text-align:center}
+.visit-panel summary{font-size:17px;cursor:pointer;margin:12px 0}
+@media(max-width:740px){.visit-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.visit-panel{padding:16px}.visit-card{padding:12px}}

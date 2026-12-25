@@ -1,0 +1,38 @@
+/* 2026-12-25 다트 제작 · 로그인한 관리자만 조회 */
+(()=>{'use strict';
+const el=id=>document.getElementById(id),panel=el('visit-panel');if(!panel)return;
+const detail=!!el('report-anchor'), anchor=el('report-anchor'), days=el('report-days'), status=el('visit-status'), exportBtn=el('visit-xlsx'), rows=el('visit-rows');
+const kst=()=>new Date(Date.now()+32400000).toISOString().slice(0,10),session=()=>{try{const s=JSON.parse(sessionStorage.getItem('sajudosa_admin_session_v1')||'null');return s?.accessToken&&(!s.expiresAt||Date.parse(s.expiresAt)>Date.now())?s:null;}catch{return null;}};
+let generation=0,current=null;
+const kinds=['day','lifetime','week','month','year'],labels=['일간 방문자','총 방문자','주간 방문자','월간 방문자','연간 방문자'];
+const dayKey=t=>new Date(Date.parse(t)+32400000).toISOString().slice(0,10);
+const nfmt=n=>new Intl.NumberFormat('ko-KR').format(n)+'명';
+function clear(msg){current=null;kinds.forEach(k=>{el('visit-'+k).textContent='—';el('visit-'+k+'-range').textContent='';});if(rows)rows.replaceChildren();if(exportBtn)exportBtn.disabled=true;status.textContent=msg;}
+function startFor(r,k){return k==='day'?r.anchor:k==='lifetime'?'2026-12-25':r[k+'_start'];}
+function render(r){
+ if(!r.totals||!Array.isArray(r.daily)||!kinds.every(k=>Number.isSafeInteger(Number(r.totals[k]))&&Number(r.totals[k])>=0))throw Error('invalid');
+ const first=r.first_recorded_at?dayKey(r.first_recorded_at):null;
+ const dataAvailable=!!first&&r.anchor>=first;
+ current=dataAvailable?r:null;
+ kinds.forEach(k=>{const start=startFor(r,k);el('visit-'+k).textContent=dataAvailable?nfmt(Number(r.totals[k])):'—';el('visit-'+k+'-range').textContent=start===r.anchor?start:start+' ~ '+r.anchor;});
+ status.textContent=dataAvailable?'첫 수집 기록: '+first+' · 그 이전 방문은 집계되지 않았습니다.':first?'선택일은 방문 기록 수집 시작 전입니다.':'아직 수집된 방문 기록이 없습니다.';
+ if(rows){rows.replaceChildren(...r.daily.map(d=>{const tr=document.createElement('tr');for(const t of [d.day,first&&d.day>=first?nfmt(Number(d.visitors)):'—']){const td=document.createElement('td');td.textContent=t;tr.append(td);}return tr;}));}
+ if(exportBtn)exportBtn.disabled=!dataAvailable;
+}
+async function refresh(){const token=session(),seq=++generation;clear('방문 기록 조회 중…');if(!token){clear('관리자 로그인이 필요합니다.');return;}
+ const date=detail?anchor.value:kst(),count=detail?Number(days.value):7;
+ if(!date){clear('기준일을 선택해 주세요.');return;}
+ try{const res=await window.SajuApi.post('admin-visits',{anchor:date,days:count},{token:token.accessToken,timeout:30000});
+ if(seq!==generation)return;if(session()?.accessToken!==token.accessToken){clear('관리자 로그인 확인이 필요합니다.');return;}
+ if(!res.ok||!res.data?.report){clear(res.status===401||res.status===403?'관리자 로그인 확인이 필요합니다.':'방문 통계를 불러오지 못했습니다. 다시 조회해 주세요.');return;}
+ render(res.data.report);
+ }catch{if(seq===generation)clear('방문 통계를 불러오지 못했습니다. 다시 조회해 주세요.');}}
+ el('visit-refresh').addEventListener('click',refresh);
+ if(detail){anchor.addEventListener('change',refresh);days.addEventListener('change',refresh);el('report-refresh').addEventListener('click',refresh);
+ exportBtn.addEventListener('click',()=>{const r=current;if(!r||!session()||r.anchor!==anchor.value||r.daily.length!==Number(days.value))return;const first=dayKey(r.first_recorded_at);
+ window.AdminExcel.download([{name:'방문자 집계',rows:[['기간','시작일','기준일','순 방문 브라우저 수'],...kinds.map((k,i)=>[labels[i],startFor(r,k),r.anchor,Number(r.totals[k])]),['첫 집계 기록',first],['참고','첫 기록 전 미집계, 총 방문자=2026-12-25부터 매일의 순 방문자 합계, 나머지 기간 내 중복 제외']]},{name:'일별 방문자',rows:[['날짜','순 방문 브라우저 수'],...r.daily.map(d=>[d.day,d.day>=first?Number(d.visitors):'미집계'])]}],'사주도사-방문자-'+r.anchor);
+ });refresh();
+ }else{const shell=el('appShell');if(shell){new MutationObserver(()=>{if(shell.hidden){++generation;clear('관리자 로그인이 필요합니다.');}else refresh();}).observe(shell,{attributes:true,attributeFilter:['hidden']});window.addEventListener('admin:data',()=>{if(!shell.hidden)refresh();});if(!shell.hidden)refresh();}}
+ window.addEventListener('pagehide',()=>{++generation;clear('다시 조회해 주세요.');});
+ window.addEventListener('pageshow',e=>{if(e.persisted)refresh();});
+})();

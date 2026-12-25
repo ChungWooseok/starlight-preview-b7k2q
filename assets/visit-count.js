@@ -8,13 +8,9 @@
   const rpc = name => fetch(base + '/rest/v1/rpc/' + name, {
     method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' }, body: '{}', keepalive: true
   }).then(r => { if (!r.ok) throw new Error(name + ' ' + r.status); return r.status === 204 ? null : r.json(); });
-  const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-  const STORE = 'sajudosa_visit_day';
-  let counted = false;
-  try { counted = localStorage.getItem(STORE) === day; } catch (e) {}
-  const recorded = counted ? Promise.resolve() : rpc('record_visit').then(() => {
-    try { localStorage.setItem(STORE, day); } catch (e) {}
-  }).catch(() => {});
+  
+  // Recording is handled exclusively by assets/site-visit.js; keep this optional public display read-only.
+  const recorded = Promise.resolve();
   const box = document.getElementById('visit-box');
   if (!box) return;
   const button = box.querySelector('button'), panel = box.querySelector('p');
@@ -31,5 +27,6 @@
     button.setAttribute('aria-expanded', String(!panel.hidden));
     if (!panel.hidden) load();
   });
-  recorded.then(load);
+  // Public visitor box remains disabled until its separate display is explicitly enabled.
+  if (!box.hidden) recorded.then(load);
 })();
