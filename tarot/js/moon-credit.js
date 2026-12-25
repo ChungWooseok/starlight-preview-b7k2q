@@ -41,6 +41,8 @@
   }
   function save(){if(member)return;try{sessionStorage.setItem(stateKey,JSON.stringify(state));}catch{}}
   const tickets=()=>Math.floor(state.balance/100);
+  /* 관리자 시험 보기: 서버가 관리자로 확인한 경우에만 풀이권 없이 결과를 엽니다. */
+  const admin=()=>window.SajuAdminPreview?.on===true;
   function paint(){
     $('lum-balance-label').textContent=state.joined?'내 타로 풀이권':'가입하면 받는';
     $('lum-balance-value').textContent=state.joined?tickets()+'장':'10,000원 타로 풀이권';
@@ -49,7 +51,7 @@
   }
   function join(){if(member){if(!state.joined)member.choose();return;}if(state.joined)return;state={joined:true,balance:100};save();paint();$('lum-status').textContent='10,000원 타로 풀이권을 받았어요. 타로 1장 풀이를 볼 수 있어요.';}
   function show(focus=false){
-    const flow=catalog[pending], balance=state.joined?state.balance:100, lack=flow.cost-balance;
+    const flow=catalog[pending], balance=state.joined?state.balance:100, lack=admin()?0:flow.cost-balance;
     const title=$('lum-next'), button=$('lum-primary');
     $('lum-order').hidden=false;
     $('lum-fiat').hidden=true;
@@ -116,7 +118,7 @@
     return {picked,directions,personal:interpretation.personal,positions:interpretation.positions};
   }
   $('lum-join').addEventListener('click',()=>{join();if(member)return;if(pending)show(true);else $('lumina').querySelector('[data-tier]').focus();});
-  $('lumina').querySelectorAll('[data-tier]').forEach(b=>b.addEventListener('click',()=>{origin=b;const flow=catalog[b.dataset.tier];if(state.joined&&state.balance>=flow.cost){pending=null;$('lum-order').hidden=true;startPick(flow);return;}const pick=$('lum-pick');if(pick)pick.hidden=true;$('lum-outcome').hidden=true;pending=b.dataset.tier;show(true);}));
+  $('lumina').querySelectorAll('[data-tier]').forEach(b=>b.addEventListener('click',()=>{origin=b;const flow=catalog[b.dataset.tier];if(admin()||(state.joined&&state.balance>=flow.cost)){pending=null;$('lum-order').hidden=true;startPick(flow);return;}const pick=$('lum-pick');if(pick)pick.hidden=true;$('lum-outcome').hidden=true;pending=b.dataset.tier;show(true);}));
   $('lum-cancel').addEventListener('click',()=>{pending=null;$('lum-order').hidden=true;origin?.focus();});
   const checkout=$('credit-checkout');
   const success=$('credit-success');
@@ -172,8 +174,9 @@
   });
   $('lum-primary').addEventListener('click',()=>{
     if(!pending)return;
-    const flow=catalog[pending];if(member&&!state.joined){member.choose();return;}join();
-    if(state.balance<flow.cost){show();return;}
+    const flow=catalog[pending];
+    if(!admin()){if(member&&!state.joined){member.choose();return;}join();
+      if(state.balance<flow.cost){show();return;}}
     pending=null;
     $('lum-order').hidden=true;$('lum-outcome').hidden=true;
     startPick(flow);
@@ -284,6 +287,7 @@
     pick.append(h,questionField,count,wrap,where,go);update();grid.scrollLeft=34*stride();showWhere();requestAnimationFrame(showWhere);setTimeout(showWhere,120);h.focus();
   }
   function openResult(flow,chosenCards,question){
+    if(admin()){showResult(flow,chosenCards,question);return;}
     if(state.balance<flow.cost)return;
     if(member){spendThenShow(flow,chosenCards,question);return;}
     state.balance-=flow.cost;save();paint();
@@ -319,7 +323,7 @@
   /* 2026-12-23 우석님 지시: 오늘의 타로 한 장은 타로 풀이권 1장(10,000원). */
   const DAILY_COST=100;
   let dailyRequest=null;
-  const canDaily=()=>state.joined&&state.balance>=DAILY_COST;
+  const canDaily=()=>admin()||(state.joined&&state.balance>=DAILY_COST);
   function askDaily(message){
     const d=$('daily-join-dialog'),lines=d.querySelectorAll('p'),button=$('daily-join-go');
     const lack=state.joined&&state.balance<DAILY_COST;
@@ -334,6 +338,7 @@
   const DAILY_REQUEST='sajudosa-daily-request';
   const told=()=>window.dispatchEvent(new CustomEvent('saju-wallet',{detail:state.balance}));
   function spendDaily(){
+    if(admin())return Promise.resolve(true);
     if(!canDaily()){askDaily();return Promise.resolve(false);}
     if(!member){state.balance-=DAILY_COST;save();paint();return Promise.resolve(true);}
     /* 요청 번호를 남겨 두어, 답을 못 받고 다시 눌러도 풀이권은 한 장만 쓰인다. 오류가 나면 고른 카드 그대로 다시 이어 간다. */
@@ -368,8 +373,9 @@
     document.body.append(d);d.showModal();
   }
   function joinDaily(){if(member){if(!state.joined)member.choose();return;}join();}
+  window.addEventListener('admin-preview-on',()=>{if(pending)show();});
   /* 회원 방식에서 isJoined 는 화면을 막지 않고, 타로 풀이권 확인은 canDaily·spendDaily 가 합니다. */
-  window.StarlightDemoCredits=Object.freeze({isJoined:()=>member?true:state.joined,join:joinDaily,canDaily,askDaily,spendDaily,setWallet,setReadingTopic:value=>{topic=value;}});
+  window.StarlightDemoCredits=Object.freeze({isJoined:()=>admin()||(member?true:state.joined),join:joinDaily,canDaily,askDaily,spendDaily,setWallet,setReadingTopic:value=>{topic=value;}});
   paint();
 })();
 

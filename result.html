@@ -953,6 +953,7 @@
   <script src="assets/saju-personal.js"></script>
   <script src="assets/saju-story.js?v=20261223-typo"></script>
 <script src="assets/voice-player.js"></script>
+<script src="assets/admin-preview.js?v=20261225-1"></script>
   <script>  (function () {
     'use strict';
     var params = new URLSearchParams(location.search);
@@ -1223,6 +1224,7 @@
 
     function cutPreview() {
       if (!sampleMode || $('resultContent').hidden) return;
+      if (window.SajuAdminPreview?.on) return;
       ['chapPersonality','chapWork','chapRelation','chapHealth','monthsWave','chapMonths','chapGlance','personalExtras','chapQuestion','storyChapters','closing','printAction'].forEach(function (id) {
         var el = $(id);
         if (!el) return;
@@ -1253,7 +1255,7 @@
       plan = order.plan;
       orderCtx = { id: order.id, orderNo: order.orderNo, token: token, paid_at: order.paid_at || order.paidAt || null, issued_at: order.issued_at || order.issuedAt || null };
       serverReading = readingFromServer;
-      if (sampleMode) showGate('preview_loading');
+      if (sampleMode) { showGate('preview_loading'); await window.SajuAdminPreview?.ready; }
       try { await window.SajuResultVoice.load(teacherId); }
       catch (err) { showGate('error', '도사 풀이 자료를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); return; }
       var inp = {

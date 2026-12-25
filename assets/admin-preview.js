@@ -1,0 +1,40 @@
+/* 관리자 시험 보기 (2026-12-25 우석님 지시): 결제가 열리기 전에 관리자만 결과를 끝까지 확인합니다.
+ * 관리자 여부는 주소나 브라우저 값이 아니라 서버(admin-session)가 로그인 토큰으로 확인합니다.
+ * 주문·결제·매출 기록을 만들지 않고, 타로 풀이권도 쓰지 않습니다. */
+(() => {
+  'use strict';
+  let on = false;
+  const read = (store, key) => { try { return JSON.parse(window[store].getItem(key)); } catch { return null; } };
+  function tokens() {
+    const out = [], admin = read('sessionStorage', 'sajudosa_admin_session_v1'), m = read('localStorage', 'sajudosa-member-v1');
+    if (admin?.accessToken && Date.parse(admin.expiresAt) > Date.now()) out.push(admin.accessToken);
+    if (m?.access && m.until > Date.now()) out.push(m.access);
+    return out;
+  }
+  async function verify() {
+    const base = String(window.SAJU_CONFIG?.apiBase || '').replace(/\/+$/, '');
+    if (!base) return false;
+    for (const token of tokens()) {
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 5000);
+      try {
+        const res = await fetch(base + '/functions/v1/admin-session', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: '{}', signal: stop.signal });
+        const data = await res.json();
+        if (res.ok && data?.ok === true) return true;
+      } catch {} finally { clearTimeout(timer); }
+    }
+    return false;
+  }
+  function badge() {
+    const b = document.createElement('div');
+    b.id = 'admin-preview-badge';
+    b.textContent = '관리자 시험 보기 · 결제·매출 기록 없음';
+    b.style.cssText = 'position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:9999;padding:6px 14px;border-radius:999px;background:#2b1d4a;color:#fff;font-size:13px;white-space:nowrap;pointer-events:none';
+    document.body.append(b);
+  }
+  const ready = verify().then(ok => {
+    on = ok;
+    if (ok) { badge(); window.dispatchEvent(new Event('admin-preview-on')); }
+    return ok;
+  });
+  window.SajuAdminPreview = Object.freeze({ ready, get on() { return on; } });
+})();
