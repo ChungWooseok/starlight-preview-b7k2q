@@ -1,18 +1,15 @@
-/* 방문자 수: 하루에 브라우저 하나를 한 번 셉니다. 켜고 끄기는 Supabase visit_settings.show_on_home.
-   설치 파일: supabase-visit/visit_counter_v1.sql */
+/* 첫 화면 방문자 수 버튼: 보여 주기만 합니다. 세는 일은 assets/site-visit.js 한 곳.
+   켜고 끄기는 Supabase visit_settings.show_on_home, 설치 파일은 supabase-visit/visit_counter_v1.sql */
 (() => {
   'use strict';
   const base = String(window.SAJU_CONFIG?.apiBase || '').replace(/\/$/, '');
   const key = String(window.SAJU_MEMBER?.anonKey || '');
-  if (!base || !key || navigator.webdriver) return;
+  if (!base || !key) return;
+  const box = document.getElementById('visit-box');
+  if (!box) return;
   const rpc = name => fetch(base + '/rest/v1/rpc/' + name, {
     method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' }, body: '{}', keepalive: true
   }).then(r => { if (!r.ok) throw new Error(name + ' ' + r.status); return r.status === 204 ? null : r.json(); });
-  
-  // Recording is handled exclusively by assets/site-visit.js; keep this optional public display read-only.
-  const recorded = Promise.resolve();
-  const box = document.getElementById('visit-box');
-  if (!box) return;
   const button = box.querySelector('button'), panel = box.querySelector('p');
   const number = n => Number(n).toLocaleString('ko-KR') + '명';
   const paint = s => {
@@ -27,6 +24,6 @@
     button.setAttribute('aria-expanded', String(!panel.hidden));
     if (!panel.hidden) load();
   });
-  // Public visitor box remains disabled until its separate display is explicitly enabled.
-  if (!box.hidden) recorded.then(load);
+  // 상자는 숨긴 채로 시작하고, 서버가 켜짐이라고 할 때만 보입니다.
+  load();
 })();

@@ -6,5 +6,8 @@ test('2026-12-25 owner: visitor box is off by default and shows only real counts
  assert.match(sql,/open_date date not null default date '2026-12-25'/);
  assert.match(html,/<div id="visit-box" hidden>/);
  assert.match(js,/box\.hidden = !s\?\.show/);
+ assert.match(js,/\n  load\(\);\n\}\)\(\);/);
+ assert.doesNotMatch(js,/record_visit|box\.hidden\) /);
+ assert.match(sql,/from public\.site_visit_days/);
  for(const f of ['index.html','saju.html','teacher.html','tarot/index.html','money/index.html'])assert.match(read(f),/assets\/visit-count\.js\?v=/,f);
 });
