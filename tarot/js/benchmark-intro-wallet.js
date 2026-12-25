@@ -175,10 +175,14 @@
     }));
   }
   /* 2026-12-25 우석님 직접 지시: 오늘의 타로와 모든 다장 풀이의 공통 마무리. 도사는 고객이 선택한다. */
-  const SAJU_CLOSING = '오늘 카드가 보여 준 건 지금 내 앞에 놓인 흐름이에요. 그런데 이 흐름이 왜 나에게 왔는지, 언제 풀리고 어떻게 하면 내 편으로 만들 수 있는지는 카드 한 장으로는 다 보이지 않아요. 그 비밀은 내가 태어난 날, 사주 안에 있습니다. 사주도사가 그 답을 풀어 드릴게요.';
+  const SAJU_CLOSING = '오늘 카드가 보여 준 건 지금 내 앞에 놓인 흐름이에요. 그런데 이 흐름이 왜 나에게 왔는지, 언제 풀리는지는 카드 한 장으로는 다 보이지 않아요. 그 비밀은 사주 안에 있습니다.';
   const askStyle = document.createElement('style');
-  askStyle.textContent = `html body .bm-ask{display:block;margin:26px 0 0;padding:28px 18px 22px;border:2px solid #d8b66a;border-radius:18px;background:linear-gradient(160deg,#3a1d5c,#1d1238);text-align:center;word-break:keep-all}
-html body .bm-ask p{margin:0 0 10px!important;font-size:18px!important;line-height:1.7!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-align:center!important}
+  askStyle.textContent = `html body .bm-ask.bm-ask{display:block;box-sizing:border-box;width:100%;margin:30px 0 0;padding:30px 18px 24px;border:1px solid #d8b66a;border-radius:18px;background:#fffbf0;text-align:center;word-break:keep-all}
+html body .bm-ask.bm-ask h3{margin:0!important;font-family:"Noto Serif KR",Batang,serif!important;font-size:18.72px!important;font-weight:900!important;line-height:1.35!important;color:#171717!important;-webkit-text-fill-color:#171717!important;text-shadow:none!important;text-align:center!important}
+html body .bm-ask.bm-ask p{position:relative;margin:clamp(104px,12vw,120px) 0 clamp(74px,10vw,92px)!important;padding:clamp(18px,4.5vw,28px) clamp(8px,2.6vw,24px)!important;border:0!important;border-top:1.5px solid #a48e68!important;border-bottom:1.5px solid #a48e68!important;font-family:"Tarot Greeting Serif","Noto Serif KR","본명조",Batang,serif!important;font-size:clamp(20px,4.7vw,25px)!important;font-weight:800!important;line-height:1.65!important;color:#302a24!important;-webkit-text-fill-color:#302a24!important;text-shadow:none!important;text-align:center!important}
+html body .bm-ask.bm-ask p::before,html body .bm-ask.bm-ask p::after{position:absolute;font-family:Georgia,"Times New Roman",serif;font-size:clamp(68px,13vw,96px);font-weight:700;line-height:.77;color:#9a7944;-webkit-text-fill-color:#9a7944;pointer-events:none}
+html body .bm-ask.bm-ask p::before{content:"“";left:0;bottom:calc(100% + 4px)}
+html body .bm-ask.bm-ask p::after{content:"”";right:0;top:calc(100% + 9px)}
 html body .bm-ask.bm-ask a.bm-ask-go{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%!important;min-height:62px!important;margin:18px 0 12px!important;padding:12px 14px!important;border:2px solid #d4a922!important;border-radius:14px!important;background:#ffd400!important;box-shadow:0 8px 18px rgba(0,0,0,.4)!important;text-decoration:none!important;font-size:20px!important;font-weight:800!important;line-height:1.35!important;color:#17120b!important;-webkit-text-fill-color:#17120b!important;text-shadow:none!important}
 html body .bm-ask[hidden]{display:none!important}
 html body #toSaju#toSaju{display:none!important}`;
@@ -188,7 +192,7 @@ html body #toSaju#toSaju{display:none!important}`;
     box.className = 'bm-ask';
     box.setAttribute('data-no-chunk', '');
     box.setAttribute('aria-label', '내 사주로 이어서 보기');
-    box.innerHTML = '<p></p><a class="bm-ask-go" href="../index.html#teachers">내 사주로 이어서 보기</a>';
+    box.innerHTML = '<h3>카드가 말하지 못한 한 가지</h3><p></p><a class="bm-ask-go" href="../index.html#teachers">내 사주로 이어서 보기</a>';
     box.querySelector('p').textContent = SAJU_CLOSING;
     const go = box.querySelector('.bm-ask-go');
     [['background', '#ffd400'], ['color', '#17120b'], ['-webkit-text-fill-color', '#17120b'], ['text-shadow', 'none'], ['font-size', '19px'], ['filter', 'none'], ['white-space', 'normal']].forEach(p => go.style.setProperty(p[0], p[1], 'important'));

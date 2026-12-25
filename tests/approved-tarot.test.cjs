@@ -299,14 +299,15 @@ test('The topic picker uses a clear single-question heading',()=>{assert.match(r
 test('The bottom saju link describes that it is paid without changing its chooser target',()=>{assert.match(read('tarot/js/benchmark-intro-wallet.js'),/class="bm-saju-name">사주도사 \(유료\) →<\/strong>/);});
 test('2026-12-25 owner: all tarot readings end with the same approved closing and saju chooser',()=>{
  const b=read('tarot/js/benchmark-intro-wallet.js');
- const copy="오늘 카드가 보여 준 건 지금 내 앞에 놓인 흐름이에요. 그런데 이 흐름이 왜 나에게 왔는지, 언제 풀리고 어떻게 하면 내 편으로 만들 수 있는지는 카드 한 장으로는 다 보이지 않아요. 그 비밀은 내가 태어난 날, 사주 안에 있습니다. 사주도사가 그 답을 풀어 드릴게요.";
+ const copy="오늘 카드가 보여 준 건 지금 내 앞에 놓인 흐름이에요. 그런데 이 흐름이 왜 나에게 왔는지, 언제 풀리는지는 카드 한 장으로는 다 보이지 않아요. 그 비밀은 사주 안에 있습니다.";
  assert.ok(b.includes("const SAJU_CLOSING = '"+copy+"';"));
  assert.equal((b.match(/<b>다른 타로 풀이 보기<\/b>/g)||[]).length,2);
  assert.match(b,/resultSec\.append\(nx, askBox\(\)\.box\)/);assert.match(b,/out\.append\(nx, ask\.box\)/);
  assert.match(b,/box\.querySelector\('p'\)\.textContent = SAJU_CLOSING/);
+ assert.ok(b.includes('<h3>카드가 말하지 못한 한 가지</h3>'));
  assert.match(b,/class="bm-ask-go" href="\.\.\/index\.html#teachers">내 사주로 이어서 보기<\/a>/);
  assert.doesNotMatch(b,/SAJU\('(?:wolha|cheongun|wolhyang|cheonsu)'\)|ask\.set\(/);
- assert.match(read('tarot/index.html'),/js\/benchmark-intro-wallet\.js\?v=20261225-common-closing1/);
+ assert.match(read('tarot/index.html'),/js\/benchmark-intro-wallet\.js\?v=20261225-common-closing2/);
  assert.match(read('tarot/index.html'),/사주 보러 가기 \(24,900원부터\)/);
 });
 test('2026-12-24 owner: no starlight unit and no "free" wording is shown to customers',()=>{
