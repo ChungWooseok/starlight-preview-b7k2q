@@ -170,7 +170,7 @@
   function build(f, plan) {
     if (!f || !SELF[f.dayEl] || !f.counts) return [];
     var me = f.dayEl, S = SELF[me];
-    var who = f.name ? f.name + ' 님' : '손님';
+    var who = f.name ? f.name + (/님$/.test(f.name) ? '' : ' 님') : '손님';
     var most = (f.most && f.most[0]) || me;
     var missing = (f.missing || []).filter(function (e) { return ELS.indexOf(e) >= 0; });
     var countLine = ELS.map(function (e) { return ({ '목': '나무', '화': '불', '토': '흙', '금': '쇠', '수': '물' })[e] + ' ' + (f.counts[e] || 0); }).join(', ');

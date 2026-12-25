@@ -289,7 +289,7 @@ html body #payBtn:active{transform:translateY(4px)}
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js?v=20261225-abroad"></script>
-  <script src="assets/saju-reading.js?v=20261225-abroad"></script>
+  <script src="assets/saju-reading.js?v=20261225-name1"></script>
   <script>
   (function () {
     'use strict';
@@ -331,7 +331,7 @@ html body #payBtn:active{transform:translateY(4px)}
     var pr = String(chosen.priceText).split(' · ');
     $('rowAmount').innerHTML = pr.length === 2 ? '<b style="font-size:min(1.6em,calc(11.5vw - 14px));white-space:nowrap">' + pr[1] + '</b> <small style="font-size:.75em">' + pr[0] + '</small>' : '<b style="font-size:min(1.6em,calc(11.5vw - 14px));white-space:nowrap">' + chosen.priceText + '</b>';
     $('rowBirth').textContent = birth
-      ? (birth.name ? birth.name + ' 님 · ' : '손님 · ') + window.SajuFlow.birthLabel(birth)
+      ? (birth.name ? birth.name + (/님$/.test(birth.name) ? '' : ' 님') + ' · ' : '손님 · ') + window.SajuFlow.birthLabel(birth)
       : '아직 입력 전 — 사주 정보를 먼저 입력해 주세요';
     var previewReady = !!(window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false);
     $('payKicker').textContent = paymentReady ? '결제 안내' : '결제 준비 중';

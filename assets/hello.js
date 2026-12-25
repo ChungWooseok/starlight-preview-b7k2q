@@ -34,7 +34,7 @@
     if (name && name !== '-') {
       const change = el('button', '', '이름 바꾸기');
       change.type = 'button'; change.addEventListener('click', ask);
-      line.append(el('span', '', name + '님, 무엇을 볼까요?'), change);
+      line.append(el('span', '', name + (/님$/.test(name) ? '' : '님') + ', 무엇을 볼까요?'), change);
     }
     /* 로그인했는지 첫 화면에서 바로 알 수 있게 한다 (2026-12-24) */
     let member = false; try { member = !!localStorage.getItem('sajudosa-member-v1'); } catch {}

@@ -936,11 +936,11 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 사주 입력</div>
   <header class="site-header"><div class="header-inner"><a class="brand-logo-link brand" href="index.html" aria-label="사주도사 홈"><img class="brand-logo-new" src="assets/brand/logo-main-white.png?v=20261224-orange" alt="사주도사.com"></a><a class="return-link" id="returnLink" href="index.html#teachers">도사 소개로 돌아가기</a></div></header>
   <main>
-    <section class="hero"><div class="hero-card wrap"><p class="kicker">SAJU READING · BEGIN WITH YOUR BIRTH INFO</p><h1 id="pageTitle">태어난 때의 흐름을 살펴볼 준비</h1><p class="hero-copy">이름과 생년월일시, 출생 지역을 넣으면 명식표와 여섯 도사의 2027년 풀이가 담긴 결과지로 이어집니다.</p><span class="teacher-chip" id="teacherChip" hidden></span><a class="teacher-chip" id="moneyChip" href="money/index.html">금전 전문 도사 · 투자 체질 사주(6유형) 보기 →</a></div></section>
+    <section class="hero"><div class="hero-card wrap"><p class="kicker">SAJU READING · BEGIN WITH YOUR BIRTH INFO</p><h1 id="pageTitle">태어난 때의 흐름을 살펴볼 준비</h1><p class="hero-copy">이름과 생년월일시, 출생 지역을 넣으면 명식표와 고르신 도사의 2027년 풀이가 담긴 결과지로 이어집니다.</p><span class="teacher-chip" id="teacherChip" hidden></span><a class="teacher-chip" id="moneyChip" href="money/index.html">금전 전문 도사 · 투자 체질 사주(6유형) 보기 →</a></div></section>
     <section class="wrap form-wrap"><form class="form-card" id="sajuForm" novalidate aria-labelledby="sajuFormTitle">
       <h2 class="saju-form-title" id="sajuFormTitle">사주 입력</h2>
       <div class="birth-essential" aria-label="이름과 출생 정보">
-      <div class="field name-entry"><label for="nameField">이름</label><input id="nameField" lang="ko" inputmode="text" name="name" type="text" maxlength="20" autocomplete="name" aria-label="이름 (선택)" aria-describedby="nameHelp" placeholder="예: 홍길동"><button type="button" data-name-language-switch="nameField" aria-pressed="false" style="margin:5px 0 0;padding:3px 0;align-self:flex-end;background:none;border:0;color:inherit;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer">영문 이름 입력</button><p class="field-hint" id="nameHelp">비워 두면 결과지에 ‘손님’으로 표시됩니다.</p></div>
+      <div class="field name-entry"><label for="nameField">이름</label><input id="nameField" lang="ko" inputmode="text" name="name" type="text" maxlength="20" autocomplete="name" aria-label="이름 또는 별명" aria-describedby="nameHelp" placeholder="예: 홍길동"><button type="button" data-name-language-switch="nameField" aria-pressed="false" style="margin:5px 0 0;padding:3px 0;align-self:flex-end;background:none;border:0;color:inherit;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer">영문 이름 입력</button><p class="field-hint" id="nameHelp">이름이나 별명을 적어 주세요. 결과지에 이 이름으로 불러 드립니다.</p></div>
       <fieldset class="field birth-group birth-date-box">
         <legend>생년월일</legend>
         <div class="birth-parts wp-row" data-wp-row="date" id="wpDateRow">
@@ -1070,7 +1070,7 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js?v=20261225-abroad"></script>
-  <script src="assets/saju-reading.js?v=20261225-abroad"></script>
+  <script src="assets/saju-reading.js?v=20261225-name1"></script>
   <script>
     const profiles = window.SAJUBOSAL_TEACHERS || {};
     const params = new URLSearchParams(location.search);
@@ -1555,7 +1555,7 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
   }
   window.SajuWheels = { state: state, snapTo: snapTo };
 })();
-</script><script src="assets/saju-name-input.js?v=region-hangul1222"></script><script src="assets/saju-steps.js?v=20261225-abroad"></script>
+</script><script src="assets/saju-name-input.js?v=region-hangul1222"></script><script src="assets/saju-steps.js?v=20261225-name1"></script>
 <script src="assets/exit.js?v=20261224-m1"></script>
 <script src="assets/member-config.js?v=20261223-member"></script><script src="assets/visit-count.js?v=20261225-visit3"></script>
 </body>

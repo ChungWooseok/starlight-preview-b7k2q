@@ -327,7 +327,7 @@
 
   /* 고민 질문 입력이 없을 때도 프리미엄용 '질문 답장' 자리에 들어갈 안내 문장 */
   function noQuestionNote(f, teacherId) {
-    return fill('질문을 적어 주시면 이 자리에 ‘' + (f.name || '손님') + ' 님의 고민에 맞춘 도사님 답장이 500~800자로 붙습니다. 이번에는 질문 없이 명식만으로 풀어 드렸습니다. ' + teacherTail(teacherId), toneOf(teacherId));
+    return fill('질문을 적어 주시면 이 자리에 ‘' + (f.name ? f.name + (/님$/.test(f.name) ? '' : ' 님') : '손님') + '의 고민’에 맞춘 도사님 답장이 500~800자로 붙습니다. 이번에는 질문 없이 명식만으로 풀어 드렸습니다. ' + teacherTail(teacherId), toneOf(teacherId));
   }
 
   /* 기존 장(총평·성향·일·관계·건강)에 덧붙이는 명식 수치 문단 — 생일마다 달라지는 근거 */
@@ -344,9 +344,16 @@
     };
   }
 
+  /* 이름을 적은 손님은 '손님' 대신 이름으로 부른다 (saju-reading.js 의 callByName) */
+  function named(fn) {
+    return function (f) {
+      var out = fn.apply(null, arguments), R = global.SajuReading;
+      return R && R.callByName ? R.callByName(f, out) : out;
+    };
+  }
   global.SajuQuestion = { build: buildReply, detect: detectCategory };
   global.SajuPersonal = {
-    toneOf: toneOf, buildExtras: buildExtras, monthExtra: monthExtra, chartLine: chartLine, extraLines: extraLines,
+    toneOf: toneOf, buildExtras: named(buildExtras), monthExtra: monthExtra, chartLine: chartLine, extraLines: named(extraLines),
     groupCounts: groupCounts, strengthWord: strengthWord, noQuestionNote: noQuestionNote
   };
 })(typeof window !== 'undefined' ? window : this);

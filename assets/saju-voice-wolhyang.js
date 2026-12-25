@@ -158,7 +158,7 @@
     'press': '책임이 무거워지고 바빠지는 달이에요. 해야 할 일을 작은 것부터 순서대로 처리하고, 남의 부탁은 “언제까지?”를 먼저 물어보세요. 끼니는 거르지 마세요.'
   };
 
-  function who(f) { return f.name ? f.name + ' 님' : '손님'; }
+  function who(f) { return f.name ? f.name + (/님$/.test(f.name) ? '' : ' 님') : '손님'; }
   function elCounts(f) { return R.EL_ORDER.map(function (e) { return R.EL_WORD[e] + ' ' + f.counts[e] + '개'; }).join(' · '); }
   function monthList(arr) { return arr.length ? arr.map(function (m) { return m + '월'; }).join('·') : '없음'; }
   function pillarTxt(f) { return f.pillarRows.filter(function (x) { return x.gz; }).map(function (x) { return x.gz + '(' + x.stemHanja + x.branchHanja + ')'; }).join(' · '); }
@@ -312,6 +312,9 @@
     ];
   };
 
+  /* 달마다의 글도 이름을 적은 손님은 이름으로 부른다 */
+  var monthText = V.month;
+  V.month = function (f, mo) { return R.callByName(f, monthText(f, mo)); };
   global.SAJU_VOICES = global.SAJU_VOICES || {};
   global.SAJU_VOICES.wolhyang = V;
 })(typeof window !== 'undefined' ? window : this);

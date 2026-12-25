@@ -158,7 +158,7 @@
     'press': '책임이 무거워지는 달입니다. 우선순위를 정하고, 감당할 범위를 상대에게 분명히 말하십시오.'
   };
 
-  function who(f) { return f.name ? f.name + ' 님' : '손님'; }
+  function who(f) { return f.name ? f.name + (/님$/.test(f.name) ? '' : ' 님') : '손님'; }
   function elCounts(f) { return R.EL_ORDER.map(function (e) { return R.EL_WORD[e] + ' ' + f.counts[e] + '개'; }).join(' · '); }
   function monthList(arr) { return arr.length ? arr.map(function (m) { return m + '월'; }).join('·') : '없음'; }
   function pillarTxt(f) { return f.pillarRows.filter(function (x) { return x.gz; }).map(function (x) { return x.gz + '(' + x.stemHanja + x.branchHanja + ')'; }).join(' · '); }
@@ -319,6 +319,9 @@
     ];
   };
 
+  /* 달마다의 글도 이름을 적은 손님은 이름으로 부른다 */
+  var monthText = V.month;
+  V.month = function (f, mo) { return R.callByName(f, monthText(f, mo)); };
   global.SAJU_VOICES = global.SAJU_VOICES || {};
   global.SAJU_VOICES.taesan = V;
 })(typeof window !== 'undefined' ? window : this);

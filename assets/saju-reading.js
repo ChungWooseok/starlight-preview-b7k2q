@@ -50,9 +50,26 @@
     var name=String(value||'').trim();
     var spaced=name.replace(/(?:\s+님(?:\s*님)*|님{2,})$/u,'').trim();
     if(spaced!==name)return spaced||name;
-    if(/^[가-힣]{4,}님$/u.test(name)||/^[가-힣]{3}님$/u.test(name))return name.slice(0,-1);
+    // '검수손님', '김선생님'처럼 님까지가 한 낱말인 이름은 자르지 않는다.
+    if(/(?:손|고객|선생|사장|대표|회장|원장|교수|목사|신부|스|햇|달|별|하느|하나|부처|공주|왕자|도련|어머|아버|할머|할아버|부모|이모|고모|형|누|회원|도사|마)님$/.test(name))return name;
+    if(/^[가-힣]{3,}님$/.test(name))return name.slice(0,-1);
     return name;
   }
+
+  // 부르는 말은 한 번만 붙인다: '홍길동' → '홍길동 님', '검수손님' → '검수손님'
+  function politeName(name) { return name ? name + (/님$/.test(name) ? '' : ' 님') : '손님'; }
+  // 풀이 글에서 읽는 분을 가리키는 '손님'을 적어 주신 이름으로 바꾼다. 가게에 오는 손님('새 손님', '손님이 와도')은 그대로 둔다.
+  function callByName(f, value) {
+    if (!f || !f.name || /(^|[^가-힣])손님/.test(f.name)) return value;
+    if (typeof value === 'string') return value.replace(/(^|[^가-힣])손님(?=의|께|은|도|이|에게|을| 자신| 마음| 혼자| 곁| 사주| 자리)(?!이 와)/g, function (all, before, at, whole) {
+      return /(?:새|급한)\s$/.test(whole.slice(Math.max(0, at - 3), at + before.length)) ? all : before + politeName(f.name);
+    });
+    if (Array.isArray(value)) return value.map(function (x) { return callByName(f, x); });
+    if (value && typeof value === 'object') { var out = {}; Object.keys(value).forEach(function (k) { out[k] = callByName(f, value[k]); }); return out; }
+    return value;
+  }
+
+  function named(fn) { return function (f) { return callByName(f, fn.apply(null, arguments)); }; }
 
   function buildFacts(inp) {
     var engine = global.SajuEngine;
@@ -270,7 +287,7 @@
   // 마지막 장은 인사말이 아니라 명식·세운·월별 풀이에서 도출한 결론이다.
   function buildClosing(f, teacherId, planKey, displayedMonths) {
     teacherId = ['wolha','cheongun','wolhyang','taesan','cheonsu','cheongi'].indexOf(teacherId) < 0 ? 'wolhyang' : teacherId;
-    var who = f.name ? f.name + ' 님' : '손님';
+    var who = politeName(f.name);
     var day = f.dayStem + f.dayEl;
     var strongest = f.most.map(function(e){return EL_WORD[e] + ' ' + f.counts[e] + '개';}).join('·');
     var yearRel = f.year2027.stemRel;
@@ -412,7 +429,7 @@
     var a=inf[stemGod], b=inf[branchGod];
     if (!a || !b) throw new Error('오늘의 십성을 계산하지 못했습니다.');
     var formal=['cheongun','taesan','cheongi'].indexOf(teacherId)>=0;
-    var who=f.name?f.name+' 님':'손님';
+    var who=politeName(f.name);
     // Personalize the daily introduction using the same submitted question as the main report.
     var reply=buildQuestionReply(f,teacherId,question);
     var focus={
@@ -452,7 +469,7 @@
     var q=String(question||'').trim();
     if(!q) return null;
     var formal=['cheongun','taesan','cheongi'].indexOf(teacherId)>=0;
-    var who=f.name?f.name+' 님':'손님';
+    var who=politeName(f.name);
     var voice={
       wolha:'지금 마음이 어떤지부터 차분히 살펴봐요.',
       cheongun:'지금 확인할 수 있는 사실을 기준으로 말씀드리겠습니다.',
@@ -514,8 +531,20 @@
       end='사업의 운을 좋게 쓰는 길은 무리한 확장이 아니라 고객의 필요와 실제 숫자를 확인하며 지속 가능한 선택을 하는 것이에요.';
     } else if(/취업|직장|퇴사|이직|승진|일자리|면접|직업|시험|합격/.test(q)){
       topic='일과 진로';
-      lead='일과 진로 문제에서는 무엇을 원하는지와 지금 갖춘 조건을 분리해서 봐야 해요. 합격이나 승진, 새 직장을 사주로 확정할 수 없어요.';
-      action='구직이라면 원하는 직무의 실제 공고를 세 개 골라 요구 조건과 내 경험을 비교해 보세요. 이직이나 퇴사 고민이라면 현재 수입, 생활비 여유, 다음 일의 가능성을 점검한 뒤 결정하세요. 시험이라면 남은 시간을 계산해 가장 부족한 부분을 먼저 보완하세요.';
+      // 네 가지 고민을 한꺼번에 말하지 않고, 적어 주신 이야기에만 답한다.
+      var job=/시험|합격|자격증/.test(q)?'exam':/승진|진급/.test(q)?'rise':/퇴사|그만/.test(q)&&!/새 ?직장|구직|이직|취업/.test(q)?'quit':'seek';
+      lead={
+        exam:'시험을 앞두고 마음이 무거우시겠어요. 합격은 사주로 정해지는 것이 아니라 남은 시간을 어떻게 쓰느냐에 달려 있어요.',
+        rise:'승진을 바라는 마음에는 그동안 애쓴 시간이 담겨 있어요. 사주로 결과를 확정할 수는 없지만, 내 몫을 알리는 준비는 지금 할 수 있어요.',
+        quit:'그만두고 싶을 만큼 지치셨다면 그 마음부터 가볍게 보지 마세요. 다만 떠날지 남을지는 사주가 아니라 실제 형편을 보고 정하셔야 해요.',
+        seek:'새 직장을 찾는 일은 설레면서도 불안한 일이에요. 어디에 붙을지는 사주로 확정할 수 없지만, 무엇부터 준비할지는 분명히 정할 수 있어요.'
+      }[job];
+      action={
+        exam:'시험 날까지 남은 날을 세고, 가장 자주 틀리는 부분 하나를 먼저 고르세요. 새 책을 더 사기보다 틀린 문제를 다시 푸는 시간을 매일 같은 때에 두세요. 마지막 한 주는 새 내용을 줄이고 잠과 끼니를 지키세요.',
+        rise:'올해 맡아서 끝낸 일을 세 가지 고르고, 무엇이 얼마나 나아졌는지 숫자로 적으세요. 그다음 윗사람에게 다음 자리에 필요한 것이 무엇인지 직접 물어보세요. 부족하다고 들은 한 가지를 석 달 안에 보여 줄 일로 바꾸세요.',
+        quit:'힘든 까닭이 일인지, 사람인지, 돈인지 하나로 좁혀 적으세요. 한 달 생활비로 몇 달을 버틸 수 있는지 세어 보고, 부서나 시간을 바꿔 풀 수 있는지도 먼저 물어보세요. 몸이 상할 만큼 힘들다면 버티는 것보다 쉬는 방법을 먼저 찾으세요.',
+        seek:'첫째, 꼭 지킬 조건 두 가지를 정하세요. 월급, 거리, 일하는 시간 가운데 고르시면 돼요. 둘째, 마음에 드는 채용 공고 세 개를 놓고 똑같이 요구하는 것을 찾으세요. 셋째, 그것을 해 본 경험을 한 줄씩 적어 이력서 맨 위에 두세요. 지금 다니는 곳이 있다면 새 자리가 정해진 뒤에 그만두는 편이 안전해요.'
+      }[job];
       end='한 번의 결과가 손님의 능력을 정하는 것은 아니에요. 오늘 준비할 수 있는 일에 힘을 보태면 다음 선택의 폭도 넓어져요.';
     } else if(/돈|재물|금전|주식|코인|투자|빚|대출|부동산|로또|복권|경제/.test(q)){
       topic='돈과 재물';
@@ -541,7 +570,7 @@
       t('이미 거절을 들었다면 더 연락하거나 마음을 바꾸려 애쓰지 마세요. 아직 직접 들은 말이 아니라면 한 번만 조심스럽게 확인하고, 원치 않거나 답이 없으면 물러나세요.'),
       t('상대의 선택이 손님의 가치를 정하지는 않아요. 자신을 존중하며 마음을 회복하는 시간을 가지세요. 서로 마음을 주고받는 인연에 힘을 남겨 두세요.')
     ];
-    return {quote:t(end),paras:p,closing:closing,recognized:topic!=='손님의 고민',topic:topic};
+    return {quote:callByName(f,t(end)),paras:callByName(f,p),closing:callByName(f,closing),recognized:topic!=='손님의 고민',topic:topic};
   }
 
   function isBusiness(q) {
@@ -575,7 +604,7 @@
     if (!row) return {quote:q, verdict:'', paras:reply.paras.slice(0, 3)};
     return {quote:q, verdict:'2027년은 ' + row[0] + (formal ? '입니다' : '예요'), paras:[
       t(row[1]),
-      t('사주로 보면 손님은 ' + f.dayStem + '(' + f.dayHanja + ') 일간이고, 2027년 ' + y.gz + '년은 손님께 ‘' + y.stemGod + '’의 해예요. 위 답은 이 관계를 바탕으로 읽은 것이에요.'),
+      callByName(f, t('사주로 보면 손님은 ' + f.dayStem + '(' + f.dayHanja + ') 일간이고, 2027년 ' + y.gz + '년은 손님께 ‘' + y.stemGod + '’의 해예요. 위 답은 이 관계를 바탕으로 읽은 것이에요.')),
       t('먼저 하실 일: ' + row[2]),
       t('사주가 결과를 약속해 주는 것은 아니에요. 힘을 줄 때와 아낄 때를 아는 데 쓰세요.')]};
   }
@@ -588,7 +617,7 @@
       return { m: mo.m, gz: mo.gz, hanja: mo.hanja, tone: mo.tone, toneLabel: mo.toneLabel, season: mo.season,
         title: v.title || (mo.m + '월 · ' + gzLabel(mo.gz)), badge: v.badge || mo.toneLabel, paras: v.paras || [], advice: v.advice || '' };
     });
-    return {
+    return callByName(f, {
       summary: voice.summary(f) || [],
       personality: voice.personality(f) || { top: [], bottom: [], strengths: [], cautions: [] },
       work: voice.work(f) || { paras: [], tips: [] },
@@ -597,11 +626,11 @@
       monthsIntro: voice.monthIntro(f) || [],
       months: monthsOut,
       closing: buildClosing(f, teacherId, 'basic')
-    };
+    });
   }
 
   global.SajuReading = {
-    buildFacts: buildFacts, normalizeRecipientName: normalizeRecipientName, buildReading: buildReading, buildClosing: buildClosing, buildRelationship: buildRelationship, buildDaily: buildDaily, buildWishAnswer: buildWishAnswer, buildQuestionReply: buildQuestionReply, kstDay: kstDay, pickVoice: pickVoice,
+    buildFacts: buildFacts, normalizeRecipientName: normalizeRecipientName, politeName: politeName, callByName: callByName, buildReading: buildReading, buildClosing: named(buildClosing), buildRelationship: named(buildRelationship), buildDaily: buildDaily, buildWishAnswer: buildWishAnswer, buildQuestionReply: buildQuestionReply, kstDay: kstDay, pickVoice: pickVoice,
     yearGz: yearGz, hanjaOf: hanjaOf, gzLabel: gzLabel, rel: rel, josa: josa, hae: hae, eul: eul, ieyo: ieyo,
     CAN: CAN, JI: JI, HANJA_CAN: HANJA_CAN, HANJA_JI: HANJA_JI, ELEM: ELEM, EL_ORDER: EL_ORDER,
     EL_WORD: EL_WORD, EL_HANJA: EL_HANJA, SEASON: SEASON, TONE_LABEL: TONE_LABEL, REL_WORD: REL_WORD, GOD_GROUP: GOD_GROUP

@@ -92,7 +92,7 @@
     { title: '무슨 이름으로 불러드릴까요?', sub: '결과지에 이 이름으로 불러 드려요.', face: true, when: () => !known,
       draw() { const n = input('text', A.name, '예: 홍길동', 20); n.setAttribute('aria-label', '이름'); n.addEventListener('input', () => { A.name = n.value.trim(); }); body.append(n); },
       check() { if (!A.name) return say('이름이나 별명을 적어 주세요.'); if (!called) try { localStorage.setItem('sajudosa-call-name', A.name); } catch {} return true; } },
-    { title: () => A.name + '님, 생년월일을 알려 주시겠어요?', face: () => known, sub: '숫자 여덟 개만 누르세요. 예: 19650315',
+    { title: () => A.name + (/님$/.test(A.name) ? '' : '님') + ', 생년월일을 알려 주시겠어요?', face: () => known, sub: '숫자 여덟 개만 누르세요. 예: 19650315',
       draw() {
         const show = d => d.length <= 4 ? d : d.length <= 6 ? d.slice(0, 4) + '.' + d.slice(4) : d.slice(0, 4) + '.' + d.slice(4, 6) + '.' + d.slice(6);
         const n = input('text', show(A.date), '1965.03.15', 10); n.inputMode = 'numeric'; n.setAttribute('aria-label', '생년월일 여덟 자리');
@@ -193,7 +193,7 @@
     closeSheet();
     const [y, m, d] = ymd(), shade = el('div', 'shade'), s = el('div', 'sheet');
     s.setAttribute('role', 'group'); s.setAttribute('aria-label', '입력 확인과 동의');
-    s.append(el('h2', '', A.name + '님, 맞는지 봐 주세요'));
+    s.append(el('h2', '', A.name + (/님$/.test(A.name) ? '' : '님') + ', 맞는지 봐 주세요'));
     const dl = el('dl'), row = (k, v) => dl.append(el('dt', '', k), el('dd', '', v));
     row('생년월일', (A.cal === 'lunar' ? '음력 ' + (A.leap ? '윤달 ' : '평달 ') : '양력 ') + y + '년 ' + m + '월 ' + d + '일');
     if (A.cal === 'lunar') { const c = E.lunarToSolar(y, m, d, hasLeap() && A.leap); row('양력으로', c.y + '년 ' + c.m + '월 ' + c.d + '일'); }

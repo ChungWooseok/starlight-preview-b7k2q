@@ -158,7 +158,7 @@
     'press': '관성의 기운이 들어오는 달입니다. 책임과 의무가 늘어납니다. 우선순위를 정하고, 감당할 수 있는 범위를 분명히 말하십시오.'
   };
 
-  function who(f) { return f.name ? f.name + ' 님' : '손님'; }
+  function who(f) { return f.name ? f.name + (/님$/.test(f.name) ? '' : ' 님') : '손님'; }
   function elCounts(f) { return R.EL_ORDER.map(function (e) { return R.EL_WORD[e] + ' ' + f.counts[e] + '개'; }).join(' · '); }
   function monthList(arr) { return arr.length ? arr.map(function (m) { return m + '월'; }).join('·') : '없음'; }
   function pillarTxt(f) { return f.pillarRows.filter(function (x) { return x.gz; }).map(function (x) { return x.gz + '(' + x.stemHanja + x.branchHanja + ')'; }).join(' · '); }
@@ -321,6 +321,9 @@
     ];
   };
 
+  /* 달마다의 글도 이름을 적은 손님은 이름으로 부른다 */
+  var monthText = V.month;
+  V.month = function (f, mo) { return R.callByName(f, monthText(f, mo)); };
   global.SAJU_VOICES = global.SAJU_VOICES || {};
   global.SAJU_VOICES.cheongun = V;
 })(typeof window !== 'undefined' ? window : this);

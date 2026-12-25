@@ -6,7 +6,7 @@
 /* Only fetch the selected teacher's existing voice pack. The order verification gate
    below remains authoritative; query input is used only as a harmless preload hint. */
 (function(){
-  var paths={wolha:'assets/saju-voice-wolha.js?v=20261225-place2',cheongun:'assets/saju-voice-cheongun.js?v=20261225-place2',wolhyang:'assets/saju-voice-wolhyang.js?v=20261225-place2',taesan:'assets/saju-voice-taesan.js?v=20261225-place2',cheonsu:'assets/saju-voice-cheonsu.js?v=20261225-place2',cheongi:'assets/saju-voice-cheongi.js?v=20261225-place2'};
+  var paths={wolha:'assets/saju-voice-wolha.js?v=20261225-name1',cheongun:'assets/saju-voice-cheongun.js?v=20261225-name1',wolhyang:'assets/saju-voice-wolhyang.js?v=20261225-name1',taesan:'assets/saju-voice-taesan.js?v=20261225-name1',cheonsu:'assets/saju-voice-cheonsu.js?v=20261225-name1',cheongi:'assets/saju-voice-cheongi.js?v=20261225-name1'};
   var pending=Object.create(null);
   function pathFor(id){return Object.prototype.hasOwnProperty.call(paths,id)?paths[id]:null;}
   var hinted=pathFor(new URLSearchParams(location.search).get('teacher'));
@@ -30,7 +30,7 @@
 </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6efe0">
-  <meta name="description" content="생년월일시와 출생 지역으로 풀어 낸 2027 신년운세 결과지입니다. 사주 명식표와 여섯 도사의 깊은 풀이를 담았습니다.">
+  <meta name="description" content="생년월일시와 출생 지역으로 풀어 낸 2027 신년운세 결과지입니다. 사주 명식표와 고르신 도사의 깊은 풀이를 담았습니다.">
   <title>2027 신년운세 결과지 | 사주도사</title>
   <link rel="stylesheet" href="assets/fonts.css?v=20261225b">
   <link rel="stylesheet" href="assets/legal.css?v=chk8">
@@ -931,7 +931,7 @@
 
     <p id="sampleNotice" hidden role="status" style="margin:24px auto;text-align:center;color:#69564a;font-weight:600;font-size:14px">시험 결과지 · 실제 결제 및 발행 없음</p>
     <p class="cross"><a href="tarot/index.html">✦ 타로도 보기</a></p>
-    <p class="back"><a href="archive.html">▣ 내 보관함에서 다시 보기</a></p>
+    <p class="back" id="archiveBack"><a href="archive.html">▣ 내 보관함에서 다시 보기</a></p>
     <p class="back"><a href="index.html">← 첫 화면 두 문으로 돌아가기</a></p>
   </main>
 
@@ -949,9 +949,9 @@
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js?v=20261225-abroad"></script>
-  <script src="assets/saju-reading.js?v=20261225-abroad"></script>
-  <script src="assets/saju-personal.js"></script>
-  <script src="assets/saju-story.js?v=20261223-typo"></script>
+  <script src="assets/saju-reading.js?v=20261225-name1"></script>
+  <script src="assets/saju-personal.js?v=20261225-name1"></script>
+  <script src="assets/saju-story.js?v=20261225-name1"></script>
 <script src="assets/voice-player.js"></script>
 <script src="assets/admin-preview.js?v=20261225-1"></script>
   <script>  (function () {
@@ -1101,11 +1101,11 @@
       var base = fallback || { summary: [], personality: {}, work: {}, relation: {}, health: {}, monthsIntro: [], months: [], closing: [] };
       function arr(v, fb) {
         var items=Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string' && x.trim(); }) : (Array.isArray(fb) ? fb : []);
-        if(isClaude)items=items.map(function(x){return x.split('[고객님]').join(facts.name ? facts.name+' 님' : '손님');});
+        if(isClaude)items=items.map(function(x){return x.split('[고객님]').join(facts.name ? facts.name+(/님$/.test(facts.name) ? '' : ' 님') : '손님');});
         if(!facts.name)return items;
         // Server-generated summaries may already include the duplicated polite suffix.
         return items.map(function(x){
-          return x.split(facts.name).map(function(part,i){return i?part.replace(/^(?:\s*님){2,}/,' 님'):part;}).join(facts.name);
+          return x.split(facts.name).map(function(part,i){return i?(/님$/.test(facts.name)?part.replace(/^(?:\s*님)+/,''):part.replace(/^(?:\s*님){2,}/,' 님')):part;}).join(facts.name);
         });
       }
       function obj(o, k) { return (o && o[k] && typeof o[k] === 'object') ? o[k] : {}; }
@@ -1274,6 +1274,8 @@
       $('resultContent').hidden = false;
       if (sampleMode) {
         $('sampleNotice').hidden = false;
+        /* 미리보기는 보관함에 저장하지 않으므로 '다시 보기'로 안내하지 않는다 */
+        $('archiveBack').textContent = '미리보기는 내 보관함에 저장되지 않습니다. 결제하고 받으신 결과지만 저장됩니다.';
         $('samplePrintLabel').hidden = false;
         document.querySelector('.topbar').textContent = '사주도사 · 결과지 미리보기';
         setTimeout(cutPreview, 0);
@@ -1341,8 +1343,8 @@
     var reading = normalizeReading(serverReading, facts, teacherId, plan, inp.question);
     var hasPremium = plan === 'premium';
 
-    if ($('guestName')) { $('guestName').textContent = (facts.name ? facts.name + ' 님의' : '손님의') + ' 사주풀이'; $('guestName').hidden = false; }
-    document.title = teacher.name + ' · ' + (sampleMode ? '미리보기 · ' : (facts.name ? facts.name + ' 님 ' : '')) + '2027 신년운세 결과지 | 사주도사';
+    if ($('guestName')) { $('guestName').textContent = (facts.name ? facts.name + (/님$/.test(facts.name) ? '' : ' 님') + '의' : '손님의') + ' 사주풀이'; $('guestName').hidden = false; }
+    document.title = teacher.name + ' · ' + (sampleMode ? '미리보기 · ' : (facts.name ? facts.name + (/님$/.test(facts.name) ? '' : ' 님') + ' ' : '')) + '2027 신년운세 결과지 | 사주도사';
     var issuedAt = (orderCtx && (orderCtx.issued_at || orderCtx.paid_at)) ? Date.parse(orderCtx.issued_at || orderCtx.paid_at) : Date.now();
     if (!sampleMode && window.SajuFlow) {
       window.SajuFlow.saveFlow(teacherId, plan);
@@ -1367,7 +1369,7 @@
     $('certificateDate').textContent = (sampleMode ? '미리보기 · ' : '') + issueYear + '년 ' + issueMonth + '월 ' + issueDay + '일';
 
     /* ── 명식표 ── */
-    var birthLine = (facts.name ? facts.name + ' 님 · ' : '') + facts.calInput;
+    var birthLine = (facts.name ? facts.name + (/님$/.test(facts.name) ? '' : ' 님') + ' · ' : '') + facts.calInput;
     if (facts.cal === '음력') birthLine += ' (' + facts.solarLabel + ')';
     birthLine += ' · ' + (facts.timeUnknown ? '태어난 시각 모름' : facts.rawTimeLabel + '생');
     if (facts.sex) birthLine += ' · ' + facts.sex;
