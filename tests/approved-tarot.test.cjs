@@ -269,7 +269,7 @@ test('Home entrances use equal tracks and clearly distinguish free and paid prod
  const html=read('index.html'),css=read('hero1222.css'),money=read('money/index.html');
  const links=[...html.matchAll(/<a class="door door-(tarot|saju|money)"[^>]*>([\s\S]*?)<\/a>/g)];
  assert.equal(links.length,3);
- for(const [_,type,body] of links)assert.match(body,new RegExp('class="door-payment">'+(type==='tarot'?'\\(10,000원부터\\)':type==='saju'?'\\(기본 24,900원\\) \\(종합 30,000원\\)':'\\(30,000원\\)')+'<'));
+ for(const [_,type,body] of links)assert.match(body,new RegExp('class="door-payment">'+(type==='tarot'?'\\(10,000원부터\\)':type==='saju'?'\\(기본 24,900원\\)<br>\\(종합 30,000원\\)':'\\(30,000원\\)')+'<'));
  assert.match(css,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\);grid-auto-rows:1fr/);
  assert.match(css,/\.hero \.doors \.door\{grid-column:auto/);
  assert.match(css,/\.door-payment\{color:#ffdb31/);
