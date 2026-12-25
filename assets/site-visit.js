@@ -1,5 +1,14 @@
 /* 2026-12-25 다트 제작 · 사이트 익명 방문 집계, 비차단 */
 (()=>{'use strict';try{
+ /* 2026-12-25 우석님 지시: 우석님 기기는 세지 않습니다.
+    주소 끝에 ?owner=1 을 붙여 한 번 열면 이 브라우저는 빠지고, ?owner=0 이면 다시 셉니다.
+    같은 탭에서 관리자로 로그인한 흔적이 있어도 그때부터 이 브라우저를 뺍니다. */
+ const ownerKey='sajudosa_visit_owner_v1',owner=new URLSearchParams(location.search).get('owner');
+ const tell=text=>{const n=document.createElement('p');n.setAttribute('role','status');n.textContent=text;n.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:2147483647;margin:0;padding:14px;border-radius:12px;background:#fffbf0;color:#171717;border:1px solid #a38c68;text-align:center;font:700 16px/1.5 sans-serif';document.body.append(n);setTimeout(()=>n.remove(),6000);};
+ if(owner==='1'){localStorage.setItem(ownerKey,'1');tell('이 기기는 이제 방문자 수에 넣지 않습니다.');}
+ if(owner==='0'){localStorage.removeItem(ownerKey);tell('이 기기를 다시 방문자 수에 넣습니다.');}
+ if(sessionStorage.getItem('sajudosa_admin_session_v1'))localStorage.setItem(ownerKey,'1');
+ if(localStorage.getItem(ownerKey)==='1')return;
  if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
  if(navigator.webdriver===true||/bot|crawler|spider|headless/i.test(navigator.userAgent))return;
  const key='sajudosa_visit_browser_v1',dayKey='sajudosa_visit_recorded_v1';
