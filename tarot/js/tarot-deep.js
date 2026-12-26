@@ -175,6 +175,7 @@
     const out = document.getElementById('lum-outcome'); if (!out) return;
     let box = document.getElementById('lum-deep');
     if (!box) { box = el('section'); box.id = 'lum-deep'; const pager = document.getElementById('lum-card-pager'); (pager || document.getElementById('lum-spread')).after(box); }
+    const ask = out.querySelector('.bm-ask'); // 다시 그려도 사주 안내 상자를 잃지 않게 먼저 잡아 둔다
     box.replaceChildren();
     const id = topic?.id && TOPIC[topic.id] ? topic.id : 'love';
     const T = TOPIC[id], word = TOPIC_WORD[id];
@@ -263,6 +264,7 @@
     };
     const closing=closingByTopic[id], lastLens=lens(cards.indexOf(picked.at(-1)));
     sec2.append(el('p','lum-deep-note',personal?.rejection?personal.takeaway:closing[0]+' '+closing[1][Number.isInteger(lastLens)&&lastLens>=0&&lastLens<4?lastLens:0]));
+    if (ask) box.append(ask); // 2026-12-26 우석님: 1월~12월 풀이보다 앞
     box.append(sec2);
   }
   window.StarlightDeep = Object.freeze({ render, question, together });
