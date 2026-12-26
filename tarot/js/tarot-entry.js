@@ -41,8 +41,9 @@
   ];
   const paidBack=byId('paid-back'), paidBrand=paidBack.parentElement, paidTitle=byId('lum-title');
   const paidCancel=byId('lum-cancel'), specialIntro=byId('lum-special-intro');
-  let selected=null, topicOrigin=null;
-  function showTopics(){
+  let selected=null, topicOrigin=null, selectedTier=null;
+  function showTopics(tier=null){
+    selectedTier=tier;selected=null;topicOrigin=null;grid.hidden=false;choice.hidden=true;
     main.hidden=true;paid.hidden=true;paidBrand.hidden=true;topicsView.hidden=false;
     byId('topic-heading').focus();window.scrollTo(0,0);
   }
@@ -50,7 +51,9 @@
     topicsView.hidden=true;main.hidden=false;byId('open-daily').click();
     if(!dailyDialog.open)window.scrollTo(0,0);
   }
-  byId('entry-topics').addEventListener('click',showTopics);
+  byId('entry-topics').addEventListener('click',()=>showTopics('normal'));
+  byId('entry-topics-special')?.addEventListener('click',()=>showTopics('special'));
+  document.addEventListener('sajudosa:choose-topic',()=>showTopics());
   byId('topic-daily').addEventListener('click',showDaily);
   topics.forEach(topic=>{
     const b=document.createElement('button'),img=document.createElement('img'), label=document.createElement('b'), desc=document.createElement('span');
@@ -59,6 +62,7 @@
     b.append(img,label,desc);
     b.addEventListener('click',()=>{
       selected=topic;topicOrigin=b;grid.hidden=true;choice.hidden=false;
+      choice.querySelectorAll('[data-open-tier]').forEach(btn=>{const hide=selectedTier&&btn.dataset.openTier!==selectedTier;btn.hidden=!!hide;if(hide)btn.style.setProperty('display','none','important');else btn.style.removeProperty('display');});
       byId('topic-choice-title').textContent=topic.name+' 풀이';
       byId('topic-choice-summary').textContent=topic.summary;
       byId('topic-choice-title').focus();
