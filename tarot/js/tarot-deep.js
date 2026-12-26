@@ -209,6 +209,8 @@
       if(i)addCrest(sec1,['205543','205624','205842','205713'][(i-1)%4]);
       sec1.append(part);
     });
+    const hook=window.StarlightSpread.sajuHook(personal,picked.at(-1)?.name);
+    if(hook){const h=el('p','lum-saju-link',hook);h.style.cssText='margin-top:18px;font-weight:800;word-break:keep-all';sec1.append(h);}
     box.append(sec1);
     // 2. 내년 달마다
     const Y = new Date().getFullYear() + 1;
