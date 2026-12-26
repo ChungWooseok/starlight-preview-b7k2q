@@ -7,6 +7,7 @@
   const reading=document.getElementById('reading');
   const dailyDialog=document.getElementById('daily-join-dialog');
   const credits=window.StarlightDemoCredits;
+  if(window.SajuTrial?.active()){const n=document.createElement('p');n.textContent='1월 10일까지 카카오·구글 로그인 계정당 무료 체험 1회';n.style.cssText='text-align:center;font-size:16px;font-weight:800;color:#ffe099;margin:12px auto;word-break:keep-all';menu.prepend(n);}
   function openDaily(){
     if(!credits?.canDaily())return;
     main.classList.remove('entry-view');
@@ -22,12 +23,13 @@
   }
   document.getElementById('open-daily').addEventListener('click',async()=>{
     await window.SajuAdminPreview?.ready;
+    await credits?.checkTrial?.();
     if(credits?.canDaily())openDaily();
     else credits?.askDaily();
   });
-  document.getElementById('daily-join-go').addEventListener('click',()=>{
+  document.getElementById('daily-join-go').addEventListener('click',async()=>{
     if(!credits)return;
-    credits.join();
+    if(window.SajuTrial?.active()&&window.SajuTrial.loggedIn()){await credits.checkTrial?.();}else credits.join();
     if(credits.canDaily()){dailyDialog.close();openDaily();}
   });
   const byId=id=>document.getElementById(id);
