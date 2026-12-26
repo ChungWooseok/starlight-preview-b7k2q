@@ -25,3 +25,20 @@
 .channel-stack-day .visit-stack-detail strong{font-size:16px}
 #channel-panel p.channel-stack-heading{font-size:15px;color:#c8ddf5;line-height:1.65}
 @media(max-width:740px){.channel-stack-grid{grid-template-columns:1fr}.channel-stack-card{padding:10px}.channel-stack-day{padding:5px}.channel-stack-pair{gap:8px}.channel-stack-total .visit-stack-track{height:160px}}
+
+/* 2026-12-26 · 다트: 채널 식별 제목 띠만 브랜드색으로, 통계 막대 색은 유지 */
+[data-brand="youtube"]{--brand-bg:#ff0033;--brand-text:#fff;--badge-bg:#fff;--badge-ink:#ff0033}
+[data-brand="instagram"]{--brand-bg:linear-gradient(115deg,#6534bd,#c32677 58%,#c14a21);--brand-text:#fff;--badge-bg:#fff;--badge-ink:#c13584}
+[data-brand="tiktok"]{--brand-bg:#111;--brand-text:#fff;--badge-bg:#111;--badge-ink:#fff;--brand-edge:#25f4ee}
+[data-brand="threads"]{--brand-bg:#111;--brand-text:#fff;--badge-bg:#fff;--badge-ink:#111;--brand-edge:#777}
+[data-brand="danggeun"]{--brand-bg:#ff6f0f;--brand-text:#211200;--badge-bg:#fff;--badge-ink:#ff6f0f}
+[data-brand="kakao"]{--brand-bg:#fee500;--brand-text:#251609;--badge-bg:#fee500;--badge-ink:#391b1b}
+[data-brand="naver"]{--brand-bg:#03c75a;--brand-text:#052918;--badge-bg:#fff;--badge-ink:#03c75a}
+.channel-stack-card h4.channel-brand-header{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:58px;padding:9px 12px;border-radius:11px;background:var(--brand-bg,#284b73);color:var(--brand-text,#eef6ff);border:1px solid var(--brand-edge,transparent);font-size:22px;font-weight:800}
+.channel-brand-label{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;max-width:100%;vertical-align:middle;line-height:1.25;white-space:normal;word-break:keep-all}
+.channel-brand-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:9px;background:var(--badge-bg,#fff);color:var(--badge-ink,#111);box-sizing:border-box}
+.channel-brand-icon svg{display:block;width:24px;height:24px;overflow:visible}
+[data-brand="tiktok"] .channel-brand-icon svg{filter:drop-shadow(-1px 0 #25f4ee) drop-shadow(1px 0 #fe2c55)}
+#channel-panel tbody th .channel-brand-icon{width:30px;height:30px;flex-basis:30px;border-radius:7px}
+#channel-panel tbody th .channel-brand-icon svg{width:20px;height:20px}
+@media(max-width:540px){.channel-stack-card h4.channel-brand-header{font-size:20px;min-height:54px}#channel-panel tbody th .channel-brand-label{gap:5px}#channel-panel tbody th .channel-brand-icon{width:24px;height:24px;flex-basis:24px}#channel-panel tbody th .channel-brand-icon svg{width:17px;height:17px}}
