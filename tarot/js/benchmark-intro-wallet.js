@@ -169,8 +169,10 @@
       '<ul class="bm-price"><li><b>오늘의 운세 타로</b><span><em>10,000원</em> · 카드 한 장</span></li><li><b>3장 풀이</b><span><em>20,000원</em> · 자리별 풀이 3개</span></li><li><b>5장 스페셜</b><span><em>30,000원</em> · 자리별 풀이 5개</span></li></ul>' +
       '<a class="bm-saju" href="../index.html#teachers"><span class="bm-saju-ask">내 사주도 보고 싶다면</span><strong class="bm-saju-name">사주도사 (유료) →</strong></a>';
     nav.insertAdjacentElement('afterend', menu);
+    const catalogue = nav.querySelector('.entry-guide');
+    if (catalogue) menu.append(catalogue);
     menu.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
-      $('entry-topics').click();
+      document.dispatchEvent(new Event('sajudosa:choose-topic'));
       setTimeout(() => { const t = document.querySelector('[data-topic="' + b.dataset.k + '"]'); if (t) t.click(); }, 60);
     }));
   }
