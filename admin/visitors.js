@@ -9,26 +9,48 @@ const kinds=['day','lifetime','week','month','year'],labels=['일간 방문자',
 const dayKey=t=>new Date(Date.parse(t)+32400000).toISOString().slice(0,10);
 const nfmt=n=>new Intl.NumberFormat('ko-KR').format(n)+'명';
 
-// 2026-12-26 13:00 KST 다트 제작 · 관리자 통계 전용
+// 2026-12-26 13:06 KST 다트 제작 · 관리자 통계 전용
 const comparison=document.createElement('div');comparison.className='visit-compare';comparison.hidden=true;status.before(comparison);
 function compareDays(r,first){
  const prior=new Date(Date.parse(r.anchor+'T00:00:00Z')-86400000).toISOString().slice(0,10);
- const dates=[prior,r.anchor], titles=['어제','오늘'];
- const counts=dates.map(day=>{const row=r.daily.find(d=>d.day===day);return first&&day>=first&&row&&Number.isSafeInteger(Number(row.visitors))&&Number(row.visitors)>=0?Number(row.visitors):null;});
- const maximum=Math.max(1,...counts.filter(n=>n!==null));
- const title=document.createElement('h3');title.textContent='어제 대비 오늘 방문자 수';
+ const series=[{key:'impressions',label:'총 노출수',short:'노출',unit:'회',color:'impressions'},{key:'visitors',label:'방문자 수',short:'방문',unit:'명',color:'visitors'},{key:'paid_customers',label:'실제 결제자 수',short:'결제',unit:'명',color:'paid'}];
+ const dates=[prior,r.anchor],titles=['어제','오늘'];
+ const count=(row,key,day)=>{
+   if(!row||row[key]===null||row[key]===undefined||row[key]==='')return null;
+   if(key==='visitors'&&(!first||day<first))return null;
+   const n=Number(row[key]);return Number.isSafeInteger(n)&&n>=0?n:null;
+ };
+ const matrix=dates.map(day=>series.map(s=>count(r.daily.find(d=>d.day===day),s.key,day)));
+ const maximum=Math.max(1,...matrix.flat().filter(n=>n!==null));
+ const title=document.createElement('h3');title.textContent='어제와 오늘 · 홍보 성과 비교';
+ const legend=document.createElement('div');legend.className='visit-compare-legend';
+ series.forEach(s=>{const key=document.createElement('span');const swatch=document.createElement('i');swatch.className=s.color;swatch.setAttribute('aria-hidden','true');key.append(swatch,document.createTextNode(s.label));legend.append(key);});
  const graph=document.createElement('div');graph.className='visit-compare-bars';
- counts.forEach((n,i)=>{const item=document.createElement('div');item.className='visit-compare-item';
- const amount=document.createElement('strong');amount.textContent=n===null?'미집계':nfmt(n);
- const track=document.createElement('div');track.className='visit-compare-track';
- const bar=document.createElement('div');bar.className='visit-compare-bar '+(i?'today':'yesterday');bar.style.height=n===null?'0%':(n/maximum*100)+'%';track.append(bar);
- const label=document.createElement('span');label.textContent=titles[i]+' · '+dates[i].slice(5);
- item.append(amount,track,label);graph.append(item);});
- const summary=document.createElement('p');summary.className='visit-compare-summary';
- if(counts.some(n=>n===null))summary.textContent='전일 기록 미집계: 증감 비교 불가';
- else{const delta=counts[1]-counts[0];summary.textContent=delta===0?'어제와 동일':(delta>0?'▲ ':'▼ ')+nfmt(Math.abs(delta))+(delta>0?' 증가':' 감소')+(counts[0]>0?' ('+Math.abs(delta/counts[0]*100).toFixed(1)+'%)':'');}
- const note=document.createElement('small');note.textContent='어제 하루 전체와 오늘 현재까지 비교 · 한국시간 · 관리자 제외';
- comparison.replaceChildren(title,graph,summary,note);comparison.hidden=false;
+ matrix.forEach((values,i)=>{
+   const group=document.createElement('div');group.className='visit-day-group';
+   const columns=document.createElement('div');columns.className='visit-compare-columns';
+   values.forEach((n,j)=>{
+     const s=series[j],item=document.createElement('div');item.className='visit-compare-item';
+     const amount=document.createElement('strong');amount.textContent=n===null?'미집계':n.toLocaleString('ko-KR')+s.unit;
+     const track=document.createElement('div');track.className='visit-compare-track';
+     const bar=document.createElement('div');bar.className='visit-compare-bar '+s.color;
+     if(n===null){track.classList.add('unavailable');const unavailable=document.createElement('span');unavailable.textContent=s.key==='impressions'?'연동 전':'미집계';track.append(unavailable);}
+     else{bar.style.height=(n/maximum*100)+'%';if(n===0)bar.classList.add('zero');track.append(bar);}
+     const label=document.createElement('span');label.className='visit-compare-metric';label.textContent=s.short;
+     item.append(amount,track,label);columns.append(item);
+   });
+   const label=document.createElement('h4');label.textContent=titles[i]+' · '+dates[i].slice(5);
+   group.append(columns,label);graph.append(group);
+ });
+ const summary=document.createElement('div');summary.className='visit-compare-summary';
+ series.forEach((s,i)=>{
+   const before=matrix[0][i],after=matrix[1][i],p=document.createElement('p');
+   let change='미집계';
+   if(before!==null&&after!==null){const delta=after-before;change=delta===0?'변화 없음':(delta>0?'▲ ':'▼ ')+Math.abs(delta).toLocaleString('ko-KR')+s.unit+(delta>0?' 증가':' 감소')+(before>0?' ('+Math.abs(delta/before*100).toFixed(1)+'%)':'');}
+   p.textContent=s.label+': '+change;summary.append(p);
+ });
+ const note=document.createElement('small');note.textContent='어제 하루 전체와 오늘 현재까지 비교 · 한국시간 · 같은 높이 척도 · 노출수는 플랫폼 자료 연동 전 미집계 · 결제자는 승인된 결제의 이메일 중복 제외 기준';
+ comparison.replaceChildren(title,legend,graph,summary,note);comparison.hidden=false;
 }
 function clear(msg){current=null;comparison.hidden=true;comparison.replaceChildren();kinds.forEach(k=>{el('visit-'+k).textContent='—';el('visit-'+k+'-range').textContent='';});if(rows)rows.replaceChildren();if(exportBtn)exportBtn.disabled=true;status.textContent=msg;}
 function startFor(r,k){return k==='day'?r.anchor:k==='lifetime'?'2026-12-25':r[k+'_start'];}
