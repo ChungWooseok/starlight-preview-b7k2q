@@ -3,7 +3,7 @@
  * 주문·결제·매출 기록을 만들지 않고, 타로 풀이권도 쓰지 않습니다. */
 (() => {
   'use strict';
-  let on = false;
+  let on = false, verifiedToken = '';
   const read = (store, key) => { try { return JSON.parse(window[store].getItem(key)); } catch { return null; } };
   function tokens() {
     const out = [], admin = read('sessionStorage', 'sajudosa_admin_session_v1'), m = read('localStorage', 'sajudosa-member-v1');
@@ -23,7 +23,7 @@
       try {
         const res = await fetch(base + '/functions/v1/admin-session', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: '{}', signal: stop.signal });
         const data = await res.json();
-        if (res.ok && data?.ok === true) return true;
+        if (res.ok && data?.ok === true) { verifiedToken = token; return true; }
       } catch {} finally { clearTimeout(timer); }
     }
     return false;
@@ -40,5 +40,18 @@
     if (ok) { badge(); window.dispatchEvent(new Event('admin-preview-on')); }
     return ok;
   });
-  window.SajuAdminPreview = Object.freeze({ ready, get on() { return on; } });
+  // The server repeats the authenticated allowlist check, even after the local gate.
+  async function generateReport(teacher, plan, chart, question, draft, sex) {
+    if (!(await ready) || !verifiedToken) return {ok:false,error:'admin_required'};
+    const cacheKey = 'sajudosa-admin-ai-preview-v1';
+    try {
+      const cached = read('sessionStorage', cacheKey);
+      if (draft && cached?.draft === draft && cached.teacher === teacher && cached.plan === plan && cached.until > Date.now() && cached.reading?.source === 'anthropic-report-v1') return {ok:true,reading:cached.reading};
+    } catch {}
+    const reply = await window.SajuApi.post('admin-reading-preview', {teacher,plan,chart,question,sex}, {token:verifiedToken,timeout:150000});
+    if (!reply.ok || reply.data?.reading?.source !== 'anthropic-report-v1') return {ok:false,error:reply.data?.error || reply.error || 'ai_failed'};
+    try { if(draft) window.sessionStorage.setItem(cacheKey,JSON.stringify({draft,teacher,plan,until:Date.now()+15*60*1000,reading:reply.data.reading})); } catch {}
+    return {ok:true,reading:reply.data.reading};
+  }
+  window.SajuAdminPreview = Object.freeze({ ready, generateReport, get on() { return on; } });
 })();

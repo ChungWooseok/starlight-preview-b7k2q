@@ -741,6 +741,25 @@
 @media print{.sample-print-label:not([hidden]){display:block!important;border:2px solid #8c4b39;padding:8px;color:#7b3428;font-weight:800;text-align:center;margin:8px 0 16px;break-after:avoid}}
 </style>
 <link rel="stylesheet" href="assets/brand-1223.css?v=20261225-com"><link rel="icon" href="favicon.ico"><link rel="icon" type="image/png" sizes="192x192" href="assets/brand/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="assets/brand/icon-512.png"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png"><meta property="og:image" content="https://xn--hq1bt8vba426f.com/assets/brand/og-image.png?v=20261225"><meta name="twitter:image" content="https://xn--hq1bt8vba426f.com/assets/brand/og-image.png?v=20261225"><script src="/assets/site-visit.js?v=20261226-channel8" defer></script>
+<style id="report-cover-breathing-room-20261226">
+/* 2026-12-26 다트: 표지와 긴 도사님 말씀에 균형 있는 실제 여백을 준다. */
+.red-frame > .head{padding-block:clamp(30px,8vw,56px) clamp(25px,6vw,45px);padding-inline:clamp(12px,4vw,26px)}
+.red-frame > .head h1{white-space:normal;overflow-wrap:anywhere;text-wrap:balance;margin-inline:0}
+.page > #closing .certificate-gold-frame{aspect-ratio:auto;min-height:min(95vw,760px)}
+.page > #closing #closingLetter{padding-block:clamp(44px,12cqw,78px);padding-inline:clamp(22px,8cqw,60px)}
+.page > #closing #closingParas p{word-break:keep-all;overflow-wrap:anywhere;line-height:1.75}
+.page > #closing #closingParas p+p{margin-top:1em}
+.print-action .print-action-btn[hidden]{display:none!important}
+@media print {
+  .red-frame > .head{box-sizing:border-box;min-height:227mm;display:flex;flex-direction:column;justify-content:center;padding:22mm 11mm 20mm!important;break-inside:avoid;break-after:page}
+  .red-frame > .head .who-row{margin-top:13mm}
+  .red-frame > .head h1{font-size:clamp(24px,6cqi,44px);white-space:normal}
+  .page > #closing .certificate-gold-frame{aspect-ratio:auto;min-height:245mm}
+  .page > #closing #closingLetter{padding:16mm 12mm!important}
+  .page > #closing #closingParas p{font-size:12pt;line-height:1.65}
+  #admin-preview-badge{display:none!important}
+}
+</style>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -953,7 +972,7 @@
   <script src="assets/saju-personal.js?v=20261225-name1"></script>
   <script src="assets/saju-story.js?v=20261225-name1"></script>
 <script src="assets/voice-player.js"></script>
-<script src="assets/admin-preview.js?v=20261226-admin-flow"></script>
+<script src="assets/admin-preview.js?v=20261226-ai-preview"></script>
   <script>  (function () {
     'use strict';
     var params = new URLSearchParams(location.search);
@@ -1074,6 +1093,11 @@
         text.textContent = '주문번호가 정확한지 확인해 주세요. 받으신 결과 링크를 다시 열어 보시고, 계속 열리지 않으면 고객센터로 알려 주세요.';
         pay.textContent = '사주도사 첫 화면으로 →'; pay.href = 'index.html'; pay.hidden = false;
         sub.hidden = false; sub.textContent = '문의: support.html 고객센터';
+      } else if (kind === 'preview_ai_failed') {
+        title.textContent = '실제 AI 시험 풀이를 만들지 못했습니다';
+        text.textContent = 'AI 연결 또는 결과지 분량 검증을 확인해야 합니다. 짧은 기존 문장으로 대신 표시하지 않습니다.';
+        pay.textContent = '다시 시도하기'; pay.href = location.href; pay.hidden = false;
+        sub.hidden = false; sub.textContent = '실제 주문이나 결제는 생성하지 않았습니다.';
       } else if (kind === 'ai_failed') {
         title.textContent = '풀이를 만들지 못했습니다';
         text.textContent = '잠시 뒤 다시 시도해 주세요. 계속 열리지 않으면 고객센터로 주문번호를 알려 주시면 다시 만들어 드리거나 환불해 드립니다.';
@@ -1269,7 +1293,22 @@
       var facts;
       try { facts = window.SajuReading.buildFacts(inp); }
       catch (err) { showGate('error', '명식을 계산하지 못했습니다. 고객센터로 주문번호와 함께 알려 주세요.'); return; }
-      // Keep the verified raw result; normalize exactly once below, so extras and source are not discarded.
+      // An administrator preview must exercise the real paid-report generator, not the old short template.
+      if (sampleMode && window.SajuAdminPreview?.on) {
+        showGate('preview_loading');
+        $('gateTitle').textContent = '실제 AI 장문 결과지를 작성하고 있습니다';
+        $('gateText').textContent = '명식과 고민을 바탕으로 정성껏 작성 중입니다. 기본 풀이와 종합 풀이는 1~2분 이상 걸릴 수 있습니다. 결제·주문·매출 기록은 만들지 않습니다.';
+        var chart = window.SajuApi.buildChartDigest(facts);
+        var safeQuestion = String(inp.question || '').slice(0,200);
+        [inp.name,inp.place,b.email,b.phone].forEach(function(value){if(String(value||'').trim().length>=2)safeQuestion=safeQuestion.split(String(value).trim()).join('[개인정보]');});
+        ['name','place','question','birthLabel','solarLabel','timeLabel','adjustedTime','timeAdjustNote'].forEach(function(key){ delete chart[key]; });
+        var testResult = await window.SajuAdminPreview.generateReport(teacherId,plan,chart,safeQuestion,params.get('draft'),inp.sex);
+        if (!testResult.ok) {
+          showGate('preview_ai_failed');
+          return;
+        }
+        serverReading = testResult.reading;
+      }
       $('paywallGate').hidden = true;
       $('resultContent').hidden = false;
       if (sampleMode) {
@@ -1282,7 +1321,12 @@
       }
       var emailBtn = $('emailResultBtn'), deliveryStatus = $('deliveryStatus');
       function deliveryMessage(text) { deliveryStatus.textContent = text; deliveryStatus.hidden = false; }
-      if (sampleMode) deliveryMessage('시험 결과지는 PDF로 저장하거나 출력할 수 있습니다. 실제 이메일은 발송되지 않습니다.');
+      if (sampleMode) {
+        emailBtn.hidden = true;
+        emailBtn.closest('.delivery-actions').style.gridTemplateColumns = '1fr';
+        document.querySelector('.print-action-note').textContent = '인쇄 창의 대상에서 프린터 또는 PDF로 저장을 선택하세요. 시험 결과지는 이메일 발송 대상이 아닙니다.';
+        deliveryMessage('이메일 서비스는 실제 발송 검증 전입니다. 시험 결과지는 PDF 저장·프린터 출력으로 확인할 수 있습니다.');
+      }
       emailBtn.addEventListener('click', async function () {
         if (sampleMode) { deliveryMessage('시험 결과지는 이메일로 보내지 않습니다. 실제 결제 및 결과지 발급 후 이용할 수 있습니다.'); return; }
         if (!orderCtx || !orderCtx.id || !orderCtx.token || !window.SajuApi || !window.SajuApi.configured()) {
@@ -1448,7 +1492,7 @@
     (facts.engineNotes || []).forEach(function (n) { notes.appendChild(h('p', 'note-box', n)); });
 
     /* 적어 주신 글에 맨 먼저 답한다 (2026-12-24 우석님 지시) */
-    var wish = window.SajuReading.buildWishAnswer ? window.SajuReading.buildWishAnswer(facts, teacherId, inp.question) : null;
+    var wish = !reading.isClaude && window.SajuReading.buildWishAnswer ? window.SajuReading.buildWishAnswer(facts, teacherId, inp.question) : null;
     if (wish) {
       $('wishQuote').textContent = '“' + wish.quote + '”';
       $('wishVerdict').textContent = wish.verdict; $('wishVerdict').hidden = !wish.verdict;
