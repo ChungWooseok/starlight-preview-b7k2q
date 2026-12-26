@@ -533,6 +533,10 @@ html body a.today-tarot :is(b,span){display:block;color:#2a1604!important;-webki
 html body a.today-tarot b{font-size:27px;font-weight:900}
 html body a.today-tarot span{margin-top:3px;font-size:17px;font-weight:800}
 html body a.today-tarot:active{transform:translateY(2px)}
+/* Align only the free gift panel and daily tarot CTA on the same centerline. */
+html body .hero-content > :is(.star-guide,.today-tarot){box-sizing:border-box;align-self:center;width:min(100%,320px);max-width:100%;margin-inline:auto!important;text-align:center}
+html body .hero-content > .today-tarot b{font-size:clamp(22px,6vw,27px)}
+html body .hero-content > .today-tarot span{font-size:clamp(14px,4vw,17px)}
 </style>
 <script src="/assets/site-visit.js?v=20261226-channel8" defer></script>
 </head>
