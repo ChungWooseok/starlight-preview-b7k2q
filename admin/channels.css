@@ -9,13 +9,3 @@
 #channel-panel tbody td:last-child{color:#b5c6db;font-size:15px}
 #channel-panel [aria-pressed="true"]{outline:2px solid #86e4ff;outline-offset:2px;background:linear-gradient(145deg,#315c84,#153253)}
 @media(max-width:540px){#channel-panel table{min-width:0;font-size:14px;table-layout:fixed}#channel-panel th,#channel-panel td{padding:10px 3px;white-space:normal;overflow-wrap:anywhere}#channel-panel th{font-size:14px}#channel-panel tbody td:last-child{font-size:13px}}
-
-/* 2026-12-26 13:00 KST 다트 제작 */
-.channel-graph{margin:16px 0;padding:18px;border:1px solid #37577c;border-radius:16px;background:#0d1e35}
-.channel-graph[hidden]{display:none}.channel-graph h3{font-size:22px;margin:0;color:#eef6ff}
-.channel-graph-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.channel-graph-group{min-width:0}.channel-graph-group h4{font-size:19px;color:#e0f1ff;margin:10px 0}
-.channel-graph-row{display:grid;grid-template-columns:minmax(75px,110px) minmax(20px,1fr) minmax(54px,auto);align-items:center;gap:8px;min-height:38px;color:#e0f1ff;font-size:16px}
-.channel-graph-row span{overflow-wrap:anywhere}.channel-graph-row strong{text-align:right;color:#eef8ff;font-size:17px}
-.channel-graph-track{height:18px;background:#1b3454;border-radius:5px;overflow:hidden}.channel-graph-bar{height:100%;border-radius:5px;background:linear-gradient(90deg,#b48637,#ffdf83)}.channel-graph-bar.visitors{background:linear-gradient(90deg,#168bb5,#80e7ff)}
-@media(max-width:880px){.channel-graph-groups{grid-template-columns:1fr}}@media(max-width:540px){.channel-graph{padding:12px}.channel-graph-row{grid-template-columns:92px minmax(20px,1fr) minmax(50px,auto);gap:6px}}
