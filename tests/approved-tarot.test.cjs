@@ -469,3 +469,29 @@ test('Verified admin has one actionable saju test link, not a visually present d
  assert.match(money,/id="money-payment-pending" disabled aria-disabled="true"/);
  assert.match(money,/if \(!ok\) return;[\s\S]*?pending\.style\.setProperty\('display','none','important'\)/);
 });
+
+
+test('Step-by-step birth and concern fields use Hangul by default without breaking native input, editing or English',()=>{
+ const vm=require('node:vm'),ctx={window:{},Event:class{constructor(type){this.type=type;}}};
+ vm.runInNewContext(read('assets/saju-name-input.js'),ctx);
+ const make=()=>({value:'',maxLength:200,selectionStart:0,selectionEnd:0,dataset:{},events:{},attrs:{},setAttribute(k,v){this.attrs[k]=v},setSelectionRange(a,b){this.selectionStart=a;this.selectionEnd=b},addEventListener(k,f){(this.events[k]??=[]).push(f)},dispatchEvent(e){for(const f of this.events[e.type]||[])f(e)},focus(){}});
+ const n=make(),toggle=make();toggle.dataset.inputKind='question';
+ ctx.window.SajuHangulInput.bind(n,toggle);
+ const state={question:''},update=()=>state.question=n.value;
+ n.addEventListener('input',update);n.addEventListener('saju-hangul-input',update);
+ const type=c=>{n.value=n.value.slice(0,n.selectionStart)+c+n.value.slice(n.selectionEnd);n.setSelectionRange(n.selectionStart+1,n.selectionStart+1);n.dispatchEvent({type:'input',inputType:'insertText',data:c});};
+ assert.equal(n.lang,'ko');
+ for(const c of 'tk wnehtk'.replace(' ',''))type(c);
+ assert.equal(n.value,'사주도사');assert.equal(state.question,'사주도사');
+ n.dispatchEvent({type:'keydown',key:'Backspace',preventDefault(){}});
+ assert.equal(n.value,'사주돗');assert.equal(state.question,n.value);
+ toggle.dispatchEvent({type:'click'});assert.equal(n.lang,'en');assert.equal(toggle.textContent,'한글 고민 입력');type('A');assert.match(n.value,/A$/);
+ toggle.dispatchEvent({type:'click'});assert.equal(n.lang,'ko');
+ n.dispatchEvent({type:'compositionstart'});type('한');n.dispatchEvent({type:'compositionend'});assert.match(n.value,/한$/);
+ n.value+=' English';n.setSelectionRange(n.value.length,n.value.length);n.dispatchEvent({type:'input',inputType:'insertFromPaste',data:' English'});assert.match(n.value,/ English$/);
+ const steps=read('assets/saju-steps.js');
+ assert.match(steps,/koreanInput\(n,'name',/);assert.match(steps,/koreanInput\(n,'region',/);assert.match(steps,/koreanInput\(n,'question',/);
+ assert.match(steps,/n\.addEventListener\('saju-hangul-input',update\)/);
+ assert.doesNotMatch(steps,/koreanInput\((?:m|t),'(?:email|tel)'/);
+ for(const f of ['saju.html','money/index.html'])assert.match(read(f),/saju-name-input\.js\?v=20261226-step-hangul1[^>]*><\/script><script src="[^"]*saju-steps\.js\?v=20261226-step-hangul1/);
+});

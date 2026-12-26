@@ -80,6 +80,18 @@
   const say = t => { err.textContent = t; return false; };
   const gem = (text, cls, run, small) => { const b = el('button', 'gem ' + cls, text); b.type = 'button'; if (small) b.append(el('small', '', small)); b.addEventListener('click', run); return b; };
   const input = (type, value, hint, max) => { const n = el('input'); n.type = type; n.value = value; n.placeholder = hint; n.maxLength = max; n.autocomplete = 'off'; n.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); foot.querySelector('.gem')?.click(); } }); return n; };
+  // 2026-12-26 우석님: 단계별 이름·지역·고민 입력도 한글 우선, 필요할 때 영문 전환.
+  function koreanInput(n, kind, update) {
+    n.lang = 'ko'; n.inputMode = 'text';
+    const label = ({name:'이름',region:'지역',question:'고민'})[kind];
+    const toggle = el('button','fix','영문 '+label+' 입력');
+    toggle.type = 'button'; toggle.dataset.inputKind = kind; toggle.setAttribute('aria-pressed','false');
+    if (window.SajuHangulInput) window.SajuHangulInput.bind(n,toggle);
+    else toggle.hidden = true;
+    n.addEventListener('input',update);
+    n.addEventListener('saju-hangul-input',update);
+    return toggle;
+  }
   const ymd = () => [+A.date.slice(0, 4), +A.date.slice(4, 6), +A.date.slice(6, 8)];
   const hasLeap = () => { const [y, m] = ymd(); return A.cal === 'lunar' && E.lunarToSolar(y, m, 1, true).ok; };
   function choose(key, items) {
@@ -90,7 +102,7 @@
 
   const STEPS = [
     { title: '무슨 이름으로 불러드릴까요?', sub: '결과지에 이 이름으로 불러 드려요.', face: true, when: () => !known,
-      draw() { const n = input('text', A.name, '예: 홍길동', 20); n.setAttribute('aria-label', '이름'); n.addEventListener('input', () => { A.name = n.value.trim(); }); body.append(n); },
+      draw() { const n = input('text', A.name, '예: 홍길동', 20); n.setAttribute('aria-label', '이름'); const toggle = koreanInput(n,'name',() => { A.name = n.value.trim(); }); body.append(n,toggle); },
       check() { if (!A.name) return say('이름이나 별명을 적어 주세요.'); if (!called) try { localStorage.setItem('sajudosa-call-name', A.name); } catch {} return true; } },
     { title: () => A.name + (/님$/.test(A.name) ? '' : '님') + ', 생년월일을 알려 주시겠어요?', face: () => known, sub: '숫자 여덟 개만 누르세요. 예: 19650315',
       draw() {
@@ -144,13 +156,13 @@
       draw() {
         const n = input('text', A.place, '예: 제주', 40), note = el('p'); n.setAttribute('aria-label', '태어난 지역'); note.style.margin = '12px 0 0';
         const look = () => { A.place = n.value.trim(); const hit = A.place && window.SajuPlaces?.lookup(A.place); note.textContent = !A.place ? '' : hit ? '확인했어요: ' + hit.name : '어느 곳인지 찾지 못했어요. "전남 고흥"처럼 도와 시·군을 함께 적어 주세요.'; err.textContent = ''; };
-        n.addEventListener('input', look);
+        const toggle = koreanInput(n,'region',look);
         const chips = el('div', 'chips');
         ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '제주'].forEach(c => { const b = el('button', '', c); b.type = 'button'; b.addEventListener('click', () => { n.value = c; look(); }); chips.append(b); });
         const why = el('p'); why.className = 'why'; why.append(el('b', '', '왜 여쭤보나요?'), '태어난 곳마다 해 뜨는 시간이 조금씩 달라요. 정확한 시를 계산하려고 여쭤봅니다.');
         const abroad = el('label', 'abroad'), ck = el('input'); ck.type = 'checkbox'; ck.checked = A.place === '외국'; abroad.append(ck, el('span', '', '외국인이에요 (외국에서 태어났어요)'));
-        const flip = () => { [n, note, chips].forEach(x => { x.hidden = ck.checked; }); if (ck.checked) { A.place = '외국'; err.textContent = ''; } else { if (n.value === '외국') n.value = ''; look(); } };
-        ck.addEventListener('change', flip); body.append(why, n, note, chips, abroad); flip();
+        const flip = () => { [n, toggle, note, chips].forEach(x => { x.hidden = ck.checked; }); if (ck.checked) { A.place = '외국'; err.textContent = ''; } else { if (n.value === '외국') n.value = ''; look(); } };
+        ck.addEventListener('change', flip); body.append(why, n, toggle, note, chips, abroad); flip();
       },
       check: () => A.place ? true : say('태어난 지역을 적어 주세요.') },
     { title: '어떤 풀이로 볼까요?', sub: '', when: () => !money && !$('readingPlanSelect').hidden, pick: true,
@@ -163,7 +175,7 @@
       },
       check: () => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(A.email) ? say('이메일 주소를 다시 확인해 주세요.') : A.phone && !/^01[016789]-\d{3,4}-\d{4}$/.test(A.phone) ? say('휴대전화 번호를 다시 확인해 주세요.') : true },
     { title: '지금 가장 궁금한 것은요?', sub: '적지 않아도 됩니다.', when: () => !money, last: true,
-      draw() { const n = el('textarea'); n.maxLength = 200; n.value = A.question; n.placeholder = '예: 내년에 가게를 옮겨도 될까요?'; n.setAttribute('aria-label', '궁금한 것'); n.addEventListener('input', () => { A.question = n.value; }); body.append(n); },
+      draw() { const n = el('textarea'); n.maxLength = 200; n.value = A.question; n.placeholder = '예: 내년에 가게를 옮겨도 될까요?'; n.setAttribute('aria-label', '궁금한 것'); const toggle = koreanInput(n,'question',() => { A.question = n.value; }); body.append(n,toggle); },
       check: () => true }
   ];
   const start = () => known ? 1 : 0;
