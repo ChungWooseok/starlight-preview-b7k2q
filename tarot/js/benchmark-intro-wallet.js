@@ -143,7 +143,7 @@
       const cards = num(/카드 (\d)장/, s), cost = num(/자리별 풀이 \d개 · ([\d,]+원)/, s);
       if (!cards || !cost) { box.hidden = true; return; }
             const rows = [['풀이', '카드 ' + cards + '장 · 자리별 풀이 ' + cards + '개'], ['가격', cost]];
-      rows.push(['정기결제', '아니에요']);
+      rows.push(['결제 방식', '1회 결제']);
       box.innerHTML = rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('');
       box.hidden = false;
     };
