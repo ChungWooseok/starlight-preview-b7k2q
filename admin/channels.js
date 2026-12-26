@@ -7,32 +7,8 @@ const kst=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);
 const session=()=>{try{const s=JSON.parse(sessionStorage.getItem('sajudosa_admin_session_v1')||'null');return s?.accessToken&&(!s.expiresAt||Date.parse(s.expiresAt)>Date.now())?s:null;}catch{return null;}};
 const num=n=>Number.isSafeInteger(Number(n))&&Number(n)>=0?n.toLocaleString('ko-KR'):'—';
 let current=null,period='day',generation=0;
-
-const chart=document.createElement('section');chart.className='channel-graph';chart.hidden=true;panel.querySelector('.channel-table').before(chart);
-function drawGraph(data){
- if(!current){chart.hidden=true;chart.replaceChildren();return;}
- const metrics=[['clicks','클릭 수','회',!!current.first_click],['visitors','방문자 수','명',!!current.first_visit]];
- const heading=document.createElement('h3');heading.textContent='채널별 홍보 성과';
- const explanation=document.createElement('p');explanation.textContent='링크 클릭 수와 채널 방문자 수를 비교합니다. 영상 노출수(표시 횟수)와 조회수(시청 횟수)는 플랫폼 연동 준비 중입니다.';
- const groups=document.createElement('div');groups.className='channel-graph-groups';
- metrics.forEach(([key,label,unit,recorded])=>{
- const group=document.createElement('div');group.className='channel-graph-group';
- const title=document.createElement('h4');title.textContent=label;group.append(title);
- const values=Object.entries(names).filter(([name])=>key!=='clicks'||name!=='direct').map(([name,label])=>{
- const row=data.find(x=>x.channel===name),n=row?Number(row[key]):NaN;
- return {label,value:recorded&&Number.isSafeInteger(n)&&n>=0?n:null};});
- const max=Math.max(1,...values.map(x=>x.value??0));
- values.forEach(({label,value})=>{const item=document.createElement('div');item.className='channel-graph-row';const name=document.createElement('span');name.textContent=label;
- const track=document.createElement('div');track.className='channel-graph-track';const bar=document.createElement('div');bar.className='channel-graph-bar '+key;bar.style.width=value===null?'0%':(value/max*100)+'%';track.append(bar);
- const amount=document.createElement('strong');amount.textContent=value===null?'미집계':num(value)+unit;item.append(name,track,amount);group.append(item);});
- groups.append(group);
- });
- chart.replaceChildren(heading,explanation,groups);chart.hidden=false;
-}
-
 function draw(){
  const data=current?.rows?.filter(r=>r.period===period)||[];
- drawGraph(data);
  body.replaceChildren(...Object.entries(names).map(([key,label])=>{
  const r=data.find(x=>x.channel===key),tr=document.createElement('tr'),th=document.createElement('th');
  th.scope='row';th.textContent=label;tr.append(th);
