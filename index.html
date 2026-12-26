@@ -537,6 +537,13 @@ html body a.today-tarot:active{transform:translateY(2px)}
 html body .hero-content > :is(.star-guide,.today-tarot){box-sizing:border-box;align-self:center;width:min(100%,320px);max-width:100%;margin-inline:auto!important;text-align:center}
 html body .hero-content > .today-tarot b{font-size:clamp(22px,6vw,27px)}
 html body .hero-content > .today-tarot span{font-size:clamp(14px,4vw,17px)}
+html body .hero-content > .star-guide{position:relative;background:#252126!important;margin-bottom:22px!important;overflow:visible}
+html body .hero-content > .star-guide::after{content:"";position:absolute;bottom:-9px;left:50%;width:16px;height:16px;background:#252126;border-right:2px solid #ffdb31;border-bottom:2px solid #ffdb31;transform:translateX(-50%) rotate(45deg);pointer-events:none}
+html body .hero-content .doors .door-tarot .tarot-tier-label{color:#ffe197!important;-webkit-text-fill-color:#ffe197!important}
+html body .hero-content .doors .door-tarot:is(:active,[data-touch-pressed],:focus-visible) .tarot-tier-label{color:#8d1227!important;-webkit-text-fill-color:#8d1227!important}
+@media(hover:hover) and (pointer:fine){html body .hero-content .doors .door-tarot:hover .tarot-tier-label{color:#8d1227!important;-webkit-text-fill-color:#8d1227!important}}
+html body .hero-content .doors .door-tarot:is(:active,[data-touch-pressed],:focus-visible) .door-line{color:#221710!important;-webkit-text-fill-color:#221710!important}
+@media(hover:hover) and (pointer:fine){html body .hero-content .doors .door-tarot:hover .door-line{color:#221710!important;-webkit-text-fill-color:#221710!important}}
 </style>
 <script src="/assets/site-visit.js?v=20261226-channel8" defer></script>
 </head>
@@ -609,10 +616,9 @@ html body .hero-content > .today-tarot span{font-size:clamp(14px,4vw,17px)}
             <a class="door door-tarot" href="tarot/index.html">
               <span class="door-head"><span class="door-icon" aria-hidden="true"><img src="assets/brand/tarot-fan-color.svg?v=20261223-fan1506" alt="" style="display:block;height:1.25em;width:auto;object-fit:contain"></span><span class="door-name">타로 <span class="door-payment">(10,000원부터)</span></span></span>
               <span class="door-line" style="display:grid!important;gap:4px!important;font-size:clamp(14px,3.9vw,17px)!important;line-height:1.5!important">
-                <span style="font-weight:800!important">1장 10,000원 <span style="color:#ffe197!important">(오늘의 운세)</span></span>
-                <span style="font-weight:800!important">3장 20,000원 <span style="color:#ffe197!important">(기본 풀이)</span></span>
-                <span style="font-weight:800!important">5장 30,000원 <span style="color:#ffe197!important">(종합 풀이)</span></span>
-                <span style="margin-top:4px">가입하면 10,000원 타로 풀이권 선물</span>
+                <span style="font-weight:800!important">1장 10,000원 <span class="tarot-tier-label">(오늘의 운세)</span></span>
+                <span style="font-weight:800!important">3장 20,000원 <span class="tarot-tier-label">(기본 풀이)</span></span>
+                <span style="font-weight:800!important">5장 30,000원 <span class="tarot-tier-label">(종합 풀이)</span></span>
               </span>
             </a>
             <a class="door door-saju" href="#teachers">
