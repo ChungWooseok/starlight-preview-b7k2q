@@ -27,6 +27,7 @@
 @media(max-width:740px){.channel-stack-grid{grid-template-columns:1fr}.channel-stack-card{padding:10px}.channel-stack-day{padding:5px}.channel-stack-pair{gap:8px}.channel-stack-total .visit-stack-track{height:160px}}
 
 /* 2026-12-26 · 다트: 채널 식별 제목 띠만 브랜드색으로, 통계 막대 색은 유지 */
+[data-brand="facebook"]{--brand-bg:#0866ff;--brand-text:#fff;--badge-bg:#fff;--badge-ink:#0866ff}
 [data-brand="youtube"]{--brand-bg:#ff0033;--brand-text:#fff;--badge-bg:#fff;--badge-ink:#ff0033}
 [data-brand="instagram"]{--brand-bg:linear-gradient(115deg,#6534bd,#c32677 58%,#c14a21);--brand-text:#fff;--badge-bg:#fff;--badge-ink:#c13584}
 [data-brand="tiktok"]{--brand-bg:#111;--brand-text:#fff;--badge-bg:#111;--badge-ink:#fff;--brand-edge:#25f4ee}
