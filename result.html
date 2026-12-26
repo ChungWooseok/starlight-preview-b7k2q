@@ -953,7 +953,7 @@
   <script src="assets/saju-personal.js?v=20261225-name1"></script>
   <script src="assets/saju-story.js?v=20261225-name1"></script>
 <script src="assets/voice-player.js"></script>
-<script src="assets/admin-preview.js?v=20261225-1"></script>
+<script src="assets/admin-preview.js?v=20261226-admin-flow"></script>
   <script>  (function () {
     'use strict';
     var params = new URLSearchParams(location.search);
@@ -1277,7 +1277,7 @@
         /* 미리보기는 보관함에 저장하지 않으므로 '다시 보기'로 안내하지 않는다 */
         $('archiveBack').textContent = '미리보기는 내 보관함에 저장되지 않습니다. 결제하고 받으신 결과지만 저장됩니다.';
         $('samplePrintLabel').hidden = false;
-        document.querySelector('.topbar').textContent = '사주도사 · 결과지 미리보기';
+        document.querySelector('.topbar').textContent = window.SajuAdminPreview?.on ? '사주도사 · 관리자 전체 시험 결과지' : '사주도사 · 결과지 미리보기';
         setTimeout(cutPreview, 0);
       }
       var emailBtn = $('emailResultBtn'), deliveryStatus = $('deliveryStatus');

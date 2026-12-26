@@ -44,11 +44,13 @@
   /* 관리자 시험 보기: 서버가 관리자로 확인한 경우에만 풀이권 없이 결과를 엽니다. */
   const admin=()=>window.SajuAdminPreview?.on===true;
   function paint(){
+    if(admin()) { $('lum-balance-label').textContent='관리자 시험 보기'; $('lum-balance-value').textContent='풀이권 차감 없음'; $('lum-join').hidden=true; return; }
     $('lum-balance-label').textContent=state.joined?'내 타로 풀이권':'가입하면 받는';
     $('lum-balance-value').textContent=state.joined?tickets()+'장':'10,000원 타로 풀이권';
     $('lum-join').hidden=state.joined;
     if(member)$('lum-join').textContent='가입하고 10,000원 타로 풀이권 받기';
   }
+  window.SajuAdminPreview?.ready.then(ok => { if(ok) paint(); });
   function join(){if(member){if(!state.joined)member.choose();return;}if(state.joined)return;state={joined:true,balance:100};save();paint();$('lum-status').textContent='10,000원 타로 풀이권을 받았어요. 타로 1장 풀이를 볼 수 있어요.';}
   function show(focus=false){
     const flow=catalog[pending], balance=state.joined?state.balance:100, lack=admin()?0:flow.cost-balance;

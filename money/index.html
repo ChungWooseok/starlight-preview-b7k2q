@@ -414,6 +414,7 @@ html body #saju-form #submit-btn:active{transform:translateY(2px)}
 <script src="assets/saju-data.js"></script>
 <script src="assets/saju-engine.js"></script>
 <script src="../assets/saju-places.js?v=20261225-abroad"></script>
+<script src="../assets/saju-config.js?v=20261223-member"></script><script src="../assets/admin-preview.js?v=20261226-admin-flow"></script>
 <script>
 (function(){
 'use strict';
@@ -833,7 +834,7 @@ $('share').onclick=()=>canvas.toBlob(async blob=>{let files=[new File([blob],'�
 
 
 /* ==================== 폼 제출 ==================== */
-$('saju-form').addEventListener('submit',function(ev){
+$('saju-form').addEventListener('submit',async function(ev){
   ev.preventDefault();
   clearMoneyWarning();
   var y=yearSel.value, m=monthSel.value, d=daySel.value;
@@ -852,6 +853,7 @@ $('saju-form').addEventListener('submit',function(ev){
     place:unknown?'':$('birth-place').value.trim(),
     sex:state.sex
   };
+  await window.SajuAdminPreview?.ready;
   var res=runMoneyInput(input, state.teacher);
   if(!res.ok){
     showMoneyWarning(res.error||'입력한 생년월일을 다시 확인해 주세요.',yearSel); return;
@@ -887,7 +889,7 @@ function buildViewSaved(){
   var formEl=document.getElementById('saju-form'); if(!formEl) return;
   var btn=document.createElement('button'); btn.type='button'; btn.className='back'; btn.id='view-saved'; btn.textContent='이전에 본 결과 다시 보기';
   btn.style.cssText='display:block;margin:0 auto 12px;background:#ffd400;color:#211521;border:1px solid #b08c2e;border-radius:12px;padding:10px 16px;font-weight:800';
-  btn.onclick=function(){ var rr=runMoneyInput(st.input, st.teacher); if(rr.ok){ showScreen('result'); } };
+  btn.onclick=async function(){ await window.SajuAdminPreview?.ready; var rr=runMoneyInput(st.input, st.teacher); if(rr.ok){ showScreen('result'); } };
   formEl.parentNode.insertBefore(btn, formEl);
 }
 
@@ -906,7 +908,8 @@ function bell(long=false){try{ac=ac||new AudioContext();ac.resume();(long?[1100,
 document.addEventListener('mouseover',e=>{const b=e.target.closest('button:enabled,a[href]');if(b&&!b.contains(e.relatedTarget))bell()});
 document.querySelector('.moneyhome').addEventListener('click',function(e){if(e.ctrlKey||e.metaKey)return;e.preventDefault();this.style.setProperty('background','#c8102e','important');bell(true);setTimeout(()=>location.assign(this.href),510)});
 /* 첫 화면 — 새로고침해도 #result 이면 저장된 입력으로 결과를 다시 그린다 (193호) */
-(function initScreen(){
+(async function initScreen(){
+  await window.SajuAdminPreview?.ready;
   var h=(location.hash||'').replace('#','');
   if(h==='result'){
     var st=readMoneyState();
@@ -921,6 +924,6 @@ document.querySelector('.moneyhome').addEventListener('click',function(e){if(e.c
 </script>
 <script src="../assets/saju-steps.js?v=20261225-name1"></script>
 <script src="../assets/exit.js?v=20261226-exit-brand"></script>
-<script src="../assets/saju-config.js?v=20261223-member"></script><script src="../assets/admin-preview.js?v=20261225-1"></script><script src="../assets/member-config.js?v=20261223-member"></script><script src="../assets/visit-count.js?v=20261225-visit3"></script>
+<script src="../assets/member-config.js?v=20261223-member"></script><script src="../assets/visit-count.js?v=20261225-visit3"></script>
 </body>
 </html>

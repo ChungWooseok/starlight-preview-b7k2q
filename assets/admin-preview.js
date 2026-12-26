@@ -14,8 +14,12 @@
   async function verify() {
     const base = String(window.SAJU_CONFIG?.apiBase || '').replace(/\/+$/, '');
     if (!base) return false;
+    if (!tokens().length && window.SajuMember?.loggedIn()) {
+      // Refresh an expiring existing customer session; never create a new membership.
+      try { await window.SajuMember.wallet(); } catch {}
+    }
     for (const token of tokens()) {
-      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 5000);
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
       try {
         const res = await fetch(base + '/functions/v1/admin-session', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: '{}', signal: stop.signal });
         const data = await res.json();

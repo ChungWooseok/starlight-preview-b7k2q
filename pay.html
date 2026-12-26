@@ -286,6 +286,7 @@ html body #payBtn:active{transform:translateY(4px)}
   <script src="assets/saju-config.js"></script>
   <script src="assets/saju-api.js?v=20261225-place2"></script>
   <script src="assets/saju-flow.js?v=20261224-kakao"></script>
+  <script src="assets/admin-preview.js?v=20261226-admin-flow"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js?v=20261225-abroad"></script>
@@ -351,6 +352,7 @@ html body #payBtn:active{transform:translateY(4px)}
     if (!paymentReady) {
       payBtn.textContent = previewReady ? '시험 결과지 보기' : '결제 준비 중';
       payBtn.disabled = !previewReady;
+      window.SajuAdminPreview?.ready.then(ok => { if (ok && previewReady) { $('payKicker').textContent = '관리자 시험 보기'; $('payTitle').textContent = '전체 시험 결과지를 확인하시겠습니까?'; payBtn.textContent = '관리자 전체 시험 결과지 보기'; $('payNote').textContent = '실제 결제·주문·메일 발송은 발생하지 않습니다.'; } });
       $('payNote').textContent = previewReady ? '실제 결제·주문 접수·메일 발송 없이 결과지를 확인합니다.' : '결제 연결 상태를 확인 중입니다. 실제 결제나 주문은 발생하지 않습니다.';
     }
     var msgBox = $('orderMsg');
