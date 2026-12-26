@@ -118,7 +118,7 @@
     return {picked,directions,personal:interpretation.personal,positions:interpretation.positions};
   }
   $('lum-join').addEventListener('click',()=>{join();if(member)return;if(pending)show(true);else $('lumina').querySelector('[data-tier]').focus();});
-  $('lumina').querySelectorAll('[data-tier]').forEach(b=>b.addEventListener('click',()=>{origin=b;const flow=catalog[b.dataset.tier];if(admin()||(state.joined&&state.balance>=flow.cost)){pending=null;$('lum-order').hidden=true;startPick(flow);return;}const pick=$('lum-pick');if(pick)pick.hidden=true;$('lum-outcome').hidden=true;pending=b.dataset.tier;show(true);}));
+  $('lumina').querySelectorAll('[data-tier]').forEach(b=>b.addEventListener('click',async()=>{await window.SajuAdminPreview?.ready;origin=b;const flow=catalog[b.dataset.tier];if(admin()||(state.joined&&state.balance>=flow.cost)){pending=null;$('lum-order').hidden=true;startPick(flow);return;}const pick=$('lum-pick');if(pick)pick.hidden=true;$('lum-outcome').hidden=true;pending=b.dataset.tier;show(true);}));
   $('lum-cancel').addEventListener('click',()=>{pending=null;$('lum-order').hidden=true;origin?.focus();});
   const checkout=$('credit-checkout');
   const success=$('credit-success');
@@ -337,7 +337,8 @@
   }
   const DAILY_REQUEST='sajudosa-daily-request';
   const told=()=>window.dispatchEvent(new CustomEvent('saju-wallet',{detail:state.balance}));
-  function spendDaily(){
+  async function spendDaily(){
+    await window.SajuAdminPreview?.ready;
     if(admin())return Promise.resolve(true);
     if(!canDaily()){askDaily();return Promise.resolve(false);}
     if(!member){state.balance-=DAILY_COST;save();paint();return Promise.resolve(true);}

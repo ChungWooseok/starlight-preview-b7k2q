@@ -20,7 +20,8 @@
       picker.scrollIntoView({block:'nearest',behavior:'instant'});
     });
   }
-  document.getElementById('open-daily').addEventListener('click',()=>{
+  document.getElementById('open-daily').addEventListener('click',async()=>{
+    await window.SajuAdminPreview?.ready;
     if(credits?.canDaily())openDaily();
     else credits?.askDaily();
   });

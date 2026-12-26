@@ -64,7 +64,7 @@
     bar.replaceChildren(line((nickname ? nickname + '님, ' : '') + '로그인되어 있어요', 'hello'), line(n ? '타로 풀이권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 풀이권을 이미 쓰셨어요.'));
     window.dispatchEvent(new CustomEvent('saju-member-shown', { detail: balance }));
   }
-  if (nav) { nav.prepend(bar); if (member.loggedIn()) bar.replaceChildren(line('로그인을 확인하고 있어요.')); else showGuest(); }
+  if (nav) { nav.prepend(bar); bar.replaceChildren(line('로그인을 확인하고 있어요.')); }
   document.getElementById('daily-login-go')?.addEventListener('click', join);
   /* 첫 화면에서 '가입 · 로그인'을 누르고 온 손님에게는 고르는 창을 바로 연다 */
   if (new URLSearchParams(location.search).get('login')) { history.replaceState(null, '', location.pathname); if (!member.loggedIn() && !member.loginError()) setTimeout(join, 0); }
@@ -135,6 +135,9 @@
   const TRIED = 'sajudosa-login-retry';
   const tried = () => { try { return Date.now() - Number(sessionStorage.getItem(TRIED) || 0) < 120000; } catch { return true; } };
   const login = () => member.login(location.origin + location.pathname);
+  Promise.resolve(window.SajuAdminPreview?.ready).then(verified => {
+  if (verified === true) { bar.replaceChildren(line('관리자 시험 보기','hello'),line('결제나 풀이권 차감 없이 1장·3장·5장 타로를 확인하실 수 있어요.')); return; }
+  if (!member.loggedIn()) showGuest();
   if (member.loginError() && !member.loggedIn()) {
     if (member.loginDenied()) notice('가입을 취소하셨어요', '다시 하시려면 가입 버튼을 눌러 주세요.');
     else if (!tried()) { try { sessionStorage.setItem(TRIED, String(Date.now())); } catch {} status('다시 연결하는 중이에요.'); login(); }
@@ -157,4 +160,5 @@
     }
     else consent();
   }).catch(e => notice('가입을 확인하지 못했어요', '연결이 잠시 끊겼어요. 아래 버튼을 눌러 주세요. (안내 번호: ' + (e?.status || '연결') + ')', () => member.loggedIn() ? location.reload() : login()));
+  });
 })();
