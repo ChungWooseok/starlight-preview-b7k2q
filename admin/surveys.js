@@ -6,7 +6,7 @@
  ['q1','1. 풀이 만족도',{good:'좋았어요',normal:'보통이에요',bad:'아쉬웠어요'}],
  ['q2','2. 유입 경로 (확인 채널 / 직접 응답)',{youtube:'유튜브',instagram:'인스타그램',tiktok:'틱톡',threads:'스레드',danggeun:'당근',kakao:'카카오톡',naver:'네이버',facebook:'페이스북',social:'유튜브·인스타·틱톡 (직접 응답)',search:'검색·블로그·더홍보 (직접 응답)',friend:'지인·당근 모임 (직접 응답)'}],
  ['q3','3. 정식 오픈 후 유료 이용 의향',{yes:'꼭 볼래요',maybe:'고민해 볼게요',free_only:'무료만 볼래요'}],
- ['surface','응답 결과지 구분',{saju:'사주',money:'투자 체질 사주',tarot_daily:'오늘의 운세 타로',tarot_spread:'고민 타로'}]];
+ ['surface','응답 결과지 구분',{saju:'사주',tarot_daily:'오늘의 운세 타로',tarot_spread:'고민 타로'}]];
  const surface=groups[3][2], node=(tag,text)=>{const z=document.createElement(tag);if(text!==undefined)z.textContent=text;return z;};
  const session=()=>{try{const s=JSON.parse(sessionStorage.getItem('sajudosa_admin_session_v1')||'null');return s?.accessToken&&(!s.expiresAt||Date.parse(s.expiresAt)>Date.now())?s:null;}catch{return null;}};
  const validCount=v=>Number.isSafeInteger(Number(v))&&Number(v)>=0;
@@ -27,7 +27,7 @@
   });
   pages=Math.max(1,Math.ceil(opCount/100));if(page>=pages){page=pages-1;refresh();return;}
   if(!r.opinions.length)opinions.append(node('p','남겨진 한 줄 의견이 없습니다.'));
-  for(const o of r.opinions){if(typeof o.opinion!=='string'||o.opinion.length>120||!Object.hasOwn(surface,o.surface)||!/^\d{4}-\d{2}-\d{2}$/.test(o.day))throw Error('opinion');const row=node('article');row.append(node('small',o.day+' · '+surface[o.surface]),node('p',o.opinion));opinions.append(row);}
+  for(const o of r.opinions){if(typeof o.opinion!=='string'||o.opinion.length>120||!Object.hasOwn(surface,o.surface)||!/^\d{4}-\d{2}-\d{2}$/.test(o.day)||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(o.submitted_kst)||!o.submitted_kst.startsWith(o.day+' '))throw Error('opinion');const row=node('article');row.append(node('small',o.submitted_kst+' (KST) · '+surface[o.surface]),node('p',o.opinion));opinions.append(row);}
   pageLabel.textContent=(page+1)+' / '+pages;prev.disabled=page===0;next.disabled=page+1>=pages;
   status.textContent='조회 완료 · 2026-12-26 ~ 2027-01-10 (한국시간) · 전체 응답 대비 비율';
  }

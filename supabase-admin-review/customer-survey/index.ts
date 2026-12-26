@@ -24,7 +24,7 @@ Deno.serve(async(req)=>{
  try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>2048){await reader.cancel();return reply(413,{ok:false});}body+=decoder.decode(value,{stream:true});}body+=decoder.decode();}catch{return reply(400,{ok:false});}
  let b;try{b=JSON.parse(body)}catch{return reply(400,{ok:false});}
  const keys=['id','surface','q1','q2','channel','q3','opinion'];
- if(!b||typeof b!=='object'||Array.isArray(b)||Object.keys(b).length!==keys.length||keys.some(k=>!Object.hasOwn(b,k))||typeof b.id!=='string'||!uuid.test(b.id)||!['saju','money','tarot_daily','tarot_spread'].includes(b.surface)||!['good','normal','bad'].includes(b.q1)||!['yes','maybe','free_only'].includes(b.q3))return reply(400,{ok:false});
+ if(!b||typeof b!=='object'||Array.isArray(b)||Object.keys(b).length!==keys.length||keys.some(k=>!Object.hasOwn(b,k))||typeof b.id!=='string'||!uuid.test(b.id)||!['saju','tarot_daily','tarot_spread'].includes(b.surface)||!['good','normal','bad'].includes(b.q1)||!['yes','maybe','free_only'].includes(b.q3))return reply(400,{ok:false});
  if(b.channel!==null?(!channels.includes(b.channel)||b.q2!==null):!['social','search','friend'].includes(b.q2))return reply(400,{ok:false});
  if(b.opinion!==null&&(typeof b.opinion!=='string'||b.opinion.length>120||b.opinion.trim()!==b.opinion||!b.opinion||pii.test(b.opinion)||/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(b.opinion)))return reply(400,{ok:false});
  try{

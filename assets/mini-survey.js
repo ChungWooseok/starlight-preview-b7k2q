@@ -12,9 +12,8 @@
  // The daily result and paid spreads each have a single existing result container.
  const mounts=[];let skippedDay='',closed=false;
  const specs=[
- {id:'mini-survey-saju',surface:'saju',parent:()=>document.getElementById('sampleNotice')?.parentElement,anchor:()=>document.getElementById('sampleNotice'),ready:()=>shown(document.getElementById('resultContent'))&&document.getElementById('paywallGate')?.hidden===true},
+ {id:'mini-survey-saju',surface:'saju',parent:()=>document.getElementById('sampleNotice')?.parentElement,anchor:()=>document.getElementById('sampleNotice'),ready:()=>shown(document.getElementById('resultContent'))&&document.getElementById('resultContent')?.dataset.surveyReady==='1'&&document.getElementById('paywallGate')?.hidden===true},
  {id:'mini-survey-daily',surface:'tarot_daily',parent:()=>document.getElementById('starlight-main')?document.getElementById('result'):null,ready:()=>shown(document.getElementById('reading'))&&document.getElementById('starlight-main')?.classList.contains('result-view')},
- {id:'mini-survey-money',surface:'money',parent:()=>document.getElementById('result-body')?document.getElementById('result'):null,ready:()=>shown(document.getElementById('result-body'))},
  {id:'mini-survey-spread',surface:'tarot_spread',parent:()=>document.getElementById('lum-outcome'),ready:()=>shown(document.getElementById('lum-outcome'))&&!!document.getElementById('lum-out-title')?.textContent.trim()}];
  function channel(){const value=get(CH,true);return channels.includes(value)?value:null;}
  function sync(){for(const m of mounts){const visible=m.spec.ready()&&active()&&!closed&&!excluded()&&get(SKIP,true)!==kst()&&skippedDay!==kst()&&(get(DONE)!==kst()||m.sentDay===kst());if(m.card.hidden===visible)m.card.hidden=!visible;}}
@@ -55,13 +54,13 @@
        if(resp.status===410){closed=true;card.hidden=true;status.textContent='설문 기간이 종료되었습니다.';return;}
        if(!resp.ok||!r?.ok||!['recorded','duplicate'].includes(r.status))throw Error('submit');
        const acceptedDay=/^\d{4}-\d{2}-\d{2}$/.test(r.day||'')?r.day:kst();put(DONE,acceptedDay);model.sentDay=acceptedDay;
-       card.replaceChildren(heading,node('p',r.status==='duplicate'?'오늘은 이미 설문에 참여하셨습니다. 고맙습니다.':'소중한 의견 고맙습니다.'));
+       card.replaceChildren(heading,node('p',r.status==='duplicate'?'오늘은 이미 설문에 참여하셨습니다. 고맙습니다.':'소중한 의견 감사해요!'));
        sync();
      }catch{status.textContent='아직 저장되지 않았습니다. 다시 보내거나 건너뛰어 주세요.';send.disabled=false;skip.disabled=false;}finally{clearTimeout(timeout);}
    });
  }
  function init(){if(!active()||excluded())return;for(const spec of specs)mount(spec);if(!mounts.length)return;sync();let pending=false;const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;sync();});}};
- for(const id of ['resultContent','paywallGate','starlight-main','result','reading','lumina','lum-outcome']){const x=document.getElementById(id);if(x)new MutationObserver(schedule).observe(x,{attributes:true,attributeFilter:['hidden','class']});}
+ for(const id of ['resultContent','paywallGate','starlight-main','result','reading','lumina','lum-outcome']){const x=document.getElementById(id);if(x)new MutationObserver(schedule).observe(x,{attributes:true,attributeFilter:['hidden','class','data-survey-ready']});}
  addEventListener('pageshow',schedule);addEventListener('storage',schedule);setInterval(schedule,60000);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

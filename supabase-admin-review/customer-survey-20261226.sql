@@ -3,14 +3,16 @@
 begin;
 create table if not exists public.customer_survey_v1 (
   response_day date not null check(response_day between date '2026-12-26' and date '2027-01-10'),
+  created_at timestamptz not null default now(),
   browser_day_hash text not null check(browser_day_hash ~ '^[a-f0-9]{64}$'),
-  surface text not null check(surface in ('saju','money','tarot_daily','tarot_spread')),
+  surface text not null check(surface in ('saju','tarot_daily','tarot_spread')),
   q1 text not null check(q1 in ('good','normal','bad')),
   channel text check(channel in ('youtube','instagram','tiktok','threads','danggeun','kakao','naver','facebook')),
   q2 text check(q2 in ('social','search','friend')),
   q3 text not null check(q3 in ('yes','maybe','free_only')),
   opinion text check(opinion is null or (char_length(opinion) between 1 and 120 and btrim(opinion)=opinion)),
   primary key(response_day,browser_day_hash),
+  check(response_day = (created_at at time zone 'Asia/Seoul')::date),
   check((channel is not null and q2 is null) or (channel is null and q2 is not null))
 );
 alter table public.customer_survey_v1 enable row level security;
@@ -36,7 +38,7 @@ grant execute on function public.record_customer_survey_v1(date,text,text,text,t
 -- Aggregate counts are computed in SQL, not by fetching a capped set of rows. Opinions paginated.
 create or replace function public.admin_customer_survey_summary_v1(p_page integer default 0)
 returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $$
-with source as (select response_day,surface,q1,channel,q2,q3,opinion,browser_day_hash from public.customer_survey_v1),
+with source as (select response_day,created_at,surface,q1,channel,q2,q3,opinion,browser_day_hash from public.customer_survey_v1),
 summary as (select count(*) as total, count(opinion) as opinion_count from source),
 answers as (
   select 'q1' as question,q1 as answer,count(*) as count from source group by q1
@@ -45,14 +47,14 @@ answers as (
   union all select 'surface',surface,count(*) from source group by surface
 ),
 recent_opinions as (
-  select response_day,surface,opinion from source where opinion is not null
-  order by response_day desc,browser_day_hash asc limit 100 offset (greatest(0,least(coalesce(p_page,0),100000))::bigint * 100)
+  select response_day,created_at,surface,opinion,browser_day_hash from source where opinion is not null
+  order by created_at desc,browser_day_hash asc limit 100 offset (greatest(0,least(coalesce(p_page,0),100000))::bigint * 100)
 )
 select jsonb_build_object(
  'total', (select total from summary),
  'opinion_count',(select opinion_count from summary),
  'answers',coalesce((select jsonb_agg(jsonb_build_object('question',question,'answer',answer,'count',count) order by question,answer) from answers),'[]'::jsonb),
- 'opinions',coalesce((select jsonb_agg(jsonb_build_object('day',response_day,'surface',surface,'opinion',opinion)) from recent_opinions),'[]'::jsonb)
+ 'opinions',coalesce((select jsonb_agg(jsonb_build_object('day',response_day,'submitted_kst',to_char(created_at at time zone 'Asia/Seoul','YYYY-MM-DD HH24:MI:SS'),'surface',surface,'opinion',opinion) order by created_at desc,browser_day_hash asc) from recent_opinions),'[]'::jsonb)
 )
 $$;
 revoke all on function public.admin_customer_survey_summary_v1(integer) from public, anon, authenticated;
