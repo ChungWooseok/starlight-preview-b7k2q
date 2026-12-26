@@ -1,4 +1,5 @@
-/* 2026-12-25 다트 제작 · 사이트 익명 방문 집계, 비차단 */
+/* 2026-12-26 다트 제작 · 8채널 및 알려진 외부 유입 도메인 분류
+   2026-12-25 다트 제작 · 사이트 익명 방문 집계, 비차단 */
 (()=>{'use strict';try{
  /* 2026-12-25 우석님 지시: 우석님 기기는 세지 않습니다.
     주소 끝에 ?owner=1 을 붙여 한 번 열면 이 브라우저는 빠지고, ?owner=0 이면 다시 셉니다.
@@ -14,10 +15,16 @@
  if(navigator.webdriver===true||/bot|crawler|spider|headless/i.test(navigator.userAgent))return;
  const key='sajudosa_visit_browser_v1',dayKey='sajudosa_visit_recorded_v1';
  const today=new Date(Date.now()+32400000).toISOString().slice(0,10);
- const channelKeys=['youtube','instagram','tiktok','threads','danggeun','kakao','naver'];
+ const channelKeys=['facebook','instagram','threads','youtube','tiktok','danggeun','kakao','naver'];
  const tag=(new URLSearchParams(location.search).get('ch')||'').trim().toLowerCase();
- let internal=false;try{internal=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch{}
- const channel=channelKeys.includes(tag)?tag:internal?undefined:'direct';
+ let internal=false,refChannel;try{
+   if(document.referrer){const ref=new URL(document.referrer);internal=ref.origin===location.origin;
+   if(!internal&&['https:','http:'].includes(ref.protocol)){
+     const domains={facebook:['facebook.com','fb.com','fb.watch'],instagram:['instagram.com'],threads:['threads.net','threads.com'],youtube:['youtube.com','youtu.be'],tiktok:['tiktok.com'],danggeun:['daangn.com','danggeun.com','karrotmarket.com'],kakao:['kakao.com','kakao.co.kr','kko.to'],naver:['naver.com','naver.me']};
+     const h=ref.hostname.toLowerCase();refChannel=channelKeys.find(ch=>domains[ch].some(d=>h===d||h.endsWith('.'+d)));
+   }}
+ }catch{}
+ const channel=channelKeys.includes(tag)?tag:internal?undefined:refChannel||'direct';
  const chKey=channel?'sajudosa_channel_recorded_v1_'+channel:null;
  let id=localStorage.getItem(key);
  if(!id||!(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))){id=crypto.randomUUID();localStorage.setItem(key,id);}
