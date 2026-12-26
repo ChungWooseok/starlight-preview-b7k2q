@@ -14,8 +14,13 @@
  if(navigator.webdriver===true||/bot|crawler|spider|headless/i.test(navigator.userAgent))return;
  const key='sajudosa_visit_browser_v1',dayKey='sajudosa_visit_recorded_v1';
  const today=new Date(Date.now()+32400000).toISOString().slice(0,10);
+ const channelKeys=['youtube','instagram','tiktok','threads','danggeun','kakao','naver'];
+ const tag=(new URLSearchParams(location.search).get('ch')||'').trim().toLowerCase();
+ let internal=false;try{internal=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch{}
+ const channel=channelKeys.includes(tag)?tag:internal?undefined:'direct';
+ const chKey=channel?'sajudosa_channel_recorded_v1_'+channel:null;
  let id=localStorage.getItem(key);
  if(!id||!(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))){id=crypto.randomUUID();localStorage.setItem(key,id);}
- if(localStorage.getItem(dayKey)===today&&!token)return;
- fetch('https://hbexmjvvfirvixpgfght.supabase.co/functions/v1/site-visit',{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify({id}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).then(r=>r.ok?r.json():null).then(data=>{if(data?.excluded===true)localStorage.setItem(ownerKey,'1');else if(data?.recorded===true)localStorage.setItem(dayKey,today);}).catch(()=>{});
+ if(!token&&localStorage.getItem(dayKey)===today&&(!chKey||localStorage.getItem(chKey)===today))return;
+ fetch('https://hbexmjvvfirvixpgfght.supabase.co/functions/v1/site-visit',{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify({id,...(channel?{channel}:{})}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).then(r=>r.ok?r.json():null).then(data=>{if(data?.excluded===true)localStorage.setItem(ownerKey,'1');else if(data?.recorded===true){localStorage.setItem(dayKey,today);if(chKey)localStorage.setItem(chKey,today);}}).catch(()=>{});
 }catch{/* 방문 통계 오류가 서비스 이용을 막지 않도록 처리합니다. */}})();
