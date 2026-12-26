@@ -15,7 +15,7 @@
       "file": "tarot/js/tarot-deep.js",
       "start": "    const closingByTopic={",
       "end": "    box.append(sec2);",
-      "fingerprint": "97aed8c9344dcdcb"
+      "fingerprint": "c1cf7cd6b320c5c8"
     },
     {
       "label": "3장·5장 자동 결과",
@@ -78,7 +78,7 @@
       "file": "tarot/js/spread-reading.js",
       "start": "const CARDS=",
       "end": "window.StarlightSpread=",
-      "fingerprint": "65ca01ace8fc71bc"
+      "fingerprint": "e811e3692341f51e"
     }
   ],
   "revisions": [
@@ -106,6 +106,11 @@
       "date": "2026-12-22 22:17 KST",
       "author": "우석 님 직접 오류 사례 / 닷 구현",
       "reason": "거절·짝사랑 질문을 일반 연락 의도와 분리하고 실제 거절과 추측 구별, 무리한 접촉 권유와 직장 등 무관한 문장 결합 제거. 해당 질문에만 카드 자리·월별·마무리 조언 분기. 기존 승인 조언의 다른 분야는 유지."
+    },
+    {
+      "date": "2026-12-26 21:49:14 KST",
+      "author": "우석 님 지시 / 다트 검사 기준 갱신",
+      "reason": "12/26 승인 변경 반영: d30adb8 풀이 본문 바로 아래 사주 안내, d3f5f5e 월별 마무리 사주 원국·대운 보완, 7ee1922·ff40a30 사주 연결 문구 및 민감 고민 제외; 5051eab 등 최신 메뉴/가격/가입 선물/3개 버튼/도감 위치 반영. 변경된 핀 2개만 교체, 나머지 9개 및 결제 안전 검사 유지. 고객 코드 변경 없음. 기준 bfc47b2."
     }
   ]
 }
