@@ -23,6 +23,7 @@
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice){box-sizing:border-box;width:min(400px,calc(100% - 32px));max-height:calc(100dvh - 24px);overflow-y:auto;padding:28px 20px 20px;border:2px solid #f0cf7a;border-radius:28px;background:radial-gradient(circle at 12% 4%,rgba(255,120,200,.42),transparent 42%),radial-gradient(circle at 94% 22%,rgba(80,180,255,.4),transparent 44%),radial-gradient(circle at 50% 108%,rgba(255,205,70,.28),transparent 48%),linear-gradient(165deg,#4b2286,#1a0f3c);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 0 34px rgba(255,255,255,.12),0 22px 60px rgba(0,0,0,.6);color:#fff;text-align:center;word-break:keep-all;font-family:"Pretendard","Malgun Gothic",sans-serif}
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice)::backdrop{background:rgba(8,5,24,.82)}
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice) .orb{display:block;width:92px;height:92px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(ellipse 38% 24% at 36% 20%,#fff,rgba(255,255,255,0)),radial-gradient(circle at 68% 82%,rgba(255,240,160,.95),transparent 32%),radial-gradient(circle at 28% 66%,rgba(70,220,255,.9),transparent 44%),radial-gradient(circle at 74% 34%,rgba(255,110,205,.95),transparent 46%),#6a35d8;box-shadow:inset -8px -12px 22px rgba(25,5,70,.65),inset 5px 7px 14px rgba(255,255,255,.45),0 12px 26px rgba(0,0,0,.45),0 0 34px rgba(190,120,255,.6)}
+  html body #exit-dialog#exit-dialog .exit-brand{display:block!important;box-sizing:border-box!important;width:min(235px,100%)!important;max-width:100%!important;height:auto!important;margin:0 auto 22px!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;object-fit:contain!important}
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice) h2{margin:0 0 14px!important;font-family:"Pretendard","Malgun Gothic",sans-serif!important;font-size:27px!important;font-weight:900!important;line-height:1.35!important;color:#ffd84a!important;-webkit-text-fill-color:#ffd84a!important;text-align:center!important;text-shadow:0 2px 8px rgba(0,0,0,.45)!important}
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice) p{margin:0 0 8px!important;font-size:19px!important;font-weight:800!important;line-height:1.55!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-align:center!important}
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice) p.hi{color:#8fe9ff!important;-webkit-text-fill-color:#8fe9ff!important}
@@ -62,8 +63,8 @@
     h.id = 'exit-dialog-title';
     d.setAttribute('aria-labelledby', h.id);
     h.textContent = '로그아웃하시겠어요?';
-    const orb = document.createElement('i'); orb.className = 'orb'; orb.setAttribute('aria-hidden', 'true');
-    d.append(orb, h);
+    const logo = document.createElement('img'); logo.className = 'exit-brand'; logo.src = page('assets/brand/logo-main-white.png?v=20261224-orange'); logo.alt = '사주도사.com';
+    d.append(logo, h);
     const add = (text, cls, run) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', run); d.append(b); };
     add('예, 로그아웃', 'main', logout);
     add('취소', '', () => { if (!finishing) d.close(); });
