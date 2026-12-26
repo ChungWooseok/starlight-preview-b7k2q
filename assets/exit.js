@@ -1,4 +1,4 @@
-/* 로그아웃 버튼 (2026-12-24 우석님 지시) — 로그인한 손님에게만 모든 화면 맨 아래에 보인다. */
+/* 로그아웃 버튼 (2026-12-24 우석님 지시) — 로그인한 손님에게 회사 정보 영역 바로 위에 보인다. */
 (() => {
   'use strict';
   if (window.__sajuExitInitialized) return;
@@ -8,11 +8,11 @@
   const loggedIn = () => { try { return !!localStorage.getItem(STORE); } catch { return false; } };
   const home = !!document.querySelector('.pick-menu');
   const adminSession = () => { try { const a = JSON.parse(sessionStorage.getItem('sajudosa_admin_session_v1') || 'null'); return !!(a?.accessToken && Date.parse(a.expiresAt) > Date.now()); } catch { return false; } };
-  const signedIn = () => loggedIn() || (home && adminSession());
+  const signedIn = () => loggedIn() || adminSession();
   const css = document.createElement('style');
   css.textContent = `
-  html body #site-exit-row#site-exit-row{display:block!important;position:static!important;box-sizing:border-box!important;width:100%!important;margin:0!important;padding:28px 16px calc(28px + env(safe-area-inset-bottom))!important;border:0!important;background:none!important;text-align:center!important}
-  html body :is(#site-exit,#site-exit-mid):is(#site-exit,#site-exit-mid):is(#site-exit,#site-exit-mid){position:static!important;display:inline-block!important;width:auto!important;height:auto!important;min-width:min(320px,100%)!important;min-height:64px!important;margin:0!important;padding:12px 26px!important;border:2px solid #ffe9a8!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 46%,transparent 52%),linear-gradient(180deg,#e8407f,#9c1248)!important;box-shadow:0 5px 14px rgba(0,0,0,.35)!important;filter:none!important;transform:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:900 22px/1.3 "Pretendard","Malgun Gothic",sans-serif!important;text-shadow:0 1px 2px rgba(0,0,0,.6)!important;cursor:pointer!important}
+  html body #site-exit-row#site-exit-row{display:block!important;position:static!important;box-sizing:border-box!important;width:100%!important;margin:0!important;padding:14px 16px calc(22px + env(safe-area-inset-bottom))!important;border:0!important;background:none!important;text-align:center!important}
+  html body :is(#site-exit,#site-exit-mid):is(#site-exit,#site-exit-mid):is(#site-exit,#site-exit-mid){position:static!important;display:inline-block!important;width:auto!important;height:auto!important;min-width:min(140px,100%)!important;min-height:44px!important;margin:0!important;padding:7px 18px!important;border:2px solid #ffe9a8!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 46%,transparent 52%),linear-gradient(180deg,#e8407f,#9c1248)!important;box-shadow:0 5px 14px rgba(0,0,0,.35)!important;filter:none!important;transform:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:900 16px/1.3 "Pretendard","Malgun Gothic",sans-serif!important;text-shadow:0 1px 2px rgba(0,0,0,.6)!important;cursor:pointer!important}
   html body #site-exit-row.home-exit#site-exit-row{padding:8px 16px 28px!important;background:var(--paper,#fff)!important}
   html body #site-exit-row.home-exit #site-exit#site-exit#site-exit{min-width:min(140px,100%)!important;min-height:44px!important;padding:7px 18px!important;font-size:16px!important}
   /* 타로 첫 화면: 가운데 금색 팔각 문양 자리에 로그아웃 (2026-12-24 우석님 지시). 이때 맨 아래 것은 감춘다 */
@@ -51,7 +51,7 @@
       d.querySelectorAll('button').forEach(b => { b.disabled = true; });
       d.querySelector('h2').textContent = '로그아웃 중입니다';
     }
-    const done = () => { try { if (home) sessionStorage.removeItem('sajudosa_admin_session_v1'); localStorage.removeItem(STORE); localStorage.removeItem('sajudosa-manse-v1'); localStorage.setItem('sajudosa-call-name', '-'); localStorage.setItem('sajudosa-pick-account', '1'); } catch {} location.replace(page('bye.html?out=2')); };
+    const done = () => { try { sessionStorage.removeItem('sajudosa_admin_session_v1'); localStorage.removeItem(STORE); localStorage.removeItem('sajudosa-manse-v1'); localStorage.setItem('sajudosa-call-name', '-'); localStorage.setItem('sajudosa-pick-account', '1'); } catch {} location.replace(page('bye.html?out=2')); };
     const revoke = loggedIn() ? ready().then(() => window.SajuMember?.loggedIn() ? window.SajuMember.logout() : undefined) : Promise.resolve();
     Promise.race([revoke, new Promise(r => setTimeout(r, 2500))]).then(done, done);
   }
@@ -73,7 +73,7 @@
     document.body.append(d);
     d.showModal();
   }
-  if (!home && !loggedIn()) return;
+  if (!home && !signedIn()) return;
   /* 로그아웃한 뒤 휴대폰 뒤로 가기로 돌아왔을 때 옛 로그인 화면이 남아 있지 않게 한다 */
   window.addEventListener('pageshow', e => { if (e.persisted && b.textContent !== (signedIn() ? '로그아웃' : '나가기')) location.reload(); });
   const b = document.createElement('button');
@@ -84,9 +84,10 @@
   /* 화면을 끝까지 내렸을 때 맨 아래에 보인다 (2026-12-24 우석님 지시) */
   const row = document.createElement('div');
   row.id = 'site-exit-row'; row.append(b);
-  const foot = [...document.querySelectorAll('footer')].filter(f => f.offsetParent && !f.closest('dialog,template')).pop();
-  if (home) { row.classList.add('home-exit'); const homeFoot = document.querySelector('footer.site-footer'); if (homeFoot) homeFoot.before(row); else document.body.append(row); }
-  else if (foot) foot.append(row); else document.body.append(row);
+  const foot = document.querySelector('footer.site-footer, footer.legal-bar');
+  if (home) row.classList.add('home-exit');
+  // Company information is never a container for user actions. Article/disclaimer footers are not company footers.
+  if (foot) foot.before(row); else document.body.append(row);
   const emblem = [...document.querySelectorAll('#starlight-main .bm-emb1')].find(e => e.nextElementSibling?.classList.contains('bm-menu'));
   if (emblem) {
     const spot = document.createElement('div'), mid = document.createElement('button');

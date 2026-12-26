@@ -398,6 +398,7 @@ html body #payBtn:active{transform:translateY(4px)}
           var previewRef = window.SajuFlow && window.SajuFlow.savePreviewBirth(draft,teacherId,plan,birth.name);
           if (!previewRef) { showMessage('이번 사주 정보를 브라우저에 저장하지 못했습니다. 다시 입력해 주세요.'); return; }
           var q = new URLSearchParams({preview:'local',teacher:teacherId,plan:plan,draft:previewRef,v:'name-link1222'});
+          if (window.SajuAdminPreview?.on) q.set('admin','1');
           confirming = true; payBtn.disabled = true;
           location.assign('result.html?' + q.toString());
         } else { showMessage('결제 연결 설정을 확인할 수 없습니다. 실제 결제나 주문 접수는 발생하지 않았습니다.'); }
@@ -513,6 +514,6 @@ html body #payBtn:active{transform:translateY(4px)}
 <script>(function(){var m=document.querySelector('main.body');var w=m&&m.querySelector('.wrap');if(w){}})()</script>
 <script>(function(){var nx=document.querySelector('.next');if(nx){var o=document.createElement('div');o.className='oct-gap after-sheet';o.setAttribute('aria-hidden','true');nx.parentNode.insertBefore(o,nx)}})()</script>
 <script src="assets/saju-name-input.js?v=hangul1222"></script>
-<script src="assets/exit.js?v=20261226-exit-brand"></script>
+<script src="assets/exit.js?v=20261226-footer2"></script>
 </body>
 </html>
