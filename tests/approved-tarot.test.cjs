@@ -233,7 +233,7 @@ test('Personal question blocks use dark readable ink on white paper in all tarot
   assert.deepEqual(el.style.values.color,[expected,'important']);
   assert.deepEqual(el.style.values['-webkit-text-fill-color'],[expected,'important']);
  }
- assert.match(read('tarot/index.html'),/spread-reading\.js\?v=20261224-wish/);
+ assert.match(read('tarot/index.html'),/<script\b[^>]*src="js\/spread-reading\.js\?v=[\w-]+"/);
 });
 
 test('Approved Claude story file and storyChapters host stay in site deployments',()=>{
@@ -265,23 +265,48 @@ test('Every tarot-to-saju result link opens the six-teacher chooser, including s
  }
 });
 
-test('Home entrances use equal tracks and clearly distinguish free and paid products',()=>{
+test('Home entrances have equal tracks, distinct product details and exact prices',()=>{
  const html=read('index.html'),css=read('hero1222.css'),money=read('money/index.html');
  const links=[...html.matchAll(/<a class="door door-(tarot|saju|money)"[^>]*>([\s\S]*?)<\/a>/g)];
  assert.equal(links.length,3);
- for(const [_,type,body] of links)assert.match(body,new RegExp('class="door-payment">'+(type==='tarot'?'\\(10,000원부터\\)':type==='saju'?'\\(기본 24,900원\\)<br>\\(종합 30,000원\\)':'\\(30,000원\\)')+'<'));
+ const expected={
+  tarot:[['오늘의 운세 · 1장','10,000원'],['기본 풀이 · 3장','20,000원'],['종합 풀이 · 5장','30,000원']],
+  saju:[['기본 풀이','24,900원'],['종합 풀이','30,000원']],
+  money:[['금전운 종합 풀이','30,000원']]
+ };
+ assert.equal(new Set(links.map(x=>x[1])).size,3);
+ for(const [_,type,body] of links){
+  const rows=[...body.matchAll(/class="tarot-tier-label">([^<]+)<\/span><span class="door-menu-price">([^<]+)<\/span>/g)].map(x=>[x[1],x[2]]);
+  assert.deepEqual(rows,expected[type],type);
+  assert.ok((body.match(/class="door-menu-detail"/g)||[]).length>=rows.length,type+' product descriptions');
+ }
  assert.match(css,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\);grid-auto-rows:1fr/);
  assert.match(css,/\.hero \.doors \.door\{grid-column:auto/);
- assert.match(css,/\.door-payment\{color:#ffdb31/);
+ assert.match(html,/\.door-menu-price\{[^}]*white-space:nowrap/);
  assert.match(money,/id="money-price"[\s\S]*?30,000원[\s\S]*?결제 연결 준비 중/);
  assert.match(money,/투자 체질 사주 미리보기 · 30,000원 · 실제 결제 없음/);
 });
 
-test('Tarot entry: daily (100), plain reading guide, then reading (free) and catalogue',()=>{
+test('Tarot entry: three equal rounded product buttons with separate prices, then guide; catalogue is a utility',()=>{
  const html=read('tarot/index.html'),js=read('tarot/js/benchmark-intro-wallet.js');
  const menu=section(html,'<nav id="tarot-entry"','</nav>');
- assert.match(menu,/<b>오늘의 운세 타로<\/b>[\s\S]*?10,000원[\s\S]*?id="tarot-reading-guide"[\s\S]*?마음에 둔 일 하나[\s\S]*?한 장씩[\s\S]*?3장 또는 5장[\s\S]*?<b>나의 고민 풀이<\/b>[\s\S]*?3장 20,000원 · 5장 30,000원[\s\S]*?카드 도감/);
+ const buttons=[...menu.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
+ const expected=[['open-daily','오늘의 운세 타로','카드 1장 · 10,000원'],['entry-topics','나의 고민 기본 풀이','카드 3장 · 20,000원'],['entry-topics-special','나의 고민 종합 풀이','카드 5장 · 30,000원']];
+ assert.equal(buttons.length,expected.length);
+ for(let i=0;i<expected.length;i++){
+  const [,attrs,body]=buttons[i], [id,title,price]=expected[i];
+  assert.ok(attrs.includes('id="'+id+'"'),id);
+  assert.ok(body.includes('>'+title+'</b>'),title);
+  assert.ok(body.includes('>'+price+'</span>'),price);
+  assert.match(attrs,/min-height:var\(--dart-product-height,170px\)/);
+  assert.match(attrs,/border-radius:999px/);
+  assert.match(body,/white-space:normal/);
+ }
+ assert.match(menu,/<\/button>\s*<section[^>]*id="tarot-reading-guide"[\s\S]*?마음에 둔 일 하나[\s\S]*?한 장씩[\s\S]*?3장 또는 5장/);
  assert.equal((html.match(/id="tarot-reading-guide"/g)||[]).length,1);
+ assert.doesNotMatch(menu,/data-open-guide/);
+ const util=section(html,'<section id="tarot-utility-menu"','</section>');
+ assert.match(util,/data-open-guide[\s\S]*?카드 도감 78장/);
  assert.doesNotMatch(js,/const hello = document\.createElement/);
  assert.match(html,/#starlight-main\.entry-view #starlight-route\{display:none!important\}/);
 });
@@ -295,25 +320,60 @@ test('Welcome greeting uses the same separated opening and closing quote motif i
  assert.match(style,/::before\{content:"“"!important;left:0;right:auto;top:auto;bottom:calc\(100% \+ 4px\)/);
  assert.match(style,/::after\{content:"”"!important;right:0;left:auto;bottom:auto;top:calc\(100% \+ 4px\)/);
 });
-test('The topic picker uses a clear single-question heading',()=>{assert.match(read('tarot/js/benchmark-intro-wallet.js'),/<h2>한 가지 고민을 선택하세요<\/h2>/);});
-test('The bottom saju link describes that it is paid without changing its chooser target',()=>{assert.match(read('tarot/js/benchmark-intro-wallet.js'),/class="bm-saju-name">사주도사 \(유료\) →<\/strong>/);});
+test('The topic picker names the concern and keeps six subjects with separate basic and premium entry',()=>{
+ const html=read('tarot/index.html'),entry=read('tarot/js/tarot-entry.js');
+ assert.match(html,/<h2 id="topic-heading"[^>]*>나의 고민 풀이<\/h2>/);
+ assert.deepEqual([...entry.matchAll(/\{id:'(love|work|money|business|health|relationship)',name:/g)].map(v=>v[1]),['love','work','money','business','health','relationship']);
+ assert.match(entry,/byId\('entry-topics'\)\.addEventListener\('click',\(\)=>showTopics\('normal'\)\)/);
+ assert.match(entry,/byId\('entry-topics-special'\)\?\.addEventListener\('click',\(\)=>showTopics\('special'\)\)/);
+});
+test('The bottom saju links show the actual starting price and retain the chooser target',()=>{
+ const html=read('tarot/index.html'),bm=read('tarot/js/benchmark-intro-wallet.js');
+ assert.match(html,/id="toSaju" href="\.\.\/index\.html#teachers"[^>]*>[^<]*24,900원부터/);
+ assert.match(html,/id="guide-saju-cta" href="\.\.\/index\.html#teachers"[^>]*>[^<]*24,900원부터/);
+ assert.match(bm,/class="bm-ask-go" href="\.\.\/index\.html#teachers">내 사주로 이어서 보기<\/a>/);
+});
+
 test('2026-12-25 owner: all tarot readings end with the same approved closing and saju chooser',()=>{
  const b=read('tarot/js/benchmark-intro-wallet.js');
  const copy="오늘 카드가 보여 준 건 지금 내 앞에 놓인 흐름이에요. 그런데 이 흐름이 왜 나에게 왔는지, 언제 풀리는지는 카드 한 장으로는 다 보이지 않아요. 그 비밀은 사주 안에 있습니다.";
  assert.ok(b.includes("const SAJU_CLOSING = '"+copy+"';"));
  assert.equal((b.match(/<b>다른 타로 풀이 보기<\/b>/g)||[]).length,2);
- assert.match(b,/resultSec\.append\(nx, askBox\(\)\.box\)/);assert.match(b,/out\.append\(nx, ask\.box\)/);
+ assert.match(b,/const ask = askBox\(\)\.box;[\s\S]*?resultSec\.append\(nx\);[\s\S]*?reading\.insertAdjacentElement\('afterend', ask\)/);
+ assert.match(b,/out\.append\(ask\.box, nx\)/);
+ assert.match(read('tarot/js/tarot-deep.js'),/box\.append\(sec1\);[\s\S]*?if \(ask\) box\.append\(ask\);[\s\S]*?box\.append\(sec2\);/);
  assert.match(b,/box\.querySelector\('p'\)\.textContent = SAJU_CLOSING/);
  assert.ok(b.includes('<h3>카드가 말하지 못한 한 가지</h3>'));
  assert.match(b,/class="bm-ask-go" href="\.\.\/index\.html#teachers">내 사주로 이어서 보기<\/a>/);
  assert.doesNotMatch(b,/SAJU\('(?:wolha|cheongun|wolhyang|cheonsu)'\)|ask\.set\(/);
- assert.match(read('tarot/index.html'),/js\/benchmark-intro-wallet\.js\?v=20261225-common-closing2/);
+ assert.match(read('tarot/index.html'),/<script\b[^>]*src="js\/benchmark-intro-wallet\.js\?v=[\w-]+"/);
  assert.match(read('tarot/index.html'),/사주 보러 가기 \(24,900원부터\)/);
 });
-test('2026-12-24 owner: no starlight unit and no "free" wording is shown to customers',()=>{
+test('2026-12-26 owner: only the one-time signup gift may be advertised as free; all prices and credit costs are retained',()=>{
+ const allowed=['첫 타로 1장 풀이를 무료로 볼 수 있어요.','가입 선물로 1회 무료 보기 →','가입 선물 풀이권으로 첫 1회 무료.'];
  for(const f of ['index.html','teacher.html','saju.html','pay.html','policy.html','support.html','archive.html','money/index.html','tarot/index.html','assets/member-box.js','assets/saju-flow.js','tarot/js/moon-credit.js','tarot/js/member-ui.js','tarot/js/coin-fx.js','tarot/js/benchmark-intro-wallet.js']){
-  const src=read(f).replace(/\/\*[\s\S]*?\*\//g,'');assert.doesNotMatch(src,/별빛|무료/,f);
+  let src=read(f).replace(/\/\*[\s\S]*?\*\//g,'');
+  assert.doesNotMatch(src,/별빛/,f);
+  if(f==='index.html')for(const line of allowed){
+   assert.equal(src.split(line).length,2,line);
+   src=src.replace(line,'');
+  }
+  assert.doesNotMatch(src,/무료/,f);
  }
+ const credit=read('tarot/js/moon-credit.js');
+ assert.match(credit,/const DAILY_COST=100;/);
+ assert.match(credit,/normal:\{[^}]*cost:200,price:20000/);
+ assert.match(credit,/special:\{[^}]*cost:300,price:30000/);
+ assert.match(credit,/const canDaily=\(\)=>admin\(\)\|\|\(state\.joined&&state\.balance>=DAILY_COST\)/);
+}); 
+
+test('Saju invitation is suppressed for rejection and sensitive or financial concerns',()=>{
+ const vm=require('node:vm'),ctx={window:{}};
+ vm.runInNewContext(read('tarot/js/spread-reading.js'),ctx);
+ const hook=ctx.window.StarlightSpread.sajuHook;
+ assert.equal(typeof hook,'function');
+ for(const p of [{rejection:true},{safety:true},{question:'주식 투자 고민'},{question:'대출을 받을까요'},{question:'폭력 피해'},{question:'사별의 슬픔'}])assert.equal(hook(p,'test'),'');
+ assert.match(hook({question:'직업이 고민입니다'},'test'),/사주 원국.*대운/);
 });
 
 test('Result requests only the selected voice pack and calculates facts once',async()=>{
