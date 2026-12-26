@@ -47,6 +47,14 @@
   function arrange(section, personal, tone, cardName) {
     const $ = id => document.getElementById(id), domains = $('daily-domains');
     document.getElementById('other-domains')?.replaceWith(domains);
+    /* 맨 아래 '오늘 해볼 한 가지' 바로 뒤에 사주로 잇는 한 문장 */
+    document.getElementById('daily-saju-link')?.remove();
+    const hook = window.StarlightSpread?.sajuHook(personal, cardName);
+    if (hook) {
+      const h = document.createElement('p'); h.id = 'daily-saju-link'; h.textContent = hook;
+      h.style.cssText = 'margin:16px 0 0!important;font-weight:800!important;text-indent:0!important;word-break:keep-all;';
+      $('daily-action').after(h);
+    }
     if (!section) return;
     section.querySelectorAll('p,h3').forEach(n => n.style.setProperty('text-indent', '0', 'important'));
     const found = answer(personal, tone), title = section.querySelector('h3');
@@ -62,7 +70,7 @@
       const lead = add('‘' + cardName + '’ 카드의 답', 'margin:16px 0 2px!important;font-size:16px!important;font-weight:700!important;', quote);
       const big = add(found[0], 'margin:0 0 10px!important;font-size:25px!important;line-height:1.4!important;font-weight:900!important;word-break:keep-all;', lead);
       big.id = 'wish-verdict';
-      add(found[1], 'font-size:18px!important;line-height:1.7!important;font-weight:700!important;', big);
+      add(found[1], 'font-size:18px!important;line-height:1.7!important;font-weight:700!important;', big).textContent += ' 이 바람이 언제 힘을 받는지는 타고난 사주에서 더 살펴볼 수 있어요.';
       if (!personal.recognized) [...section.querySelectorAll('p')].filter(p => p.textContent === personal.body).forEach(p => p.remove());
     }
     $('key').after(section);
