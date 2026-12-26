@@ -161,13 +161,22 @@
   /* 2026-12-25 우석님 직접 지시: 오늘의 타로와 모든 다장 풀이의 공통 마무리. 도사는 고객이 선택한다. */
   const SAJU_CLOSING = '오늘 카드가 보여 준 건 지금 내 앞에 놓인 흐름이에요. 그런데 이 흐름이 왜 나에게 왔는지, 언제 풀리는지는 카드 한 장으로는 다 보이지 않아요. 그 비밀은 사주 안에 있습니다.';
   const askStyle = document.createElement('style');
-  askStyle.textContent = `html body .bm-ask.bm-ask{display:block;box-sizing:border-box;width:100%;margin:14px 0 6px;padding:18px 16px 12px;border:1px solid #d8b66a;border-radius:18px;background:#fffbf0;text-align:center;word-break:keep-all}
+  askStyle.textContent = `html body .bm-ask.bm-ask{display:block;box-sizing:border-box;width:100%;margin:18px 0 30px;padding:22px 16px 28px;border:1px solid #d8b66a;border-radius:18px;background:#fffbf0;text-align:center;word-break:keep-all}
 html body .bm-ask.bm-ask h3{margin:0!important;font-family:"Noto Serif KR",Batang,serif!important;font-size:18.72px!important;font-weight:900!important;line-height:1.35!important;color:#171717!important;-webkit-text-fill-color:#171717!important;text-shadow:none!important;text-align:center!important}
-html body .bm-ask.bm-ask p{position:relative;margin:48px 0 30px!important;padding:14px clamp(8px,2.6vw,24px)!important;border:0!important;border-top:1.5px solid #a48e68!important;border-bottom:1.5px solid #a48e68!important;font-family:"Tarot Greeting Serif","Noto Serif KR","본명조",Batang,serif!important;font-size:clamp(20px,4.7vw,25px)!important;font-weight:800!important;line-height:1.65!important;color:#302a24!important;-webkit-text-fill-color:#302a24!important;text-shadow:none!important;text-align:center!important}
+html body .bm-ask.bm-ask p{position:relative;margin:48px 0 58px!important;padding:14px clamp(8px,2.6vw,24px)!important;border:0!important;border-top:1.5px solid #a48e68!important;border-bottom:1.5px solid #a48e68!important;font-family:"Tarot Greeting Serif","Noto Serif KR","본명조",Batang,serif!important;font-size:clamp(20px,4.7vw,25px)!important;font-weight:800!important;line-height:1.65!important;color:#302a24!important;-webkit-text-fill-color:#302a24!important;text-shadow:none!important;text-align:center!important}
 html body .bm-ask.bm-ask p::before,html body .bm-ask.bm-ask p::after{position:absolute;font-family:Georgia,"Times New Roman",serif;font-size:48px;font-weight:700;line-height:.77;color:#9a7944;-webkit-text-fill-color:#9a7944;pointer-events:none}
 html body .bm-ask.bm-ask p::before{content:"“";left:0;bottom:calc(100% - 8px)}
 html body .bm-ask.bm-ask p::after{content:"”";right:0;top:calc(100% + 9px)}
-html body .bm-ask.bm-ask a.bm-ask-go{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%!important;min-height:62px!important;margin:6px 0!important;padding:12px 14px!important;border:2px solid #d4a922!important;border-radius:14px!important;background:#ffd400!important;box-shadow:0 8px 18px rgba(0,0,0,.4)!important;text-decoration:none!important;font-size:20px!important;font-weight:800!important;line-height:1.35!important;color:#17120b!important;-webkit-text-fill-color:#17120b!important;text-shadow:none!important}
+html body .bm-ask.bm-ask a.bm-ask-go{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%!important;min-height:clamp(78px,12vw,94px)!important;margin:0!important;padding:18px 12px!important;border:2px solid #d4a922!important;border-radius:999px!important;background:linear-gradient(180deg,#fff2a2 0%,#ffe05b 37%,#ffd400 52%,#e6ad00 100%)!important;box-shadow:0 8px 18px rgba(0,0,0,.4)!important;text-decoration:none!important;font-size:clamp(23px,6vw,29px)!important;font-weight:900!important;line-height:1.35!important;color:#17120b!important;-webkit-text-fill-color:#17120b!important;text-shadow:none!important}
+/* Result priority: saju is the only large jewel button. Keep secondary options tappable but visually quiet. */
+html body :is(#result,#lum-outcome) .bm-next.bm-next{width:min(100%,380px)!important;margin:12px auto 18px!important;padding:10px 12px!important;gap:8px!important;grid-template-rows:auto!important;grid-auto-rows:auto!important}
+html body :is(#result,#lum-outcome) .bm-next.bm-next h3{font-size:17px!important;text-align:center!important}
+html body :is(#result,#lum-outcome) .bm-next.bm-next :is(.bm-n1,.bm-n3):not(#z#z#z#z#z#z){display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:1px!important;width:100%!important;min-height:48px!important;height:auto!important;max-height:none!important;padding:6px 10px!important;border:1px solid #987caf!important;border-radius:9px!important;background:#30213d!important;box-shadow:none!important;transform:none!important;white-space:normal!important;text-align:center!important}
+html body :is(#result,#lum-outcome) .bm-next.bm-next :is(.bm-n1,.bm-n3):not(#z#z#z#z#z#z)::before{content:none!important;display:none!important}
+html body :is(#result,#lum-outcome) .bm-next.bm-next :is(.bm-n1,.bm-n3):not(#z#z#z#z#z#z) b{font-size:16px!important;font-weight:700!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;line-height:1.3!important}
+html body :is(#result,#lum-outcome) .bm-next.bm-next :is(.bm-n1,.bm-n3):not(#z#z#z#z#z#z) span{font-size:13px!important;font-weight:400!important;color:#e6d9ef!important;-webkit-text-fill-color:#e6d9ef!important;text-shadow:none!important;line-height:1.25!important}
+html body :is(#result,#lum-outcome) .bm-next.bm-next :is(.bm-n1,.bm-n3):not(#z#z#z#z#z#z):focus-visible{outline:2px solid #ffe49c!important;outline-offset:3px}
+html body .bm-ask.bm-ask a.bm-ask-go:focus-visible{outline:3px solid #6d4b00!important;outline-offset:4px}
 html body .bm-ask[hidden]{display:none!important}
 html body #toSaju#toSaju{display:none!important}`;
   document.head.append(askStyle);
@@ -179,7 +188,7 @@ html body #toSaju#toSaju{display:none!important}`;
     box.innerHTML = '<h3>카드가 말하지 못한 한 가지</h3><p></p><a class="bm-ask-go" href="../index.html#teachers">내 사주로 이어서 보기</a>';
     box.querySelector('p').textContent = SAJU_CLOSING;
     const go = box.querySelector('.bm-ask-go');
-    [['background', '#ffd400'], ['color', '#17120b'], ['-webkit-text-fill-color', '#17120b'], ['text-shadow', 'none'], ['font-size', '19px'], ['filter', 'none'], ['white-space', 'normal']].forEach(p => go.style.setProperty(p[0], p[1], 'important'));
+    [['background','linear-gradient(180deg,#fff2a2 0%,#ffe05b 37%,#ffd400 52%,#e6ad00 100%)'], ['color', '#17120b'], ['-webkit-text-fill-color', '#17120b'], ['text-shadow', 'none'], ['font-size', 'clamp(23px,6vw,29px)'], ['font-weight','900'], ['min-height','clamp(78px,12vw,94px)'], ['padding','18px 12px'], ['border-radius','999px'], ['margin','0'], ['filter', 'none'], ['white-space', 'normal']].forEach(p => go.style.setProperty(p[0], p[1], 'important'));
     return { box };
   }
   /* 8. 결과 다음 단계: 풀이를 본 뒤 어디로 갈지 (경쟁업체는 결과 아래에서 다른 풀이·재방문으로 이어 줌) */
