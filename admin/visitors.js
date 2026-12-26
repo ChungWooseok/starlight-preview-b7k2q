@@ -21,26 +21,33 @@ function compareDays(r,first){
    const n=Number(row[key]);return Number.isSafeInteger(n)&&n>=0?n:null;
  };
  const matrix=dates.map(day=>series.map(s=>count(r.daily.find(d=>d.day===day),s.key,day)));
- const maximum=Math.max(1,...matrix.flat().filter(n=>n!==null));
+ const maximum=Math.max(1,...matrix.map(values=>values.reduce((sum,n)=>sum+(n??0),0)));
  const title=document.createElement('h3');title.textContent='어제와 오늘 · 홍보 성과 비교';
  const legend=document.createElement('div');legend.className='visit-compare-legend';
  series.forEach(s=>{const key=document.createElement('span');const swatch=document.createElement('i');swatch.className=s.color;swatch.setAttribute('aria-hidden','true');key.append(swatch,document.createTextNode(s.label));legend.append(key);});
  const graph=document.createElement('div');graph.className='visit-compare-bars';
  matrix.forEach((values,i)=>{
    const group=document.createElement('div');group.className='visit-day-group';
-   const columns=document.createElement('div');columns.className='visit-compare-columns';
-   values.forEach((n,j)=>{
-     const s=series[j],item=document.createElement('div');item.className='visit-compare-item';
-     const amount=document.createElement('strong');amount.textContent=n===null?'미집계':n.toLocaleString('ko-KR')+s.unit;
-     const track=document.createElement('div');track.className='visit-compare-track';
-     const bar=document.createElement('div');bar.className='visit-compare-bar '+s.color;
-     if(n===null){track.classList.add('unavailable');const unavailable=document.createElement('span');unavailable.textContent=s.key==='impressions'?'연동 전':'미집계';track.append(unavailable);}
-     else{bar.style.height=(n/maximum*100)+'%';if(n===0)bar.classList.add('zero');track.append(bar);}
-     const label=document.createElement('span');label.className='visit-compare-metric';label.textContent=s.short;
-     item.append(amount,track,label);columns.append(item);
-   });
+   const track=document.createElement('div');track.className='visit-stack-track';track.setAttribute('role','img');
+   track.setAttribute('aria-label',titles[i]+' '+series.map((s,j)=>s.label+' '+(values[j]===null?'미집계':values[j].toLocaleString('ko-KR')+s.unit)).join(', '));
+   const stack=document.createElement('div');stack.className='visit-stack';
+   // Flex lays out the stack bottom-up: paid, visitors, impressions.
+   for(let j=series.length-1;j>=0;j--){
+     const n=values[j];if(n===null||n===0)continue;
+     const s=series[j],bar=document.createElement('div');bar.className='visit-stack-segment '+s.color;
+     bar.style.height=(n/maximum*100)+'%';bar.title=s.label+' '+n.toLocaleString('ko-KR')+s.unit;
+     stack.append(bar);
+   }
+   track.append(stack);
    const label=document.createElement('h4');label.textContent=titles[i]+' · '+dates[i].slice(5);
-   group.append(columns,label);graph.append(group);
+   const details=document.createElement('div');details.className='visit-stack-details';
+   series.forEach((s,j)=>{
+     const row=document.createElement('div');row.className='visit-stack-detail '+s.color;
+     const name=document.createElement('span');name.textContent=s.short;
+     const amount=document.createElement('strong');const n=values[j];amount.textContent=n===null?'미집계':n.toLocaleString('ko-KR')+s.unit;
+     row.append(name,amount);details.append(row);
+   });
+   group.append(track,label,details);graph.append(group);
  });
  const summary=document.createElement('div');summary.className='visit-compare-summary';
  series.forEach((s,i)=>{
@@ -49,7 +56,7 @@ function compareDays(r,first){
    if(before!==null&&after!==null){const delta=after-before;change=delta===0?'변화 없음':(delta>0?'▲ ':'▼ ')+Math.abs(delta).toLocaleString('ko-KR')+s.unit+(delta>0?' 증가':' 감소')+(before>0?' ('+Math.abs(delta/before*100).toFixed(1)+'%)':'');}
    p.textContent=s.label+': '+change;summary.append(p);
  });
- const note=document.createElement('small');note.textContent='어제 하루 전체와 오늘 현재까지 비교 · 한국시간 · 같은 높이 척도 · 노출수는 플랫폼 자료 연동 전 미집계 · 결제자는 승인된 결제의 이메일 중복 제외 기준';
+ const note=document.createElement('small');note.textContent='어제 하루 전체와 오늘 현재까지 비교 · 한국시간 · 같은 높이 척도 · 노출수는 플랫폼 자료 연동 전 미집계 · 결제자는 승인된 결제의 이메일 중복 제외 기준 · 막대 높이는 지표별 수치의 합이며 순인원 합계가 아닙니다.';
  comparison.replaceChildren(title,legend,graph,summary,note);comparison.hidden=false;
 }
 function clear(msg){current=null;comparison.hidden=true;comparison.replaceChildren();kinds.forEach(k=>{el('visit-'+k).textContent='—';el('visit-'+k+'-range').textContent='';});if(rows)rows.replaceChildren();if(exportBtn)exportBtn.disabled=true;status.textContent=msg;}
