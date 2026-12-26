@@ -46,7 +46,7 @@
     const d = el('dialog'), box = el('div', 'in'), foot = el('div', 'foot'), logo = el('img'), h = el('h2', '', '무슨 이름으로 불러드릴까요?'), input = el('input'), go = el('button', 'go', '시작하기'), skip = el('button', 'skip', '건너뛰기');
     d.id = 'hello'; h.id = 'hello-title'; d.setAttribute('aria-labelledby', h.id);
     logo.src = 'assets/brand/logo-main-black.png'; logo.alt = '사주도사.com';
-    input.type = 'text'; input.maxLength = 20; input.placeholder = '예: 홍길동'; input.autocomplete = 'off'; input.setAttribute('aria-label', '불러 드릴 이름');
+    input.type = 'text'; input.lang = 'ko'; input.inputMode = 'text'; input.autocapitalize = 'off'; input.spellcheck = false; input.maxLength = 20; input.placeholder = '예: 홍길동'; input.autocomplete = 'off'; input.setAttribute('aria-label', '불러 드릴 이름');
     const old = read(); if (old && old !== '-') input.value = old;
     go.type = skip.type = 'button';
     const done = v => { save(v || read() || '-'); d.close(); };
