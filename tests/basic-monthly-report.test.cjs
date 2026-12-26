@@ -199,7 +199,7 @@ test('Single checkout path: all teacher price links go to birth first; valid dra
  assert.doesNotMatch(pay,/id="confirmLayer"|id="inputLink"|id="confirmOk"|function openConfirm/);
  assert.match(pay,/if \(!birth \|\| \(paymentReady && !checkout\)\) \{[\s\S]*?location\.replace\('saju\.html\?'/);
  assert.match(saju,/query\.set\('draft', draft\)/);
- assert.match(pay,/payBtn\.addEventListener\('click', function \(\) \{[\s\S]*?birth = orderBirth\(\);[\s\S]*?if \(!birth\) \{ goToBirth\(\); return; \}/);
+ assert.match(pay,/payBtn\.addEventListener\('click', (?:async )?function \(\) \{[\s\S]*?birth = orderBirth\(\);[\s\S]*?if \(!birth\) \{ goToBirth\(\); return; \}/);
  assert.match(pay,/sampleOnly \? \{ ok: true \} : validate\(\)/);
  assert.match(pay,/window\.SAJU_CONFIG\.inicis\.enabled === false[\s\S]*?savePreviewBirth\(draft,teacherId,plan/);
  assert.match(pay,/window\.SajuApi\.post\('create-order', payload/);

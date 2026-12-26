@@ -1067,7 +1067,7 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
   <script src="assets/saju-config.js"></script>
   <script src="assets/saju-api.js?v=20261225-place2"></script>
   <script src="assets/saju-flow.js?v=20261224-kakao"></script>
-  <script src="assets/admin-preview.js?v=20261226-admin-flow"></script>
+  <script src="assets/member-config.js?v=20261223-member"></script><script src="assets/admin-preview.js?v=20261227-trial1"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js?v=20261225-abroad"></script>
@@ -1120,6 +1120,11 @@ html body #sajuForm .wp-unselected .wp-frame::after{content:"선택";position:ab
       document.getElementById('payStep').textContent = '미리보기 확인 화면으로 이동 →';
       document.getElementById('paidNotice').textContent = '결제 서비스 준비 중입니다. 미리보기는 실제 결제나 주문 접수 없이 진행됩니다.';
       document.getElementById('paidNotice').hidden = false;
+      if(previewReady&&window.SajuTrial?.active()&&initialPlan==='basic'){
+        submitBtn.textContent='무료 체험 신청하기 →';
+        document.getElementById('payStep').textContent='입력 정보 확인 화면으로 이동 →';
+        document.getElementById('paidNotice').textContent='1월 10일까지 카카오·구글 로그인 계정당 무료 체험 1회입니다. 실제 결제는 하지 않습니다.';
+      }
       window.SajuAdminPreview?.ready.then(ok => { if (ok && previewReady) { submitBtn.textContent = '관리자 전체 시험 풀이 확인 →'; document.getElementById('payStep').textContent = '관리자 시험 확인 화면으로 이동 →'; document.getElementById('paidNotice').textContent = '관리자 시험 보기입니다. 실제 결제·주문·메일 발송 없이 진행합니다.'; } });
     }
     phoneField.addEventListener('input',()=>{

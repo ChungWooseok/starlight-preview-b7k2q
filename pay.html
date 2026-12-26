@@ -286,7 +286,7 @@ html body #payBtn:active{transform:translateY(4px)}
   <script src="assets/saju-config.js"></script>
   <script src="assets/saju-api.js?v=20261225-place2"></script>
   <script src="assets/saju-flow.js?v=20261224-kakao"></script>
-  <script src="assets/admin-preview.js?v=20261226-admin-flow"></script>
+  <script src="assets/member-config.js?v=20261223-member"></script><script src="assets/member.js?v=20261226-talk1"></script><script src="assets/admin-preview.js?v=20261227-trial1"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js?v=20261225-abroad"></script>
@@ -352,6 +352,10 @@ html body #payBtn:active{transform:translateY(4px)}
     if (!paymentReady) {
       payBtn.textContent = previewReady ? '시험 결과지 보기' : '결제 준비 중';
       payBtn.disabled = !previewReady;
+      if(previewReady&&plan==='basic'&&window.SajuTrial?.active()){
+        $('payKicker').textContent='무료 체험'; $('payTitle').textContent='무료 체험 결과지를 확인하시겠습니까?';
+        payBtn.textContent='전체 무료 체험 결과지 보기';
+      }
       window.SajuAdminPreview?.ready.then(ok => { if (ok && previewReady) { $('payKicker').textContent = '관리자 시험 보기'; $('payTitle').textContent = '전체 시험 결과지를 확인하시겠습니까?'; payBtn.textContent = '관리자 전체 시험 결과지 보기'; $('payNote').textContent = '실제 결제·주문·메일 발송은 발생하지 않습니다.'; } });
       $('payNote').textContent = previewReady ? '실제 결제·주문 접수·메일 발송 없이 결과지를 확인합니다.' : '결제 연결 상태를 확인 중입니다. 실제 결제나 주문은 발생하지 않습니다.';
     }
@@ -377,8 +381,16 @@ html body #payBtn:active{transform:translateY(4px)}
       payBtn.disabled = !paymentReady && !previewReady;
     });
     // One button after the buyer's details and payment amount; no intermediate redirect dialog.
-    payBtn.addEventListener('click', function () {
+    payBtn.addEventListener('click', async function () {
       if (confirming) return;
+      confirming=true; payBtn.disabled=true;
+      await window.SajuAdminPreview?.ready;
+      if(!paymentReady&&plan==='basic'&&window.SajuTrial?.active()&&!window.SajuAdminPreview?.on){
+        if(!window.SajuTrial.loggedIn()){confirming=false;payBtn.disabled=false;window.SajuTrial.login();return;}
+        const t=await window.SajuTrial.status();
+        if(!t.ok||!t.available){confirming=false;payBtn.disabled=false;showMessage(window.SajuTrial.note(t.ok?'trial_used':t.error));return;}
+      }
+      confirming=false;payBtn.disabled=false;
       clearMessage();
       birth = orderBirth();
       if (!birth) { goToBirth(); return; }
@@ -399,6 +411,7 @@ html body #payBtn:active{transform:translateY(4px)}
           if (!previewRef) { showMessage('이번 사주 정보를 브라우저에 저장하지 못했습니다. 다시 입력해 주세요.'); return; }
           var q = new URLSearchParams({preview:'local',teacher:teacherId,plan:plan,draft:previewRef,v:'name-link1222'});
           if (window.SajuAdminPreview?.on) q.set('admin','1');
+          else if(plan==='basic'&&window.SajuTrial?.active())q.set('trial','1');
           confirming = true; payBtn.disabled = true;
           location.assign('result.html?' + q.toString());
         } else { showMessage('결제 연결 설정을 확인할 수 없습니다. 실제 결제나 주문 접수는 발생하지 않았습니다.'); }
