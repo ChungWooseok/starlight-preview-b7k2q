@@ -1,0 +1,17 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const w={};w.window=w;const context=vm.createContext(w);
+for(const f of ['saju-data.js','saju-engine.js','saju-places.js','saju-couple.js'])vm.runInContext(fs.readFileSync('assets/'+f,'utf8'),context);
+const C=w.SajuCouple,E=w.SajuEngine,P=w.SajuPlaces;
+const compute=(input,place='서울')=>P.compute(E,input,place);
+const a=compute({calendarType:'solar',year:1990,month:5,day:14,birthTime:'09:30',sex:'male'});
+const b=compute({calendarType:'solar',year:1992,month:10,day:2,isTimeUnknown:true,sex:'female'},'제주도');
+const r=C.compare(a,b);
+test('corrects each known domestic birth time',()=>{assert.ok(a.ok);assert.equal(a.place.minutes,-32);});
+test('unknown hour is never fabricated',()=>{assert.ok(b.ok);assert.equal(b.pillars.hour,null);assert.ok(r.partial);assert.equal(r.links.find(x=>x.key==='hour').kind,'확인 유보');});
+test('two actual day stems use the approved ten-god engine',()=>{assert.ok(r.ok);assert.equal(r.stem.tenA,E.tenGod(a.dayStem,b.dayStem));assert.equal(r.stem.tenB,E.tenGod(b.dayStem,a.dayStem));assert.equal(r.links.find(x=>x.key==='day').a,a.pillars.day);});
+test('element count includes confirmed pillars only',()=>{assert.equal(r.tally.reduce((n,x)=>n+x.a,0),a.elements.total);assert.equal(r.tally.reduce((n,x)=>n+x.b,0),b.elements.total);});
+test('harmony and clash symmetric, unknown/neutral separate',()=>{for(const [x,y,k] of [['자','축','육합'],['사','해','충'],['자','자','같은 지지'],['자','묘','직접 육합·충 없음'],[null,'묘','확인 유보']]){assert.equal(C.branchLink(x,y).kind,k);assert.equal(C.branchLink(y,x).kind,k);}});
+test('valid lunar leap and invalid leap/day handled by approved engine',()=>{const p={calendarType:'lunar',year:2020,month:4,day:1,isLeapMonth:true,birthTime:'12:00',sex:'female'};assert.equal(compute(p,'제주도').solar,'2020-05-23');assert.equal(compute({...p,month:5}).ok,false);assert.equal(compute({...p,calendarType:'solar',month:2,day:30}).ok,false);});
+test('abroad birth preserves the approved existing policy',()=>{assert.ok(compute({calendarType:'solar',year:1990,month:5,day:14,birthTime:'09:30',sex:'male'},'외국').place.abroad);});
+test('invalid pair fails and scripts parse',()=>{assert.equal(C.compare(null,b).ok,false);assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('assets/couple-page.js','utf8')));});
+test('review page has main menu entry and explicit price, consent, disabled checkout',()=>{const page=fs.readFileSync('couple.html','utf8'),home=fs.readFileSync('index.html','utf8');assert.match(home,/href="couple\.html"[^>]*>[\s\S]{0,700}짝궁합/);assert.match(page,/24,900원/);assert.match(page,/id="consent" required/);assert.match(page,/<button[^>]*disabled>유료 짝궁합/);assert.doesNotMatch(fs.readFileSync('assets/couple-page.js','utf8'),/\b(fetch|XMLHttpRequest|localStorage|sessionStorage)\s*[.(]/);});

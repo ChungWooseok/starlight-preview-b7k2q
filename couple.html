@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>사주도사 · 짝궁합 (24,900원)</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/couple.css?v=20261226-1938">
+<script defer src="assets/saju-data.js"></script>
+<script defer src="assets/saju-engine.js"></script>
+<script defer src="assets/saju-places.js?v=20261225-abroad"></script>
+<script defer src="assets/saju-couple.js?v=20261226-1938"></script>
+<script defer src="assets/couple-page.js?v=20261226-1938"></script>
+</head>
+<body>
+<header><a href="index.html" aria-label="사주도사 홈"><img src="assets/brand/logo-main-white.png?v=20261224-orange" alt="사주도사.com" width="205"></a><a href="index.html" class="back">홈으로</a></header>
+<main>
+<section class="hero">
+<p class="kicker">두 사람의 사주로 살펴보는 인연</p>
+<h1>짝궁합</h1>
+<p class="price">24,900원</p>
+<p>두 사람의 타고난 사주를 비교해 공통점과 다른 점, 잘 맞추어 갈 방법을 살펴봅니다.</p>
+<p class="notice" role="status"><b>결제 준비 중</b> · 아직 유료 주문과 결제는 받지 않습니다. 아래에서는 명식 비교 미리보기를 확인할 수 있습니다.</p>
+</section>
+<form id="coupleForm" novalidate>
+<div id="people" class="people"></div>
+<datalist id="places"></datalist>
+<section class="privacy card">
+<label class="check"><input type="checkbox" id="consent" required><span>상대방의 출생정보를 이용하는 데 동의를 받았습니다.</span></label>
+<p id="privacy-note">이 미리보기는 브라우저 안에서만 계산합니다. 입력값을 서버에 보내거나 저장하지 않습니다. 이름 대신 별명을 써도 됩니다.</p>
+</section>
+<div id="errors" role="alert" tabindex="-1" hidden></div>
+<button class="glass action" type="submit">두 사람의 사주 궁합 미리보기</button>
+</form>
+<section id="result" class="result" aria-labelledby="resultTitle" hidden>
+<h2 id="resultTitle" tabindex="-1">두 사람의 짝궁합 미리보기</h2>
+<p class="notice">아래 내용은 전통 명리학의 상징적 해석입니다. 실제 감정, 인연의 성패와 미래를 확정하지 않습니다.</p>
+<div id="charts" class="people"></div>
+<article class="card"><h3>1. 두 사람의 일간 관계</h3><p class="highlight" id="stemKind"></p><p id="stemText"></p><p id="unionText"></p><p id="godText"></p></article>
+<article class="card"><h3>2. 두 사람의 일지와 지지 관계</h3><p>일지는 전통적으로 가까운 관계를 살피는 자리입니다. 같은 자리끼리 지지의 육합·충 여부를 참고합니다.</p><div id="links" class="links"></div></article>
+<article class="card"><h3>3. 오행 분포 비교</h3><p>확정된 원국 글자 개수 기준으로 비교합니다. 오행이 적다고 약점이라는 뜻은 아닙니다.</p><div class="table-scroll"><table><thead><tr><th scope="col">오행</th><th scope="col">첫째 사람</th><th scope="col">둘째 사람</th></tr></thead><tbody id="elements"></tbody></table></div><p id="shared"></p></article>
+<article class="card"><h3>4. 서로 맞춰 갈 생활의 단서</h3><p id="adviceA"></p><p id="adviceB"></p><p id="adviceBoth"></p><p class="highlight">서로의 말을 듣고, 함께 지킬 약속 한 가지를 정해 보세요.</p></article>
+<p id="partial" class="notice" hidden>출생시각 또는 절입 경계가 확정되지 않은 부분은 해석에서 제외했습니다. 출생시각 미상은 시주를 추정하지 않습니다.</p>
+<button class="glass action muted" type="button" disabled>유료 짝궁합 24,900원 · 결제 준비 중</button>
+<button type="button" id="edit" class="plain">출생정보 다시 확인하기</button>
+<a href="index.html" class="plain">사주도사 홈으로</a>
+</section>
+</main>
+<footer><p>사주도사.com · 짝궁합</p><a href="policy.html#privacy">개인정보처리방침</a> · <a href="support.html">고객센터</a></footer>
+<template id="person-template">
+<fieldset class="card person">
+<legend class="person-title"></legend>
+<label class="field">이름 또는 별명 <span>(선택)</span><input class="alias" lang="ko" type="text" maxlength="20" autocapitalize="off" autocomplete="off" placeholder="별명도 좋아요"></label>
+<fieldset class="sub"><legend>생년월일</legend>
+<div class="choice-row"><label class="choice"><input class="solar" type="radio" value="solar" checked><span>양력</span></label><label class="choice"><input class="lunar" type="radio" value="lunar"><span>음력</span></label></div>
+<label class="check leap-row" hidden><input class="leap" type="checkbox"><span>윤달</span></label>
+<div class="columns birth"><label>년<input class="year" type="number" min="1901" max="2026" step="1" inputmode="numeric" required placeholder="1990"></label><label>월<input class="month" type="number" min="1" max="12" step="1" inputmode="numeric" required placeholder="5"></label><label>일<input class="day" type="number" min="1" max="31" step="1" inputmode="numeric" required placeholder="14"></label></div>
+</fieldset>
+<fieldset class="sub"><legend>태어난 시간</legend><label class="check"><input class="unknown" type="checkbox"><span>정확한 시간을 몰라요</span></label><div class="columns time"><label>시<input class="hour" type="number" min="0" max="23" step="1" inputmode="numeric" required placeholder="09"></label><label>분<input class="minute" type="number" min="0" max="59" step="1" inputmode="numeric" required placeholder="30"></label></div></fieldset>
+<fieldset class="sub"><legend>성별</legend><div class="choice-row"><label class="choice"><input class="male" type="radio" value="male" required><span>남성</span></label><label class="choice"><input class="female" type="radio" value="female" required><span>여성</span></label></div></fieldset>
+<div class="field"><label>태어난 지역<input class="place" type="text" lang="ko" maxlength="60" autocomplete="off" list="places" placeholder="예: 제주도" required></label>
+<p class="hint">태어난 지역에 따라 시차를 계산합니다.</p><label class="check"><input class="abroad" type="checkbox"><span>외국 출생</span></label><p class="place-preview hint" aria-live="polite"></p></div>
+</fieldset>
+</template>
+</body>
+</html>
