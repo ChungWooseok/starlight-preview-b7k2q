@@ -9,3 +9,19 @@
 #channel-panel tbody td:last-child{color:#b5c6db;font-size:15px}
 #channel-panel [aria-pressed="true"]{outline:2px solid #86e4ff;outline-offset:2px;background:linear-gradient(145deg,#315c84,#153253)}
 @media(max-width:540px){#channel-panel table{min-width:0;font-size:14px;table-layout:fixed}#channel-panel th,#channel-panel td{padding:10px 3px;white-space:normal;overflow-wrap:anywhere}#channel-panel th{font-size:14px}#channel-panel tbody td:last-child{font-size:13px}}
+
+/* 2026-12-26 13:27:50 KST 다트 제작 · 플랫폼 스택 비교 */
+.channel-stack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:18px 0}
+.channel-stack-heading,.channel-stack-total{grid-column:1/-1}.channel-stack-heading{margin:0;font-size:22px}
+.channel-stack-card{border:1px solid #37577c;border-radius:16px;background:#0c1d33;padding:15px;min-width:0}
+.channel-stack-card h4{margin:0 0 15px;text-align:center;font-size:21px;color:#eef6ff}
+.channel-stack-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:580px;margin:auto}
+.channel-stack-day{min-width:0;text-align:center;background:#122a46;padding:8px;border-radius:9px}
+.channel-stack-day .visit-stack-track{height:150px;position:relative}
+.channel-stack-total .visit-stack-track{height:210px}
+.channel-stack-empty{position:absolute;left:0;right:0;top:40%;color:#b5c6db;font-size:16px;text-align:center}
+.channel-stack-day h5{font-size:17px;margin:8px 0;color:#edf6ff}
+.channel-stack-day .visit-stack-detail{font-size:15px;padding:6px}
+.channel-stack-day .visit-stack-detail strong{font-size:16px}
+#channel-panel p.channel-stack-heading{font-size:15px;color:#c8ddf5;line-height:1.65}
+@media(max-width:740px){.channel-stack-grid{grid-template-columns:1fr}.channel-stack-card{padding:10px}.channel-stack-day{padding:5px}.channel-stack-pair{gap:8px}.channel-stack-total .visit-stack-track{height:160px}}
