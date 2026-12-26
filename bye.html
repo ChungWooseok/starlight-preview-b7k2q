@@ -23,7 +23,6 @@ a{display:inline-block;margin-top:26px;padding:10px;color:#d9cdf5;font-size:16px
 <img src="assets/brand/logo-main-white.png?v=20261224-orange" alt="사주도사.com">
 <h1>로그아웃이 끝났어요</h1>
 <p id="msg">이용해 주셔서 고맙습니다.<br>안녕히 가세요!</p>
-<button type="button" id="close">나가기</button>
 <a href="index.html">첫 화면으로</a>
 </main>
 <script>
@@ -31,12 +30,6 @@ if (new URLSearchParams(location.search).get('guest') === '1') {
   document.title = '안녕히 가세요 | 사주도사';
   document.querySelector('h1').textContent = '안녕히 가세요';
 }
-/* 나가기 (2026-12-24 우석님 지시): 사주도사를 완전히 빠져나간다. 창을 닫을 수 있으면 닫고, 안 되면 네이버 첫 화면으로 간다. */
-document.getElementById('close').addEventListener('click', function () {
-  if (/KAKAOTALK/i.test(navigator.userAgent)) location.href = /iPhone|iPad/i.test(navigator.userAgent) ? 'kakaoweb://closeBrowser' : 'kakaotalk://inappbrowser/close';
-  else window.close();
-  setTimeout(function () { location.replace('https://www.naver.com/'); }, 400);
-});
 </script>
 </body>
 </html>

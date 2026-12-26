@@ -1,6 +1,8 @@
 /* 로그아웃 버튼 (2026-12-24 우석님 지시) — 로그인한 손님에게만 모든 화면 맨 아래에 보인다. */
 (() => {
   'use strict';
+  if (window.__sajuExitInitialized) return;
+  window.__sajuExitInitialized = true;
   const STORE = 'sajudosa-member-v1', here = document.currentScript.src;
   const page = name => new URL('../' + name, here).href;
   const loggedIn = () => { try { return !!localStorage.getItem(STORE); } catch { return false; } };
@@ -31,12 +33,7 @@
   @media print{#site-exit-row{display:none!important}}`;
   document.head.append(css);
 
-  function logout() {
-    const done = () => { try { if (home) sessionStorage.removeItem('sajudosa_admin_session_v1'); localStorage.removeItem(STORE); localStorage.removeItem('sajudosa-manse-v1'); /* 부르던 이름이 남으면 아직 로그인된 것처럼 보인다 */ localStorage.setItem('sajudosa-call-name', '-'); localStorage.setItem('sajudosa-pick-account', '1'); } catch {} location.replace(page('bye.html?out=2')); };
-    const wait = new Promise(r => setTimeout(r, 2500));
-    if (window.SajuMember?.loggedIn()) Promise.race([window.SajuMember.logout(), wait]).then(done, done); else done();
-  }
-  /* 오늘 룰렛을 아직 안 돌렸으면 나가기 전에 한 번 더 권한다. 확인이 늦거나 안 되면 바로 로그아웃 확인만 묻는다. */
+  // Load the member client only when needed to revoke the session.
   const load = name => new Promise((ok, no) => { const t = document.createElement('script'); t.src = page('assets/' + name + '?v=20261224-google'); t.onload = ok; t.onerror = no; document.head.append(t); });
   async function ready() {
     if (window.SajuMember) return;
@@ -44,28 +41,33 @@
     if (!window.SAJU_MEMBER) await load('member-config.js');
     await load('member.js');
   }
-  const chance = () => Promise.race([ready().then(() => window.SajuMember.rouletteStatus()).then(s => !!s.can_spin), new Promise(r => setTimeout(r, 2500, false))]).catch(() => false);
-  function toRoulette() {
-    if (document.getElementById('starlight-main')) window.dispatchEvent(new Event('saju-roulette-open'));
-    else location.href = page('tarot/index.html?luck=1');
+  let finishing = false;
+  function logout() {
+    if (finishing) return;
+    finishing = true;
+    const d = document.getElementById('exit-dialog');
+    if (d) {
+      d.querySelectorAll('button').forEach(b => { b.disabled = true; });
+      d.querySelector('h2').textContent = '로그아웃 중입니다';
+    }
+    const done = () => { try { if (home) sessionStorage.removeItem('sajudosa_admin_session_v1'); localStorage.removeItem(STORE); localStorage.removeItem('sajudosa-manse-v1'); localStorage.setItem('sajudosa-call-name', '-'); localStorage.setItem('sajudosa-pick-account', '1'); } catch {} location.replace(page('bye.html?out=2')); };
+    const revoke = loggedIn() ? ready().then(() => window.SajuMember?.loggedIn() ? window.SajuMember.logout() : undefined) : Promise.resolve();
+    Promise.race([revoke, new Promise(r => setTimeout(r, 2500))]).then(done, done);
   }
-  let asking = false;
+  // One confirmation only; no roulette offer or repeated modal.
   function ask() {
-    if (asking) return;
-    asking = true;
-    (home && adminSession() ? Promise.resolve(false) : chance()).then(can => { asking = false; show(can); });
-  }
-  function show(can) {
+    if (finishing || document.getElementById('exit-dialog')) return;
     const d = document.createElement('dialog'), h = document.createElement('h2');
     d.id = 'exit-dialog';
-    h.textContent = can ? '그냥 나가시겠어요?' : '로그아웃하시겠어요?';
+    h.id = 'exit-dialog-title';
+    d.setAttribute('aria-labelledby', h.id);
+    h.textContent = '로그아웃하시겠어요?';
     const orb = document.createElement('i'); orb.className = 'orb'; orb.setAttribute('aria-hidden', 'true');
     d.append(orb, h);
-    if (can) for (const [t, c] of [['행운의 타로 추첨권이 있어요!', ''], ['추첨하시겠어요?', 'hi']]) { const p = document.createElement('p'); p.textContent = t; p.className = c; d.append(p); }
-    const add = (text, cls, run) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', () => { run ? run() : d.close(); }); d.append(b); };
-    if (can) add('네, 추첨할게요', 'go', () => { d.close(); toRoulette(); });
-    add(can ? '그냥 로그아웃' : '로그아웃', 'main', logout);
-    add('취소', '');
+    const add = (text, cls, run) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', run); d.append(b); };
+    add('예, 로그아웃', 'main', logout);
+    add('취소', '', () => { if (!finishing) d.close(); });
+    d.addEventListener('cancel', e => { if (finishing) e.preventDefault(); });
     d.addEventListener('close', () => d.remove());
     document.body.append(d);
     d.showModal();
