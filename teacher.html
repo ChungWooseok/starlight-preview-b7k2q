@@ -482,8 +482,11 @@ html body main section.wrap.section .price-grid .price[data-plan="basic"] .price
             if (!ok) return;
             preview.textContent = '관리자 전체 시험 풀이 보기 →';
             preview.setAttribute('aria-label', (plan === 'premium' ? '종합' : '기본') + ' 관리자 전체 시험 풀이 보기');
+            // The approved price-card stylesheet uses display: flex !important.
             a.hidden = true;
-            a.style.display = 'none';
+            a.style.setProperty('display','none','important');
+            const note = document.querySelector('.prototype-note');
+            if (note) note.textContent = '관리자 전체 시험 보기 · 실제 결제나 주문 없이 선택한 풀이 전체를 확인합니다.';
           });
         }
         a.addEventListener('click', event => { if (!paymentReady) event.preventDefault(); else if (flow) flow.saveFlow(id, plan); });

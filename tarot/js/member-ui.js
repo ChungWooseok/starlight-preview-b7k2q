@@ -136,7 +136,51 @@
   const tried = () => { try { return Date.now() - Number(sessionStorage.getItem(TRIED) || 0) < 120000; } catch { return true; } };
   const login = () => member.login(location.origin + location.pathname);
   Promise.resolve(window.SajuAdminPreview?.ready).then(verified => {
-  if (verified === true) { bar.replaceChildren(line('관리자 시험 보기','hello'),line('결제나 풀이권 차감 없이 1장·3장·5장 타로를 확인하실 수 있어요.')); return; }
+  if (verified === true) {
+    // 2026-12-26 우석님: 안내판처럼 보이던 버튼을 실제 관리자 시험 메뉴로 연결.
+    const start = document.createElement('button');
+    start.type = 'button';
+    start.id = 'admin-tarot-test';
+    start.textContent = '관리자 시험 보기 ▾';
+    start.setAttribute('aria-expanded', 'false');
+    start.setAttribute('aria-controls', 'admin-tarot-test-options');
+    const options = document.createElement('div');
+    options.id = 'admin-tarot-test-options';
+    const setOpen = open => {
+      options.hidden = !open;
+      options.style.setProperty('display', open ? 'grid' : 'none', 'important');
+      start.setAttribute('aria-expanded', String(open));
+      start.textContent = open ? '관리자 시험 보기 ▴' : '관리자 시험 보기 ▾';
+    };
+    options.style.gap = '8px';
+    const choices = [
+      ['1장 · 오늘의 운세 시험 보기', 'open-daily'],
+      ['3장 · 기본 풀이 시험 보기', 'entry-topics'],
+      ['5장 · 종합 풀이 시험 보기', 'entry-topics-special']
+    ];
+    for (const [label, target] of choices) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'again'; b.textContent = label;
+      b.addEventListener('click', () => {
+        // 실제 서버 확인이 완료된 관리자만 원래 카드 선택 동선에 진입.
+        if (window.SajuAdminPreview?.on !== true) return;
+        const destination = document.getElementById(target);
+        if (!destination) return;
+        setOpen(false);
+        destination.click();
+      });
+      options.append(b);
+    }
+    start.addEventListener('click', () => {
+      if (window.SajuAdminPreview?.on !== true) return;
+      const open = options.hidden;
+      setOpen(open);
+      if (open) options.querySelector('button')?.focus({preventScroll:true});
+    });
+    setOpen(false);
+    bar.replaceChildren(start,line('결제나 풀이권 차감 없이 1장·3장·5장 타로를 확인하실 수 있어요.'),options);
+    return;
+  }
   if (!member.loggedIn()) showGuest();
   if (member.loginError() && !member.loggedIn()) {
     if (member.loginDenied()) notice('가입을 취소하셨어요', '다시 하시려면 가입 버튼을 눌러 주세요.');
