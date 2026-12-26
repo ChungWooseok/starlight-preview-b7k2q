@@ -267,6 +267,7 @@
     const closing=closingByTopic[id], lastLens=lens(cards.indexOf(picked.at(-1)));
     sec2.append(el('p','lum-deep-note',personal?.rejection?personal.takeaway:closing[0]+' '+closing[1][Number.isInteger(lastLens)&&lastLens>=0&&lastLens<4?lastLens:0]));
     if (ask) box.append(ask); // 2026-12-26 우석님: 1월~12월 풀이보다 앞
+    if(hook){const h=el('p','lum-saju-link','열두 달의 흐름이 왜 이렇게 오고 언제 크게 바뀌는지는, 타고난 사주 원국과 10년 단위의 대운에서 정확히 볼 수 있어요.');h.style.cssText='margin-top:18px;font-weight:800;word-break:keep-all';sec2.append(h);}
     box.append(sec2);
   }
   window.StarlightDeep = Object.freeze({ render, question, together });
