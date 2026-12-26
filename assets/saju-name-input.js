@@ -32,6 +32,7 @@
   function bind(field,toggle){
     if(!field||!toggle||field.dataset.nameInputReady)return;
     field.dataset.nameInputReady='1';
+    field.lang='ko'; field.inputMode='text';
     let korean=true, composing=false, run=null;
     function reset(){run=null;}
     function render(prefix,raw,suffix){
@@ -63,7 +64,7 @@
     });
     toggle.addEventListener('click',()=>{
       korean=!korean;reset();field.lang=korean?'ko':'en';
-      const label=toggle.dataset.inputKind==='region'?'지역':'이름';toggle.textContent=(korean?'영문 ':'한글 ')+label+' 입력';toggle.setAttribute('aria-pressed',korean?'false':'true');field.focus();
+      const label=({region:'지역',question:'고민',name:'이름'})[toggle.dataset.inputKind]||'이름';toggle.textContent=(korean?'영문 ':'한글 ')+label+' 입력';toggle.setAttribute('aria-pressed',korean?'false':'true');field.focus();
     });
   }
   function formatPhone(value){
@@ -94,6 +95,7 @@
       e.preventDefault();field.value=field.value.slice(0,pos-2)+field.value.slice(pos);field.setSelectionRange(pos-2,pos-2);update();
     });
   }
+  if(typeof window!=='undefined')window.SajuHangulInput=Object.freeze({bind,compose});
   if(typeof document!=='undefined'){
     document.querySelectorAll('[data-name-language-switch]').forEach(b=>bind(document.getElementById(b.dataset.nameLanguageSwitch),b));
     bindPhone(document.getElementById('orderPhone'));
