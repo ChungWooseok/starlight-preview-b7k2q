@@ -121,7 +121,7 @@ function questionBlock(p){
  sec.append(h,q);String(p.body).split(/\n\n+/).filter(Boolean).forEach(copy=>{const b=document.createElement('p');b.textContent=copy;sec.append(b);});if(p.action){const a=document.createElement('p');a.textContent=p.action;sec.append(a);}return sec;
 }
 /* 2026-12-26 우석님 요청: 풀이 본문 끝을 사주로 잇는 한 문장. 겁주지 않고, 거절·위기·돈 거는 이야기에는 붙이지 않는다. */
-const SAJU_HOOKS=['그런데 이 흐름이 왜 지금 나에게 왔는지는 타고난 사주에서 더 또렷이 보여요.','이 흐름이 언제쯤 풀릴지, 타고난 사주에서는 어떻게 보일까요?','같은 카드도 타고난 성향에 따라 다르게 닿아요. 내 사주에서는 지금이 어떤 때일까요?'];
+const SAJU_HOOKS=['그런데 왜 지금 이런 흐름이 왔는지, 언제 풀리는지는 타고난 사주 원국과 10년마다 바뀌는 큰 흐름인 대운에서 정확히 볼 수 있어요.','카드가 보여 주는 건 여기까지예요. 이 흐름이 왜 왔고 언제 풀리는지는 사주 원국(타고난 바탕)과 대운(10년 큰 흐름)에서 정확히 볼 수 있어요.','이 조언을 해 보면 한 가지가 더 궁금해질 거예요. 왜 이런 흐름이 왔고 언제 풀리는지, 그 답은 사주 원국과 대운에서 정확히 볼 수 있어요.'];
 function sajuHook(personal,seed=''){
   if(personal&&(personal.safety||personal.rejection||/죽|자살|돌아가[셨시]|장례|사별|잃었|때리|맞았|폭력|학대|협박|성추행|성폭|소송|재판|투자|주식|코인|로또|복권|대출|도박|카지노/.test(personal.question||'')))return '';
   return SAJU_HOOKS[[...String(seed)].reduce((n,ch)=>n+ch.charCodeAt(0),0)%SAJU_HOOKS.length];
