@@ -359,7 +359,7 @@
     const d=document.createElement('dialog'),out=!member.loggedIn();
     d.id='member-notice';
     const add=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;d.append(n);return n;};
-    add('i','','orb').setAttribute('aria-hidden','true');
+    const logo=add('img','','notice-brand');logo.src='../assets/brand/logo-main-white.png?v=20261224-orange';logo.alt='사주도사.com';
     add('h2',out?'로그인이 풀렸어요':'카드를 열지 못했어요');
     add('p',out?'다시 로그인하시면 이어서 볼 수 있어요.':'다시 누르시면 고르신 카드로 이어집니다.');
     if(!out)add('p','풀이권은 한 장만 쓰여요.','hi');
