@@ -13,3 +13,16 @@
 .visit-panel .visit-table th,.visit-panel .visit-table td{padding:10px;border-bottom:1px solid #37577c;text-align:center}
 .visit-panel summary{font-size:17px;cursor:pointer;margin:12px 0}
 @media(max-width:740px){.visit-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.visit-panel{padding:16px}.visit-card{padding:12px}}
+
+/* 2026-12-26 13:00 KST 다트 제작 */
+.visit-compare{padding:18px;margin:20px 0 15px;background:#0d1e35;border:1px solid #37577c;border-radius:16px;text-align:center}
+.visit-compare h3{margin:0 0 12px;font-size:22px;color:#eef6ff}
+.visit-compare-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,6vw,60px);max-width:460px;margin:auto}
+.visit-compare-item{display:grid;grid-template-rows:auto 142px auto;gap:8px;min-width:0}
+.visit-compare-item strong{font-size:26px;color:#eff9ff;overflow-wrap:anywhere}
+.visit-compare-item span{font-size:17px;color:#d9e8fa}
+.visit-compare-track{display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid #88a8c9;background:linear-gradient(to top,#203c5b55 1px,transparent 1px);background-size:100% 25%}
+.visit-compare-bar{width:70%;max-width:110px;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#5378bb,#91b8f9)}
+.visit-compare-bar.today{background:linear-gradient(90deg,#168bb5,#80e7ff)}
+.visit-compare .visit-compare-summary{font-size:20px;font-weight:800;color:#f2cf76;margin:12px 0 4px}
+.visit-compare[hidden]{display:none}
