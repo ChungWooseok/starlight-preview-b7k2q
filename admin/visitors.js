@@ -8,13 +8,36 @@ let generation=0,current=null;
 const kinds=['day','lifetime','week','month','year'],labels=['일간 방문자','총 방문자','주간 방문자','월간 방문자','연간 방문자'];
 const dayKey=t=>new Date(Date.parse(t)+32400000).toISOString().slice(0,10);
 const nfmt=n=>new Intl.NumberFormat('ko-KR').format(n)+'명';
-function clear(msg){current=null;kinds.forEach(k=>{el('visit-'+k).textContent='—';el('visit-'+k+'-range').textContent='';});if(rows)rows.replaceChildren();if(exportBtn)exportBtn.disabled=true;status.textContent=msg;}
+
+// 2026-12-26 13:00 KST 다트 제작 · 관리자 통계 전용
+const comparison=document.createElement('div');comparison.className='visit-compare';comparison.hidden=true;status.before(comparison);
+function compareDays(r,first){
+ const prior=new Date(Date.parse(r.anchor+'T00:00:00Z')-86400000).toISOString().slice(0,10);
+ const dates=[prior,r.anchor], titles=['어제','오늘'];
+ const counts=dates.map(day=>{const row=r.daily.find(d=>d.day===day);return first&&day>=first&&row&&Number.isSafeInteger(Number(row.visitors))&&Number(row.visitors)>=0?Number(row.visitors):null;});
+ const maximum=Math.max(1,...counts.filter(n=>n!==null));
+ const title=document.createElement('h3');title.textContent='어제 대비 오늘 방문자 수';
+ const graph=document.createElement('div');graph.className='visit-compare-bars';
+ counts.forEach((n,i)=>{const item=document.createElement('div');item.className='visit-compare-item';
+ const amount=document.createElement('strong');amount.textContent=n===null?'미집계':nfmt(n);
+ const track=document.createElement('div');track.className='visit-compare-track';
+ const bar=document.createElement('div');bar.className='visit-compare-bar '+(i?'today':'yesterday');bar.style.height=n===null?'0%':(n/maximum*100)+'%';track.append(bar);
+ const label=document.createElement('span');label.textContent=titles[i]+' · '+dates[i].slice(5);
+ item.append(amount,track,label);graph.append(item);});
+ const summary=document.createElement('p');summary.className='visit-compare-summary';
+ if(counts.some(n=>n===null))summary.textContent='전일 기록 미집계: 증감 비교 불가';
+ else{const delta=counts[1]-counts[0];summary.textContent=delta===0?'어제와 동일':(delta>0?'▲ ':'▼ ')+nfmt(Math.abs(delta))+(delta>0?' 증가':' 감소')+(counts[0]>0?' ('+Math.abs(delta/counts[0]*100).toFixed(1)+'%)':'');}
+ const note=document.createElement('small');note.textContent='어제 하루 전체와 오늘 현재까지 비교 · 한국시간 · 관리자 제외';
+ comparison.replaceChildren(title,graph,summary,note);comparison.hidden=false;
+}
+function clear(msg){current=null;comparison.hidden=true;comparison.replaceChildren();kinds.forEach(k=>{el('visit-'+k).textContent='—';el('visit-'+k+'-range').textContent='';});if(rows)rows.replaceChildren();if(exportBtn)exportBtn.disabled=true;status.textContent=msg;}
 function startFor(r,k){return k==='day'?r.anchor:k==='lifetime'?'2026-12-25':r[k+'_start'];}
 function render(r){
  if(!r.totals||!Array.isArray(r.daily)||!kinds.every(k=>Number.isSafeInteger(Number(r.totals[k]))&&Number(r.totals[k])>=0))throw Error('invalid');
  const first=r.first_recorded_at?dayKey(r.first_recorded_at):null;
  const dataAvailable=!!first&&r.anchor>=first;
  current=dataAvailable?r:null;
+ if(!detail)compareDays(r,first);
  kinds.forEach(k=>{const start=startFor(r,k);el('visit-'+k).textContent=dataAvailable?nfmt(Number(r.totals[k])):'—';el('visit-'+k+'-range').textContent=start===r.anchor?start:start+' ~ '+r.anchor;});
  status.textContent=dataAvailable?'첫 수집 기록: '+first+' · 관리자 방문 제외 · 그 이전 방문은 집계되지 않았습니다.':first?'선택일은 방문 기록 수집 시작 전입니다.':'아직 수집된 방문 기록이 없습니다.';
  if(rows){rows.replaceChildren(...r.daily.map(d=>{const tr=document.createElement('tr');for(const t of [d.day,first&&d.day>=first?nfmt(Number(d.visitors)):'—']){const td=document.createElement('td');td.textContent=t;tr.append(td);}return tr;}));}
