@@ -120,6 +120,12 @@ function questionBlock(p){
  const q=document.createElement('p');q.className='personal-question-copy';q.textContent='적어 주신 글: '+p.question;
  sec.append(h,q);String(p.body).split(/\n\n+/).filter(Boolean).forEach(copy=>{const b=document.createElement('p');b.textContent=copy;sec.append(b);});if(p.action){const a=document.createElement('p');a.textContent=p.action;sec.append(a);}return sec;
 }
+/* 2026-12-26 우석님 요청: 풀이 본문 끝을 사주로 잇는 한 문장. 겁주지 않고, 거절·위기·돈 거는 이야기에는 붙이지 않는다. */
+const SAJU_HOOKS=['그런데 이 흐름이 왜 지금 나에게 왔는지는 타고난 사주에서 더 또렷이 보여요.','이 흐름이 언제쯤 풀릴지, 타고난 사주에서는 어떻게 보일까요?','같은 카드도 타고난 성향에 따라 다르게 닿아요. 내 사주에서는 지금이 어떤 때일까요?'];
+function sajuHook(personal,seed=''){
+  if(personal&&(personal.safety||personal.rejection||/죽|자살|돌아가[셨시]|장례|사별|잃었|때리|맞았|폭력|학대|협박|성추행|성폭|소송|재판|투자|주식|코인|로또|복권|대출|도박|카지노/.test(personal.question||'')))return '';
+  return SAJU_HOOKS[[...String(seed)].reduce((n,ch)=>n+ch.charCodeAt(0),0)%SAJU_HOOKS.length];
+}
 function getTopic(key){return TOPICS[key]||TOPICS.relationship}
 function row(cards,c,reversed=false){
   const i=cards.indexOf(c);
@@ -212,5 +218,5 @@ window.StarlightSpread=Object.freeze({interpret,practical,month,daily,orientatio
    el.style.setProperty('text-shadow','none','important');
  });
  return sec;
-},composeHangul,enableKoreanQuestion,rejectionMonth,tone:(cards,c,reversed)=>row(cards,c,reversed)[0]});
+},sajuHook,composeHangul,enableKoreanQuestion,rejectionMonth,tone:(cards,c,reversed)=>row(cards,c,reversed)[0]});
 })();
