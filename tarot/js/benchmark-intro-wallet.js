@@ -188,7 +188,7 @@ html body #toSaju#toSaju{display:none!important}`;
     box.innerHTML = '<h3>카드가 말하지 못한 한 가지</h3><p></p><a class="bm-ask-go" href="../index.html#teachers">내 사주로 이어서 보기</a>';
     box.querySelector('p').textContent = SAJU_CLOSING;
     const go = box.querySelector('.bm-ask-go');
-    [['color', '#17120b'], ['-webkit-text-fill-color', '#17120b'], ['text-shadow', 'none'], ['font-size', 'clamp(23px,6vw,29px)'], ['font-weight','900'], ['min-height','clamp(78px,12vw,94px)'], ['padding','18px 12px'], ['border-radius','999px'], ['margin','0'], ['filter', 'none'], ['white-space', 'normal']].forEach(p => go.style.setProperty(p[0], p[1], 'important'));
+    [['background','linear-gradient(180deg,#fff2a2 0%,#ffe05b 37%,#ffd400 52%,#e6ad00 100%)'], ['color', '#17120b'], ['-webkit-text-fill-color', '#17120b'], ['text-shadow', 'none'], ['font-size', 'clamp(23px,6vw,29px)'], ['font-weight','900'], ['min-height','clamp(78px,12vw,94px)'], ['padding','18px 12px'], ['border-radius','999px'], ['margin','0'], ['filter', 'none'], ['white-space', 'normal']].forEach(p => go.style.setProperty(p[0], p[1], 'important'));
     return { box };
   }
   /* 8. 결과 다음 단계: 풀이를 본 뒤 어디로 갈지 (경쟁업체는 결과 아래에서 다른 풀이·재방문으로 이어 줌) */
