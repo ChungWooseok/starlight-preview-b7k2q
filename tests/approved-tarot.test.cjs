@@ -528,7 +528,7 @@ test('Admin preview intent requires server verification and supports safe same-t
  const result=read('result.html'),pay=read('pay.html'),admin=read('admin/index.html');
  assert.match(pay,/if \(window\.SajuAdminPreview\?\.on\) q\.set\('admin','1'\)/);
  assert.match(result,/if \(adminIntent\(\) && !window\.SajuAdminPreview\?\.on\) \{ showGate\('preview_admin_required'\); return; \}/);
- assert.match(result,/if \(sampleMode && window\.SajuAdminPreview\?\.on\) \{/);
+ assert.match(result,/if \(sampleMode && \(window\.SajuAdminPreview\?\.on \|\| \(params\.get\('trial'\)==='1'&&plan==='basic'&&window\.SajuTrial\?\.active\(\)\)\)\) \{/);
  assert.match(result,/sajudosa-admin-preview-return-v1/);
  assert.match(admin,/dest\.origin!==location\.origin/);
  assert.match(admin,/dest\.pathname!==\x27\/result\.html\x27/);
