@@ -11,8 +11,8 @@
   css.textContent = `
   html body #site-exit-row#site-exit-row{display:block!important;position:static!important;box-sizing:border-box!important;width:100%!important;margin:0!important;padding:28px 16px calc(28px + env(safe-area-inset-bottom))!important;border:0!important;background:none!important;text-align:center!important}
   html body :is(#site-exit,#site-exit-mid):is(#site-exit,#site-exit-mid):is(#site-exit,#site-exit-mid){position:static!important;display:inline-block!important;width:auto!important;height:auto!important;min-width:min(320px,100%)!important;min-height:64px!important;margin:0!important;padding:12px 26px!important;border:2px solid #ffe9a8!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 46%,transparent 52%),linear-gradient(180deg,#e8407f,#9c1248)!important;box-shadow:0 5px 14px rgba(0,0,0,.35)!important;filter:none!important;transform:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:900 22px/1.3 "Pretendard","Malgun Gothic",sans-serif!important;text-shadow:0 1px 2px rgba(0,0,0,.6)!important;cursor:pointer!important}
-  html body #site-exit-row.home-exit#site-exit-row{padding:0 16px 24px!important}
-  html body #site-exit-row.home-exit #site-exit#site-exit#site-exit{min-width:min(200px,100%)!important;min-height:48px!important;padding:9px 20px!important;font-size:18px!important}
+  html body #site-exit-row.home-exit#site-exit-row{padding:8px 16px 28px!important;background:var(--paper,#fff)!important}
+  html body #site-exit-row.home-exit #site-exit#site-exit#site-exit{min-width:min(140px,100%)!important;min-height:44px!important;padding:7px 18px!important;font-size:16px!important}
   /* 타로 첫 화면: 가운데 금색 팔각 문양 자리에 로그아웃 (2026-12-24 우석님 지시). 이때 맨 아래 것은 감춘다 */
   html body #site-exit-spot{margin:28px 0!important;text-align:center!important}
   html body #starlight-main:not(.entry-view) #site-exit-spot,html body #starlight-main.entry-view #site-exit-spot + .bm-emb1{display:none!important}
@@ -82,7 +82,7 @@
   const row = document.createElement('div');
   row.id = 'site-exit-row'; row.append(b);
   const foot = [...document.querySelectorAll('footer')].filter(f => f.offsetParent && !f.closest('dialog,template')).pop();
-  if (home) { row.classList.add('home-exit'); const homeFoot = document.querySelector('footer.site-footer'); if (homeFoot) homeFoot.prepend(row); else document.body.append(row); }
+  if (home) { row.classList.add('home-exit'); const homeFoot = document.querySelector('footer.site-footer'); if (homeFoot) homeFoot.before(row); else document.body.append(row); }
   else if (foot) foot.append(row); else document.body.append(row);
   const emblem = [...document.querySelectorAll('#starlight-main .bm-emb1')].find(e => e.nextElementSibling?.classList.contains('bm-menu'));
   if (emblem) {

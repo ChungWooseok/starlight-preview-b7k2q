@@ -720,7 +720,7 @@ html body a.today-tarot:active{transform:translateY(2px)}
     </section>
   </main>
 
-  <div class="oct-divider on-night" aria-hidden="true"><span class="oct-mark"></span></div>
+  <div id="home-footer-divider" class="oct-divider on-night" aria-hidden="true"><span class="oct-mark"></span></div>
 
   <footer class="site-footer">
     <div class="footer-inner">
@@ -942,7 +942,12 @@ html body .site-footer > .footer-inner{justify-content:flex-start!important}
 html body .site-footer .footer-brand{text-align:left!important;justify-content:flex-start!important}
 html body .site-footer .legal-links{justify-content:flex-start!important;text-align:left!important}
 </style>
-<script src="assets/exit.js?v=20261226-home-exit1"></script>
+<style id="home-exit-paper">
+  /* Company information stays inside the brown footer; the action is on the paper above it. */
+  html body #home-footer-divider{--oct-a:#d8b262;--oct-b:#b88d43;--oct-c:#8e6828;--oct-op:.9;padding-top:0!important;padding-bottom:12px!important;background:var(--paper)!important}
+  html body #site-exit-row.home-exit + .site-footer{border-top:0;padding-top:clamp(32px,5vw,48px)}
+</style>
+<script src="assets/exit.js?v=20261226-home-exit2"></script>
 <script src="assets/hello.js?v=20261226-name-ko1"></script>
 <script src="assets/saju-config.js?v=20261223-member"></script><script src="assets/member-config.js?v=20261223-member"></script><script src="assets/visit-count.js?v=20261225-visit3"></script>
 </body>
