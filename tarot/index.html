@@ -1559,6 +1559,18 @@ html body button#open-daily#open-daily .entry-note:not(.ticket-ok):not(#z#z#z#z#
 #tarot-entry{--dart-product-height:170px}
 @media(max-width:360px){#tarot-entry{--dart-product-height:190px}}
 </style>
+<script id="dart-history-refresh-1226">
+(()=>{ 
+  // 2026-12-26 다트: 뒤로 가기로 되살아난 첫 메뉴만 새로 검증한다.
+  window.addEventListener('pageshow',function(event){
+    if(!event.persisted) return;
+    const main=document.getElementById('starlight-main');
+    if(!main||main.hidden||!main.classList.contains('entry-view')||main.classList.contains('result-view')) return;
+    if(document.querySelector('dialog[open]')) return;
+    window.location.reload();
+  });
+})();
+</script>
 </body></html>
 
 
