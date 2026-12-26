@@ -430,3 +430,42 @@ test('Birth form groups name and date/time, preserving the wheel pitch and scrol
  assert.match(read('teacher.html'),/&plan=\$\{plan\}&v=checkout1222#sajuForm/);
  assert.match(html,/#readingPlanSelect\[hidden\]/);
 });
+
+
+test('Verified administrator test button opens choices and forwards each to the existing tarot entry without spending credits',()=>{
+ const vm=require('node:vm'),src=read('tarot/js/member-ui.js');
+ const code=section(src,'  if (verified === true) {','  if (!member.loggedIn()) showGuest();');
+ const make=tag=>({tag,children:[],attrs:{},handlers:{},style:{setProperty(k,v){this[k]=v}},setAttribute(k,v){this.attrs[k]=v;},append(...xs){this.children.push(...xs);},replaceChildren(...xs){this.children=xs;},addEventListener(k,v){this.handlers[k]=v;},querySelector(){return this.children[0];},focus(){this.focused=true;},click(){this.handlers.click?.();}});
+ const bar=make('div'),hits=[],window={SajuAdminPreview:{on:true}};
+ const document={createElement:make,getElementById(id){return {click(){hits.push(id);}};}};
+ const line=text=>({textContent:text});
+ vm.runInNewContext('(function(){'+code+'})()',{verified:true,bar,window,document,line});
+ const [start,note,options]=bar.children;
+ assert.equal(start.tag,'button');assert.equal(options.hidden,true);assert.equal(options.children.length,3);
+ assert.match(note.textContent,/결제나 풀이권 차감 없이/);
+ for(const [i,id] of ['open-daily','entry-topics','entry-topics-special'].entries()){
+  start.click();assert.equal(options.hidden,false);assert.equal(start.attrs['aria-expanded'],'true');
+  options.children[i].click();assert.equal(options.hidden,true);assert.equal(hits.at(-1),id);
+ }
+ window.SajuAdminPreview.on=false;start.click();options.children[0].click();assert.equal(options.hidden,true);assert.equal(hits.length,3);
+ const guest=make('div');vm.runInNewContext('(function(){'+code+'})()',{verified:false,bar:guest,window,document,line});assert.equal(guest.children.length,0);
+ assert.match(read('tarot/index.html'),/js\/member-ui\.js\?v=20261226-admin-button1/);
+ const credit=read('tarot/js/moon-credit.js');
+ assert.match(credit,/if\(admin\(\)\)\{showResult\(flow,chosenCards,question\);return;\}/);
+ assert.match(credit,/if\(admin\(\)\)return Promise\.resolve\(true\);/);
+});
+
+test('Verified admin has one actionable saju test link, not a visually present disabled payment link',()=>{
+ const vm=require('node:vm'),s=read('teacher.html');
+ const callback=section(s,'          window.SajuAdminPreview?.ready.then(ok => {','          });')+'          });';
+ const note={},a={style:{setProperty(k,v,p){this[k]=[v,p];}}},preview={setAttribute(k,v){this[k]=v;}};
+ const document={querySelector(){return note}};
+ for(const ok of [false,true]){
+  vm.runInNewContext(callback,{window:{SajuAdminPreview:{ready:{then(f){f(ok);}}}},a,preview,plan:'premium',document});
+  if(!ok){assert.equal(a.hidden,undefined);continue;}
+  assert.equal(a.hidden,true);assert.deepEqual(a.style.display,['none','important']);assert.match(preview.textContent,/관리자 전체 시험 풀이 보기/);assert.match(note.textContent,/실제 결제나 주문 없이/);
+ }
+ const money=read('money/index.html');
+ assert.match(money,/id="money-payment-pending" disabled aria-disabled="true"/);
+ assert.match(money,/if \(!ok\) return;[\s\S]*?pending\.style\.setProperty\('display','none','important'\)/);
+});

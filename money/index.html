@@ -307,7 +307,7 @@ html body #saju-form #submit-btn:active{transform:translateY(2px)}
     <p class="kicker">금전운 · 투자 성향 풀이 도사 — 재물·투자 체질 사주</p>
     <h1>주식 손실로 마음이 무거운가요?<br><em>나는 어떤 투자 체질일까?</em></h1>
     <p class="lead"><b>금전운 전문 태산도사</b>와 함께 나의 투자 습관을 돌아보세요. 여섯 가지 성향과 2027년 월별 질문을 담은 금전운 수첩입니다.</p>
-    <p class="lead" id="money-price"><b style="color:#ffdb31;font-size:1.25em">30,000원</b><br><span>결제 연결 준비 중입니다. 현재는 결제 없이 미리보기를 확인하실 수 있습니다.</span></p><button type="button" class="btn-gold big" disabled aria-disabled="true">결제 준비 중</button>
+    <p class="lead" id="money-price"><b style="color:#ffdb31;font-size:1.25em">30,000원</b><br><span>결제 연결 준비 중입니다. 현재는 결제 없이 미리보기를 확인하실 수 있습니다.</span></p><button type="button" class="btn-gold big" id="money-payment-pending" disabled aria-disabled="true">결제 준비 중</button>
     <div id="animals" aria-label="띠별 질문"></div><div id="hook" aria-live="polite">내 띠를 눌러 2027년의 질문을 먼저 만나 보세요.</div><button type="button" class="btn-gold big" id="quick">내 금전운 수첩 미리보기</button><ul class="type-preview" aria-label="6가지 투자 체질">
       <li><span class="tp-hanja wood">木</span><span><b>성장 개척형</b><small>새 테마에 먼저 뛰어든다</small></span></li>
       <li><span class="tp-hanja fire">火</span><span><b>불꽃 단타형</b><small>급해서 사고, 겁나서 판다</small></span></li>
@@ -414,7 +414,20 @@ html body #saju-form #submit-btn:active{transform:translateY(2px)}
 <script src="assets/saju-data.js"></script>
 <script src="assets/saju-engine.js"></script>
 <script src="../assets/saju-places.js?v=20261225-abroad"></script>
-<script src="../assets/saju-config.js?v=20261223-member"></script><script src="../assets/admin-preview.js?v=20261226-admin-flow"></script>
+<script src="../assets/saju-config.js?v=20261223-member"></script><script src="../assets/admin-preview.js?v=20261226-admin-flow"></script><script>
+window.SajuAdminPreview?.ready.then(ok => {
+  if (!ok) return;
+  const pending = document.getElementById('money-payment-pending');
+  if (pending) { pending.hidden = true; pending.style.setProperty('display','none','important'); }
+  const note = document.querySelector('#money-price span');
+  if (note) note.textContent = '관리자 전체 시험 보기 · 실제 결제나 주문 없이 확인합니다.';
+  const labels = {'quick':'금전운 수첩 전체 시험 보기','go-form':'내 투자 체질 전체 시험 보기 →','submit-btn':'내 사주로 투자 체질 전체 시험 보기'};
+  for (const [id, label] of Object.entries(labels)) {
+    const btn = document.getElementById(id);
+    if (btn) btn.textContent = label;
+  }
+});
+</script>
 <script>
 (function(){
 'use strict';
