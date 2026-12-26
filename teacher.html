@@ -357,7 +357,7 @@ html body main section.wrap.section .price-grid .price[data-plan="basic"] .price
   <script src="teachers.js?v=20261225-taesan2"></script>
   <script src="assets/saju-config.js?v=20261223-launchqa"></script>
   <script src="assets/saju-flow.js?v=20261224-kakao"></script>
-  <script src="assets/admin-preview.js?v=20261226-admin-flow"></script>
+  <script src="assets/member-config.js?v=20261223-member"></script><script src="assets/admin-preview.js?v=20261227-trial1"></script>
   <script src="assets/voice-player.js"></script>
   <script>
     const profiles = window.SAJUBOSAL_TEACHERS || {};
@@ -475,6 +475,10 @@ html body main section.wrap.section .price-grid .price[data-plan="basic"] .price
           preview.className = 'price-preview';
           preview.href = `saju.html?teacher=${encodeURIComponent(id)}&plan=${plan}&v=preview1223#sajuForm`;
           preview.textContent = '결제 없이 미리보기 →';
+          if(plan==='basic'&&window.SajuTrial?.active()){
+            preview.textContent='1월 10일까지 무료 체험 →';
+            a.hidden=true;a.style.setProperty('display','none','important');
+          }
           preview.style.cssText = 'display:block;margin-top:20px;margin-bottom:20px;padding:14px 10px;border:2px solid currentColor;border-radius:10px;font-size:17px;font-weight:800;text-align:center';
           preview.addEventListener('click', () => { if (flow) flow.saveFlow(id, plan); });
           a.after(preview);
