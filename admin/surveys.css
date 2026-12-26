@@ -1,0 +1,14 @@
+/* 2026-12-26 다트 제작 · 다크 블루 관리자 설문 집계 */
+#survey-panel .survey-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+#survey-panel .survey-summary article,#survey-tables>article,#survey-opinions>article{border:1px solid #526d96;border-radius:12px;padding:12px;background:#142746;color:#fff;min-width:0}
+#survey-panel :is(h2,h3,p,small,td,th,button,strong){font-family:"Pretendard","Malgun Gothic",sans-serif;font-size:16px;line-height:1.55}
+#survey-panel h2{font-size:24px}#survey-panel h3{font-size:19px;margin:3px 0 9px;color:#ffdc77}#survey-panel .survey-summary strong{font-size:25px;display:block;color:#ffdc77}
+#survey-panel #survey-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#survey-panel table{border-collapse:collapse;width:100%;table-layout:auto}
+#survey-panel th,#survey-panel td{border:1px solid #53698b;padding:8px 4px;text-align:right;color:#fff;overflow-wrap:anywhere}
+#survey-panel th:first-child{text-align:left;word-break:keep-all}
+#survey-panel #survey-opinions{display:grid;gap:10px;margin:12px 0}
+#survey-panel #survey-opinions p{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;margin:5px 0}
+#survey-panel .survey-pager{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#survey-panel button{min-height:44px}
+@media(max-width:650px){#survey-panel #survey-tables{grid-template-columns:1fr}#survey-panel .survey-summary strong{font-size:22px}}
