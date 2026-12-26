@@ -157,25 +157,7 @@
   const lum = lumina;
   if (lum) new MutationObserver(tagNotes).observe(lum, { childList: true, subtree: true, characterData: true });
   /* 7. 첫 화면에 풀이 종류를 펼쳐 보여 주기 (FateTown의 '풀이 고르기'처럼 무엇이 있는지 바로 보이게) */
-  const nav = $('tarot-entry');
-  if (nav) {
-    const kinds = [['love', '사랑', '마음과 관계'], ['work', '직업', '일과 진로'], ['money', '금전', '지출과 여유'], ['business', '사업', '방향과 다음 시도'], ['health', '건강과 휴식', '몸과 마음의 돌봄'], ['relationship', '인간관계', '대화와 거리']];
-    const menu = document.createElement('section');
-    menu.className = 'bm-menu';
-    menu.setAttribute('aria-label', '고민 선택');
-    menu.innerHTML = '<h2>한 가지 고민을 선택하세요</h2>' +
-      '<p class="bm-menu-sub">마음에 걸리는 주제를 누르면 바로 시작해요.</p><div class="bm-kinds">' +
-      kinds.map(k => '<button type="button" data-k="' + k[0] + '"><b>' + k[1] + '</b><span>' + k[2] + '</span></button>').join('') + '</div>' +
-      '<ul class="bm-price"><li><b>오늘의 운세 타로</b><span><em>10,000원</em> · 카드 한 장</span></li><li><b>나의 고민 기본 풀이</b><span><em>20,000원</em> · 카드 3장</span></li><li><b>나의 고민 종합 풀이</b><span><em>30,000원</em> · 카드 5장</span></li></ul>' +
-      '<a class="bm-saju" href="../index.html#teachers" style="box-sizing:border-box!important;height:auto!important;min-height:104px!important;max-width:100%!important;padding:13px 10px!important;gap:4px!important;white-space:normal!important"><strong class="bm-saju-name" style="white-space:normal!important;line-height:1.25!important">내 사주 보러 가기 →</strong><span style="display:block!important;max-width:100%!important;white-space:normal!important;font-size:clamp(14px,3.9vw,18px)!important;line-height:1.4!important;font-weight:800!important;color:#fff!important;-webkit-text-fill-color:#fff!important">기본 풀이 24,900원<br>종합 풀이 30,000원</span></a>';
-    nav.insertAdjacentElement('afterend', menu);
-    const catalogue = nav.querySelector('.entry-guide');
-    if (catalogue) menu.append(catalogue);
-    menu.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
-      document.dispatchEvent(new Event('sajudosa:choose-topic'));
-      setTimeout(() => { const t = document.querySelector('[data-topic="' + b.dataset.k + '"]'); if (t) t.click(); }, 60);
-    }));
-  }
+  /* 2026-12-26 다트: 첫 화면의 세 상품으로 선택을 통일. 고민은 상품 선택 후 고릅니다. */
   /* 2026-12-25 우석님 직접 지시: 오늘의 타로와 모든 다장 풀이의 공통 마무리. 도사는 고객이 선택한다. */
   const SAJU_CLOSING = '오늘 카드가 보여 준 건 지금 내 앞에 놓인 흐름이에요. 그런데 이 흐름이 왜 나에게 왔는지, 언제 풀리는지는 카드 한 장으로는 다 보이지 않아요. 그 비밀은 사주 안에 있습니다.';
   const askStyle = document.createElement('style');

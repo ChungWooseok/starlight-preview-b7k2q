@@ -188,16 +188,17 @@
     if (info) info.textContent = n ? '타로 풀이권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 풀이권을 이미 쓰셨어요.';
     if (canSpin !== null) bar.append(luckPanel(canSpin ? 'ready' : 'done'));
     if (canSpin !== null) bar.append(stampRow());
-    bar.append(btn('내 만세력 보기', 'my-room', () => { location.href = '../manse.html'; }), btn('내 타로 보관함 열기', 'my-room', () => { location.href = '../archive.html'; }));
-    if (!n) {
-      const ways = make('div', '', 'ways');
-      ways.append(make('p', '결제 전에도 볼 수 있어요'),
-        btn('내 사주 미리보기', '', () => { location.href = '../index.html#teachers'; }),
-        btn('투자 체질 미리보기', '', () => { location.href = '../money/index.html'; }),
-        btn('타로 카드 도감 78장', '', () => document.querySelector('[data-open-guide]')?.click()));
-      bar.append(ways);
+    const utilities = document.getElementById('tarot-member-utilities');
+    if (utilities) {
+      utilities.hidden = !member.loggedIn();
+      utilities.replaceChildren();
+      if (!utilities.hidden) {
+        const archive = btn('내 타로 보관함 열기', 'dart-utility-button', () => { location.href = '../archive.html'; });
+        const manse = btn('내 만세력 보기', 'dart-utility-button', () => { location.href = '../manse.html'; });
+        [archive,manse].forEach(button => { button.style.cssText = "display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;min-height:48px!important;height:auto!important;padding:10px 8px!important;margin:0!important;background:#263753!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #8293ae!important;border-radius:7px!important;box-shadow:none!important;text-shadow:none!important;font-size:16px!important;font-weight:700!important;line-height:1.4!important;white-space:normal!important;transform:none!important;filter:none!important"; });
+        utilities.append(archive,manse);
+      }
     }
-    bar.append(btn('로그아웃', 'bye', () => window.dispatchEvent(new Event('saju-logout-ask'))));
     const daily = document.getElementById('daily-roulette-go');
     if (daily) daily.hidden = !(canSpin && !n);
   }
