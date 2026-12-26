@@ -1053,7 +1053,11 @@
         return;
       }
       actions.hidden = false;
-      if (kind === 'preview_missing') {
+      if (kind === 'preview_admin_required') {
+        title.textContent = '관리자 로그인을 다시 확인해 주세요';
+        text.textContent = '관리자 인증이 만료되었거나 이 창에서 확인되지 않았습니다. 승인된 구글 계정으로 로그인하면 작성하던 전체 시험 결과지로 돌아올 수 있습니다.';
+        adminLoginLink(pay); pay.hidden = false; sub.hidden = true;
+      } else if (kind === 'preview_missing') {
         title.textContent = '사주 정보를 먼저 입력해 주세요';
         text.textContent = '이번 입력을 이 브라우저에서 찾지 못했습니다. 이름과 생년월일시를 입력한 뒤 다시 확인해 주세요.';
         var inputQ = new URLSearchParams({teacher:teacherId || 'wolhyang',plan:plan || 'basic',v:'name-link1222'});
@@ -1246,6 +1250,22 @@
       renderVerified(res.data.order, res.data.reading);
     });
 
+    function adminIntent() {
+      try { return params.get('admin') === '1' || !!sessionStorage.getItem('sajudosa_admin_session_v1'); } catch { return params.get('admin') === '1'; }
+    }
+    function ownerHint() {
+      try { return localStorage.getItem('sajudosa_visit_owner_v1') === '1'; } catch { return false; }
+    }
+    function adminLoginLink(link) {
+      link.href = 'admin/index.html';
+      link.textContent = '관리자 로그인 후 전체 시험 보기 →';
+      link.addEventListener('click', function () {
+        try {
+          var next = new URL(location.href); next.searchParams.set('admin','1');
+          sessionStorage.setItem('sajudosa-admin-preview-return-v1', JSON.stringify({path:next.pathname + next.search,until:Date.now()+20*60*1000}));
+        } catch {}
+      }, {once:true});
+    }
     function cutPreview() {
       if (!sampleMode || $('resultContent').hidden) return;
       if (window.SajuAdminPreview?.on) return;
@@ -1269,6 +1289,10 @@
       text.textContent = '타고난 성향, 일과 재물, 관계, 건강, 월별 흐름과 도사님 말씀은 결제 후에 보실 수 있습니다. 결제는 지금 준비 중입니다.';
       text.style.cssText = 'margin:0;font-size:17px;line-height:1.6';
       box.appendChild(title); box.appendChild(text);
+      if (ownerHint()) {
+        var recover = h('p','gate-actions'); var link = h('a','go');
+        adminLoginLink(link); recover.appendChild(link); box.appendChild(recover);
+      }
       $('resultContent').appendChild(box);
     }
     async function renderVerified(order, readingFromServer) {
@@ -1279,7 +1303,10 @@
       plan = order.plan;
       orderCtx = { id: order.id, orderNo: order.orderNo, token: token, paid_at: order.paid_at || order.paidAt || null, issued_at: order.issued_at || order.issuedAt || null };
       serverReading = readingFromServer;
-      if (sampleMode) { showGate('preview_loading'); await window.SajuAdminPreview?.ready; }
+      if (sampleMode) {
+        showGate('preview_loading'); await window.SajuAdminPreview?.ready;
+        if (adminIntent() && !window.SajuAdminPreview?.on) { showGate('preview_admin_required'); return; }
+      }
       try { await window.SajuResultVoice.load(teacherId); }
       catch (err) { showGate('error', '도사 풀이 자료를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); return; }
       var inp = {
@@ -1660,6 +1687,6 @@
     }
   })();
   </script>
-<script src="assets/exit.js?v=20261226-exit-brand"></script>
+<script src="assets/exit.js?v=20261226-footer2"></script>
 </body>
 </html>

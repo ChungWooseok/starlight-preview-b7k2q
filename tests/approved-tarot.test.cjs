@@ -495,3 +495,34 @@ test('Step-by-step birth and concern fields use Hangul by default without breaki
  assert.doesNotMatch(steps,/koreanInput\((?:m|t),'(?:email|tel)'/);
  for(const f of ['saju.html','money/index.html'])assert.match(read(f),/saju-name-input\.js\?v=20261226-step-hangul1[^>]*><\/script><script src="[^"]*saju-steps\.js\?v=20261226-step-hangul1/);
 });
+
+
+test('Logout actions always precede the company footer on all customer pages',()=>{
+ const vm=require('node:vm');
+ const script=read('assets/exit.js');
+ for(const p of ['index.html','result.html','teacher.html','saju.html','pay.html','archive.html','manse.html','support.html','policy.html','money/index.html','tarot/index.html']) assert.match(read(p),/exit\.js\?v=20261226-footer2/);
+ function mock(home,hasFoot,customer,admin){
+   const inserted=[],appended=[];
+   const create=()=>({style:{},classList:{add(){}},append(){},addEventListener(){}});
+   const footer={before(el){inserted.push(el.id);},append(el){throw Error('logout inside company footer');}};
+   const doc={currentScript:{src:'https://example.com/assets/exit.js'},createElement:create,head:{append(){}},body:{append(el){appended.push(el.id);}},querySelector(s){return s==='.pick-menu'?(home?{}:null):(hasFoot?footer:null);},querySelectorAll(){return[];}};
+   const ctx={window:{addEventListener(){}},document:doc,URL,localStorage:{getItem(){return customer?'true':null;}},sessionStorage:{getItem(){return admin?JSON.stringify({accessToken:'test',expiresAt:new Date(Date.now()+60000).toISOString()}):null;}}};
+   vm.runInNewContext(script,ctx);
+   return {inserted,appended};
+ }
+ assert.deepEqual(mock(false,true,true,false),{inserted:['site-exit-row'],appended:[]});
+ assert.deepEqual(mock(true,true,false,false),{inserted:['site-exit-row'],appended:[]});
+ assert.deepEqual(mock(false,true,false,true),{inserted:['site-exit-row'],appended:[]});
+ assert.deepEqual(mock(false,false,true,false),{inserted:[],appended:['site-exit-row']});
+ assert.deepEqual(mock(false,true,false,false),{inserted:[],appended:[]});
+});
+test('Admin preview intent requires server verification and supports safe same-tab recovery',()=>{
+ const result=read('result.html'),pay=read('pay.html'),admin=read('admin/index.html');
+ assert.match(pay,/if \(window\.SajuAdminPreview\?\.on\) q\.set\('admin','1'\)/);
+ assert.match(result,/if \(adminIntent\(\) && !window\.SajuAdminPreview\?\.on\) \{ showGate\('preview_admin_required'\); return; \}/);
+ assert.match(result,/if \(sampleMode && window\.SajuAdminPreview\?\.on\) \{/);
+ assert.match(result,/sajudosa-admin-preview-return-v1/);
+ assert.match(admin,/dest\.origin!==location\.origin/);
+ assert.match(admin,/dest\.pathname!==\x27\/result\.html\x27/);
+ assert.match(admin,/dest\.searchParams\.has\('order'\)\|\|dest\.searchParams\.has\('token'\)/);
+});

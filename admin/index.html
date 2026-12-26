@@ -111,4 +111,16 @@
 </main>
 </div>
 <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-top"><h2 id="detail-title">주문 상세</h2><form method="dialog"><button id="close-detail" aria-label="주문 상세 닫기">닫기</button></form></div><p id="detail-meta"></p><dl id="details"></dl><p id="detail-note"></p><div class="detail-actions"><button type="button" id="detail-resend" class="detail-btn">결과지 메일 다시 보내기</button><button type="button" id="detail-refund" class="detail-btn danger">환불 처리</button></div><p id="detail-action-status" role="status" aria-live="polite"></p></dialog>
-</body></html>
+<script>
+(function(){
+  var anchor=document.querySelector('.admin-header-actions .customer-preview-link');
+  try{
+    var saved=JSON.parse(sessionStorage.getItem('sajudosa-admin-preview-return-v1')||'null');
+    var dest=saved&&new URL(saved.path,location.origin);
+    if(!dest||saved.until<Date.now()||dest.origin!==location.origin||dest.pathname!=='/result.html'||dest.searchParams.get('preview')!=='local'||dest.searchParams.get('admin')!=='1'||!dest.searchParams.get('draft')||dest.searchParams.has('order')||dest.searchParams.has('token'))return;
+    if(!anchor)return;
+    var link=document.createElement('a');link.className='detail-btn';link.id='resume-admin-preview';link.textContent='작성하던 결과지 이어보기';link.href=dest.pathname+dest.search;anchor.after(link);
+    link.addEventListener('click',function(){sessionStorage.removeItem('sajudosa-admin-preview-return-v1');});
+  }catch{}
+})();
+</script></body></html>
