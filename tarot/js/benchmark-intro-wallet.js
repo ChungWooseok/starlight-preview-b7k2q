@@ -166,8 +166,8 @@
     menu.innerHTML = '<h2>한 가지 고민을 선택하세요</h2>' +
       '<p class="bm-menu-sub">마음에 걸리는 주제를 누르면 바로 시작해요.</p><div class="bm-kinds">' +
       kinds.map(k => '<button type="button" data-k="' + k[0] + '"><b>' + k[1] + '</b><span>' + k[2] + '</span></button>').join('') + '</div>' +
-      '<ul class="bm-price"><li><b>오늘의 운세 타로</b><span><em>10,000원</em> · 카드 한 장</span></li><li><b>3장 풀이</b><span><em>20,000원</em> · 자리별 풀이 3개</span></li><li><b>5장 스페셜</b><span><em>30,000원</em> · 자리별 풀이 5개</span></li></ul>' +
-      '<a class="bm-saju" href="../index.html#teachers"><span class="bm-saju-ask">내 사주도 보고 싶다면</span><strong class="bm-saju-name">사주도사 (유료) →</strong></a>';
+      '<ul class="bm-price"><li><b>오늘의 운세 타로</b><span><em>10,000원</em> · 카드 한 장</span></li><li><b>나의 고민 기본 풀이</b><span><em>20,000원</em> · 카드 3장</span></li><li><b>나의 고민 종합 풀이</b><span><em>30,000원</em> · 카드 5장</span></li></ul>' +
+      '<a class="bm-saju" href="../index.html#teachers" style="box-sizing:border-box!important;height:auto!important;min-height:104px!important;max-width:100%!important;padding:13px 10px!important;gap:4px!important;white-space:normal!important"><span class="bm-saju-ask">내 사주도 보고 싶다면</span><strong class="bm-saju-name" style="white-space:normal!important;line-height:1.25!important">사주도사 →</strong><span style="display:block!important;max-width:100%!important;white-space:normal!important;font-size:clamp(14px,3.9vw,18px)!important;line-height:1.4!important;font-weight:800!important;color:#fff!important;-webkit-text-fill-color:#fff!important">기본 풀이 24,900원<br>종합 풀이 30,000원</span></a>';
     nav.insertAdjacentElement('afterend', menu);
     const catalogue = nav.querySelector('.entry-guide');
     if (catalogue) menu.append(catalogue);
