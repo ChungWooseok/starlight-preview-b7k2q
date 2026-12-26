@@ -538,7 +538,26 @@ html body .hero-content > :is(.star-guide,.today-tarot){box-sizing:border-box;al
 html body .hero-content > .today-tarot b{font-size:clamp(22px,6vw,27px)}
 html body .hero-content > .today-tarot span{font-size:clamp(14px,4vw,17px)}
 html body .hero-content > .star-guide{position:relative;background:#252126!important;margin-bottom:22px!important;overflow:visible}
-html body .hero-content > .star-guide::after{content:"";position:absolute;bottom:-9px;left:50%;width:16px;height:16px;background:#252126;border-right:2px solid #ffdb31;border-bottom:2px solid #ffdb31;transform:translateX(-50%) rotate(45deg);pointer-events:none}
+html body .hero-content > .star-guide{border-radius:36px!important;margin-bottom:24px!important;padding:15px 20px!important}
+html body .hero-content > .star-guide::after{content:"";position:absolute;bottom:-17px;right:22px;width:32px;height:21px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2021%27%3E%3Cpath%20d%3D%27M7%200%20H31%20L2%2019%20Z%27%20fill%3D%27%23252126%27%2F%3E%3Cpath%20d%3D%27M7%200%20L2%2019%20L31%200%27%20fill%3D%27none%27%20stroke%3D%27%23ffdb31%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") no-repeat center/100% 100%;transform:scaleX(-1);pointer-events:none}
+html body .hero .doors{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;gap:18px}
+html body .hero .doors .door{padding:18px!important;min-width:0;box-sizing:border-box}
+html body .hero .doors .door .door-head{align-items:center;white-space:normal}
+html body .hero .doors .door .door-name{font-size:clamp(22px,5vw,25px)!important;line-height:1.4}
+html body .hero .doors .door-menu-intro{display:block;margin:10px 0 5px;font-size:16px;font-weight:650;line-height:1.6;color:#fffaf1}
+html body .hero .doors .door-menu-item{display:block;padding:11px 0;border-top:1px solid rgba(255,225,151,.42)}
+html body .hero .doors .door-menu-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:17px;font-weight:900;line-height:1.5;color:#ffe197}
+html body .hero .doors .door-menu-price{font-size:19px;font-weight:900;color:#ffe197;white-space:nowrap}
+html body .hero .doors .door-menu-detail{display:block;margin-top:5px;color:#fffaf1;font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+html body .hero .doors .door-menu-note{display:block;margin-top:8px;color:#ffe197;font-size:15px;line-height:1.6}
+html body .hero .doors .door-go{font-size:16px!important;font-weight:800;margin-top:7px}
+html body .hero-content .doors .door .tarot-tier-label{color:#ffe197!important;-webkit-text-fill-color:#ffe197!important}
+html body .hero-content .doors .door:is(:active,[data-touch-pressed],:focus-visible) .tarot-tier-label{color:#8d1227!important;-webkit-text-fill-color:#8d1227!important}
+html body .hero-content .doors .door:is(:active,[data-touch-pressed],:focus-visible) :is(.door-menu-price,.door-menu-intro,.door-menu-detail,.door-menu-note,.door-go){color:#221710!important;-webkit-text-fill-color:#221710!important}
+@media(hover:hover) and (pointer:fine){
+html body .hero-content .doors .door:hover .tarot-tier-label{color:#8d1227!important;-webkit-text-fill-color:#8d1227!important}
+html body .hero-content .doors .door:hover :is(.door-menu-price,.door-menu-intro,.door-menu-detail,.door-menu-note,.door-go){color:#221710!important;-webkit-text-fill-color:#221710!important}}
+
 html body .hero-content .doors .door-tarot .tarot-tier-label{color:#ffe197!important;-webkit-text-fill-color:#ffe197!important}
 html body .hero-content .doors .door-tarot:is(:active,[data-touch-pressed],:focus-visible) .tarot-tier-label{color:#8d1227!important;-webkit-text-fill-color:#8d1227!important}
 @media(hover:hover) and (pointer:fine){html body .hero-content .doors .door-tarot:hover .tarot-tier-label{color:#8d1227!important;-webkit-text-fill-color:#8d1227!important}}
@@ -610,26 +629,29 @@ html body .hero-content .doors .door-tarot:is(:active,[data-touch-pressed],:focu
           <p class="eyebrow">사주와 타로, 마음을 비추는 여섯 분</p>
           <h1 id="hero-title">오늘의 나를<br>다시 바라보는 시간</h1>
           <p class="hero-lead">내 흐름을 천천히 알고 싶을 때도, 마음에 남은 질문을 꺼내고 싶을 때도. 아래 문 중 원하는 곳으로 들어가 시작해 보세요.</p>
-          <p class="star-guide" style="margin:0 0 14px;padding:12px 14px;border:2px solid #ffdb31;border-radius:14px;background:rgba(0,0,0,.35);color:#fff;text-align:center;line-height:1.5;font-size:15px"><b style="display:block;color:#ffdb31;font-size:24px;line-height:1.35;margin-bottom:4px;word-break:keep-all">가입하면 10,000원<br>타로 풀이권을 드려요</b>타로 1장 풀이를 볼 수 있어요.</p>
-          <a class="today-tarot" href="tarot/index.html?today=1"><b>오늘의 운세 타로</b><span>10,000원 타로 풀이권으로 보기 →</span></a>
+          <p class="star-guide" style="margin:0 0 14px;padding:12px 14px;border:2px solid #ffdb31;border-radius:14px;background:rgba(0,0,0,.35);color:#fff;text-align:center;line-height:1.5;font-size:15px"><b style="display:block;color:#ffdb31;font-size:24px;line-height:1.35;margin-bottom:4px;word-break:keep-all">가입하면 10,000원<br>타로 풀이권을 드려요</b>첫 타로 1장 풀이를 무료로 볼 수 있어요.</p>
+          <a class="today-tarot" href="tarot/index.html?today=1"><b>오늘의 운세 타로</b><span>가입 선물로 1회 무료 보기 →</span></a>
           <div class="doors" id="doors">
             <a class="door door-tarot" href="tarot/index.html">
-              <span class="door-head"><span class="door-icon" aria-hidden="true"><img src="assets/brand/tarot-fan-color.svg?v=20261223-fan1506" alt="" style="display:block;height:1.25em;width:auto;object-fit:contain"></span><span class="door-name">타로 <span class="door-payment">(10,000원부터)</span></span></span>
-              <span class="door-line" style="display:grid!important;gap:4px!important;font-size:clamp(14px,3.9vw,17px)!important;line-height:1.5!important">
-                <span style="font-weight:800!important">1장 10,000원 <span class="tarot-tier-label">(오늘의 운세)</span></span>
-                <span style="font-weight:800!important">3장 20,000원 <span class="tarot-tier-label">(기본 풀이)</span></span>
-                <span style="font-weight:800!important">5장 30,000원 <span class="tarot-tier-label">(종합 풀이)</span></span>
-              </span>
+              <span class="door-head"><span class="door-icon" aria-hidden="true"><img src="assets/brand/tarot-fan-color.svg?v=20261223-fan1506" alt="" style="display:block;height:1.25em;width:auto;object-fit:contain"></span><span class="door-name">타로 풀이 메뉴</span></span>
+              <span class="door-menu-intro">오늘의 흐름부터 마음에 남은 고민까지, 직접 카드를 골라 풀이를 받으세요.</span>
+              <span class="door-menu-item"><span class="door-menu-heading"><span class="tarot-tier-label">오늘의 운세 · 1장</span><span class="door-menu-price">10,000원</span></span><span class="door-menu-detail">오늘의 카드가 전하는 전체 흐름, 조심할 점과 실천할 일. 가입 선물 풀이권으로 첫 1회 무료.</span></span>
+              <span class="door-menu-item"><span class="door-menu-heading"><span class="tarot-tier-label">기본 풀이 · 3장</span><span class="door-menu-price">20,000원</span></span><span class="door-menu-detail">연애·인간관계·일·금전 등 한 가지 고민을 선택해 지금 상황, 막히는 이유, 다음에 할 일을 풀이합니다.</span></span>
+              <span class="door-menu-item"><span class="door-menu-heading"><span class="tarot-tier-label">종합 풀이 · 5장</span><span class="door-menu-price">30,000원</span></span><span class="door-menu-detail">세 장 풀이의 내용에 놓친 관점과 다른 선택을 더해 복잡한 고민을 한층 자세히 살펴봅니다.</span></span>
+              <span class="door-go">타로 풀이 고르기 →</span>
             </a>
             <a class="door door-saju" href="#teachers">
-              <span class="door-head"><span class="door-icon" aria-hidden="true">☯</span><span class="door-name"><b class="saju-wordmark">사주도사</b> <span class="door-payment" style="display:inline-flex!important;flex-direction:column!important;align-items:flex-start!important;vertical-align:top!important;white-space:nowrap!important;gap:3px!important;text-align:left!important"><span style="white-space:nowrap!important">(기본 24,900원)</span><span style="white-space:nowrap!important">(종합 30,000원)</span></span></span></span>
-              <span class="door-line">여섯 도사 중 한 분 선택</span>
-              <span class="door-go">사주 문으로 →</span>
+              <span class="door-head"><span class="door-icon" aria-hidden="true">☯</span><span class="door-name"><b class="saju-wordmark">사주도사</b></span></span>
+              <span class="door-menu-intro">태어난 날의 사주를 바탕으로 나의 성향과 한 해의 흐름을 살펴봅니다.</span>
+              <span class="door-menu-item"><span class="door-menu-heading"><span class="tarot-tier-label">기본 풀이</span><span class="door-menu-price">24,900원</span></span><span class="door-menu-detail">사주 총평, 타고난 기질과 성향, 일과 재물, 사랑과 인간관계, 건강과 생활, 2027년 1~12월 월별 핵심 운세.</span></span>
+              <span class="door-menu-item"><span class="door-menu-heading"><span class="tarot-tier-label">종합 풀이</span><span class="door-menu-price">30,000원</span></span><span class="door-menu-detail">기본 풀이 전 항목에 12개월 상세 운세, 상·하반기 흐름, 분야별 심층 해석과 나의 고민에 대한 답장을 더합니다.</span></span>
+              <span class="door-go">여섯 도사 중 한 분 선택 →</span>
             </a>
             <a class="door door-money" href="money/index.html">
-              <span class="door-head"><span class="door-icon" aria-hidden="true">◈</span><span class="door-name">태산도사 <span class="door-payment">(30,000원)</span></span></span>
-              <span class="door-line">금전운 · 투자 성향 풀이 도사</span>
-              <span class="door-go">투자 체질 사주 보기 →</span>
+              <span class="door-head"><span class="door-icon" aria-hidden="true">◈</span><span class="door-name">태산도사</span></span>
+              <span class="door-menu-intro">금전운 · 투자 성향 전문 풀이</span>
+              <span class="door-menu-item"><span class="door-menu-heading"><span class="tarot-tier-label">금전운 종합 풀이</span><span class="door-menu-price">30,000원</span></span><span class="door-menu-detail">사주 명식과 오행으로 보는 6가지 투자 체질, 돈을 대하는 방식, 손실 앞에서의 판단 습관을 살펴봅니다.</span><span class="door-menu-detail">2027년 월별 재물 흐름, 지출 점검, 금전 세 가지 처방과 30일 실천표를 담은 나만의 금전운 수첩.</span><span class="door-menu-note">투자 성향의 자기 이해를 위한 풀이이며, 주가 예측이나 투자 권유는 아닙니다.</span></span>
+              <span class="door-go">내 투자 체질 알아보기 →</span>
             </a>
           </div>
           <p class="hero-foot">월하도사부터 천기도사까지, 여섯 분이 차례로 인사드려요. <b>영상 소리 켜기</b>를 누르면 목소리를 들을 수 있습니다.</p>
