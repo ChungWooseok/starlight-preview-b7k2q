@@ -70,7 +70,7 @@
       const lead = add('‘' + cardName + '’ 카드의 답', 'margin:16px 0 2px!important;font-size:16px!important;font-weight:700!important;', quote);
       const big = add(found[0], 'margin:0 0 10px!important;font-size:25px!important;line-height:1.4!important;font-weight:900!important;word-break:keep-all;', lead);
       big.id = 'wish-verdict';
-      add(found[1], 'font-size:18px!important;line-height:1.7!important;font-weight:700!important;', big).textContent += ' 이 바람이 언제 힘을 받는지는 타고난 사주에서 더 살펴볼 수 있어요.';
+      add(found[1], 'font-size:18px!important;line-height:1.7!important;font-weight:700!important;', big).textContent += ' 이 바람이 언제 힘을 받는지는 사주 원국과 대운에서 정확히 볼 수 있어요.';
       if (!personal.recognized) [...section.querySelectorAll('p')].filter(p => p.textContent === personal.body).forEach(p => p.remove());
     }
     $('key').after(section);
