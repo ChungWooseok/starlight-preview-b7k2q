@@ -3,6 +3,10 @@
 (function(){
 'use strict';
 const data=window.StarlightLongData||(window.StarlightLongData={});
+/* 덧붙임 글(daily-more-*.js)을 항목별로 이어 붙여요. */
+(window.StarlightMore||[]).forEach(pack=>{for(const k in pack){const c=data[k],m=pack[k];if(!c||m.length!==22||c.more)continue;c.more=1;
+  const join=(list,from)=>list.map((v,i)=>m[from+i]?v+' '+m[from+i]:v);
+  c.deep=c.deep.concat(m.slice(0,2));c.mind=c.mind.concat(m[2]);c.day=join(c.day,3);c.love=join(c.love,6);c.work=join(c.work,10);c.money=join(c.money,13);c.biz=join(c.biz,16);c.body=join(c.body,18);c.when=c.when.concat(m.slice(20,22));}});
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 const para=text=>el('p',text,'daily-chunk');
 function sections(c){
