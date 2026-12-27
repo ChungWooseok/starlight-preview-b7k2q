@@ -286,7 +286,7 @@ html body #payBtn:active{transform:translateY(4px)}
   <script src="assets/saju-config.js"></script>
   <script src="assets/saju-api.js?v=20261225-place2"></script>
   <script src="assets/saju-flow.js?v=20261224-kakao"></script>
-  <script src="assets/admin-preview.js?v=20261226-admin-flow"></script>
+  <script src="assets/admin-preview.js?v=20261227-admin-recover"></script>
   <script src="assets/saju-data.js"></script>
   <script src="assets/saju-engine.js"></script>
   <script src="assets/saju-places.js?v=20261225-abroad"></script>
@@ -377,8 +377,11 @@ html body #payBtn:active{transform:translateY(4px)}
       payBtn.disabled = !paymentReady && !previewReady;
     });
     // One button after the buyer's details and payment amount; no intermediate redirect dialog.
-    payBtn.addEventListener('click', function () {
+    payBtn.addEventListener('click', async function () {
       if (confirming) return;
+      await window.SajuAdminPreview?.ready;
+      if (confirming) return;
+      if (window.SajuAdminPreview?.requested() && !window.SajuAdminPreview.on) { window.SajuAdminPreview.adminLogin(); return; }
       clearMessage();
       birth = orderBirth();
       if (!birth) { goToBirth(); return; }

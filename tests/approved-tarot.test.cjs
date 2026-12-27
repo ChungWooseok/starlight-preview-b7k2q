@@ -449,7 +449,7 @@ test('Verified administrator test button opens choices and forwards each to the 
  }
  window.SajuAdminPreview.on=false;start.click();options.children[0].click();assert.equal(options.hidden,true);assert.equal(hits.length,3);
  const guest=make('div');vm.runInNewContext('(function(){'+code+'})()',{verified:false,bar:guest,window,document,line});assert.equal(guest.children.length,0);
- assert.match(read('tarot/index.html'),/js\/member-ui\.js\?v=20261226-admin-button1/);
+ assert.match(read('tarot/index.html'),/js\/member-ui\.js\?v=20261227-admin-recover/);
  const credit=read('tarot/js/moon-credit.js');
  assert.match(credit,/if\(admin\(\)\)\{showResult\(flow,chosenCards,question\);return;\}/);
  assert.match(credit,/if\(admin\(\)\)return Promise\.resolve\(true\);/);
@@ -523,6 +523,8 @@ test('Admin preview intent requires server verification and supports safe same-t
  assert.match(result,/if \(sampleMode && window\.SajuAdminPreview\?\.on\) \{/);
  assert.match(result,/sajudosa-admin-preview-return-v1/);
  assert.match(admin,/dest\.origin!==location\.origin/);
- assert.match(admin,/dest\.pathname!==\x27\/result\.html\x27/);
+ assert.match(admin,/!\[\x27\/\x27,[^\n]+\x27\/result\.html\x27,[^\n]+\]\.includes\(dest\.pathname\)/);
+ assert.match(admin,/dest\.pathname===\x27\/result\.html\x27&&\(dest\.searchParams\.get\(\x27preview\x27\)!==\x27local\x27\|\|!dest\.searchParams\.get\(\x27draft\x27\)\)/);
+ assert.match(pay,/await window\.SajuAdminPreview\?\.ready;[\s\S]*?requested\(\) && !window\.SajuAdminPreview\.on\) \{ window\.SajuAdminPreview\.adminLogin\(\); return; \}/);
  assert.match(admin,/dest\.searchParams\.has\('order'\)\|\|dest\.searchParams\.has\('token'\)/);
 });

@@ -975,7 +975,7 @@
   <script src="assets/saju-personal.js?v=20261225-name1"></script>
   <script src="assets/saju-story.js?v=20261225-name1"></script>
 <script src="assets/voice-player.js"></script>
-<script src="assets/admin-preview.js?v=20261226-ai-preview"></script>
+<script src="assets/admin-preview.js?v=20261227-admin-recover"></script>
   <script>  (function () {
     'use strict';
     var params = new URLSearchParams(location.search);
@@ -1254,7 +1254,7 @@
     });
 
     function adminIntent() {
-      try { return params.get('admin') === '1' || !!sessionStorage.getItem('sajudosa_admin_session_v1'); } catch { return params.get('admin') === '1'; }
+      try { return params.get('admin') === '1' || !!window.SajuAdminPreview?.requested() || !!sessionStorage.getItem('sajudosa_admin_session_v1'); } catch { return params.get('admin') === '1'; }
     }
     function ownerHint() {
       try { return localStorage.getItem('sajudosa_visit_owner_v1') === '1'; } catch { return false; }
