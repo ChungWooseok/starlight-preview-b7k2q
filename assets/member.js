@@ -134,6 +134,8 @@
       set(on); ways.append(b); return set;
     };
     add('kakao', '카카오', true);
+    /* 2026-12-28 우석님: 카카오 아이디 칸이 한글로 써져도 헤매지 않게 */
+    const tip = document.createElement('p'); tip.textContent = '전화번호나 QR코드로 로그인하면 한/영 전환 없이 편해요'; tip.style.cssText = 'margin:-5px 0 14px;font-size:14px;font-weight:700;color:#55555f'; ways.append(tip);
     const google = add('google', '구글', false); window.SajuMember.google().then(on => { if (on) google(true); });
     add('naver', '네이버', naverOn);
     /* 이메일은 메일 보내는 서비스를 연결한 뒤에 연다 */
