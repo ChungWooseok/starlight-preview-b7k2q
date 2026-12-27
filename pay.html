@@ -401,7 +401,7 @@ html body #payBtn:active{transform:translateY(4px)}
           var previewRef = window.SajuFlow && window.SajuFlow.savePreviewBirth(draft,teacherId,plan,birth.name);
           if (!previewRef) { showMessage('이번 사주 정보를 브라우저에 저장하지 못했습니다. 다시 입력해 주세요.'); return; }
           var q = new URLSearchParams({preview:'local',teacher:teacherId,plan:plan,draft:previewRef,v:'name-link1222'});
-          if (window.SajuAdminPreview?.on || window.SajuAdminPreview?.requested()) q.set('admin','1');
+          if (window.SajuAdminPreview?.on) q.set('admin','1');
           confirming = true; payBtn.disabled = true;
           location.assign('result.html?' + q.toString());
         } else { showMessage('결제 연결 설정을 확인할 수 없습니다. 실제 결제나 주문 접수는 발생하지 않았습니다.'); }
