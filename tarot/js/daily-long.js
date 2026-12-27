@@ -10,6 +10,7 @@ const data=window.StarlightLongData||(window.StarlightLongData={});
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 const para=text=>el('p',text,'daily-chunk');
 function sections(c){
+  const p=(window.StarlightPlus||{})[Object.keys(data).find(k=>data[k]===c)];
   return [
     ['카드를 더 깊이 보면',c.deep],
     ['지금 마음의 자리',c.mind],
@@ -25,6 +26,10 @@ function sections(c){
     ['이번 주까지 이어 보면',c.week],
     ['오늘 해 볼 작은 행동 3가지',c.act.map((a,i)=>(i+1)+'. '+a)],
     ['내게 묻는 질문',c.ask.map(q=>'· '+q)],
+    ['이런 하루가 될 수 있어요',p&&p.slice(0,2)],
+    ['이렇게 말해 보세요',p&&p.slice(2,5)],
+    ['마음속 물음에 답해요',p&&p.slice(5,8)],
+    ['한 달 뒤를 그려 보면',p&&p.slice(8,10)],
     ['오늘의 마지막 한마디',[c.end,c.saju,'이 풀이는 AI가 쓴 참고용 글이며, 결정은 본인의 판단으로 해 주세요.']]
   ].filter(x=>x[1]);
 }
