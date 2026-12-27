@@ -573,12 +573,25 @@ html body .hero .siki-gift > .star-guide{z-index:2;margin:0 auto!important}
 html body .hero .siki-gift > .star-guide::after{top:calc(100% - 1px);bottom:auto;right:auto;left:50%;margin-left:-52px;width:24px;height:18px;transform:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2018%27%3E%3Cpath%20d%3D%27M2%200%20C4%208%2010%2014%2019%2017%20C18%2011%2019%205%2022%200%27%20fill%3D%27%23252126%27%20stroke%3D%27%23ffdb31%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") no-repeat center/100% 100%}
 html body .hero .siki-gift .siki-scene{margin:-8px 0 14px}
 html body .hero .siki-gift .siki-portrait{width:220px;max-width:100%}
+/* 2026-12-27 우석님: 제목 덩어리를 오른쪽 맨 위로, 글자 크게, 좌우 길이 맞춤 */
 @media(min-width:761px){
- html body main .hero-wrap>.hero{grid-template-rows:auto 1fr auto}
- html body .hero .hero-content{grid-area:1/1/3/2}
- html body .hero .siki-gift{grid-area:1/2;align-self:start;justify-self:center;width:calc(100% - 24px);max-width:400px;margin:52px 0 22px}
- html body .hero .hero-media{grid-area:2/2/4/3;align-self:start}
+ html body main .hero-wrap>.hero{grid-template-columns:minmax(0,1fr) minmax(340px,42%);grid-template-rows:auto 1fr auto}
+ html body .hero .hero-content{grid-area:1/1/3/2;justify-content:flex-start}
+ html body .hero .hero-content .doors{margin-top:0}
+ html body .hero .hero-side{grid-area:1/2;position:relative;z-index:2;min-width:0;display:flex;flex-direction:column;align-items:center;padding:52px 14px 0;text-align:center;color:#fffaf1;word-break:keep-all}
+ html body .hero .hero-side .eyebrow{margin:0 0 14px;font-size:16px;line-height:1.5}
+ html body .hero .hero-side h1{margin:0;font-size:clamp(30px,3.9vw,54px);line-height:1.25}
+ html body .hero .hero-side .hero-lead{margin:20px 0 0;max-width:460px;font-size:clamp(17px,1.55vw,20px);line-height:1.75}
+ html body .hero .siki-gift{width:100%;max-width:440px;margin:28px 0 22px}
+ html body .hero .siki-gift .siki-portrait{width:250px}
+ html body .hero .hero-media{grid-area:2/2/4/3;align-self:stretch;aspect-ratio:auto;height:auto;min-height:480px;margin:0 14px 20px;width:auto}
+ html body .hero .hero-video{object-fit:cover;object-position:center top}
  html body .hero .video-tools{grid-area:3/1}
+}
+@media(max-width:760px){
+ html body .hero .hero-content .eyebrow{font-size:15px}
+ html body .hero .hero-content h1{font-size:clamp(32px,9.4vw,44px);line-height:1.25}
+ html body .hero .hero-content .hero-lead{font-size:17px;line-height:1.75}
 }
 </style>
 <script src="assets/siki.js?v=20261227-clean2"></script>
@@ -651,7 +664,7 @@ html body .hero .siki-gift .siki-portrait{width:220px;max-width:100%}
             <p class="star-guide" style="margin:0 0 14px;padding:12px 14px;border:2px solid #ffdb31;border-radius:14px;background:rgba(0,0,0,.35);color:#fff;text-align:center;line-height:1.5;font-size:15px"><b style="display:block;color:#ffdb31;font-size:24px;line-height:1.35;margin-bottom:4px;word-break:keep-all">가입하면 10,000원<br>타로 풀이권을 드려요</b>첫 타로 1장 풀이를 무료로 볼 수 있어요.</p>
             <a class="today-tarot" href="tarot/index.html?today=1"><b>오늘의 운세 타로</b><span>가입 선물로 1회 무료 보기 →</span></a>
           </div>
-          <script>(()=>{const box=document.getElementById('sikiGift'),hero=box.closest('.hero'),lead=hero.querySelector('.hero-lead');if(window.SajuSiki){const scene=window.SajuSiki.scene('home',[]);scene.querySelector('.siki-bubble').remove();box.querySelector('.today-tarot').before(scene);}const wide=window.matchMedia('(min-width:761px)');const place=()=>{if(wide.matches)hero.append(box);else lead.after(box);};wide.addEventListener('change',place);place();})();</script>
+          <script>(()=>{const box=document.getElementById('sikiGift'),hero=box.closest('.hero'),lead=hero.querySelector('.hero-lead');if(window.SajuSiki){const scene=window.SajuSiki.scene('home',[]);scene.querySelector('.siki-bubble').remove();box.querySelector('.today-tarot').before(scene);}const content=hero.querySelector('.hero-content'),intro=[content.querySelector('.eyebrow'),content.querySelector('#hero-title'),lead].filter(Boolean),side=document.createElement('div');side.className='hero-side';const wide=window.matchMedia('(min-width:761px)');const place=()=>{if(wide.matches){side.append(...intro,box);hero.append(side);}else{content.prepend(...intro);lead.after(box);side.remove();}};wide.addEventListener('change',place);place();})();</script>
           <div class="doors" id="doors">
             <a class="door door-tarot" href="tarot/index.html">
               <span class="door-head"><span class="door-icon" aria-hidden="true"><img src="assets/brand/tarot-fan-color.svg?v=20261223-fan1506" alt="" style="display:block;height:1.25em;width:auto;object-fit:contain"></span><span class="door-name">타로 풀이 메뉴</span></span>
