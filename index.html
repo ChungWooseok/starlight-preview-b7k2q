@@ -569,8 +569,10 @@ html body .hero-content .doors .door-tarot:is(:active,[data-touch-pressed],:focu
 <style id="siki-gift-box">
 /* 2026-12-27 우석님 지시: 시키·가입 선물·오늘의 타로를 흰 상자 하나로, PC는 오른쪽 빈 자리 */
 html body .hero .siki-gift{position:relative;z-index:2;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;width:min(100%,400px);margin:22px auto 0;padding:20px 16px 6px;background:#fff;border:3px solid #fff;border-radius:26px;box-shadow:0 12px 30px rgba(0,0,0,.38);text-align:center}
-html body .hero .siki-gift .siki-scene{margin:0 0 18px;gap:10px}
-html body .hero .siki-gift .siki-portrait{width:min(200px,64%)}
+html body .hero .siki-gift > .star-guide{z-index:2;margin:0 auto!important}
+html body .hero .siki-gift > .star-guide::after{top:calc(100% - 1px);bottom:auto;right:auto;left:50%;margin-left:-100px;width:52px;height:106px;transform:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2052%20106%27%3E%3Cpath%20d%3D%27M4%200%20C8%2048%2022%2082%2050%20104%20C38%2074%2034%2040%2036%200%27%20fill%3D%27%23252126%27%20stroke%3D%27%23ffdb31%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") no-repeat center/100% 100%}
+html body .hero .siki-gift .siki-scene{margin:-22px 0 14px}
+html body .hero .siki-gift .siki-portrait{width:220px;max-width:100%}
 @media(min-width:761px){
  html body main .hero-wrap>.hero{grid-template-rows:auto 1fr auto}
  html body .hero .hero-content{grid-area:1/1/3/2}
@@ -649,7 +651,7 @@ html body .hero .siki-gift .siki-portrait{width:min(200px,64%)}
             <p class="star-guide" style="margin:0 0 14px;padding:12px 14px;border:2px solid #ffdb31;border-radius:14px;background:rgba(0,0,0,.35);color:#fff;text-align:center;line-height:1.5;font-size:15px"><b style="display:block;color:#ffdb31;font-size:24px;line-height:1.35;margin-bottom:4px;word-break:keep-all">가입하면 10,000원<br>타로 풀이권을 드려요</b>첫 타로 1장 풀이를 무료로 볼 수 있어요.</p>
             <a class="today-tarot" href="tarot/index.html?today=1"><b>오늘의 운세 타로</b><span>가입 선물로 1회 무료 보기 →</span></a>
           </div>
-          <script>(()=>{const box=document.getElementById('sikiGift'),hero=box.closest('.hero'),lead=hero.querySelector('.hero-lead');if(window.SajuSiki){const scene=window.SajuSiki.scene('home',['이리로 오세요.','좋은 말만은','안 해.']);scene.setAttribute('aria-label','시키의 인사');box.prepend(scene);}const wide=window.matchMedia('(min-width:761px)');const place=()=>{if(wide.matches)hero.append(box);else lead.after(box);};wide.addEventListener('change',place);place();})();</script>
+          <script>(()=>{const box=document.getElementById('sikiGift'),hero=box.closest('.hero'),lead=hero.querySelector('.hero-lead');if(window.SajuSiki){const scene=window.SajuSiki.scene('home',[]);scene.querySelector('.siki-bubble').remove();box.querySelector('.today-tarot').before(scene);}const wide=window.matchMedia('(min-width:761px)');const place=()=>{if(wide.matches)hero.append(box);else lead.after(box);};wide.addEventListener('change',place);place();})();</script>
           <div class="doors" id="doors">
             <a class="door door-tarot" href="tarot/index.html">
               <span class="door-head"><span class="door-icon" aria-hidden="true"><img src="assets/brand/tarot-fan-color.svg?v=20261223-fan1506" alt="" style="display:block;height:1.25em;width:auto;object-fit:contain"></span><span class="door-name">타로 풀이 메뉴</span></span>
