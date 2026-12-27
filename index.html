@@ -573,6 +573,10 @@ html body .hero .siki-gift > .star-guide{z-index:2;margin:0 auto!important}
 html body .hero .siki-gift > .star-guide::after{top:calc(100% - 1px);bottom:auto;right:auto;left:50%;margin-left:-52px;width:24px;height:18px;transform:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2018%27%3E%3Cpath%20d%3D%27M2%200%20C4%208%2010%2014%2019%2017%20C18%2011%2019%205%2022%200%27%20fill%3D%27%23252126%27%20stroke%3D%27%23ffdb31%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") no-repeat center/100% 100%}
 html body .hero .siki-gift .siki-scene{margin:-8px 0 14px}
 html body .hero .siki-gift .siki-portrait{width:220px;max-width:100%}
+/* 2026-12-27 우석님: 시키가 사뿐사뿐 (움직임 줄이기를 켠 기기에서는 멈춤) */
+@keyframes siki-step{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-8px) rotate(-1.6deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-8px) rotate(1.6deg)}}
+html body .hero .siki-gift .siki-portrait{animation:siki-step 2.8s ease-in-out infinite;transform-origin:50% 92%}
+@media(prefers-reduced-motion:reduce){html body .hero .siki-gift .siki-portrait{animation:none}}
 /* 2026-12-27 우석님: 제목 덩어리를 오른쪽 맨 위로, 글자 크게, 좌우 길이 맞춤 */
 @media(min-width:761px){
  html body main .hero-wrap>.hero{grid-template-columns:minmax(0,1fr) minmax(340px,42%);grid-template-rows:auto auto 1fr auto auto}
