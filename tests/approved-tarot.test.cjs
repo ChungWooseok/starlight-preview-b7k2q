@@ -311,14 +311,13 @@ test('Tarot entry: three equal rounded product buttons with separate prices, the
  assert.match(html,/#starlight-main\.entry-view #starlight-route\{display:none!important\}/);
 });
 
-test('Welcome greeting uses the same separated opening and closing quote motif inside its panel',()=>{
+test('Welcome greeting is a speech bubble above a large Siki inside a white panel',()=>{
  const html=read('tarot/index.html');
  const guide=section(html,'<section class="bm-hello" id="tarot-reading-guide"','</section>');
- assert.match(guide,/<blockquote id="tarot-greeting-quote">[\s\S]*어서 오세요[\s\S]*<\/blockquote>/);
+ assert.match(guide,/<blockquote id="tarot-greeting-quote">[\s\S]*어서 오세요[\s\S]*<\/blockquote>\s*<img[^>]*siki-3d-price-clean\.png/);
  const style=section(html,'<style id="tarot-greeting-quote-1223">','</style>');
- assert.match(style,/border-top:1\.5px solid #d6b275!important;border-bottom:1\.5px solid #d6b275!important/);
- assert.match(style,/::before\{content:"“"!important;left:0;right:auto;top:auto;bottom:calc\(100% \+ 4px\)/);
- assert.match(style,/::after\{content:"”"!important;right:0;left:auto;bottom:auto;top:calc\(100% \+ 4px\)/);
+ assert.match(style,/#tarot-reading-guide\{background:#fff!important/);
+ assert.match(style,/#tarot-greeting-quote::after\{content:""!important/);
 });
 test('The topic picker names the concern and keeps six subjects with separate basic and premium entry',()=>{
  const html=read('tarot/index.html'),entry=read('tarot/js/tarot-entry.js');
