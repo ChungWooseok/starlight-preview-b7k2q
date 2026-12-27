@@ -181,6 +181,11 @@
     bar.replaceChildren(start,line('결제나 풀이권 차감 없이 1장·3장·5장 타로를 확인하실 수 있어요.'),options);
     return;
   }
+  if(window.SajuAdminPreview?.requested()){
+    const b=document.createElement('button');b.type='button';b.className='go';b.textContent='관리자 로그인 후 전체 시험 보기';b.addEventListener('click',()=>window.SajuAdminPreview.adminLogin());
+    bar.replaceChildren(b,line('관리자 권한을 다시 확인하면 1장·3장·5장 풀이를 차감 없이 볼 수 있습니다.'));
+    return;
+  }
   if (!member.loggedIn()) showGuest();
   if (member.loginError() && !member.loggedIn()) {
     if (member.loginDenied()) notice('가입을 취소하셨어요', '다시 하시려면 가입 버튼을 눌러 주세요.');
