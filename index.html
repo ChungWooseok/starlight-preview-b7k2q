@@ -568,6 +568,22 @@ html body .hero-content .doors .door-tarot:is(:active,[data-touch-pressed],:focu
 <link rel="stylesheet" href="assets/siki.css?v=20261227-clean2">
 <script src="assets/siki.js?v=20261227-clean2"></script>
 
+<style id="desktop-siki-promo-20261227">
+/* 2026-12-27 — 다트 제작: PC만 오른쪽 빈 공간에 시키 배치. */
+.hero-right-column{display:contents}
+html body .hero .siki-desktop-promo{display:none}
+@media(min-width:761px){
+  html body .hero > .hero-right-column{display:flex;grid-area:1/2/3/3;flex-direction:column;align-items:center;justify-content:space-evenly;gap:32px;min-width:0;padding:26px 12px 30px;box-sizing:border-box}
+  html body .hero-right-column > .hero-media{flex:0 0 auto;align-self:center;width:100%}
+  html body .hero .siki-desktop-promo{display:flex;width:100%;max-width:360px;margin:0 auto;gap:19px;flex:0 0 auto}
+  html body .hero .siki-desktop-promo .siki-portrait{width:min(62%,240px);max-width:100%;height:auto}
+  html body .hero .siki-desktop-promo .siki-bubble{color:#2b2019;background:#fff9e7;border:2px solid #c9a05b;padding:15px 17px;font-size:clamp(17px,1.7vw,22px);font-weight:800;line-height:1.5}
+  html body .hero .siki-desktop-promo .siki-bubble::after{background:#fff9e7;border-color:#c9a05b}
+  html body .hero .siki-desktop-note{font-size:14px;font-weight:650;margin-top:7px;line-height:1.5}
+  html body main > .siki-home{display:none!important}
+  html body .hero-content > .star-guide{display:none!important}
+}
+</style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -611,11 +627,17 @@ html body .hero-content .doors .door-tarot:is(:active,[data-touch-pressed],:focu
     <script>if(window.SajuSiki){const menu=document.querySelector('.pick-menu');if(menu){const scene=window.SajuSiki.scene('home',['이리로 오세요.','좋은 말만은','안 해.']);scene.setAttribute('aria-label','시키의 인사');scene.style.margin='24px auto 30px';menu.after(scene);}}</script>
     <section class="hero-wrap" aria-labelledby="hero-title">
       <div class="hero">
-        <div class="hero-media">
+        <div class="hero-right-column">
+          <div class="siki-scene siki-desktop-promo" aria-label="시키의 가입 선물 안내">
+            <p class="siki-bubble"><span>가입하면 10,000원</span><span>타로 풀이권을 드려요!</span><span class="siki-desktop-note">첫 타로 1장 풀이를 무료로 볼 수 있어요.</span></p>
+            <img class="siki-portrait" src="assets/siki/siki-3d-price-clean.png" alt="선물을 안내하는 시키" width="1086" height="1448">
+          </div>
+          <div class="hero-media">
           <img class="hero-poster" src="assets/teacher-video-poster-v2.jpg" alt="" aria-hidden="true" width="720" height="1280" fetchpriority="high">
           <video class="hero-video" id="teacherVideo" autoplay muted playsinline preload="none" data-src="assets/intro1222/01-rat-safe-v2-1223.mp4" poster="assets/teacher-video-poster-v2.jpg" aria-label="음소거 상태로 자동 재생되는 여섯 도사 소개 영상"></video>
           <div class="hero-shade" aria-hidden="true"></div>
           <div class="hero-glint" aria-hidden="true"></div>
+          </div>
         </div>
         <div class="hero-knots" aria-hidden="true">
           <span class="hero-knot tl"></span>
