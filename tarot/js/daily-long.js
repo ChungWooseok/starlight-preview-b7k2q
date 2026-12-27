@@ -9,8 +9,13 @@ const data=window.StarlightLongData||(window.StarlightLongData={});
   c.deep=c.deep.concat(m.slice(0,2));c.mind=c.mind.concat(m[2]);c.day=join(c.day,3);c.love=join(c.love,6);c.work=join(c.work,10);c.money=join(c.money,13);c.biz=join(c.biz,16);c.body=join(c.body,18);c.when=c.when.concat(m.slice(20,22));}});
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 const para=text=>el('p',text,'daily-chunk');
-function sections(c){
-  return [
+/* 말투: halmae.js 가 있으면 할매 말투로 읽어 줘요. */
+const say=x=>window.StarlightHalmae?window.StarlightHalmae(x):x;
+const hello=['아이고, 우리 손주 왔구나. ','얘야, 이리 앉아 보렴. ','어디 보자, 할매가 읽어 주마. ','그래, 잘 왔다. '];
+const sigh=['에구, ','그래그래, ','가만 보자, ','할매 눈에는 보인단다. '];
+const bless=[' 할매는 늘 네 편이란다.',' 밥 잘 챙겨 먹고 다니렴.',' 너는 잘하고 있단다.',' 천천히 가도 괜찮아.'];
+function sections(c,ix=0){
+  const out=[
     ['카드를 더 깊이 보면',c.deep],
     ['지금 마음의 자리',c.mind],
     ['오늘 하루의 흐름',['아침 · '+c.day[0],'낮 · '+c.day[1],'저녁 · '+c.day[2]]],
@@ -26,18 +31,22 @@ function sections(c){
     ['오늘 해 볼 작은 행동 3가지',c.act.map((a,i)=>(i+1)+'. '+a)],
     ['내게 묻는 질문',c.ask.map(q=>'· '+q)],
     ['오늘의 마지막 한마디',[c.end,c.saju,'이 풀이는 AI가 쓴 참고용 글이며, 결정은 본인의 판단으로 해 주세요.']]
-  ].filter(x=>x[1]);
+  ].filter(x=>x[1]).map(([title,list])=>[title,list.map((x,j)=>title==='오늘의 마지막 한마디'&&j===2?x:say(x))]);
+  const mind=out.find(x=>x[0]==='지금 마음의 자리'),last=out[out.length-1];
+  if(mind&&mind[1][0])mind[1][0]=sigh[ix%4]+mind[1][0];
+  if(last[1][0])last[1][0]+=bless[ix%4];
+  return out;
 }
 function fill(ix,reversed){
   const c=data[ix],detail=document.getElementById('daily-detail'),domains=document.getElementById('daily-domains');
   if(!c||!detail||!domains)return false;
-  detail.replaceChildren(...(reversed?[c.rev]:[]).concat(c.card).map(x=>para(x.replace(/\*\*/g,''))));
-  domains.replaceChildren(...sections(c).map(([title,list],i)=>{
+  detail.replaceChildren(...(reversed?[c.rev]:[]).concat(c.card).map((x,j)=>para((j?'':hello[ix%4])+say(x.replace(/\*\*/g,'')))));
+  domains.replaceChildren(...sections(c,ix).map(([title,list],i)=>{
     const s=el('section'),h=el('h3',title);h.id='daily-long-'+i;s.setAttribute('aria-labelledby',h.id);
     s.append(h,...list.map(x=>para(x.replace(/\*\*/g,''))));return s;
   }));
   const action=document.getElementById('daily-action');
-  if(action)action.textContent=c.one;
+  if(action)action.textContent=say(c.one);
   return true;
 }
 window.StarlightLong=Object.freeze({fill,sections,has:ix=>!!data[ix]});
