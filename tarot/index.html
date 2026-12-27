@@ -670,7 +670,7 @@ html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img[src$="card-back.we
       <p>어서 오세요. 마음에 둔 일 하나만 떠올려 보세요. 카드는 제가 섞어 드릴게요.</p>
       <p>마음이 끌리는 카드를 한 장씩 골라 보세요. 3장 또는 5장의 카드로 여러분의 고민을 하나하나 풀어 드릴게요.</p>
     </blockquote>
-    <img src="../assets/siki/siki-3d-price-clean.png" alt="시키" width="864" height="1152" loading="eager" decoding="async" style="display:block!important;box-sizing:border-box!important;width:clamp(136px,50vw,240px)!important;max-width:100%!important;height:auto!important;object-fit:contain!important;margin:20px auto 16px!important;border-radius:12px!important">
+    <img src="../assets/siki/siki-3d-price-clean.png" alt="시키" width="864" height="1152" loading="eager" decoding="async" style="display:block!important;box-sizing:border-box!important;width:100%!important;max-width:580px!important;height:auto!important;object-fit:contain!important;margin:0 auto!important;background:#fff!important;border-radius:12px!important">
   </section>
 
 </nav>
@@ -1543,21 +1543,15 @@ html body #starlight-main.entry-view #tarot-reading-guide p{
 html body #starlight-main.entry-view #tarot-reading-guide p:last-child{margin-bottom:0!important}
 </style>
 <style id="tarot-greeting-quote-1223">
-/* Same approved quotation motif adapted to the dark introduction panel; no result styles are changed. */
+/* 2026-12-27 우석님: 고민 풀이 상자는 전부 흰색, 인사말은 말풍선, 시키는 크게 */
+html body #starlight-main.entry-view #tarot-entry #tarot-reading-guide{background:#fff!important;border:3px solid #fff!important;border-radius:26px!important;box-shadow:0 12px 30px rgba(0,0,0,.38)!important}
+html body #starlight-main.entry-view #tarot-reading-guide h3{color:#1b1820!important;-webkit-text-fill-color:#1b1820!important;text-shadow:none!important}
 html body #starlight-main.entry-view #tarot-reading-guide #tarot-greeting-quote{
- display:block;position:relative;box-sizing:border-box;isolation:isolate;width:100%;
- margin:clamp(52px,12vw,64px) auto clamp(52px,12vw,64px)!important;
- padding:18px 6px!important;border:0!important;border-top:1.5px solid #d6b275!important;border-bottom:1.5px solid #d6b275!important;
- border-radius:0!important;box-shadow:none!important;background:transparent!important
+ display:block;position:relative;box-sizing:border-box;width:100%;max-width:520px;margin:0 auto 22px!important;padding:18px 16px!important;
+ background:#252126!important;border:2px solid #ffdb31!important;border-radius:34px!important;box-shadow:none!important
 }
-html body #starlight-main.entry-view #tarot-greeting-quote::before,
-html body #starlight-main.entry-view #tarot-greeting-quote::after{
- display:block!important;position:absolute;z-index:1;font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;
- font-size:clamp(54px,11vw,74px)!important;line-height:.77!important;color:#d6b275!important;-webkit-text-fill-color:#d6b275!important;
- text-shadow:none!important;filter:none!important;pointer-events:none
-}
-html body #starlight-main.entry-view #tarot-greeting-quote::before{content:"“"!important;left:0;right:auto;top:auto;bottom:calc(100% + 4px)}
-html body #starlight-main.entry-view #tarot-greeting-quote::after{content:"”"!important;right:0;left:auto;bottom:auto;top:calc(100% + 4px)}
+html body #starlight-main.entry-view #tarot-greeting-quote::before{content:none!important}
+html body #starlight-main.entry-view #tarot-greeting-quote::after{content:""!important;display:block!important;position:absolute;left:50%;top:100%;width:24px;height:18px;margin-left:-20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='18' viewBox='0 0 24 18'%3E%3Cpath d='M1 0C5 5 9 11 16 17C17 11 18 5 23 0Z' fill='%23252126'/%3E%3Cpath d='M1 0C5 5 9 11 16 17C17 11 18 5 23 0' fill='none' stroke='%23ffdb31' stroke-width='2'/%3E%3C/svg%3E") no-repeat}
 html body #starlight-main.entry-view #tarot-reading-guide #tarot-greeting-quote p{
  font-family:"Tarot Greeting Serif","Noto Serif KR","본명조",Batang,serif!important;text-align:center!important;text-align-last:center!important;line-height:1.75!important;
 }
