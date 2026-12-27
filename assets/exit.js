@@ -31,6 +31,9 @@
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice) button.main{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 46%,transparent 52%),linear-gradient(180deg,#e8407f,#9c1248)!important}
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice) button.go.go.go{border-color:#fff3c0!important;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400)!important;color:#2a1604!important;-webkit-text-fill-color:#2a1604!important;text-shadow:none!important}
   html body :is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice):is(#exit-dialog,#member-notice) button:active{transform:translateY(2px)!important}
+  /* 2026-12-27 우석님: 나가기는 건너뛰기처럼 작은 밑줄 글씨 */
+  html body #site-exit#site-exit#site-exit#site-exit.plain-exit{min-width:0!important;min-height:40px!important;width:auto!important;padding:8px 16px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-shadow:none!important;color:#6b6470!important;-webkit-text-fill-color:#6b6470!important;font:700 15px/1.4 "Pretendard","Malgun Gothic",sans-serif!important;text-decoration:underline!important;text-underline-offset:3px}
+  html body #site-exit.plain-exit::before,html body #site-exit.plain-exit::after{content:none!important}
   @media print{#site-exit-row{display:none!important}}`;
   document.head.append(css);
 
@@ -78,6 +81,11 @@
   window.addEventListener('pageshow', e => { if (e.persisted && b.textContent !== (signedIn() ? '로그아웃' : '나가기')) location.reload(); });
   const b = document.createElement('button');
   b.type = 'button'; b.id = 'site-exit'; b.textContent = signedIn() ? '로그아웃' : '나가기';
+  if (!signedIn()) {
+    b.className = 'plain-exit';
+    /* 유리 단추 모양이 덮지 못하게 요소에 직접 적는다 */
+    b.style.cssText = 'min-width:0!important;min-height:40px!important;width:auto!important;padding:8px 16px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:none!important;text-shadow:none!important;color:#6b6470!important;-webkit-text-fill-color:#6b6470!important;font:700 15px/1.4 Pretendard,"Malgun Gothic",sans-serif!important;text-decoration:underline!important;text-underline-offset:3px';
+  }
   b.addEventListener('click', () => signedIn() ? ask() : home ? location.assign(page('bye.html?guest=1')) : location.reload());
   /* 타로 첫 화면의 '로그인되어 있어요' 상자 안 로그아웃 (못 찾는 손님이 없게) */
   window.addEventListener('saju-logout-ask', () => b.click());
