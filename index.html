@@ -574,12 +574,14 @@ html body .hero .siki-gift > .star-guide::after{top:calc(100% - 1px);bottom:auto
 html body .hero .siki-gift .siki-scene{margin:-8px 0 14px}
 html body .hero .siki-gift .siki-portrait{width:220px;max-width:100%}
 /* 2026-12-27 우석님: 시키가 사뿐사뿐 (움직임 줄이기를 켠 기기에서는 멈춤) */
-@keyframes siki-step{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-8px) rotate(-1.6deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-8px) rotate(1.6deg)}}
-html body .hero .siki-gift .siki-move{position:relative;display:block;width:-moz-fit-content;width:fit-content;max-width:100%;margin:0 auto;animation:siki-step 2.8s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes siki-step{0%,50%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-1.2deg)}75%{transform:translateY(-6px) rotate(1.2deg)}}
+html body .hero .siki-gift .siki-move{position:relative;display:block;width:-moz-fit-content;width:fit-content;max-width:100%;margin:0 auto;animation:siki-step 1.2s ease-in-out infinite;transform-origin:50% 92%}
 html body .hero .siki-gift .siki-eyes{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;animation:siki-blink 4.2s linear infinite}
 html body .hero .siki-gift .siki-name{margin:-26px 0 14px;text-align:center;color:#1b1820;font:800 19px/1.4 "Siki Noto Serif KR",serif;word-break:keep-all}
+html body .hero .siki-gift .siki-legs{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;animation:siki-legs 1.2s linear infinite}
+@keyframes siki-legs{0%,49.9%{opacity:0}50%,100%{opacity:1}}
 @keyframes siki-blink{0%,92%,96.5%,100%{opacity:0}92.5%,96%{opacity:1}}
-@media(prefers-reduced-motion:reduce){html body .hero .siki-gift .siki-move,html body .hero .siki-gift .siki-eyes{animation:none}}
+@media(prefers-reduced-motion:reduce){html body .hero .siki-gift .siki-move,html body .hero .siki-gift .siki-eyes,html body .hero .siki-gift .siki-legs{animation:none}}
 /* 2026-12-27 우석님: 제목 덩어리를 오른쪽 맨 위로, 글자 크게, 좌우 길이 맞춤 */
 @media(min-width:761px){
  html body main .hero-wrap>.hero{grid-template-columns:minmax(0,1fr) minmax(340px,42%);grid-template-rows:auto auto 1fr auto auto}
@@ -1029,7 +1031,7 @@ html body .site-footer .legal-links{justify-content:flex-start!important;text-al
 <script src="assets/saju-config.js?v=20261223-member"></script><script src="assets/member-config.js?v=20261223-member"></script><script src="assets/visit-count.js?v=20261225-visit3"></script>
 <script>
 /* 2026-12-27 우석님: 시키 눈 깜빡임 (눈 감은 그림의 눈 부분만 겹쳐 보여 줌) */
-(function(){const add=()=>{const p=document.querySelector('#sikiGift .siki-portrait');if(!p||p.parentNode.classList.contains('siki-move'))return !!p;const w=document.createElement('span');w.className='siki-move';p.before(w);const e=new Image();e.className='siki-eyes';e.alt='';e.src='assets/siki/siki-eyes-closed.webp?v=20261227';w.append(p,e);const nm=document.createElement('p');nm.className='siki-name';nm.textContent='나는 시크한 시키야';w.after(nm);return true};
+(function(){const add=()=>{const p=document.querySelector('#sikiGift .siki-portrait');if(!p||p.parentNode.classList.contains('siki-move'))return !!p;const w=document.createElement('span');w.className='siki-move';p.before(w);const e=new Image();e.className='siki-eyes';e.alt='';e.src='assets/siki/siki-eyes-closed.webp?v=20261227';const lg=new Image();lg.className='siki-legs';lg.alt='';lg.src='assets/siki/siki-legs-step.webp?v=20261227';w.append(p,lg,e);const nm=document.createElement('p');nm.className='siki-name';nm.textContent='나는 시크한 시키야';w.after(nm);return true};
 if(!add()){const box=document.getElementById('sikiGift');if(box){const m=new MutationObserver(()=>{if(add())m.disconnect()});m.observe(box,{childList:true,subtree:true})}}})();
 </script></body>
 </html>
