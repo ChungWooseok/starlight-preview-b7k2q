@@ -1,48 +1,94 @@
-/* 관리자 시험 보기 (2026-12-25 우석님 지시): 결제가 열리기 전에 관리자만 결과를 끝까지 확인합니다.
- * 관리자 여부는 주소나 브라우저 값이 아니라 서버(admin-session)가 로그인 토큰으로 확인합니다.
- * 주문·결제·매출 기록을 만들지 않고, 타로 풀이권도 쓰지 않습니다. */
+/* 2026-12-27 다트: 관리자 검수 세션 복구. 권한은 항상 서버의 허용목록으로 검사한다. */
 (() => {
   'use strict';
-  let on = false, verifiedToken = '';
-  const read = (store, key) => { try { return JSON.parse(window[store].getItem(key)); } catch { return null; } };
-  function tokens() {
-    const out = [], admin = read('sessionStorage', 'sajudosa_admin_session_v1'), m = read('localStorage', 'sajudosa-member-v1');
-    if (admin?.accessToken && Date.parse(admin.expiresAt) > Date.now()) out.push(admin.accessToken);
-    if (m?.access && m.until > Date.now()) out.push(m.access);
-    return out;
+  const KEY='sajudosa_admin_session_v1', MEMBER='sajudosa-member-v1', INTENT='sajudosa-admin-inspection-v1', RETURN='sajudosa-admin-preview-return-v1';
+  let on=false, verifiedToken='', verifiedUntil=0;
+  const read=(store,key)=>{try{return JSON.parse(window[store].getItem(key));}catch{return null;}};
+  const put=(store,key,value)=>{try{window[store].setItem(key,JSON.stringify(value));}catch{}};
+  const base=()=>String(window.SAJU_CONFIG?.apiBase||'').replace(/\/+$/,'');
+  const anon=()=>String(window.SAJU_MEMBER?.anonKey||'').trim();
+  const isAdminSession=s=>!!s?.accessToken;
+  const ownerHint=()=>{try{return localStorage.getItem('sajudosa_visit_owner_v1')==='1';}catch{return false;}};
+  const requested=()=>new URLSearchParams(location.search).get('admin')==='1'||!!read('sessionStorage',INTENT)||isAdminSession(read('sessionStorage',KEY));
+  function intent(){put('sessionStorage',INTENT,{at:Date.now()});}
+  async function request(path,body,token) {
+    const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),15000);
+    const headers={'Content-Type':'application/json'};
+    const key=anon();if(key&&!/^sb_secret_/.test(key))headers.apikey=key;
+    if(token)headers.Authorization='Bearer '+token;
+    try{
+      const res=await fetch(base()+path,{method:'POST',headers,body:JSON.stringify(body),signal:stop.signal});
+      const data=await res.json().catch(()=>null);return {status:res.status,ok:res.ok,data};
+    }catch{return {status:0,ok:false,data:null};}finally{clearTimeout(timer);}
   }
-  async function verify() {
-    const base = String(window.SAJU_CONFIG?.apiBase || '').replace(/\/+$/, '');
-    if (!base) return false;
-    if (!tokens().length && window.SajuMember?.loggedIn()) {
-      // Refresh an expiring existing customer session; never create a new membership.
-      try { await window.SajuMember.wallet(); } catch {}
-    }
-    for (const token of tokens()) {
-      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
-      try {
-        const res = await fetch(base + '/functions/v1/admin-session', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: '{}', signal: stop.signal });
-        const data = await res.json();
-        if (res.ok && data?.ok === true) { verifiedToken = token; return true; }
-      } catch {} finally { clearTimeout(timer); }
-    }
+  async function verifyToken(token,until){
+    if(!token||until<=Date.now())return false;
+    let res=await request('/functions/v1/admin-session',{},token);
+    if(!res.status||res.status>=500)res=await request('/functions/v1/admin-session',{},token);
+    if(res.ok&&res.data?.ok===true){verifiedToken=token;verifiedUntil=until;return true;}
     return false;
   }
-  function badge() {
-    const b = document.createElement('div');
-    b.id = 'admin-preview-badge';
-    b.textContent = '관리자 시험 보기 · 결제·매출 기록 없음';
-    b.style.cssText = 'position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:9999;padding:6px 14px;border-radius:999px;background:#2b1d4a;color:#fff;font-size:13px;white-space:nowrap;pointer-events:none';
+  async function renew(s,kind){
+    if(kind!=='admin')return null;
+    const refresh=s?.refreshToken;
+    if(!refresh||!anon()||/^sb_secret_/.test(anon()))return null;
+    const r=await request('/auth/v1/token?grant_type=refresh_token',{refresh_token:refresh});
+    if(!r.ok||!r.data?.access_token||!r.data?.refresh_token)return null;
+    const until=Date.now()+Math.min(Number(r.data.expires_in)||3600,3600)*1000;
+    if(kind==='admin') {
+      const next={...s,accessToken:r.data.access_token,refreshToken:r.data.refresh_token,expiresAt:new Date(until).toISOString()};
+      put('sessionStorage',KEY,next);return {token:next.accessToken,until};
+    }
+    // Do not rotate a member token behind the member SDK's back. Member refresh occurs via wallet() instead.
+    return null;
+  }
+  async function verify(){
+    if(!base())return false;
+    const s=read('sessionStorage',KEY);
+    if(isAdminSession(s)){
+      intent();
+      const expires=Date.parse(s.expiresAt)||0;
+      if(expires>Date.now()+60000 && await verifyToken(s.accessToken,expires))return true;
+      const next=await renew(s,'admin');
+      if(next&&await verifyToken(next.token,next.until))return true;
+      if(expires>Date.now()&&await verifyToken(s.accessToken,expires))return true;
+    }
+    let m=read('localStorage',MEMBER);
+    if(m?.access&&m.until>Date.now()+60000&&await verifyToken(m.access,m.until))return true;
+    if(m?.access&&m.until<=Date.now()+60000&&window.SajuMember?.loggedIn()){
+      try{await window.SajuMember.wallet();}catch{}
+      m=read('localStorage',MEMBER);
+    }
+    return !!(m?.access&&await verifyToken(m.access,Number(m.until)||0));
+  }
+  function adminLogin(){
+    const u=new URL(location.href); u.searchParams.set('admin','1');
+    // The return record never contains order credentials, and only the same origin is accepted by the dashboard.
+    if(!u.searchParams.has('order')&&!u.searchParams.has('token'))put('sessionStorage',RETURN,{path:u.pathname+u.search+u.hash,until:Date.now()+20*60*1000});
+    intent();location.assign('/admin/index.html');
+  }
+  function badge(ok){
+    if(!document.body)return;
+    document.getElementById('admin-preview-badge')?.remove();
+    const b=document.createElement('div');b.id='admin-preview-badge';b.setAttribute('role','status');
+    b.style.cssText='position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;max-width:calc(100% - 24px);width:max-content;padding:8px 15px;border-radius:18px;background:#15284d;color:#fff;font-size:15px;text-align:center;box-shadow:0 2px 8px #0004';
+    if(ok){b.textContent='관리자 전체 시험 모드 · 결제·차감 없음';b.style.pointerEvents='none';}
+    else{
+      const t=document.createElement('span');t.textContent='관리자 시험 인증이 필요합니다. ';
+      const a=document.createElement('button');a.type='button';a.textContent='관리자로 다시 로그인';a.style.cssText='display:inline-block;padding:7px 10px;margin:4px;border:0;border-radius:10px;background:#ffcf48;color:#17233c;font-weight:800;cursor:pointer';
+      a.addEventListener('click',adminLogin);b.append(t,a);
+    }
     document.body.append(b);
   }
-  const ready = verify().then(ok => {
-    on = ok;
-    if (ok) { badge(); window.dispatchEvent(new Event('admin-preview-on')); }
+  const dom=document.readyState==='loading'?new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true})):Promise.resolve();
+  const ready=dom.then(verify).then(ok=>{
+    on=ok;if(ok){intent();badge(true);window.dispatchEvent(new Event('admin-preview-on'));}
+    else if(requested()||ownerHint())badge(false);
     return ok;
-  });
+  }).catch(()=>{if(requested()||ownerHint())badge(false);return false;});
   // The server repeats the authenticated allowlist check, even after the local gate.
   async function generateReport(teacher, plan, chart, question, draft, sex) {
-    if (!(await ready) || !verifiedToken) return {ok:false,error:'admin_required'};
+    if (!(await ready) || !verifiedToken || verifiedUntil<=Date.now()) return {ok:false,error:'admin_required'};
     const cacheKey = 'sajudosa-admin-ai-preview-v1';
     try {
       const cached = read('sessionStorage', cacheKey);
@@ -53,5 +99,5 @@
     try { if(draft) window.sessionStorage.setItem(cacheKey,JSON.stringify({draft,teacher,plan,until:Date.now()+15*60*1000,reading:reply.data.reading})); } catch {}
     return {ok:true,reading:reply.data.reading};
   }
-  window.SajuAdminPreview = Object.freeze({ ready, generateReport, get on() { return on; } });
+  window.SajuAdminPreview = Object.freeze({ ready, generateReport, get on() { return on && verifiedUntil>Date.now(); }, requested, adminLogin });
 })();
