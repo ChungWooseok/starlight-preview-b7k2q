@@ -58,6 +58,11 @@
     box.append(logo, h, el('p', '', '별명도 좋아요. 이름은 이 기기에만 저장돼요.'), input); foot.append(go, skip); if (window.SajuSiki) foot.append(window.SajuSiki.scene('home', ['이리로 오세요.', '좋은 말만은', '안 해.'])); d.append(box, foot);
     // 2026-12-27 우석님: 이름 묻는 창의 시키도 걷는 그림 (움직임 줄이기 설정이면 서 있는 그림)
     const walk = foot.querySelector('.siki-portrait');
+    if (walk) {
+      // 시키를 누르면 이름 창을 닫고 바로 오늘의 타로
+      walk.style.cursor = 'pointer'; walk.alt = '시키 · 누르면 오늘의 운세 타로';
+      walk.addEventListener('click', () => { done(''); location.href = '/tarot/index.html?today=1'; });
+    }
     if (walk && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
       walk.src = new URL('siki-walk.webp?v=20261227-big', walk.src).href;
       for (const [k, v] of [['width', 'min(300px,72vw)'], ['height', 'auto'], ['aspect-ratio', 'auto'], ['max-width', '100%']]) walk.style.setProperty(k, v, 'important');
