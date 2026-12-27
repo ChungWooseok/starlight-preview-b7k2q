@@ -760,6 +760,8 @@
   #admin-preview-badge{display:none!important}
 }
 </style>
+<link rel="stylesheet" href="assets/siki.css?v=20261227-clean2">
+<script src="assets/siki.js?v=20261227-clean2"></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -934,6 +936,7 @@
               </div>
             </div>
 
+            <div id="sikiEnding" hidden></div>
             <p class="disclaimer" id="disclaimer"><strong>참고 안내</strong> · 이 결과지는 명리 해석에 바탕을 둔 참고 자료입니다. 미래를 확정하거나 보장하지 않습니다. 건강 풀이는 참고용이며, 진단과 치료는 병원에서 받으세요.</p>
             <div class="print-action no-print" id="printAction">
               <div class="delivery-actions">
@@ -1269,7 +1272,7 @@
     function cutPreview() {
       if (!sampleMode || $('resultContent').hidden) return;
       if (window.SajuAdminPreview?.on) return;
-      ['chapPersonality','chapWork','chapRelation','chapHealth','monthsWave','chapMonths','chapGlance','personalExtras','chapQuestion','storyChapters','closing','printAction'].forEach(function (id) {
+      ['chapPersonality','chapWork','chapRelation','chapHealth','monthsWave','chapMonths','chapGlance','personalExtras','chapQuestion','storyChapters','closing','sikiEnding','printAction'].forEach(function (id) {
         var el = $(id);
         if (!el) return;
         // The chapter's decorative divider is a sibling, not part of the hidden chapter.
@@ -1338,6 +1341,7 @@
       }
       $('paywallGate').hidden = true;
       $('resultContent').hidden = false;
+      window.SajuSiki?.ending($('sikiEnding'), facts.P?.year?.charAt(1));
       if (sampleMode) {
         $('sampleNotice').hidden = false;
         /* 미리보기는 보관함에 저장하지 않으므로 '다시 보기'로 안내하지 않는다 */
