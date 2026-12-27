@@ -50,6 +50,8 @@
   #saju-steps .gem small{display:block;font-size:16px;font-weight:700}
   #saju-steps .gem.on{outline:4px solid #17171c;outline-offset:3px}
   #saju-steps .gem:active{transform:translateY(2px)}
+  #saju-steps .gem:focus-visible{outline:4px solid #17171c;outline-offset:3px}
+  #saju-steps .foot .gem+.gem{margin-top:12px}
   #saju-steps .stack{display:grid;gap:12px}
   #saju-steps .gem.big{min-height:84px;font-size:25px}#saju-steps .gem.big small{font-size:15px}
   #saju-steps .fix{min-height:46px;border:0;background:none;color:#5b5b66;font:700 17px/1.2 "Pretendard","Malgun Gothic",sans-serif;text-decoration:underline;cursor:pointer}
@@ -100,6 +102,18 @@
     return two;
   }
 
+  /* 2026-12-27 다트: 방향키로 선택지를 이동하고 Enter/Space로 확정. */
+  const pickButtons = () => Array.from(body.querySelectorAll('.gem:not(:disabled)'));
+  box.addEventListener('keydown', e => {
+    if (!STEPS[at]?.pick || box.querySelector('.sheet') || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const buttons = pickButtons(), i = buttons.indexOf(document.activeElement);
+    if (i < 0) return;
+    const move = {ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
+    if (!move) return;
+    e.preventDefault();
+    buttons[(i + move + buttons.length) % buttons.length].focus();
+  });
+
   const STEPS = [
     { title: '무슨 이름으로 불러드릴까요?', sub: '결과지에 이 이름으로 불러 드려요.', face: true, when: () => !known,
       draw() { const n = input('text', A.name, '예: 홍길동', 20); n.setAttribute('aria-label', '이름'); const toggle = koreanInput(n,'name',() => { A.name = n.value.trim(); }); body.append(n,toggle); },
@@ -147,8 +161,9 @@
         const put = () => { if (h.value !== '' && m.value === '') m.value = '0'; A.time = h.value === '' ? null : p2(h.value) + ':' + p2(m.value || 0); err.textContent = ''; };
         h.addEventListener('change', put); m.addEventListener('change', put);
         const two = el('div', 'two'); two.append(hl, ml);
-        body.append(two, gem('시간을 몰라요', 'violet', () => { A.time = ''; next(); }));
+        body.append(two);
       },
+      afterNext() { foot.append(gem('시간을 몰라요', 'violet', () => { A.time = ''; next(); })); },
       check: () => A.time !== null ? true : say('시간을 고르거나 "시간을 몰라요"를 눌러 주세요.') },
     { title: '성별을 알려 주세요', sub: '운이 흐르는 방향을 계산할 때 써요.', pick: true,
       draw() { body.append(choose('sex', [['male', '남자', 'blue'], ['female', '여자', 'rose']])); }, check: () => A.sex ? true : say('하나를 골라 주세요.') },
@@ -189,8 +204,11 @@
     const h = el('h2', '', typeof s.title === 'function' ? s.title() : s.title); h.tabIndex = -1; body.append(h); if (s.sub) body.append(el('p', '', s.sub));
     s.draw(); body.append(err);
     if (!s.pick) foot.append(gem(s.last ? '입력 완료' : '다음', s.last ? 'rose' : 'gold', next));
+    if (s.afterNext) s.afterNext();
     back.style.visibility = at > start() ? 'visible' : 'hidden';
-    body.scrollTop = 0; h.focus({ preventScroll: true });
+    body.scrollTop = 0;
+    if (s.pick) (body.querySelector('.gem.on') || pickButtons()[0] || h).focus({ preventScroll: true });
+    else h.focus({ preventScroll: true });
   }
   function next() {
     const s = STEPS[at];
