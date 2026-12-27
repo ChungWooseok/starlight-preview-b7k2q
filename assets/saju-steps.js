@@ -166,7 +166,7 @@
       },
       check: () => A.place ? true : say('태어난 지역을 적어 주세요.') },
     { title: '어떤 풀이로 볼까요?', sub: '', when: () => !money && !$('readingPlanSelect').hidden, pick: true,
-      draw() { body.append(choose('plan', [['basic', '기본 풀이', 'blue', '24,900원'], ['premium', '종합 풀이', 'gold', '30,000원']])); }, check: () => A.plan ? true : say('하나를 골라 주세요.') },
+      draw() { body.append(choose('plan', [['basic', '기본 풀이', 'blue', '24,900원'], ['premium', '종합 풀이', 'gold', '30,000원']])); if (window.SajuSiki) body.append(window.SajuSiki.scene('plan', ['24,900원 기본,', '30,000원 종합.', '딱 맞는 걸로 골라.'])); }, check: () => A.plan ? true : say('하나를 골라 주세요.') },
     { title: '결과지를 어디로 보내 드릴까요?', sub: '결과지를 다시 볼 수 있는 링크를 보내 드려요.', when: () => !money && live,
       draw() {
         const m = input('email', A.email, 'name@example.com', 120), t = input('tel', A.phone, '010-1234-5678', 13);

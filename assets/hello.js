@@ -55,7 +55,7 @@
     skip.addEventListener('click', () => done(''));
     d.addEventListener('cancel', e => { e.preventDefault(); done(''); });
     d.addEventListener('close', () => { d.remove(); document.documentElement.style.overflow = ''; greet(); scrollTo(0, 0); });
-    box.append(logo, h, el('p', '', '별명도 좋아요. 이름은 이 기기에만 저장돼요.'), input); foot.append(go, skip); d.append(box, foot);
+    box.append(logo, h, el('p', '', '별명도 좋아요. 이름은 이 기기에만 저장돼요.'), input); foot.append(go, skip); if (window.SajuSiki) foot.append(window.SajuSiki.scene('home', ['이리로 오세요.', '좋은 말만은', '안 해.'])); d.append(box, foot);
     document.body.append(d); document.documentElement.style.overflow = 'hidden'; d.showModal();
   }
   greet();
