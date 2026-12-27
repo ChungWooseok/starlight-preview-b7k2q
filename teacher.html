@@ -357,7 +357,7 @@ html body main section.wrap.section .price-grid .price[data-plan="basic"] .price
   <script src="teachers.js?v=20261225-taesan2"></script>
   <script src="assets/saju-config.js?v=20261223-launchqa"></script>
   <script src="assets/saju-flow.js?v=20261224-kakao"></script>
-  <script src="assets/admin-preview.js?v=20261226-admin-flow"></script>
+  <script src="assets/admin-preview.js?v=20261227-admin-recover"></script>
   <script src="assets/voice-player.js"></script>
   <script>
     const profiles = window.SAJUBOSAL_TEACHERS || {};
@@ -479,7 +479,13 @@ html body main section.wrap.section .price-grid .price[data-plan="basic"] .price
           preview.addEventListener('click', () => { if (flow) flow.saveFlow(id, plan); });
           a.after(preview);
           window.SajuAdminPreview?.ready.then(ok => {
-            if (!ok) return;
+            if (!ok) {
+              if (window.SajuAdminPreview?.requested()) {
+                preview.textContent='관리자 로그인 후 시험 보기 →';
+                preview.addEventListener('click',e=>{e.preventDefault();window.SajuAdminPreview.adminLogin();});
+              }
+              return;
+            }
             preview.textContent = '관리자 전체 시험 풀이 보기 →';
             preview.setAttribute('aria-label', (plan === 'premium' ? '종합' : '기본') + ' 관리자 전체 시험 풀이 보기');
             // The approved price-card stylesheet uses display: flex !important.
