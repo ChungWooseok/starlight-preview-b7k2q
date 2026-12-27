@@ -38,7 +38,7 @@
      if(auth.status===403)throw Error('관리자로 등록된 구글 계정이 아닙니다. 등록된 관리자 계정을 선택해 주세요.');
      throw Error('관리자 권한 확인에 실패했습니다. 잠시 뒤 다시 시도해 주세요.');
    }
-   sessionStorage.setItem(sessionKey,JSON.stringify({email:auth.data.email,accessToken:data.access_token,expiresAt:new Date(Date.now()+Math.min(Number(data.expires_in)||3600,3600)*1000).toISOString()}));
+   sessionStorage.setItem(sessionKey,JSON.stringify({email:auth.data.email,accessToken:data.access_token,refreshToken:data.refresh_token||'',expiresAt:new Date(Date.now()+Math.min(Number(data.expires_in)||3600,3600)*1000).toISOString()}));
    location.replace(callback);
  }catch(e){fail(e.message||'관리자 로그인 실패.');}
 })();
