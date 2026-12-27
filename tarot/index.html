@@ -296,6 +296,19 @@ button#again:active{background:var(--tarot-yellow);border-color:var(--tarot-yell
  align-content:center;
  gap:12px!important;
 }
+
+/* 한 상품만 골랐을 때 남은 빈 열을 없애고 버튼을 중앙에 배치. */
+#reading-topics #topic-choice .topic-options:has(>button[hidden]){
+ grid-template-columns:minmax(0,1fr)!important;
+ justify-items:center!important;
+}
+#reading-topics #topic-choice .topic-options:has(>button[hidden])>button:not([hidden]){
+ grid-column:1/-1!important;
+ justify-self:center!important;
+ width:100%!important;
+ max-width:294px!important;
+ margin-inline:auto!important;
+}
 #reading-topics #topic-change {margin-bottom:5px!important}
 @media (max-width:359px){
  #reading-topics #topic-choice .topic-options {grid-template-columns:1fr!important;gap:20px!important}
