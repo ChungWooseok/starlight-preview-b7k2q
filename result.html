@@ -1282,7 +1282,7 @@
           $('paywallGate').hidden=true;
           var out=h('article','v7-synthetic-report');out.style.cssText='text-align:left;line-height:1.8;margin:24px 0';
           out.append(h('p','sample-notice','가상 명식 검수 · '+teacher.name+' · 공백 제외 '+r.meta.charCount.toLocaleString('ko-KR')+'자 · 발급 없음'));
-          function paras(parent,items){(items||[]).forEach(function(t){if(typeof t==='string')parent.append(h('p','',t.replaceAll('[고객님]','가상 손님')));});}
+          function paras(parent,items){(items||[]).forEach(function(t){if(typeof t==='string')parent.append(h('p','',t.replaceAll('[고객님]','검수 대상')));});}
           function chapter(title,items){var sec=h('section','chap');sec.append(h('h2','',title));paras(sec,items);out.append(sec);return sec;}
           var x=r.reading;chapter('1. 총평',x.summary);var p=chapter('2. 타고난 성향',[...x.personality.top,...x.personality.bottom]);p.append(h('h3','','강점'));paras(p,x.personality.strengths);p.append(h('h3','','주의할 점'));paras(p,x.personality.cautions);
           [['3. 일과 재물',x.work],['4. 관계와 인연',x.relation],['5. 건강과 생활',x.health]].forEach(function(z){var c=chapter(z[0],z[1].paras);c.append(h('h3','','생활 조언'));paras(c,z[1].tips);});
