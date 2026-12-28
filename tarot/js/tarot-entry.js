@@ -56,11 +56,26 @@
   byId('entry-topics-special')?.addEventListener('click',()=>showTopics('special'));
   document.addEventListener('sajudosa:choose-topic',()=>showTopics());
   byId('topic-daily').addEventListener('click',showDaily);
+  // Keep all categories near the top, including on a 390px mobile viewport.
+  grid.style.setProperty('grid-template-columns','repeat(3,minmax(0,1fr))','important');
+  grid.style.setProperty('gap','clamp(8px,2vw,22px)','important');
+  grid.style.setProperty('width','100%','important');
+  grid.style.setProperty('min-width','0','important');
   topics.forEach(topic=>{
     const b=document.createElement('button'),img=document.createElement('img'), label=document.createElement('b'), desc=document.createElement('span');
     b.type='button';b.dataset.topic=topic.id;img.src='img/new-oil/'+String(topic.img).padStart(2,'0')+'.webp';img.alt='';
     label.textContent=topic.name;desc.textContent=topic.tag;
-    b.append(img,label,desc);
+    // 2026-12-28 다트: 고민 이름을 사진보다 먼저 표시, 여섯 주제 모두 흰 배경.
+    const caption=document.createElement('div');
+    caption.className='topic-caption';
+    const set=(el,props)=>Object.entries(props).forEach(([key,value])=>el.style.setProperty(key,value,'important'));
+    set(b,{'display':'flex','flex-direction':'column','min-width':'0','width':'100%','background':'#fff','color':'#30183c','overflow':'hidden','padding':'0','border-radius':'12px','text-align':'center','gap':'0'});
+    set(caption,{'display':'flex','flex-direction':'column','justify-content':'center','align-items':'center','min-height':'clamp(74px,15vw,88px)','padding':'8px 3px','background':'#fff','width':'100%','gap':'4px'});
+    set(label,{'display':'block','color':'#331845','-webkit-text-fill-color':'#331845','font-size':'clamp(16px,3.8vw,25px)','font-weight':'800','line-height':'1.25','text-shadow':'none','word-break':'keep-all','margin':'0'});
+    set(desc,{'display':'block','color':'#51465b','-webkit-text-fill-color':'#51465b','font-size':'clamp(13px,3.3vw,17px)','line-height':'1.25','text-shadow':'none','word-break':'keep-all','margin':'0'});
+    set(img,{'display':'block','width':'100%','height':'auto','max-height':'clamp(120px,38vw,350px)','object-fit':'contain','margin':'0','border-radius':'0','box-shadow':'none'});
+    caption.append(label,desc);
+    b.append(caption,img);
     b.addEventListener('click',()=>{
       selected=topic;topicOrigin=b;grid.hidden=true;choice.hidden=false;
       choice.querySelectorAll('[data-open-tier]').forEach(btn=>{const hide=selectedTier&&btn.dataset.openTier!==selectedTier;btn.hidden=!!hide;if(hide)btn.style.setProperty('display','none','important');else btn.style.removeProperty('display');});
