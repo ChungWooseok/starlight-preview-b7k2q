@@ -78,7 +78,7 @@
     if (personal.key === 'business' && personal.recognized) list[3]?.remove();
     else if (mine !== undefined && list[mine]) domains.prepend(list[mine]);
     const fold = document.createElement('details'), head = document.createElement('summary');
-    fold.id = 'other-domains'; head.textContent = '다른 분야 운세도 보기';
+    fold.id = 'other-domains'; fold.open = true; head.textContent = '다른 분야 운세도 보기';
     head.style.cssText = 'margin:18px 0;padding:14px;border:1px solid #b99762;border-radius:14px;font-size:18px;font-weight:800;text-align:center;cursor:pointer';
     /* 맨 아래 '오늘 해볼 한 가지'도 적은 이야기에 맞춘다 */
     if (personal.recognized && personal.action) $('daily-action').textContent = personal.action;
