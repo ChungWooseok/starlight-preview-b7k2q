@@ -1423,7 +1423,7 @@
         var chart = window.SajuApi.buildChartDigest(facts);
         var safeQuestion = String(inp.question || '').replace(/\s+/g,' ').trim().slice(0,200);
         [inp.name,inp.place,b.email,b.phone].forEach(function(value){if(String(value||'').trim().length>=2)safeQuestion=safeQuestion.split(String(value).trim()).join('[개인정보]');});
-        if(!window.SajuAdminPersonalV7||!window.SajuAdminPreview.callPersonalV7){showGate('preview_ai_failed',{error:'admin_preview_migrating'});return;}
+        if(!params.get('draft')||!window.SajuAdminPersonalV7||!window.SajuAdminPreview.callPersonalV7||!window.SajuAdminPreview.countPersonalV7){showGate('preview_ai_failed',{error:'admin_preview_migrating'});return;}
         try {
           var input=window.SajuAdminPersonalV7.minimalInput(teacherId,plan,chart,safeQuestion,inp.sex);
           var personalBox=h('section','personal-admin-preview');personalBox.style.cssText='margin:24px auto;max-width:680px;text-align:left;line-height:1.8';
