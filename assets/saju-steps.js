@@ -28,7 +28,11 @@
   #saju-steps .bar{width:calc(100% - 44px);max-width:476px;height:7px;margin:6px 0 0;border-radius:9px;background:#ececf1;overflow:hidden}
   #saju-steps .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffb52e,#e8407f,#7a4bea);transition:width .25s}
   #saju-steps .body{flex:0 1 auto;width:100%;max-width:520px;overflow-y:auto;padding:clamp(20px,4vh,60px) 22px 4px}
-  #saju-steps .face{display:block;width:92px;height:92px;margin:0 auto 14px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 4px #fff,0 0 0 6px #e6c566,0 8px 18px rgba(0,0,0,.18)}
+  /* 2026-12-28 다트: 도사 원본 세로 사진을 이름 문양까지 자르지 않고 표시. */
+  #saju-steps .body:has(>.face){padding-top:clamp(10px,2vh,22px)}
+  #saju-steps .body:has(>.face) .err:empty{display:none}
+  #saju-steps .face{display:block;width:clamp(184px,48vw,220px);max-width:100%;height:auto;max-height:44dvh;margin:0 auto 14px;border-radius:0;object-fit:contain;object-position:center;box-shadow:none}
+  @media(max-height:620px){#saju-steps .body:has(>.face){padding-top:10px}#saju-steps .body:has(>.face)>.face{margin-bottom:9px}#saju-steps .body:has(>.face)>p{margin-bottom:10px}}
   #saju-steps h2{margin:0 0 8px;color:#17171c;font-family:inherit;font-size:27px;font-weight:900;line-height:1.35;letter-spacing:-.02em;text-align:center;outline:none}
   #saju-steps p{margin:0 0 16px;color:#5b5b66;font-size:17px;line-height:1.55;text-align:center}
   #saju-steps .err{min-height:26px;margin:12px 0 0;color:#c4212f;font-weight:700}
@@ -200,7 +204,7 @@
     const s = STEPS[at], all = shown();
     body.replaceChildren(); foot.replaceChildren(); err.textContent = '';
     fill.style.width = Math.round((all.indexOf(s) + 1) / all.length * 100) + '%';
-    if ((typeof s.face === 'function' ? s.face() : s.face) && teacher.portrait) { const i = el('img', 'face'); i.src = teacher.portrait; i.alt = ''; body.append(i); }
+    if ((typeof s.face === 'function' ? s.face() : s.face) && teacher.portrait) { const i = el('img', 'face'); i.src = teacher.portrait; i.alt = teacher.name + ' 원본 초상'; body.append(i); }
     const h = el('h2', '', typeof s.title === 'function' ? s.title() : s.title); h.tabIndex = -1; body.append(h); if (s.sub) body.append(el('p', '', s.sub));
     s.draw(); body.append(err);
     if (!s.pick) foot.append(gem(s.last ? '입력 완료' : '다음', s.last ? 'rose' : 'gold', next));
