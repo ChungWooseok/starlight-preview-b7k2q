@@ -99,5 +99,12 @@
     try { if(draft) window.sessionStorage.setItem(cacheKey,JSON.stringify({draft,teacher,plan,until:Date.now()+15*60*1000,reading:reply.data.reading})); } catch {}
     return {ok:true,reading:reply.data.reading};
   }
-  window.SajuAdminPreview = Object.freeze({ ready, generateReport, get on() { return on && verifiedUntil>Date.now(); }, requested, adminLogin });
+  // Review-only resumable synthetic QA. No draft, chart, name, or question is sent.
+  async function callV7(body) {
+    if (!(await ready) || !verifiedToken || verifiedUntil<=Date.now()) throw Error('admin_required');
+    const reply=await window.SajuApi.post('admin-reading-preview-v7',body,{token:verifiedToken,timeout:120000});
+    if (!reply.ok || reply.data?.ok!==true) throw Error(reply.status===401||reply.status===403?'admin_required':(reply.data?.error||reply.error||'network'));
+    return reply.data;
+  }
+  window.SajuAdminPreview = Object.freeze({ ready, generateReport, callV7, get on() { return on && verifiedUntil>Date.now(); }, requested, adminLogin });
 })();
