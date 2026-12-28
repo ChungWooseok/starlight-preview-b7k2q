@@ -31,7 +31,7 @@
   let session = null;
   let orders = [];
   let period = 'day', view = 'overview', visibleRows = [], selected = null;
-  let loading = false;
+  let loading = false, actionBusy = false, urgentFingerprint = '', urgentLastChecked = '';
 
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function displayTime(iso) {
@@ -72,6 +72,7 @@
   }
 
   function showLogin(message) {
+    if ($('urgent-reading-panel')) { $('urgent-reading-panel').hidden = true; $('urgent-reading-list').replaceChildren(); $('urgent-reading-status').textContent = '서버 알림을 확인 중입니다.'; urgentFingerprint = ''; urgentLastChecked = ''; }
     $('loginScreen').hidden = false;
     $('appShell').hidden = true;
     if (message) {
@@ -144,6 +145,8 @@
       readingChars: o.charCount != null ? Number(o.charCount) : (o.readingChars != null ? Number(o.readingChars) : null),
       emailSentAt: o.emailSentAt || o.email_sent_at || null,
       question: o.question || '', note: o.note || o.notes || '',
+      readingFailure: o.readingFailure && typeof o.readingFailure === 'object' ? o.readingFailure : null,
+      readingProgress: o.readingProgress && typeof o.readingProgress === 'object' ? o.readingProgress : null,
       raw: o
     };
   }
@@ -153,12 +156,58 @@
     try { window.dispatchEvent(new CustomEvent('admin:data', { detail: window.ADMIN_DATA })); } catch (e) {}
   }
 
+  /* 2026-12-28 다트: 서버에 기록된 결제 후 미발급 및 환불 접수 알림. */
+  const failureReasons = Object.freeze({
+    reading_budget_exhausted:'보완 횟수 또는 AI 비용 한도 도달',
+    reading_delivery_deadline:'결제 승인 후 24시간 제공 기한 경과',
+    reading_draft_expired:'임시 결과지 보관 기간 만료',
+    ai_not_configured:'AI 연결 설정 확인 필요',
+    reading_unparseable:'AI 결과 형식 오류',
+    reading_retry_needed:'필수 내용·분량 미충족',
+    reading_not_saved:'결과지 저장·검증 실패',
+    reading_failure_unknown:'결과지 작성 실패 확인 필요'
+  });
+  function reasonLabel(code) { return Object.hasOwn(failureReasons, code) ? failureReasons[code] : '결과지 작성 실패 확인 필요'; }
+  function renderUrgentFailures(entries,total) {
+    const panel=$('urgent-reading-panel'), list=$('urgent-reading-list'), status=$('urgent-reading-status');
+    if(!panel || !list || !status)return;
+    panel.hidden=false;
+    if(!Array.isArray(entries)){
+      status.textContent='서버 알림 상태를 확인하지 못했습니다.'+(urgentLastChecked?' 마지막 조회: '+urgentLastChecked:'')+' 새로고침해 확인해 주세요.';
+      return;
+    }
+    urgentLastChecked=displayTime(new Date().toISOString());
+    const safe=entries.filter(x=>x&&typeof x.orderNo==='string'&&Number.isFinite(x.amount)&&x.amount>0);
+    if(safe.length!==entries.length){ status.textContent='일부 알림의 주문 정보를 확인하지 못했습니다. 서버 기록을 확인해 주세요.'; return; }
+    const fingerprint=JSON.stringify(safe.map(x=>[x.orderId,x.orderNo,x.amount,x.reason,x.failedAt,x.refundRequestedAt,x.refundStatus,x.attempts]));
+    if(fingerprint!==urgentFingerprint || !safe.length){
+      const rows=safe.map(x=>{
+        const li=node('li'); li.append(node('strong',x.orderNo+' · '+money(x.amount)),node('span',reasonLabel(x.reason)),node('small','실패 감지: '+displayTime(x.failedAt)),node('small','작성 시도: '+(Number.isInteger(x.attempts)?x.attempts+'회':'기록 없음')),node('span',x.refundStatus==='requested'?'환불 접수 · 결제 취소 확인 대기':'미발급 · 고객 확인 및 환불 처리 필요','urgent-state'));
+        if(x.refundRequestedAt)li.append(node('small','환불 접수: '+displayTime(x.refundRequestedAt)));
+        const order=orders.find(o=>o.orderId===x.orderId);
+        if(order){const b=node('button','주문 상세 보기','detail-btn');b.type='button';b.addEventListener('click',()=>{const latest=orders.find(o=>o.orderId===x.orderId);if(latest)detail(latest);});li.append(b);}
+        return li;
+      });
+      list.replaceChildren(...rows);urgentFingerprint=fingerprint;
+    }
+    const n=Number.isInteger(total)&&total>=safe.length?total:safe.length;
+    const label=n?'즉시 확인할 미발급 결제 주문 '+count(n)+(n>safe.length?' (표시 '+count(safe.length)+')':''):'현재 서버 알림에 확인할 미발급 주문이 없습니다.';
+    if(status.textContent!==label)status.textContent=label;
+  }
+  function canRetryReading(o) {
+    const p=o?.readingProgress;
+    return !!p && p.retryable===true && Number.isInteger(p.retryRemaining) && p.retryRemaining>0 && p.terminal!==true && p.inProgress!==true && p.refundRequested!==true && !p.refundRequestedAt && !o.readingFailure;
+  }
+  function canResend(o) {
+    return !!o && !!o.paidAt && !o.refundedAt && !o.readingFailure && (o.state==='issued' || (o.state==='pending'||o.state==='issue_failed')&&canRetryReading(o));
+  }
   async function loadOrders() {
     if (loading) return;
     loading = true;
     const notice = $('liveNoticeText');
     if (notice) notice.textContent = '서버에서 주문 기록을 불러오는 중입니다…';
-    const res = await apiPost('admin-orders', { action: 'list', limit: 500 });
+    let res;
+    try { res = await apiPost('admin-orders', { action: 'list', limit: 500 }); } catch (_) { res={ok:false,status:0,data:null}; }
     loading = false;
     if (res.status === 401 || res.status === 403) {
       clearSession();
@@ -167,12 +216,14 @@
     }
     if (!res.ok || !res.data || !Array.isArray(res.data.orders)) {
       if (notice) notice.textContent = '주문을 불러오지 못했습니다. ' + (res.status === 0 ? '서버에 연결하지 못했습니다. 잠시 뒤 새로고침해 주세요.' : '잠시 뒤 다시 시도해 주세요.');
+      renderUrgentFailures(null);
       orders = [];
       pushData();
       render();
       return;
     }
     orders = res.data.orders.map(mapOrder).sort((a, b) => String(b.arrivedAt || '').localeCompare(String(a.arrivedAt || '')));
+    renderUrgentFailures(res.data.urgentReadingFailures,res.data.urgentReadingFailureCount);
     if (notice) notice.textContent = '서버의 실제 주문 ' + count(orders.length) + '을 불러왔습니다 · 기준 시각 ' + displayTime(new Date().toISOString());
     pushData();
     render();
@@ -262,15 +313,20 @@
       ['열어 본 풀이', order.viewedReading ? order.viewedReading + ' · ' + order.viewedTeacher : '아직 열람하지 않음'], ['발행 시각', order.issuedAt ? displayTime(order.issuedAt) : '아직 없음'],
       ['발행번호', order.number || '아직 없음'], ['글자 수', order.readingChars ? fmt.format(order.readingChars) + '자' : '기록 없음'],
       ['결과 메일', order.emailSentAt ? displayTime(order.emailSentAt) + ' 발송' : '발송 기록 없음'],
-      ['고객 질문', order.question || '없음']
+      ['고객 질문', order.question || '없음'],
+      ['발급 실패 사유', order.readingFailure ? reasonLabel(order.readingFailure.reason) : '없음'],
+      ['환불 요청', order.readingFailure?.refundStatus==='requested' ? '접수 · 결제 취소 확인 대기' : '접수 기록 없음'],
+      ['보완 가능 횟수', canRetryReading(order) ? order.readingProgress.retryRemaining+'회' : '확인된 보완 기회 없음']
     ];
     $('details').replaceChildren(...rows.map(([k, v]) => { const box = node('div'); box.append(node('dt', k), node('dd', v)); return box; }));
-    $('detail-note').textContent = order.note || (order.state === 'pending' ? '결제는 끝났고 결과지 발행을 기다리는 주문입니다.' : (order.state === 'issue_failed' ? '결제는 끝났지만 풀이 생성에 실패했습니다. 결과지 메일 다시 보내기로 다시 생성을 시도할 수 있습니다.' : ''));
+    $('detail-note').textContent = order.readingFailure ? '결제가 끝났으나 결과지는 미발급 상태입니다. 보완 재시도는 할 수 없습니다. 고객에게 안내하고 전액 환불 처리를 확인하세요.' : (order.note || (order.state === 'pending' ? '결제는 끝났고 결과지 발행을 기다리는 주문입니다.' : (order.state === 'issue_failed' ? '결제는 끝났지만 풀이 생성에 실패했습니다. 서버에서 보완 가능 횟수가 확인된 경우에만 재시도할 수 있습니다.' : '')));
     const status = $('detail-action-status');
     status.textContent = '';
     const resent = $('detail-resend'), refund = $('detail-refund');
-    resent.disabled = !['pending', 'issued', 'issue_failed'].includes(order.state);
-    refund.disabled = !order.paidAt || order.state === 'refunded';
+    resent.disabled = !canResend(order);
+    resent.textContent = order.state==='issued'?'결과지 메일 다시 보내기':canRetryReading(order)?'부족한 부분 보완 후 메일 발송':'결과지 보완 불가';
+    refund.disabled = !order.paidAt || !(order.paidAmount>0) || order.state === 'refunded';
+    refund.textContent = '원 결제수단으로 전액 환불 처리';
     $('detail').showModal();
   }
 
@@ -338,14 +394,20 @@
 
   /* ── 상세 동작: 재발송·환불 ── */
   async function resendSelected() {
-    if (!selected) return;
+    if (!selected || actionBusy) return;
+    const current = orders.find(o=>o.orderId===selected.orderId);
+    if(!canResend(current)){ $('detail-action-status').textContent='현재 서버에서 보완 또는 재발송 가능 상태가 확인되지 않았습니다.'; $('detail-resend').disabled=true;return; }
+    selected=current;
     const status = $('detail-action-status');
     if (!window.confirm(selected.customer + ' 님(' + selected.orderNo + ')에게 결과지 안내 메일을 다시 보낼까요?')) return;
+    actionBusy=true;
     $('detail-resend').disabled = true;
     status.textContent = '메일을 다시 보내는 중입니다…';
-    const res = await apiPost('admin-resend', { orderId: selected.orderId });
+    let res;
+    try { res = await apiPost('admin-resend', { orderId: selected.orderId }); } catch (_) { res={ok:false,status:0,data:null}; }
+    actionBusy=false;
     if (!res.ok || !res.data || !res.data.ok) {
-      $('detail-resend').disabled = false;
+      $('detail-resend').disabled = true;
       status.textContent = '재발송하지 못했습니다: ' + ((res.data && (res.data.message || res.data.error)) || (res.status === 0 ? '서버에 연결하지 못했습니다.' : '다시 시도해 주세요.'));
       return;
     }
@@ -353,18 +415,27 @@
     await loadOrders();
   }
   async function refundSelected() {
-    if (!selected) return;
+    if (!selected || actionBusy) return;
+    const current=orders.find(o=>o.orderId===selected.orderId);
     const status = $('detail-action-status');
-    if (!window.confirm(selected.customer + ' 님(' + selected.orderNo + ') 주문 ' + money(selected.paidAmount || selected.amount) + '을 환불 처리할까요? 이 동작은 되돌릴 수 없습니다.')) return;
+    if(!current || !current.paidAt || !(current.paidAmount>0) || current.state==='refunded'){status.textContent='환불할 수 있는 결제 상태가 확인되지 않았습니다.'; $('detail-refund').disabled=true;return;}
+    selected=current;
+    if (!window.confirm(selected.customer + ' 님(' + selected.orderNo + ') 원래 결제수단으로 ' + money(selected.paidAmount) + ' 전액을 취소 요청할까요? 실제 KG이니시스 취소 확인 후에만 환불 완료로 기록됩니다.')) return;
+    actionBusy=true;
     $('detail-refund').disabled = true;
-    status.textContent = '환불을 처리하는 중입니다…';
-    const res = await apiPost('admin-refund', { orderId: selected.orderId, reason: '관리자 화면에서 환불 처리' });
-    if (!res.ok || !res.data || !res.data.ok) {
-      $('detail-refund').disabled = false;
-      status.textContent = '환불하지 못했습니다: ' + ((res.data && (res.data.message || res.data.error)) || (res.status === 0 ? '서버에 연결하지 못했습니다.' : '다시 시도해 주세요.'));
-      return;
+    status.textContent = '원 결제수단 취소를 확인하는 중입니다…';
+    let res;
+    const expected=selected.paidAmount;
+    try { res=await apiPost('admin-refund', { orderId:selected.orderId, reason:'관리자 화면에서 전액 환불 처리' }); } catch (_) { res={ok:false,status:0,data:null}; }
+    actionBusy=false;
+    const x=res.data;
+    if(res.ok && x?.ok===true && x.pgCancelled===true && x.status==='refunded' && x.already!==true && x.refundAmount===expected){
+      status.textContent='KG이니시스 결제 취소 확인 · 전액 환불 완료 ('+money(expected)+')';
+    }else if(x?.error==='pg_refund_not_verified'){
+      status.textContent='결제대행사 취소 연결이 준비되지 않았습니다. 환불 완료로 표시하지 않습니다. 고객 요청 및 결제 상태를 확인해 주세요.';
+    }else{
+      status.textContent='결제 취소 확인 대기 · 환불 완료 여부를 확정하지 못했습니다. 중복 취소를 피하려고 새 요청은 잠시 중지합니다. 주문 상태를 다시 확인해 주세요.';
     }
-    status.textContent = '환불 완료로 처리했습니다. 환불액 ' + money(res.data.refundAmount != null ? res.data.refundAmount : (selected.paidAmount || selected.amount)) + (res.data.pgCancelled ? ' · PG 결제 취소 완료' : ' · PG 취소는 결제대행사 확인 후 반영됩니다.');
     await loadOrders();
   }
 
@@ -390,6 +461,9 @@
     $('detail-resend').addEventListener('click', resendSelected);
     $('detail-refund').addEventListener('click', refundSelected);
     $('detail').addEventListener('close', () => { selected = null; });
+    if($('urgent-reading-refresh'))$('urgent-reading-refresh').addEventListener('click',()=>{if(session&&!actionBusy)loadOrders();});
+    setInterval(()=>{if(session&&!actionBusy&&!document.hidden)loadOrders();},15000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session&&!actionBusy)loadOrders();});
 
     const saved = readSession();
     if (saved) {
