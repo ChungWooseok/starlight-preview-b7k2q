@@ -1,4 +1,4 @@
-// 타로 결과 끝 "도사님 한 말씀" (2026-12-29). 고민을 적으면 AI가 카드에 맞춰 짧게 답한다.
+// 타로 결과 끝 "내 고민 맞춤 답" (2026-12-29). 고민을 적으면 AI가 카드에 맞춰 짧게 답한다.
 (()=>{
   const config=window.SAJU_CONFIG,member=window.SAJU_MEMBER;
   if(!config?.apiBase||!member?.anonKey)return;
@@ -13,7 +13,7 @@
     :[read('name'),read('key'),read('daily-symbol'),read('daily-action')]).filter(Boolean).join('\n').slice(0,1800);
   const build=host=>{
     const box=document.createElement('div');box.className='dw-box';box.setAttribute('data-no-chunk','');
-    el(box,'h3','','도사님 한 말씀');
+    el(box,'h3','','내 고민 맞춤 답');
     el(box,'p','','지금 고민을 적어 주세요. 뽑은 카드에 맞춰 답해 드려요.');
     const q=el(box,'textarea');q.maxLength=300;q.placeholder='예: 가게를 1년 했는데 손님이 줄었어요. 계속해야 할까요?';q.setAttribute('aria-label','지금 고민');
     const send=el(box,'button','','내 고민에 답 듣기');send.type='button';
