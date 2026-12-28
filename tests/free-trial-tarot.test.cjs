@@ -17,7 +17,7 @@ function mockMoon({admin=false,available=true,balance=0,consumeResponses=[{ok:tr
  box.window=box;box.addEventListener=()=>{};box.dispatchEvent=()=>{};box.SajuAdminPreview={on:admin,ready:Promise.resolve(admin)};
  box.SajuMember={enabled:true,loggedIn:()=>true,spend:async(...args)=>{spends.push(args);return {ok:true,balance:0}},choose(){}};
  box.SajuTrial={active:()=>true,loggedIn:()=>true,status:async()=>({ok:true,available}),requestId:()=> 'same-id',note:e=>e,consume:async(...args)=>{calls.push(args);return consumeResponses.shift()||{ok:true}}};
- const instrumented=moon.replace('function showResult(flow,chosenCards,question){','function showResult(flow,chosenCards,question){window.reveals.push(flow);return;').replace(/  paint\(\);\n\}\)\(\);/,'  window.mock={openResult,checkTrial,canDaily,spendDaily,setWallet,catalog}; paint();\n})();');
+ const instrumented=moon.replace('function showResult(flow,chosenCards,question){','function showResult(flow,chosenCards,question){window.reveals.push(flow);return;').replace(/  paint\(\);\n\}\)\(\);/,'  window.mock={openResult:(f,c,q,useTrial)=>{if(useTrial)trialFlows.add(f);return openResult(f,c,q);},checkTrial,canDaily,spendDaily,setWallet,catalog}; paint();\n})();');
  box.reveals=reveals;vm.runInNewContext(instrumented,box);box.mock.setWallet(balance,true);
  return {mock:box.mock,els,calls,reveals,spends};
 }
