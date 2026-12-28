@@ -87,6 +87,13 @@
     return ok;
   }).catch(()=>{if(requested()||ownerHint())badge(false);return false;});
   // The server repeats the authenticated allowlist check, even after the local gate.
+  // AI가 글을 새로 쓰면 충전금이 나간다. 누르기 전에 한 번 묻는다(허락은 10분).
+  let spendOkUntil=0;
+  function okToSpend(){
+    if(spendOkUntil>Date.now()||typeof window.confirm!=='function')return true;
+    if(!window.confirm('AI가 글을 새로 씁니다. 충전해 둔 돈이 나갑니다.\n만들까요?'))return false;
+    spendOkUntil=Date.now()+10*60*1000;return true;
+  }
   async function generateReport(teacher, plan, chart, question, draft, sex) {
     if (!(await ready) || !verifiedToken || verifiedUntil<=Date.now()) return {ok:false,error:'admin_required'};
     const cacheKey = 'sajudosa-admin-ai-preview-v1';
@@ -94,6 +101,7 @@
       const cached = read('sessionStorage', cacheKey);
       if (draft && cached?.draft === draft && cached.teacher === teacher && cached.plan === plan && cached.until > Date.now() && cached.reading?.source === 'anthropic-report-v1') return {ok:true,reading:cached.reading};
     } catch {}
+    if (!okToSpend()) return {ok:false,error:'cancelled'};
     const reply = await window.SajuApi.post('admin-reading-preview', {teacher,plan,chart,question,sex}, {token:verifiedToken,timeout:150000});
     if (!reply.ok || reply.data?.reading?.source !== 'anthropic-report-v1') return {ok:false,error:reply.data?.error || reply.error || 'ai_failed'};
     try { if(draft) window.sessionStorage.setItem(cacheKey,JSON.stringify({draft,teacher,plan,until:Date.now()+15*60*1000,reading:reply.data.reading})); } catch {}
@@ -102,6 +110,7 @@
   // Review-only resumable synthetic QA. No draft, chart, name, or question is sent.
   async function callV7(body) {
     if (!(await ready) || !verifiedToken || verifiedUntil<=Date.now()) throw Error('admin_required');
+    if(body?.action==='part'&&!okToSpend())throw Error('cancelled');
     const reply=await window.SajuApi.post('admin-reading-preview-v7',body,{token:verifiedToken,timeout:120000});
     if (!reply.ok || reply.data?.ok!==true) throw Error(reply.status===401||reply.status===403?'admin_required':(reply.data?.error||reply.error||'network'));
     return reply.data;
@@ -115,6 +124,7 @@
   }
   async function callPersonalV7(body) {
     if (!(await ready) || !verifiedToken || verifiedUntil<=Date.now()) throw Error('admin_required');
+    if(body?.action==='part'&&!okToSpend())throw Error('cancelled');
     const reply=await window.SajuApi.post('admin-reading-preview-personal-v7',body,{token:verifiedToken,timeout:120000});
     if (!reply.ok || reply.data?.ok!==true) throw Error(reply.status===401||reply.status===403?'admin_required':(reply.data?.error||reply.error||'network'));
     return reply.data;
