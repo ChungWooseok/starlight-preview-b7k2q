@@ -500,7 +500,7 @@ test('Step-by-step birth and concern fields use Hangul by default without breaki
  assert.match(steps,/koreanInput\(n,'name',/);assert.match(steps,/koreanInput\(n,'region',/);assert.match(steps,/koreanInput\(n,'question',/);
  assert.match(steps,/n\.addEventListener\('saju-hangul-input',update\)/);
  assert.doesNotMatch(steps,/koreanInput\((?:m|t),'(?:email|tel)'/);
- for(const f of ['saju.html','money/index.html'])assert.match(read(f),/saju-name-input\.js\?v=20261226-step-hangul1[^>]*><\/script><script src="[^"]*saju-steps\.js\?v=20261226-step-hangul1/);
+ for(const f of ['saju.html','money/index.html'])assert.match(read(f),/saju-name-input\.js\?v=20261226-step-hangul1[^>]*><\/script><script src="[^"]*saju-steps\.js\?v=20261228-portrait-region/);
 });
 
 
