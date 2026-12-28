@@ -144,7 +144,7 @@
     await window.SajuAdminPreview?.ready;origin=b;const flow=catalog[b.dataset.tier];
     if(!admin()&&trialActive())await checkTrial();
     if(admin()||trialAvailable()||(normalEligible()&&state.joined&&state.balance>=flow.cost)){
-      pending=null;$('lum-order').hidden=true;startPick(flow,!admin()&&trialAvailable());return;
+      pending=null;$('lum-order').hidden=true;startAuthorizedPick(flow,!admin()&&trialAvailable());return;
     }
     const pick=$('lum-pick');if(pick)pick.hidden=true;$('lum-outcome').hidden=true;pending=b.dataset.tier;show(true);
   }));
@@ -209,7 +209,7 @@
       if(trialGuest()){trial().login();return;}
       await checkTrial();
       if(pending!==tier)return;
-      if(trialAvailable()){pending=null;$('lum-order').hidden=true;$('lum-outcome').hidden=true;startPick(flow,true);return;}
+      if(trialAvailable()){pending=null;$('lum-order').hidden=true;$('lum-outcome').hidden=true;startAuthorizedPick(flow,true);return;}
       if(trialPending()){show();return;}
       // Do not silently spend a previously owned ticket after the trial status changes.
       if(!(state.joined&&state.balance>=flow.cost&&wasNormal)) {show();return;}
@@ -218,10 +218,13 @@
       if(state.balance<flow.cost){show();return;}}
     pending=null;
     $('lum-order').hidden=true;$('lum-outcome').hidden=true;
-    startPick(flow);
+    startAuthorizedPick(flow,false);
   });
+  // Store authorization outside the approved card-picker section so its animation and result timing stay byte-identical.
+  const trialFlows=new WeakSet();
+  function startAuthorizedPick(flow,useTrial=false){if(useTrial)trialFlows.add(flow);else trialFlows.delete(flow);startPick(flow);}
   /* 우석님 지시: 결제 후 바로 결과가 아니라, 엎어 둔 카드에서 직접 n장을 고르게 한다. */
-  function startPick(flow,useTrial=false){
+  function startPick(flow){
     const need=flow.positions.length;
     let pick=$('lum-pick');
     if(!pick){pick=document.createElement('section');pick.id='lum-pick';pick.setAttribute('aria-labelledby','lum-pick-title');$('lum-outcome').before(pick);}
@@ -244,7 +247,7 @@
       finished=true;clearTimeout(autoTimer);
       if(moving)stopSlide();
       go.disabled=true;pick.hidden=true;
-      openResult(flow,chosen.map(b=>b._card),questionField.querySelector('textarea').value,useTrial);
+      openResult(flow,chosen.map(b=>b._card),questionField.querySelector('textarea').value);
     }
     const update=()=>{count.textContent=chosen.length+' / '+need+'장 골랐어요';go.disabled=false;go.textContent=chosen.length<need?'카드 '+(need-chosen.length)+'장 더 고르기':'오늘의 풀이 보기';
       grid.querySelectorAll('button').forEach(b=>{const n=chosen.indexOf(b);b.classList.toggle('on',n>=0);b.querySelector('em').textContent=n>=0?String(n+1):'';b.setAttribute('aria-pressed',n>=0?'true':'false');});};
@@ -325,7 +328,8 @@
     }finishPick();});
     pick.append(h,questionField,count,wrap,where,go);update();grid.scrollLeft=34*stride();showWhere();requestAnimationFrame(showWhere);setTimeout(showWhere,120);h.focus();
   }
-  function openResult(flow,chosenCards,question,useTrial=false){
+  function openResult(flow,chosenCards,question){
+    const useTrial=trialFlows.has(flow);trialFlows.delete(flow);
     if(admin()){showResult(flow,chosenCards,question);return;}
     if(useTrial){
       const svc=flow===catalog.special?'tarot-special':'tarot-normal',rid=trial().requestId(),status=$('lum-status');
