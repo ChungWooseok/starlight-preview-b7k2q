@@ -803,6 +803,8 @@
           <section class="need-info paywall-gate" id="paywallGate" hidden aria-live="polite">
             <h2 id="gateTitle">결제 확인이 필요합니다</h2>
             <p id="gateText">결과지는 결제가 확인된 주문에서만 열립니다.</p>
+            <div id="gateElapsed" hidden style="margin:22px 0 8px;text-align:center;color:#9a221e;font-weight:900;font-size:clamp(24px,6vw,34px)" aria-live="off">경과 시간 <span id="gateSeconds">0</span>초</div>
+            <p id="gateWaitNotice" hidden style="font-size:16px;line-height:1.5;text-align:center;color:#9a221e;margin:8px 0" role="status"></p>
             <p class="gate-actions" id="gateActions"><a class="go" id="gatePayLink" href="pay.html">결제 화면으로 가기 →</a></p>
             <p class="gate-sub" id="gateSub" hidden></p>
           </section>
@@ -1036,6 +1038,18 @@
       var q = new URLSearchParams();
       return 'index.html#teachers';
     }
+    // 2026-12-28 다트: 실제 AI 요청의 경과 시간, 지연과 실패를 구분한다.
+    function startPreviewClock() {
+      var started = Date.now(), count = $('gateSeconds'), box = $('gateElapsed'), note = $('gateWaitNotice');
+      count.textContent = '0'; box.hidden = false; note.hidden = true; note.textContent = '';
+      function tick() {
+        var seconds = Math.floor((Date.now() - started) / 1000);
+        count.textContent = String(seconds);
+        if (seconds >= 120 && note.hidden) { note.textContent = '예상 시간 120초를 지났습니다. 응답을 기다리고 있어요. 연결이 끊기면 다시 시도 안내가 나옵니다.'; note.hidden = false; }
+      }
+      var timer = setInterval(tick, 1000);
+      return function stop() { clearInterval(timer); tick(); box.hidden = true; note.hidden = true; return Math.floor((Date.now() - started) / 1000); };
+    }
     function showGate(kind, detail) {
       var gate = $('paywallGate');
       $('resultContent').hidden = true;
@@ -1102,7 +1116,8 @@
         sub.hidden = false; sub.textContent = '문의: support.html 고객센터';
       } else if (kind === 'preview_ai_failed') {
         title.textContent = '실제 AI 시험 풀이를 만들지 못했습니다';
-        text.textContent = 'AI 연결 또는 결과지 분량 검증을 확인해야 합니다. 짧은 기존 문장으로 대신 표시하지 않습니다.';
+        var previewErrors = {reading_too_short:'AI 결과가 기준 분량에 못 미쳤습니다.',ai_failed:'AI 서버에서 작성 중 오류가 발생했습니다.',timeout:'150초 이내에 서버 응답을 받지 못했습니다.',network:'서버와 연결이 끊겼습니다.',generation_in_progress:'이전 시험 풀이가 아직 작성 중입니다. 잠시 기다려 주세요.',admin_required:'관리자 인증을 다시 확인해 주세요.',claude_not_configured:'AI 연결 설정을 확인해야 합니다.'};
+        text.textContent = (previewErrors[detail?.error] || 'AI 연결 또는 결과지 검증에 실패했습니다.') + (Number.isFinite(detail?.seconds) ? ' 경과 시간: ' + detail.seconds + '초.' : '') + ' 짧은 기존 문장으로 대신 표시하지 않습니다.';
         pay.textContent = '다시 시도하기'; pay.href = location.href; pay.hidden = false;
         sub.hidden = false; sub.textContent = '실제 주문이나 결제는 생성하지 않았습니다.';
       } else if (kind === 'ai_failed') {
@@ -1327,14 +1342,17 @@
       if (sampleMode && window.SajuAdminPreview?.on) {
         showGate('preview_loading');
         $('gateTitle').textContent = '실제 AI 장문 결과지를 작성하고 있습니다';
-        $('gateText').textContent = '명식과 고민을 바탕으로 정성껏 작성 중입니다. 기본 풀이와 종합 풀이는 1~2분 이상 걸릴 수 있습니다. 결제·주문·매출 기록은 만들지 않습니다.';
+        $('gateText').textContent = '명식과 고민을 바탕으로 정성껏 작성 중입니다. 약 120초가량 걸릴 수 있습니다. 결제·주문·매출 기록은 만들지 않습니다.';
         var chart = window.SajuApi.buildChartDigest(facts);
         var safeQuestion = String(inp.question || '').slice(0,200);
         [inp.name,inp.place,b.email,b.phone].forEach(function(value){if(String(value||'').trim().length>=2)safeQuestion=safeQuestion.split(String(value).trim()).join('[개인정보]');});
         ['name','place','question','birthLabel','solarLabel','timeLabel','adjustedTime','timeAdjustNote'].forEach(function(key){ delete chart[key]; });
-        var testResult = await window.SajuAdminPreview.generateReport(teacherId,plan,chart,safeQuestion,params.get('draft'),inp.sex);
-        if (!testResult.ok) {
-          showGate('preview_ai_failed');
+        var stopPreviewClock = startPreviewClock(), testResult, previewSeconds;
+        try { testResult = await window.SajuAdminPreview.generateReport(teacherId,plan,chart,safeQuestion,params.get('draft'),inp.sex); }
+        catch (err) { testResult = {ok:false,error:'network'}; }
+        finally { previewSeconds = stopPreviewClock(); }
+        if (!testResult?.ok) {
+          showGate('preview_ai_failed', {error:testResult?.error,seconds:previewSeconds});
           return;
         }
         serverReading = testResult.reading;
