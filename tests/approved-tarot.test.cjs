@@ -357,7 +357,7 @@ test('2026-12-25 owner: all tarot readings end with the same approved closing an
  assert.match(read('tarot/index.html'),/사주 보러 가기 \(24,900원부터\)/);
 });
 test('2026-12-26 owner: signup gift and approved temporary account trial only; all prices and credit costs are retained',()=>{
- const allowed=['첫 타로 1장 풀이를 무료로 볼 수 있어요.','가입 선물로 1회 무료 보기 →','가입 선물 풀이권으로 첫 1회 무료.'];
+ const allowed=['첫 타로 1장 풀이를 무료로 볼 수 있어요.','가입 선물로 1회 무료 보기 →','가입 선물 풀이권으로 첫 1회 무료.','타로 1장·3장·5장 무료 공개','전체 예시를 무료로 확인해 보세요.'];
  for(const f of ['index.html','teacher.html','saju.html','pay.html','policy.html','support.html','archive.html','money/index.html','tarot/index.html','assets/member-box.js','assets/saju-flow.js','tarot/js/moon-credit.js','tarot/js/member-ui.js','tarot/js/coin-fx.js','tarot/js/benchmark-intro-wallet.js']){
   let src=read(f).replace(/\/\*[\s\S]*?\*\//g,'');
   assert.doesNotMatch(src,/별빛/,f);
