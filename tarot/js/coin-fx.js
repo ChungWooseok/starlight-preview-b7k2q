@@ -81,10 +81,10 @@
   .sfx.gift .sfx-coin{animation:sfxPop 1s cubic-bezier(.2,1.4,.4,1) both}
   @keyframes sfxShine{0%{x:-90px}60%,100%{x:330px}}
   .sfx-star{position:absolute;top:-30px;color:#e9d9ae;opacity:.55;animation:sfxFall linear forwards;pointer-events:none}
-  .sfx-chute{position:relative;z-index:4;width:112px;height:116px;margin-bottom:-51px;display:flex;justify-content:center;align-items:flex-end;clip-path:inset(-320px -90px 0 -90px)}
-  .sfx.insert .sfx-coin{flex:none;width:108px;animation:sfxDrop 1s .1s both}
-  .sfx-box{width:230px;padding:24px 0 20px;border-radius:18px;border:3px solid #FFD400;background:linear-gradient(#2b1d57,#1a1138);z-index:3;box-shadow:0 14px 30px rgba(0,0,0,.5)}
-  .sfx-box i{display:block;width:134px;height:12px;margin:0 auto 14px;border-radius:8px;background:#000;box-shadow:0 0 14px #FFD400}
+  .sfx-chute{position:relative;z-index:4;width:164px;height:166px;margin-bottom:-58px;display:flex;justify-content:center;align-items:flex-end;clip-path:inset(-320px -90px 0 -90px)}
+  .sfx.insert .sfx-coin{flex:none;width:clamp(144px,42vw,172px);animation:sfxDrop 1.95s .12s both}\n  .sfx-insert-count{font-weight:800!important;font-size:clamp(17px,4.5vw,20px)!important;color:#ffe78a!important;-webkit-text-fill-color:#ffe78a!important;min-height:28px;text-shadow:0 2px 4px #151024}
+  .sfx-box{width:min(280px,86vw);padding:24px 0 20px;border-radius:18px;border:3px solid #FFD400;background:linear-gradient(#2b1d57,#1a1138);z-index:3;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+  .sfx-box i{display:block;width:190px;max-width:75%;height:12px;margin:0 auto 14px;border-radius:8px;background:#000;box-shadow:0 0 14px #FFD400}
   .sfx-box span{font-size:22px;font-weight:800;color:#FFD400}
   .sfx.clunk .sfx-box{animation:sfxShake .38s ease-in-out}
   .sfx-door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#1d1340,#33226a);z-index:4;transform:translateX(var(--from));transition:transform .55s cubic-bezier(.7,0,.3,1)}
@@ -106,7 +106,7 @@
   @keyframes sfxOut{to{opacity:0}}
   @keyframes sfxPop{0%{transform:scale(.15) rotateY(-900deg);opacity:0}60%{transform:scale(1.18) rotateY(0);opacity:1}76%{transform:scale(.94)}88%{transform:scale(1.05)}100%{transform:scale(1)}}
   @keyframes sfxFall{to{transform:translateY(112vh) rotate(360deg)}}
-  @keyframes sfxDrop{0%{transform:translateY(-170px);animation-timing-function:cubic-bezier(.4,0,.6,1)}55%{transform:translateY(-6px)}68%{transform:translateY(-12px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}100%{transform:translateY(124px)}}
+  @keyframes sfxDrop{0%{transform:translateY(-190px);opacity:0}20%{transform:translateY(-20px);opacity:1}40%,57%{transform:translateY(-10px);opacity:1}70%{transform:translateY(0);animation-timing-function:cubic-bezier(.45,0,.65,1)}100%{transform:translateY(185px);opacity:1}}
   @keyframes sfxShake{20%{transform:translateY(10px)}45%{transform:translateY(-6px) rotate(-2deg)}70%{transform:translateY(4px) rotate(2deg)}}
   .sfx.letter{padding:14px;background:rgba(12,8,28,.86)}
   .sfx.letter .sfx-card{display:flex;flex-direction:column;width:min(400px,100%);max-height:100%;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:sfxCard .45s cubic-bezier(.2,1.2,.4,1) both}
@@ -169,9 +169,10 @@
     }
   }
   function clunk() {
-    tone(170, 0, 0.16, 'square', 0.2, 60);
-    tone(120, 0.13, 0.28, 'triangle', 0.35, 45);
-    tone(2400, 0.02, 0.07, 'square', 0.05);
+    // 부드러운 금속성 접수음: 짧은 둥근 타격과 은은한 잔향, 날카로운 사각파는 제거.
+    tone(210, 0, .17, 'triangle', .15, 105);
+    tone(1260, .065, .31, 'sine', .095, 1050);
+    tone(1730, .08, .25, 'sine', .055, 1450);
   }
 
   const queue = [];
@@ -226,17 +227,31 @@
     fanfare();
   }
 
-  function insert(done) {
-    const s = stage('insert', '<h2>카드를 준비합니다</h2><div class="sfx-chute">' + coin() + '</div><div class="sfx-box"><i></i><span>사주도사 타로</span></div><div class="sfx-door l"></div><div class="sfx-door r"></div>', done);
-    s.later(1000, () => { s.el.classList.add('clunk'); clunk(); });
-    s.later(1450, () => s.el.classList.add('shut'));
-    /* 문이 닫힌 뒤 배경을 걷고 문을 열어 카드 화면을 드러낸다 */
-    s.later(2050, () => {
-      s.el.style.background = 'transparent';
-      [...s.el.children].forEach(c => { if (!c.classList.contains('sfx-door')) c.style.visibility = 'hidden'; });
-      s.el.classList.remove('shut'); clunk();
+  // 2026-12-28 12:11 다트: 실제 구매/차감과 독립된 연출. 1/3/5장 -> 1/2/3개.
+  function insert(done, count) {
+    const n = [1,2,3].includes(count) ? count : 1;
+    const isAdmin = !!window.SajuAdminPreview?.on;
+    const s = stage('insert', '<h2>카드를 준비합니다</h2><div class="sfx-chute"></div><div class="sfx-box"><i></i><span>사주도사 타로</span></div><p class="sfx-insert-count" aria-live="polite"></p><div class="sfx-door l"></div><div class="sfx-door r"></div>', done);
+    const chute=s.el.querySelector('.sfx-chute'), label=s.el.querySelector('.sfx-insert-count');
+    const status = k => { label.textContent = '코인 ' + k + ' / ' + n + (isAdmin ? ' · 시험 연출, 결제 없음' : ' · 풀이권 연출'); };
+    const cycle=2320;
+    const drop = i => {
+      s.el.classList.remove('clunk');
+      chute.innerHTML=coin();
+      status(i+1);
+      s.later(1920,()=>{s.el.classList.add('clunk');clunk();});
+    };
+    if(calm){status(n);s.later(700,s.close);return;}
+    drop(0);
+    for(let i=1;i<n;i++)s.later(i*cycle,()=>drop(i));
+    const last=(n-1)*cycle;
+    s.later(last+2340,()=>s.el.classList.add('shut'));
+    s.later(last+2940,()=>{
+      s.el.style.background='transparent';
+      [...s.el.children].forEach(c=>{if(!c.classList.contains('sfx-door'))c.style.visibility='hidden';});
+      s.el.classList.remove('shut');
     });
-    s.later(2650, s.close);
+    s.later(last+3540,s.close);
   }
 
   let had = /^\d+장/.test(value.textContent.trim());
@@ -249,7 +264,11 @@
   let picking = false;
   new MutationObserver(() => {
     const pick = $('lum-pick'), open = !!pick && !pick.hidden;
-    if (open && !picking) push(insert);
+    if (open && !picking) {
+      const cards=Number(($('lum-pick-title')?.textContent||'').match(/카드\s*([135])\s*장/)?.[1]);
+      const count=cards===5?3:cards===3?2:1;
+      push(done=>insert(done,count));
+    }
     picking = open;
   }).observe($('lumina'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
 })();
