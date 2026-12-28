@@ -140,6 +140,16 @@
     picked.forEach((c,i)=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=String(i+1).padStart(2,'0')+' · '+info[i].label;li.append(b,' — '+c.name+' · '+window.StarlightSpread.directionName(directions[i]));list.append(li);});
     const oldQuestion=$('lum-personal-question');if(oldQuestion)oldQuestion.remove();
     const personal=window.StarlightSpread.questionBlock(interpretation.personal);if(personal){personal.id='lum-personal-question';$('lum-summary').prepend(personal);}
+    $('lum-synthesis')?.remove();
+    /* 2026-12-29 클로드: 3장·5장 차별화. 안전·거절 질문에는 선택을 권하지 않도록 붙이지 않습니다. */
+    if(!interpretation.personal?.safety&&!interpretation.personal?.rejection){
+      const parts=window.StarlightSynthesis?.build(picked.map((c,i)=>window.StarlightSpread.tone(cards,c,directions[i])))||[];
+      if(parts.length){
+        const syn=document.createElement('div');syn.id='lum-synthesis';syn.setAttribute('data-no-chunk','');
+        parts.forEach(part=>{const sec=document.createElement('section'),h=document.createElement('h4');h.textContent=part.title;sec.append(h);part.lines.forEach(s=>{const line=document.createElement('p');line.className='lum-chunk';line.textContent=s;sec.append(line);});syn.append(sec);});
+        $('lum-summary').append(syn);
+      }
+    }
     $('lum-summary').hidden=false;
     showResultPage(0);
     return {picked,directions,personal:interpretation.personal,positions:interpretation.positions};

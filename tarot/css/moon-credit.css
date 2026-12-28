@@ -76,3 +76,10 @@
 #starlight-title .brand-starlight img{display:block;width:100%;height:100%;object-fit:contain;border:none;border-radius:0;mask-image:radial-gradient(circle,black 60%,transparent 74%)}
 #starlight-title .brand-starlight-light{mask-image:radial-gradient(circle,black 58%,transparent 71%)}
 .tarot-page.entry-view .tarot-entry{margin-top:8px}
+
+/* 2026-12-29 클로드: 다트 인계 — 결과 카드를 크게(PC 340px, 폰은 화면 안). 3·5장 관계 풀이 */
+html body #lumina#lumina #lum-spread#lum-spread article img{width:min(250px,100%)!important;max-width:100%!important;height:auto!important;justify-self:center;margin-left:auto!important;margin-right:auto!important}
+@media(min-width:760px){html body #lumina#lumina #lum-spread#lum-spread article img{width:min(340px,100%)!important}}
+html body #lumina #lum-synthesis section{margin:16px 0 0;padding-top:12px;border-top:1px solid #d9b35a}
+html body #lumina #lum-synthesis h4{margin:0 0 8px!important;font-size:18px!important}
+html body #lumina #lum-synthesis p{margin:0 0 10px!important;font-size:17px!important;line-height:1.65!important}
