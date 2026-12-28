@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>관리자 · AI 무료 입력 검사</title>
+<script src="../assets/saju-config.js"></script><script src="../assets/saju-api.js?v=20261228-count-only"></script><script src="../assets/admin-preview.js?v=20261228-count-only"></script>
+<style>body{margin:0;background:#101b32;color:#fff;font:18px/1.65 system-ui,sans-serif}main{max-width:760px;margin:36px auto;padding:24px;box-sizing:border-box}h1{font-size:clamp(25px,5vw,34px);margin:0 0 24px}section{border:1px solid #7385a3;background:#192944;padding:22px;margin:20px 0;border-radius:14px}button,a{display:inline-block;background:#edcf72;color:#101b32;border:0;border-radius:9px;padding:13px 18px;font:700 18px system-ui;text-decoration:none;cursor:pointer;margin:8px 4px}button:disabled{opacity:.55;cursor:default}ol{padding-left:28px}li{margin:14px 0}#countStatus{font-weight:700;color:#f1d977;white-space:normal}#admin-preview-badge{position:static!important;transform:none!important;margin:20px auto!important}</style></head>
+<body><main><h1>AI 입력 6구간 무료 검사</h1><section><p>월향도사의 고정 가상 명식만 사용합니다. 각 입력의 토큰 수만 확인하며 실제 사주 결과를 생성하지 않습니다. 주문·결제·발행·이메일·비용 예약은 없습니다.</p><p id="authStatus" role="status">관리자 권한을 확인 중입니다.</p><button type="button" id="countStart" disabled>6구간 무료 검사 시작</button><button type="button" id="countLogin" hidden>관리자 다시 로그인</button><p><a href="index.html">관리자 화면으로 돌아가기</a></p></section>
+<section><h2>입력 검사 결과</h2><p id="countStatus" role="status" aria-live="polite">검사 시작 전입니다.</p><ol id="countRows"></ol></section></main>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var parts=[['summary_personality','총평·타고난 성향'],['work_relation','일과 재물·관계'],['health_closing','건강·도사님 말씀'],['months_01_06','1~6월 흐름'],['months_07_12','7~12월 흐름'],['extras_question','심층 풀이·가상 고민']];
+var btn=$('countStart'),login=$('countLogin'),status=$('countStatus'),rows=$('countRows'),busy=false;
+function adminFailure(){ $('authStatus').textContent='관리자 인증이 필요합니다.';btn.disabled=true;login.hidden=false; }
+login.onclick=function(){window.SajuAdminPreview?.adminLogin();};
+async function init(){if(!(await window.SajuAdminPreview?.ready)||!window.SajuAdminPreview?.on||typeof window.SajuAdminPreview?.countV7!=='function'){adminFailure();return;}$('authStatus').textContent='관리자 인증 완료 · 실제 풀이 생성 없음';btn.disabled=false;}
+btn.onclick=async function(){
+ if(busy||btn.disabled)return;
+ busy=true;btn.disabled=true;status.textContent='여섯 구간의 입력 토큰을 확인하고 있습니다. 결과 생성은 하지 않습니다.';rows.replaceChildren();
+ var started=Date.now();
+ try{
+  var r=await window.SajuAdminPreview.countV7();
+  if(r.kind!=='synthetic_count_only'||r.teacher!=='wolhyang'||r.noPaidGeneration!==true||!Array.isArray(r.sections)||r.sections.length!==6)throw Error('invalid_result');
+  var all=true;
+  parts.forEach(function(p){
+    var found=r.sections.filter(function(q){return q.part===p[0];});if(found.length!==1)throw Error('invalid_result');
+    var z=found[0],n=z.inputTokens,ok=z.ok===true&&Number.isSafeInteger(n)&&n>=0&&n<=6000&&z.cap===6000;
+    if(!ok)all=false;var li=document.createElement('li');li.textContent=p[1]+' · '+(Number.isSafeInteger(n)?n.toLocaleString('ko-KR')+' 토큰':'수치 확인 불가')+' / 6,000 · '+(ok?'통과':'미통과');rows.append(li);
+  });
+  status.textContent=(all&&r.ready===true?'6구간 입력 검사 통과':'입력 검사 미통과, 실제 생성 금지')+' · '+Math.round((Date.now()-started)/1000)+'초 · 실제 풀이 생성 0회';
+ }catch(e){rows.replaceChildren();if(e?.message==='admin_required'){adminFailure();status.textContent='관리자 인증을 다시 확인해 주세요.';}else if(e?.message==='count_rate_limited')status.textContent='잠시 후 다시 확인해 주세요. 입력 검사는 1분 간격입니다.';else status.textContent='무료 입력 검사를 완료하지 못했습니다. 실제 풀이를 생성하지 않았습니다.';}
+ finally{busy=false;btn.disabled=!window.SajuAdminPreview?.on||!login.hidden;}
+};
+init().catch(adminFailure);
+})();
+</script></body></html>
