@@ -40,6 +40,10 @@
     let member = false; try { member = !!localStorage.getItem('sajudosa-member-v1'); } catch {}
     if (member) line.append(el('span', 'state', '로그인되어 있어요'));
     else { const a = el('a', 'state', '가입 · 로그인'); a.href = 'tarot/index.html?login=1'; line.append(a); }
+    /* 2026-12-29 우석님: 로그인 표시는 노란 상자 위로 */
+    document.querySelector('.hello-top')?.remove();
+    const banner = document.getElementById('gift-banner');
+    if (banner) { const top = el('div', 'hello-line hello-top'); top.append(line.querySelector('.state')); banner.before(top); }
     menu.before(line);
   }
   function ask() {
