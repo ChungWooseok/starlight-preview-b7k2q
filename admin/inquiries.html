@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>1:1 문의 관리 | 사주도사</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1ea;color:#1b2234;font:17px/1.7 "Malgun Gothic",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 14px 60px}
+article{background:#fff;border:1px solid #ddd3bd;border-radius:12px;padding:16px;margin:0 0 14px}
+h3{margin:0}
+p{white-space:pre-wrap;margin:8px 0}
+textarea{width:100%;min-height:110px;font:inherit;padding:10px;border:1px solid #bbb;border-radius:8px}
+button{font:inherit;font-weight:700;padding:10px 18px;border-radius:8px;border:0;background:#393239;color:#fff;cursor:pointer;margin:6px 8px 0 0}
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">← 관리자 첫 화면</a></p>
+<h1>1:1 문의</h1>
+<p id="st">불러오는 중입니다.</p>
+<div id="list"></div>
+</main>
+<script src="../assets/saju-config.js"></script>
+<script src="../assets/member-config.js"></script>
+<script>
+(async()=>{
+  const $=id=>document.getElementById(id);
+  let token='';try{token=JSON.parse(sessionStorage.getItem('sajudosa_admin_session_v1')||'null')?.accessToken||'';}catch{}
+  if(!token){$('st').textContent='관리자 첫 화면에서 구글 로그인 후 다시 열어 주세요.';return;}
+  const rpc=async(name,body)=>{
+    const r=await fetch(window.SAJU_CONFIG.apiBase+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:window.SAJU_MEMBER.anonKey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok)throw Error(String(r.status));
+    return r.status===204?null:r.json();
+  };
+  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
+  try{
+    const rows=await rpc('inquiry_admin_list',{});
+    $('st').textContent=rows.length?'답변 안 한 문의가 위에 있습니다.':'들어온 문의가 없습니다.';
+    rows.forEach(x=>{
+      const a=add($('list'),'article','');
+      add(a,'h3',(x.answer?'[답변함] ':'[새 문의] ')+x.title);
+      add(a,'p',new Date(x.created_at).toLocaleString('ko-KR')+' · '+x.name+' · '+x.phone+(x.email?' · '+x.email:'')+(x.order_no?' · 주문 '+x.order_no:''));
+      add(a,'p',x.body);
+      if(x.file_name){
+        const b=add(a,'button','첨부 받기: '+x.file_name);
+        b.onclick=async()=>{const data=await rpc('inquiry_admin_file',{p_id:x.id});const link=document.createElement('a');link.href='data:application/octet-stream;base64,'+data;link.download=x.file_name;link.click();};
+      }
+      const t=add(a,'textarea','');t.value=x.answer||'';t.placeholder='답변을 적어 주세요';
+      const save=add(a,'button','답변 저장');
+      save.onclick=async()=>{if(!t.value.trim())return;save.disabled=true;try{await rpc('inquiry_admin_answer',{p_id:x.id,p_answer:t.value.trim()});save.textContent='저장했습니다';}catch{save.textContent='저장 실패 — 다시';}save.disabled=false;};
+    });
+  }catch(e){$('st').textContent=e.message==='404'?'문의 저장 기능이 아직 켜지지 않았습니다.':'불러오지 못했습니다. 관리자 첫 화면에서 다시 로그인해 주세요.';}
+})();
+</script>
+</body>
+</html>
