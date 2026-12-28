@@ -335,7 +335,7 @@ test('The bottom saju links show the actual starting price and retain the choose
 
 test('2026-12-25 owner: all tarot readings end with the same approved closing and saju chooser',()=>{
  const b=read('tarot/js/benchmark-intro-wallet.js');
- const copy="오늘 카드가 보여 준 건 지금 내 앞에 놓인 흐름이에요. 그런데 이 흐름이 왜 나에게 왔는지, 언제 풀리는지는 카드 한 장으로는 다 보이지 않아요. 그 비밀은 사주 안에 있습니다.";
+ const copy="카드는 지금의 흐름과 선택을 보여 드렸어요. 왜 이런 흐름이 찾아왔는지, 앞으로 어떤 시기에 변화를 맞이할지 더 살펴보려면 태어난 날의 사주풀이를 함께 봐 주세요.";
  assert.ok(b.includes("const SAJU_CLOSING = '"+copy+"';"));
  assert.equal((b.match(/<b>다른 타로 풀이 보기<\/b>/g)||[]).length,2);
  assert.match(b,/const ask = askBox\(\)\.box;[\s\S]*?resultSec\.append\(nx\);[\s\S]*?keepEndingLast\(resultSec, ask\)/);

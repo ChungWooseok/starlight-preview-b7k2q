@@ -159,7 +159,7 @@
   /* 7. 첫 화면에 풀이 종류를 펼쳐 보여 주기 (FateTown의 '풀이 고르기'처럼 무엇이 있는지 바로 보이게) */
   /* 2026-12-26 다트: 첫 화면의 세 상품으로 선택을 통일. 고민은 상품 선택 후 고릅니다. */
   /* 2026-12-25 우석님 직접 지시: 오늘의 타로와 모든 다장 풀이의 공통 마무리. 도사는 고객이 선택한다. */
-  const SAJU_CLOSING = '오늘 카드가 보여 준 건 지금 내 앞에 놓인 흐름이에요. 그런데 이 흐름이 왜 나에게 왔는지, 언제 풀리는지는 카드 한 장으로는 다 보이지 않아요. 그 비밀은 사주 안에 있습니다.';
+  const SAJU_CLOSING = '카드는 지금의 흐름과 선택을 보여 드렸어요. 왜 이런 흐름이 찾아왔는지, 앞으로 어떤 시기에 변화를 맞이할지 더 살펴보려면 태어난 날의 사주풀이를 함께 봐 주세요.';
   const askStyle = document.createElement('style');
   askStyle.textContent = `html body .bm-ask.bm-ask{display:block;box-sizing:border-box;width:100%;margin:18px 0 30px;padding:22px 16px 28px;border:1px solid #d8b66a;border-radius:18px;background:#fffbf0;text-align:center;word-break:keep-all}
 html body .bm-ask.bm-ask h3{margin:0!important;font-family:"Noto Serif KR",Batang,serif!important;font-size:clamp(25px,6.4vw,34px)!important;font-weight:900!important;line-height:1.35!important;color:#862626!important;-webkit-text-fill-color:#862626!important;text-shadow:none!important;text-align:center!important}
