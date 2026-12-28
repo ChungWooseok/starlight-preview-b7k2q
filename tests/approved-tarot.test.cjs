@@ -507,7 +507,7 @@ test('Step-by-step birth and concern fields use Hangul by default without breaki
 test('Logout actions always precede the company footer on all customer pages',()=>{
  const vm=require('node:vm');
  const script=read('assets/exit.js');
- for(const p of ['index.html','result.html','teacher.html','saju.html','pay.html','archive.html','manse.html','support.html','policy.html','money/index.html','tarot/index.html']) assert.match(read(p),/exit\.js\?v=20261227-plain/);
+ for(const p of ['index.html','result.html','teacher.html','saju.html','pay.html','archive.html','manse.html','support.html','policy.html','money/index.html','tarot/index.html']) assert.match(read(p),/exit\.js\?v=20261228-textlink/);
  function mock(home,hasFoot,customer,admin){
    const inserted=[],appended=[];
    const create=()=>({style:{},classList:{add(){}},append(){},addEventListener(){}});
