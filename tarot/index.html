@@ -1609,6 +1609,41 @@ html body button#open-daily#open-daily .entry-note:not(.ticket-ok):not(#z#z#z#z#
  }
 }
 </style>
+<style id="dart-result-spacing-1228">
+/* 2026-12-28 13:51 KST 다트: 결과 하단 흰색 여백 확대, 보라색 여백 축소, 주제 제목 수직 중앙. */
+@layer review109 {
+ @media screen {
+  html body :is(#starlight-main#starlight-main.daily-design.result-view #result,#lumina#lumina.paid-entry-view #lum-outcome) > .bm-ask.bm-ask{
+   padding-bottom:clamp(66px,10vw,84px)!important;
+   margin-bottom:0!important;
+  }
+  html body #starlight-main#starlight-main.daily-design.result-view,
+  html body #lumina#lumina.paid-entry-view:has(#lum-outcome:not([hidden])){
+   padding-bottom:clamp(78px,14vw,92px)!important;
+  }
+  html body #lumina#lumina.paid-entry-view #lum-outcome:has(> .bm-ask){
+   padding-bottom:12px!important;
+  }
+  html body :is(#starlight-main#starlight-main.daily-design.result-view,#lumina#lumina.paid-entry-view:has(#lum-outcome:not([hidden]))) > .entry-ornaments i:is(:nth-child(3),:nth-child(4)){
+   width:clamp(48px,12vw,66px)!important;
+  }
+  html body :is(#starlight-main#starlight-main.daily-design.result-view,#lumina#lumina.paid-entry-view:has(#lum-outcome:not([hidden]))) > .entry-ornaments .vp-entry-vband{
+   bottom:calc(clamp(48px,12vw,66px) * 1.342 + 12px)!important;
+  }
+  html body #lumina #lum-outcome #lum-deep .topic-panel h2.topic-m019{
+   display:grid!important;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)!important;grid-template-columns:minmax(0,1fr)!important;
+   align-items:center!important;justify-items:center!important;gap:0!important;
+   min-height:clamp(126px,36vw,172px)!important;padding:8px 3%!important;
+  }
+  html body #lumina #lum-outcome #lum-deep .topic-panel h2.topic-m019 > strong{
+   grid-row:2!important;grid-column:1!important;margin:0!important;padding:0!important;line-height:1.25!important;align-self:center!important;
+  }
+  html body #lumina #lum-outcome #lum-deep .topic-panel h2.topic-m019 > span{
+   grid-row:3!important;grid-column:1!important;margin:0!important;padding:0!important;align-self:center!important;
+  }
+ }
+}
+</style>
 </body></html>
 
 
