@@ -1588,7 +1588,7 @@ html body button#open-daily#open-daily .entry-note:not(.ticket-ok):not(#z#z#z#z#
 })();
 </script>
 <style id="dart-raised-daily-1228">
-/* 2026-12-28 13:17:53 KST 다트: 유리 버튼처럼 위는 광택, 아래는 돌출 두께와 바깥 그림자. */
+/* 2026-12-28 13:25:19 KST 다트: 유리 버튼처럼 위는 광택, 아래는 돌출 두께와 바깥 그림자. */
 @layer review109 {
  @media screen {
   html body #starlight-main#starlight-main#starlight-main.daily-design.result-view #reading .daily-story section{
@@ -1599,7 +1599,8 @@ html body button#open-daily#open-daily .entry-note:not(.ticket-ok):not(#z#z#z#z#
    border-left-color:#d0b681!important;
    border-right-color:#b99a63!important;
    border-bottom-color:#a5895a!important;
-   border-radius:16px!important;
+   border-radius:clamp(30px,6vw,42px)!important;
+   padding-inline:clamp(20px,5vw,32px)!important;
    box-shadow:inset 0 2px 0 1px #ffffff,inset 0 -2px 0 #f1e2c7,0 5px 0 #a58b67,0 8px 0 #78634d,0 12px 13px -3px rgba(0,0,0,.54),0 23px 21px -11px rgba(0,0,0,.35)!important;
    margin-bottom:30px!important;
   }
