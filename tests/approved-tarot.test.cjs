@@ -356,7 +356,7 @@ test('2026-12-25 owner: all tarot readings end with the same approved closing an
  assert.match(read('tarot/index.html'),/<script\b[^>]*src="js\/benchmark-intro-wallet\.js\?v=[\w-]+"/);
  assert.match(read('tarot/index.html'),/사주 보러 가기 \(24,900원부터\)/);
 });
-test('2026-12-26 owner: only the one-time signup gift may be advertised as free; all prices and credit costs are retained',()=>{
+test('2026-12-26 owner: signup gift and approved temporary account trial only; all prices and credit costs are retained',()=>{
  const allowed=['첫 타로 1장 풀이를 무료로 볼 수 있어요.','가입 선물로 1회 무료 보기 →','가입 선물 풀이권으로 첫 1회 무료.'];
  for(const f of ['index.html','teacher.html','saju.html','pay.html','policy.html','support.html','archive.html','money/index.html','tarot/index.html','assets/member-box.js','assets/saju-flow.js','tarot/js/moon-credit.js','tarot/js/member-ui.js','tarot/js/coin-fx.js','tarot/js/benchmark-intro-wallet.js']){
   let src=read(f).replace(/\/\*[\s\S]*?\*\//g,'');
@@ -365,13 +365,14 @@ test('2026-12-26 owner: only the one-time signup gift may be advertised as free;
    assert.equal(src.split(line).length,2,line);
    src=src.replace(line,'');
   }
+  if(f==='tarot/js/moon-credit.js')for(const phrase of ['로그인하고 무료 체험','무료 체험 시작','무료 체험 확인 중입니다.','무료 체험 · 결제 없음','1월 10일까지 로그인 계정당 무료 체험 1회입니다.'])src=src.split(phrase).join('');
   assert.doesNotMatch(src,/무료/,f);
  }
  const credit=read('tarot/js/moon-credit.js');
  assert.match(credit,/const DAILY_COST=100;/);
  assert.match(credit,/normal:\{[^}]*cost:200,price:20000/);
  assert.match(credit,/special:\{[^}]*cost:300,price:30000/);
- assert.match(credit,/const canDaily=\(\)=>admin\(\)\|\|\(state\.joined&&state\.balance>=DAILY_COST\)/);
+ assert.match(credit,/const canDaily=\(\)=>admin\(\)\|\|trialAvailable\(\)\|\|!!dailyTrialRequest\|\|\(normalEligible\(\)&&state\.joined&&state\.balance>=DAILY_COST\)/);
 }); 
 
 test('Saju invitation is suppressed for rejection and sensitive or financial concerns',()=>{
