@@ -13,15 +13,17 @@
   // 타로 화면의 버튼 꾸밈이 !important 라서 같은 힘으로 덮는다.
   style.textContent+='html body .rv-box .rv-stars button{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#6d6480!important;-webkit-text-fill-color:#6d6480!important;font-size:38px!important;text-shadow:none!important}html body .rv-box .rv-stars button.on{color:#FFD400!important;-webkit-text-fill-color:#FFD400!important}html body .rv-box .rv-send{background:#FFD400!important;color:#2a1438!important;-webkit-text-fill-color:#2a1438!important;border:0!important;text-shadow:none!important}';
   let cache;
+  const force=(node,list)=>Object.entries(list).forEach(([k,v])=>node.style.setProperty(k,v,'important'));
+  const paintStar=(b,on)=>force(b,{background:'none',border:'0','box-shadow':'none',color:on?'#FFD400':'#6d6480','-webkit-text-fill-color':on?'#FFD400':'#6d6480','text-shadow':'none','font-size':'40px'});
   const published=()=>cache||(cache=rpc('review_public',{}).catch(()=>[]));
   const build=()=>{
     const box=document.createElement('div');box.className='rv-box';box.setAttribute('data-no-chunk','');
     el(box,'h3','','풀이가 어땠나요? 후기를 남겨 주세요');
     const stars=el(box,'div','rv-stars');let score=0;
-    const buttons=[1,2,3,4,5].map(n=>{const b=el(stars,'button','','★');b.type='button';b.setAttribute('aria-label','별 '+n+'개');b.onclick=()=>{score=n;buttons.forEach((x,i)=>{x.classList.toggle('on',i<n);x.setAttribute('aria-pressed',String(i<n));});};return b;});
+    const buttons=[1,2,3,4,5].map(n=>{const b=el(stars,'button','','★');b.type='button';paintStar(b,false);b.setAttribute('aria-label','별 '+n+'개');b.onclick=()=>{score=n;buttons.forEach((x,i)=>{x.classList.toggle('on',i<n);paintStar(x,i<n);x.setAttribute('aria-pressed',String(i<n));});};return b;});
     const name=el(box,'input');name.maxLength=12;name.placeholder='별명 (안 적으면 손님)';name.setAttribute('aria-label','별명');
     const body=el(box,'textarea');body.maxLength=500;body.placeholder='어떤 점이 도움이 됐는지 적어 주세요';body.setAttribute('aria-label','후기 내용');
-    const send=el(box,'button','rv-send','후기 남기기');send.type='button';
+    const send=el(box,'button','rv-send','후기 남기기');send.type='button';force(send,{background:'#FFD400',color:'#2a1438','-webkit-text-fill-color':'#2a1438',border:'0','text-shadow':'none'});
     const note=el(box,'p','','확인 뒤에 별명과 후기가 사이트에 보일 수 있어요. 전화번호 같은 개인정보는 적지 마세요.');note.setAttribute('role','status');
     send.onclick=async()=>{
       if(!score){note.textContent='별을 눌러 주세요.';return;}
