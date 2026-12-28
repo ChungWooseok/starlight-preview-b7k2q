@@ -763,7 +763,9 @@
 @media print {
   .red-frame > .head{box-sizing:border-box;min-height:227mm;display:flex;flex-direction:column;justify-content:center;padding:22mm 11mm 20mm!important;break-inside:avoid;break-after:page}
   .red-frame > .head .who-row{margin-top:13mm}
-  .red-frame > .head h1{font-size:clamp(24px,6cqi,44px);white-space:normal}
+  /* 2026-12-28 다트: 인쇄에서만 로그아웃과 표지 제목 그림자 제거. */
+  html body #site-exit-row#site-exit-row#site-exit-row,html body #site-exit-spot#site-exit-spot#site-exit-spot,html body #site-exit#site-exit#site-exit#site-exit#site-exit,html body #site-exit-mid#site-exit-mid#site-exit-mid#site-exit-mid#site-exit-mid,html body #exit-dialog#exit-dialog#exit-dialog#exit-dialog{display:none!important}
+  .red-frame > .head h1{font-size:clamp(24px,6cqi,44px);white-space:normal;text-shadow:none!important}
   .page > #closing .certificate-gold-frame{aspect-ratio:auto;min-height:245mm}
   .page > #closing #closingLetter{padding:16mm 12mm!important}
   .page > #closing #closingParas p{font-size:12pt;line-height:1.65}
