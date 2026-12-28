@@ -48,6 +48,8 @@
     if(credits.canDaily()){dailyDialog.close();openDaily();}
     else credits.askDaily();
   });
+  /* 선물 기간에는 로그인 확인을 기다리지 않고 바로 카드 창을 연다 (2026-12-29) */
+  if(window.SajuNewYearGift?.on()&&new URLSearchParams(location.search).get('today')){history.replaceState(null,'',location.pathname);openDaily();}
   const byId=id=>document.getElementById(id);
   const topicsView=byId('reading-topics'), grid=byId('topic-grid'), choice=byId('topic-choice');
   const topics=[

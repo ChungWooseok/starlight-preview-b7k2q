@@ -206,7 +206,7 @@
   document.getElementById('daily-roulette-go')?.addEventListener('click', open);
   /* 첫 화면의 '오늘의 운세 타로'를 누르고 온 손님은 바로 그 창을 연다 */
   function today() {
-    if (!new URLSearchParams(location.search).get('today')) return;
+    if (window.SajuNewYearGift?.on() || !new URLSearchParams(location.search).get('today')) return;
     history.replaceState(null, '', location.pathname);
     if (!document.querySelector('dialog[open]')) document.getElementById('open-daily')?.click();
   }
