@@ -632,6 +632,7 @@ html body .hero .siki-gift .siki-name{margin:-6px 0 14px;text-align:center;color
       <a class="header-cta" href="#teachers"><b class="saju-wordmark">사주도사</b> 시작하기 <span aria-hidden="true">↗</span></a>
     </div>
   </header>
+  <script>/* 방문자 수: PC는 이용 안내 옆, 휴대폰은 로고와 시작하기 사이 */(()=>{const box=document.getElementById('visit-box'),nav=document.querySelector('.site-header .desktop-nav'),cta=document.querySelector('.site-header .header-cta');if(!box||!nav||!cta)return;const place=()=>{if(getComputedStyle(nav).display!=='none'){if(box.parentNode!==nav)nav.append(box);}else if(box.nextElementSibling!==cta)cta.before(box);};place();addEventListener('resize',place);})();</script>
 
   <main id="main">
     <style>
