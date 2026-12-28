@@ -819,6 +819,24 @@
 </style>
 <link rel="stylesheet" href="assets/siki.css?v=20261227-clean2">
 <script src="assets/siki.js?v=20261227-clean2"></script>
+<style id="dosa-closing-alignment-20261229">
+/* 2026-12-29 다트: 마지막 편지의 테두리와 네 모퉁이를 동일한 기준선에 맞춤 */
+#closing .letter-frame {--closing-inset:14px;--closing-ink:#ad843a;background-image:none!important;background-color:transparent!important;border:none!important}
+#closing .letter-frame::before{content:"";position:absolute;inset:var(--closing-inset);border:1.5px solid var(--closing-ink);pointer-events:none}
+#closing .letter-frame>.knot{position:absolute!important;background:transparent url(assets/knot-corner-long.png) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;width:44px!important;height:44px!important;filter:none!important;opacity:1!important}
+#closing .letter-frame>.knot.tl,#closing .letter-frame>.knot.tr{top:var(--closing-inset)!important}
+#closing .letter-frame>.knot.bl,#closing .letter-frame>.knot.br{bottom:var(--closing-inset)!important}
+#closing .letter-frame>.knot.tl,#closing .letter-frame>.knot.bl{left:var(--closing-inset)!important}
+#closing .letter-frame>.knot.tr,#closing .letter-frame>.knot.br{right:var(--closing-inset)!important}
+#closing .letter-frame>.knot.tl{transform:scaleX(-1)!important}
+#closing .letter-frame>.knot.tr{transform:none!important}
+#closing .letter-frame>.knot.bl{transform:rotate(180deg)!important}
+#closing .letter-frame>.knot.br{transform:scaleY(-1)!important}
+#closing #closingTitle{text-align:center!important;width:100%!important;align-self:center!important}
+#closing .certificate-sign{width:100%!important;align-self:center!important;align-items:center!important;justify-items:center!important;text-align:center!important;justify-content:center!important}
+#closing .certificate-date{align-self:center!important;text-align:center!important;margin-inline:auto!important}
+#closing .signoff{justify-content:center!important;align-self:center!important;justify-self:center!important;margin-inline:auto!important}
+</style>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
