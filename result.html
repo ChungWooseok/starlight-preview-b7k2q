@@ -699,6 +699,14 @@
   .paywall-gate .gate-actions[hidden]{display:none}
   .paywall-gate .gate-sub{font-size:12.5px;color:#7a6c50;margin:0}
   .paywall-gate .gate-sub[hidden]{display:none}
+  .paywall-gate.siki-recovery-mode{background:#fff;border:1px solid #e5d6b8;border-radius:24px;padding:28px clamp(12px,4vw,24px);margin:22px 0 30px}
+  .paywall-gate #gateWaitNotice[hidden]{display:none}
+  .siki-recovery{margin:20px auto 26px;max-width:420px;text-align:center}
+  .paywall-gate .siki-recovery-bubble{position:relative;background:#fff5db;border:2px solid #c89b40;border-radius:25px;padding:17px 19px;margin:0 auto 20px;color:#4e3b25;font:700 18px/1.6 var(--font-title);word-break:keep-all;box-shadow:0 5px 13px #7b59251a}
+  .siki-recovery-bubble::after{position:absolute;content:"";width:16px;height:16px;bottom:-10px;left:calc(50% - 8px);background:#fff5db;border-right:2px solid #c89b40;border-bottom:2px solid #c89b40;transform:rotate(45deg)}
+  .siki-recovery img{display:block;width:min(72%,220px);height:auto;margin:0 auto;border-radius:20px}
+  .paywall-gate.siki-recovery-mode .gate-actions a{min-height:48px;padding:12px 28px;font-size:17px}
+  .paywall-gate #gateText[hidden]{display:none}
 </style><style id="saju-important-tips-quote-1222">
 /* 승인된 타로 중요 문장과 같은 따옴표·가로선 디자인. */
 .important-tips-quote{
@@ -807,7 +815,10 @@
               <div style="color:#a3262d;font-weight:900;font-size:clamp(46px,12vw,64px);line-height:1.1;font-variant-numeric:tabular-nums"><span id="gateSeconds">120</span>초</div>
               <div style="margin-top:8px;color:#765333;font-family:var(--font-title);font-size:16px;font-weight:600;line-height:1.5">예상 남은 시간</div>
             </div>
-            <p id="gateWaitNotice" hidden style="font-size:16px;line-height:1.5;text-align:center;color:#9a221e;margin:8px 0" role="status"></p>
+            <div id="gateWaitNotice" class="siki-recovery" hidden role="status">
+              <p id="gateSikiSpeech" class="siki-recovery-bubble"></p>
+              <img src="assets/siki-apology-20261228.svg" alt="죄송하다는 안내를 전하는 시키" width="360" height="640" loading="lazy" decoding="async">
+            </div>
             <p class="gate-actions" id="gateActions"><a class="go" id="gatePayLink" href="pay.html">결제 화면으로 가기 →</a></p>
             <p class="gate-sub" id="gateSub" hidden></p>
           </section>
@@ -1042,16 +1053,22 @@
       return 'index.html#teachers';
     }
     // 2026-12-28 다트: 실제 AI 요청의 경과 시간, 지연과 실패를 구분한다.
+    function setRecoverySpeech(message) {
+      var panel = $('gateWaitNotice'), gate = $('paywallGate');
+      $('gateSikiSpeech').textContent = message || '';
+      panel.hidden = !message;
+      gate.classList.toggle('siki-recovery-mode', !!message);
+    }
     function startPreviewClock() {
       var started = Date.now(), count = $('gateSeconds'), box = $('gateElapsed'), note = $('gateWaitNotice');
-      count.textContent = '120'; box.hidden = false; note.hidden = true; note.textContent = '';
+      count.textContent = '120'; box.hidden = false; setRecoverySpeech('');
       function tick() {
         var seconds = Math.floor((Date.now() - started) / 1000);
         count.textContent = String(Math.max(0,120-seconds));
-        if (seconds >= 120 && note.hidden) { note.textContent = '조금 더 기다려 주세요. 정성껏 풀이를 마무리하고 있습니다.'; note.hidden = false; }
+        if (seconds >= 120 && note.hidden) { setRecoverySpeech('죄송합니다. 예상 시간이 지났어요. 아직 서버 응답을 기다리고 있습니다. 조금만 더 기다려 주세요.'); }
       }
       var timer = setInterval(tick, 1000);
-      return function stop() { clearInterval(timer); tick(); box.hidden = true; note.hidden = true; return Math.floor((Date.now() - started) / 1000); };
+      return function stop() { clearInterval(timer); tick(); box.hidden = true; setRecoverySpeech(''); return Math.floor((Date.now() - started) / 1000); };
     }
     function showGate(kind, detail) {
       var gate = $('paywallGate');
@@ -1064,6 +1081,7 @@
       gate.dataset.state = kind || 'missing';
       var title = $('gateTitle'), text = $('gateText'), actions = $('gateActions'), sub = $('gateSub');
       var pay = $('gatePayLink');
+      setRecoverySpeech(''); text.hidden = false;
       if (kind === 'loading' || kind === 'preview_loading') {
         title.textContent = kind === 'preview_loading' ? '사주 결과지를 준비하고 있습니다' : '결제를 확인하고 결과지를 준비하고 있습니다';
         text.textContent = kind === 'preview_loading' ? '선택하신 도사의 자료를 불러오는 중입니다.' : '정확한 명식과 장문 풀이를 준비하고 있습니다. 약 120초가량 걸릴 수 있습니다.';
@@ -1119,14 +1137,16 @@
         sub.hidden = false; sub.textContent = '문의: support.html 고객센터';
       } else if (kind === 'preview_ai_failed') {
         title.textContent = '죄송합니다. 풀이 작성이 지연되었습니다.';
-        text.textContent = '지금 계산하는 과정에서 시간이 오래 걸렸습니다. 번거로우시겠지만 다시 시도해 주세요. 약 120초가량 걸릴 수 있습니다.';
+        text.hidden = true;
+        setRecoverySpeech('죄송합니다. 계산이 오래 걸려 이번 풀이를 완성하지 못했어요. 다시 한 번 눌러 주세요.');
         pay.textContent = '다시 시도하기'; pay.href = location.href; pay.hidden = false;
         sub.hidden = false; sub.textContent = '다시 시도해도 실제 결제는 발생하지 않습니다.';
       } else if (kind === 'ai_failed') {
         title.textContent = '죄송합니다. 풀이 작성이 지연되었습니다.';
-        text.textContent = '지금 계산하는 과정에서 시간이 오래 걸렸습니다. 다시 시도해 주세요. 약 120초가량 걸릴 수 있습니다. 계속 열리지 않으면 고객센터에 주문번호를 알려 주세요.';
+        text.hidden = true;
+        setRecoverySpeech('죄송합니다. 계산이 오래 걸려 이번 풀이를 완성하지 못했어요. 다시 한 번 눌러 주세요.');
         pay.textContent = '다시 시도하기'; pay.href = location.href; pay.hidden = false;
-        sub.hidden = false; sub.textContent = detail ? String(detail) : '문의: support.html 고객센터';
+        sub.hidden = false; sub.textContent = '계속 열리지 않으면 고객센터에 주문번호를 알려 주세요.';
       } else if (kind === 'network') {
         title.textContent = '서버에 연결하지 못했습니다';
         text.textContent = '인터넷 연결을 확인한 뒤 아래 버튼으로 다시 시도해 주세요.';
