@@ -604,6 +604,7 @@ html body .hero .siki-gift .siki-name{margin:-6px 0 14px;text-align:center;color
 <script src="assets/siki.js?v=20261227-clean2"></script>
 
 <style>@media(max-width:380px){html body .site-header .header-inner{padding:0 10px;gap:6px}html body #visit-box button{padding:4px 6px;font-size:10px}}</style>
+<style>html body .desktop-nav #visit-box{font-family:inherit}html body .desktop-nav #visit-box button{min-height:0;padding:0;border:0;border-radius:0;color:inherit;-webkit-text-fill-color:currentColor;font:inherit}</style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -613,9 +614,9 @@ html body .hero .siki-gift .siki-name{margin:-6px 0 14px;text-align:center;color
       <a class="brand-logo-link brand" href="#top" aria-label="사주도사 홈"><img class="brand-logo-new" src="assets/brand/logo-main-white.png?v=20261229-approved-crystal" alt="사주도사.com"></a>
       <nav class="desktop-nav" aria-label="주요 메뉴">
         <a href="tarot/index.html">타로</a>
-        <a href="#teachers"><b class="saju-wordmark">사주도사</b></a>
         <a href="archive.html">내 보관함</a>
         <a href="support.html">이용 안내</a>
+        <a class="nav-saju" href="#teachers">사주도사</a>
       </nav>
       <div id="visit-box">
     <style>
@@ -629,10 +630,9 @@ html body .hero .siki-gift .siki-name{margin:-6px 0 14px;text-align:center;color
     <button type="button" aria-expanded="false" aria-controls="visit-panel">오늘의 방문자 수</button>
     <p id="visit-panel" hidden aria-live="polite"><span data-visit="numbers"><span>오늘 <b data-visit="today"></b></span><span>총 <b data-visit="total"></b></span></span><span data-visit="note" hidden></span></p>
   </div>
-      <a class="header-cta" href="#teachers"><b class="saju-wordmark">사주도사</b> 시작하기 <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-  <script>/* 방문자 수: PC는 이용 안내 옆, 휴대폰은 로고와 시작하기 사이 */(()=>{const box=document.getElementById('visit-box'),nav=document.querySelector('.site-header .desktop-nav'),cta=document.querySelector('.site-header .header-cta');if(!box||!nav||!cta)return;const place=()=>{if(getComputedStyle(nav).display!=='none'){if(box.parentNode!==nav)nav.append(box);}else if(box.nextElementSibling!==cta)cta.before(box);};place();addEventListener('resize',place);})();</script>
+  <script>/* 방문자 수: PC는 이용 안내와 사주도사 사이, 휴대폰은 머리줄 오른쪽 */(()=>{const box=document.getElementById('visit-box'),nav=document.querySelector('.site-header .desktop-nav'),saju=nav&&nav.querySelector('.nav-saju');if(!box||!saju)return;const place=()=>{if(getComputedStyle(nav).display!=='none'){if(box.parentNode!==nav)saju.before(box);}else if(box.previousElementSibling!==nav)nav.after(box);};place();addEventListener('resize',place);})();</script>
 
   <main id="main">
     <style>
@@ -1039,7 +1039,7 @@ html body .site-footer .legal-links{justify-content:flex-start!important;text-al
   html body #site-exit-row.home-exit + .site-footer{border-top:0;padding-top:clamp(32px,5vw,48px)}
 </style>
 <script src="assets/exit.js?v=20261228-textlink"></script>
-<script src="assets/hello.js?v=20261227-go"></script>
+<script src="assets/hello.js?v=20261229-top"></script>
 <script src="assets/saju-config.js?v=20261223-member"></script><script src="assets/member-config.js?v=20261223-member"></script><script src="assets/visit-count.js?v=20261225-visit3"></script>
 <script>
 /* 2026-12-27 우석님: 시키가 걷는 그림 (움직임 줄이기 설정이면 서 있는 그림) */
