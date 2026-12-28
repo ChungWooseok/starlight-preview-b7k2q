@@ -11,7 +11,15 @@
     const al = getComputedStyle(p).textAlign, left = /^(left|start|justify)$/.test(al) && !p.closest('li,dd,[data-no-indent]') && p.tagName === 'P';
     if (left) p.classList.add('sent-indent');
     const text = p.textContent.trim();
-    const parts = text.split(SPLIT).filter(Boolean);
+    // 2026-12-28 다트: 목록 번호(1., 2., 3.)는 뒤 문장과 한 줄에 둔다.
+    const parts = [];
+    for (const part of text.split(SPLIT).filter(Boolean)) {
+      if (parts.length && /^\d+\.$/.test(parts[parts.length - 1])) {
+        parts[parts.length - 1] += ' ' + part;
+      } else {
+        parts.push(part);
+      }
+    }
     if (parts.length < 2) { p.classList.add('one-sent'); return; }
     p.classList.add('chunked');
     p.replaceChildren(...parts.map(s => { const span = document.createElement('span'); span.className = 'sent'; span.textContent = s; return span; }));
