@@ -993,8 +993,9 @@
   <script src="assets/saju-personal.js?v=20261225-name1"></script>
   <script src="assets/saju-story.js?v=20261225-name1"></script>
 <script src="assets/voice-player.js"></script>
-<script src="assets/admin-preview.js?v=20261228-v7qa-review"></script>
+<script src="assets/admin-preview.js?v=20261228-personal-review"></script>
 <script src="assets/admin-preview-v7.js?v=20261228-resume-recover"></script>
+<script src="assets/admin-personal-preview-v7.js?v=20261228-review"></script>
 <script>window.SajuAdminPreview?.ready.then(function(){var badge=document.getElementById("admin-preview-badge"),page=document.querySelector("main.page");if(badge&&page)page.before(badge);});</script>
   <script>  (function () {
     'use strict';
@@ -1417,21 +1418,21 @@
       // An administrator preview must exercise the real paid-report generator, not the old short template.
       if (sampleMode && window.SajuAdminPreview?.on) {
         showGate('preview_loading');
-        $('gateTitle').textContent = '실제 AI 장문 결과지를 작성하고 있습니다';
-        $('gateText').textContent = '명식과 고민을 바탕으로 정성껏 작성 중입니다. 약 120초가량 걸릴 수 있습니다. 결제·주문·매출 기록은 만들지 않습니다.';
+        $('gateTitle').textContent = '관리자 개인 맞춤 AI 장문 풀이 검수';
+        $('gateText').textContent = '실제 입력한 명식과 고민을 6구간으로 나누어 작성합니다. 모든 구간 검증 후 결과지를 표시합니다. 고객 주문·결제·발행·메일은 발생하지 않습니다.';
         var chart = window.SajuApi.buildChartDigest(facts);
-        var safeQuestion = String(inp.question || '').slice(0,200);
+        var safeQuestion = String(inp.question || '').replace(/\s+/g,' ').trim().slice(0,200);
         [inp.name,inp.place,b.email,b.phone].forEach(function(value){if(String(value||'').trim().length>=2)safeQuestion=safeQuestion.split(String(value).trim()).join('[개인정보]');});
-        ['name','place','question','birthLabel','solarLabel','timeLabel','adjustedTime','timeAdjustNote'].forEach(function(key){ delete chart[key]; });
-        var stopPreviewClock = startPreviewClock(), testResult, previewSeconds;
-        try { testResult = await window.SajuAdminPreview.generateReport(teacherId,plan,chart,safeQuestion,params.get('draft'),inp.sex); }
-        catch (err) { testResult = {ok:false,error:'network'}; }
-        finally { previewSeconds = stopPreviewClock(); }
-        if (!testResult?.ok) {
-          showGate('preview_ai_failed', {error:testResult?.error,seconds:previewSeconds});
-          return;
-        }
-        serverReading = testResult.reading;
+        if(!params.get('draft')||!window.SajuAdminPersonalV7||!window.SajuAdminPreview.callPersonalV7||!window.SajuAdminPreview.countPersonalV7){showGate('preview_ai_failed',{error:'admin_preview_migrating'});return;}
+        try {
+          var input=window.SajuAdminPersonalV7.minimalInput(teacherId,plan,chart,safeQuestion,inp.sex);
+          var personalBox=h('section','personal-admin-preview');personalBox.style.cssText='margin:24px auto;max-width:680px;text-align:left;line-height:1.8';
+          $('gateActions').before(personalBox);
+          // Explicit consent/start, never auto-generate. The completed personal report uses the existing real chart renderer below.
+          var testResult=await window.SajuAdminPersonalV7.mount({container:personalBox,input:input,draft:params.get('draft'),call:window.SajuAdminPreview.callPersonalV7,countCall:window.SajuAdminPreview.countPersonalV7,storage:sessionStorage,clock:startPreviewClock,speech:setRecoverySpeech});
+          if(testResult?.kind!=='personal_admin_preview'||testResult.reading?.source!=='anthropic-report-v1'){showGate('preview_ai_failed',{error:'invalid_result'});return;}
+          serverReading=testResult.reading;
+        } catch(err) { showGate('preview_ai_failed',{error:'admin_preview_migrating'});return; }
       }
       $('paywallGate').hidden = true;
       $('resultContent').hidden = false;
