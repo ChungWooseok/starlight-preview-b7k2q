@@ -53,3 +53,5 @@ img[src*="logo-tarot-black.png"]{filter:drop-shadow(0 2px 1px rgba(110,92,75,.45
 
 /* 2026-12-29: exact approved PNG includes its own highlights and shadow. */
 img[src*="logo-main-white"],img[src*="logo-main-black"],img[src*="mark-only"]{filter:none!important}
+
+img[src*="logo-main-white"]{border-radius:10px}
