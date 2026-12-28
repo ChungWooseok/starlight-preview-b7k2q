@@ -603,6 +603,7 @@ html body .hero .siki-gift .siki-name{margin:-6px 0 14px;text-align:center;color
 </style>
 <script src="assets/siki.js?v=20261227-clean2"></script>
 
+<style>@media(max-width:380px){html body .site-header .header-inner{padding:0 10px;gap:6px}html body #visit-box button{padding:4px 6px;font-size:10px}}</style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -616,6 +617,18 @@ html body .hero .siki-gift .siki-name{margin:-6px 0 14px;text-align:center;color
         <a href="archive.html">내 보관함</a>
         <a href="support.html">이용 안내</a>
       </nav>
+      <div id="visit-box">
+    <style>
+      #visit-box{position:relative;flex:none;text-align:center;font-family:var(--sans)}
+      #visit-box p[hidden],#visit-box span[hidden]{display:none}
+      html body #visit-box button{min-height:32px;padding:4px 9px;border:1px solid #a38c68;border-radius:999px;background:transparent;box-shadow:none;color:#efe6d6;-webkit-text-fill-color:#efe6d6;font:600 11px/1.4 var(--sans);white-space:nowrap;cursor:pointer}
+      #visit-box p{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;width:max-content;max-width:86vw;margin:0;padding:10px 14px;border:1px solid #a38c68;border-radius:12px;background:#252126;font-size:15px;line-height:1.6;color:#efe6d6}
+      #visit-box [data-visit="numbers"]{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px}
+      #visit-box [data-visit="numbers"][hidden]{display:none}
+    </style>
+    <button type="button" aria-expanded="false" aria-controls="visit-panel">오늘의 방문자 수</button>
+    <p id="visit-panel" hidden aria-live="polite"><span data-visit="numbers"><span>오늘 <b data-visit="today"></b></span><span>총 <b data-visit="total"></b></span></span><span data-visit="note" hidden></span></p>
+  </div>
       <a class="header-cta" href="#teachers"><b class="saju-wordmark">사주도사</b> 시작하기 <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -624,18 +637,6 @@ html body .hero .siki-gift .siki-name{margin:-6px 0 14px;text-align:center;color
     <style>
       html body main#main{padding-top:32px}
     </style>
-  <div id="visit-box">
-    <style>
-      #visit-box{max-width:760px;margin:0 auto;padding:22px 14px;text-align:center;font-family:var(--sans)}
-      #visit-box p[hidden],#visit-box span[hidden]{display:none}
-      html body #visit-box button{min-height:44px;padding:8px 18px;border:1px solid #a38c68;border-radius:10px;background:transparent;box-shadow:none;color:#efe6d6;-webkit-text-fill-color:#efe6d6;font:600 15px/1.4 var(--sans);cursor:pointer}
-      #visit-box p{margin:6px 0 0;font-size:16px;line-height:1.6;color:#efe6d6}
-      #visit-box [data-visit="numbers"]{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px}
-      #visit-box [data-visit="numbers"][hidden]{display:none}
-    </style>
-    <button type="button" aria-expanded="false" aria-controls="visit-panel">오늘의 방문자 수</button>
-    <p id="visit-panel" hidden aria-live="polite"><span data-visit="numbers"><span>오늘 <b data-visit="today"></b></span><span>총 <b data-visit="total"></b></span></span><span data-visit="note" hidden></span></p>
-  </div>
     <a id="gift-banner" href="tarot/index.html?today=1"><strong id="gift-title" hidden>새해 선물 · 타로 열렸어요</strong><b>오늘 내 카드 뽑기 →</b><span id="gift-note" hidden>12월 31일까지 결제 없이</span></a>
     <style>
       html body #gift-banner{display:block;max-width:732px;margin:6px auto 16px;width:calc(100% - 28px);box-sizing:border-box;padding:18px 12px;border-radius:16px;background:#FFD400;box-shadow:0 8px 22px #0007;text-align:center;text-decoration:none;font-family:var(--sans);word-break:keep-all}
