@@ -113,5 +113,17 @@
     if (!reply.ok || reply.data?.ok!==true) throw Error(reply.status===401||reply.status===403?'admin_required':(reply.data?.error||reply.error||'network'));
     return reply.data;
   }
-  window.SajuAdminPreview = Object.freeze({ ready, generateReport, callV7, countV7, get on() { return on && verifiedUntil>Date.now(); }, requested, adminLogin });
+  async function callPersonalV7(body) {
+    if (!(await ready) || !verifiedToken || verifiedUntil<=Date.now()) throw Error('admin_required');
+    const reply=await window.SajuApi.post('admin-reading-preview-personal-v7',body,{token:verifiedToken,timeout:120000});
+    if (!reply.ok || reply.data?.ok!==true) throw Error(reply.status===401||reply.status===403?'admin_required':(reply.data?.error||reply.error||'network'));
+    return reply.data;
+  }
+  async function countPersonalV7(input) {
+    if (!(await ready) || !verifiedToken || verifiedUntil<=Date.now()) throw Error('admin_required');
+    const reply=await window.SajuApi.post('admin-reading-preview-personal-v7-count',{action:'count',input},{token:verifiedToken,timeout:90000});
+    if (!reply.ok || reply.data?.ok!==true) throw Error(reply.status===401||reply.status===403?'admin_required':(reply.data?.error||reply.error||'network'));
+    return reply.data;
+  }
+  window.SajuAdminPreview = Object.freeze({ ready, generateReport, callV7, countV7, callPersonalV7, countPersonalV7, get on() { return on && verifiedUntil>Date.now(); }, requested, adminLogin });
 })();
