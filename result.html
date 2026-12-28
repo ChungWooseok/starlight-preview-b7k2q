@@ -994,7 +994,7 @@
   <script src="assets/saju-story.js?v=20261225-name1"></script>
 <script src="assets/voice-player.js"></script>
 <script src="assets/admin-preview.js?v=20261228-v7qa-review"></script>
-<script src="assets/admin-preview-v7.js?v=20261228-v7qa-review"></script>
+<script src="assets/admin-preview-v7.js?v=20261228-resume-recover"></script>
 <script>window.SajuAdminPreview?.ready.then(function(){var badge=document.getElementById("admin-preview-badge"),page=document.querySelector("main.page");if(badge&&page)page.before(badge);});</script>
   <script>  (function () {
     'use strict';
@@ -1264,17 +1264,18 @@
       (async function () {
         showGate('preview_loading');
         if (!(await window.SajuAdminPreview?.ready) || !window.SajuAdminPreview?.on) {
-          try { sessionStorage.removeItem('sajudosa-v7-synthetic-admin-session'); } catch {}
+          try { sessionStorage.removeItem('sajudosa-v7-synthetic-admin-session'); localStorage.removeItem('sajudosa-v7-synthetic-admin-session'); } catch {}
           showGate('preview_admin_required'); return;
         }
         teacherId=Object.hasOwn(teachers,params.get('teacher'))?params.get('teacher'):'wolhyang';
-        try { var savedTrial=JSON.parse(sessionStorage.getItem('sajudosa-v7-synthetic-admin-session')||'null'); if(savedTrial?.synthetic===true&&savedTrial.exp>Date.now()&&Object.hasOwn(teachers,savedTrial.teacher)) teacherId=savedTrial.teacher; } catch {}
+        var resumeOnly=params.get('resume')==='1', trialStorage=resumeOnly?localStorage:sessionStorage;
+        try { var savedTrial=JSON.parse(trialStorage.getItem('sajudosa-v7-synthetic-admin-session')||'null'); if(savedTrial?.synthetic===true&&savedTrial.exp>Date.now()&&Object.hasOwn(teachers,savedTrial.teacher)) teacherId=savedTrial.teacher; } catch {}
         teacher=teachers[teacherId];
         $('gateTitle').textContent='관리자 가상 종합 풀이 검수';
         $('gateText').textContent='개인 사주가 아닌 고정된 가상 명식으로 AI 분량·구성을 검수합니다.';
         var box=h('section','v7-admin-trial'); box.style.cssText='text-align:left;margin:24px auto;max-width:680px;line-height:1.8';
         var choose=h('label','v7-teacher-choice','검수 도사: '),sel=h('select');sel.setAttribute('aria-label','검수 도사');
-        Object.keys(teachers).filter(function(k){return ['wolha','cheongun','wolhyang','taesan','cheonsu','cheongi'].includes(k);}).forEach(function(k){var o=h('option','',teachers[k].name);o.value=k;sel.append(o);});sel.value=teacherId;sel.onchange=function(){try{var saved=JSON.parse(sessionStorage.getItem('sajudosa-v7-synthetic-admin-session')||'null');if(saved?.synthetic===true&&saved.exp>Date.now()){sel.value=teacherId;return;}}catch{}var u=new URL(location.href);u.searchParams.set('teacher',sel.value);location.assign(u.href);};choose.append(sel);box.append(choose);
+        Object.keys(teachers).filter(function(k){return ['wolha','cheongun','wolhyang','taesan','cheonsu','cheongi'].includes(k);}).forEach(function(k){var o=h('option','',teachers[k].name);o.value=k;sel.append(o);});sel.value=teacherId;sel.onchange=function(){try{var saved=JSON.parse(trialStorage.getItem('sajudosa-v7-synthetic-admin-session')||'null');if(saved?.synthetic===true&&saved.exp>Date.now()){sel.value=teacherId;return;}}catch{}var u=new URL(location.href);u.searchParams.set('teacher',sel.value);location.assign(u.href);};choose.append(sel);box.append(choose);
         $('gateActions').before(box);
         function renderTrial(r) {
           // Use the existing report frame and chapter styling, but omit computed chart,
@@ -1294,7 +1295,7 @@
         }
         try{
           if(!window.SajuAdminV7||!window.SajuAdminPreview.callV7)throw Error('preview_not_configured');
-          window.SajuAdminV7.mount({container:box,teacher:teacherId,call:window.SajuAdminPreview.callV7,storage:sessionStorage,clock:startPreviewClock,speech:setRecoverySpeech,render:renderTrial});
+          window.SajuAdminV7.mount({container:box,teacher:teacherId,call:window.SajuAdminPreview.callV7,storage:trialStorage,resumeOnly:resumeOnly,clock:startPreviewClock,speech:setRecoverySpeech,render:renderTrial});
         }catch(e){box.remove();showGate('preview_ai_failed',{error:'preview_not_configured'});$('gateText').hidden=false;$('gateText').textContent='검수 준비가 완료되지 않았습니다. 기존 결과 및 고객 결제는 변경되지 않았습니다.';}
       })();
       return;

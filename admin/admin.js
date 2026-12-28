@@ -64,7 +64,7 @@
     } catch (e) { return null; }
   }
   function writeSession(s) { session = s; try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {} }
-  function clearSession() { session = null; try { sessionStorage.removeItem(SESSION_KEY); sessionStorage.removeItem('sajudosa-v7-synthetic-admin-session'); } catch (e) {} }
+  function clearSession() { session = null; try { sessionStorage.removeItem(SESSION_KEY); sessionStorage.removeItem('sajudosa-v7-synthetic-admin-session'); localStorage.removeItem('sajudosa-v7-synthetic-admin-session'); } catch (e) {} }
 
   function apiPost(fn, body) {
     if (!window.SajuApi) return Promise.resolve({ ok: false, status: 0, error: 'api_missing', data: null });
