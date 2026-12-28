@@ -162,7 +162,7 @@
   const SAJU_CLOSING = '오늘 카드가 보여 준 건 지금 내 앞에 놓인 흐름이에요. 그런데 이 흐름이 왜 나에게 왔는지, 언제 풀리는지는 카드 한 장으로는 다 보이지 않아요. 그 비밀은 사주 안에 있습니다.';
   const askStyle = document.createElement('style');
   askStyle.textContent = `html body .bm-ask.bm-ask{display:block;box-sizing:border-box;width:100%;margin:18px 0 30px;padding:22px 16px 28px;border:1px solid #d8b66a;border-radius:18px;background:#fffbf0;text-align:center;word-break:keep-all}
-html body .bm-ask.bm-ask h3{margin:0!important;font-family:"Noto Serif KR",Batang,serif!important;font-size:18.72px!important;font-weight:900!important;line-height:1.35!important;color:#171717!important;-webkit-text-fill-color:#171717!important;text-shadow:none!important;text-align:center!important}
+html body .bm-ask.bm-ask h3{margin:0!important;font-family:"Noto Serif KR",Batang,serif!important;font-size:clamp(25px,6.4vw,34px)!important;font-weight:900!important;line-height:1.35!important;color:#862626!important;-webkit-text-fill-color:#862626!important;text-shadow:none!important;text-align:center!important}
 /* 2026-12-28 12:08 다트: 말풍선 아래 오등신 시키, 맨 끝에 사주 연결 버튼. */
 html body .bm-ask.bm-ask .bm-ask-bubble{position:relative;box-sizing:border-box;width:min(100%,640px);margin:20px auto 22px!important;padding:18px clamp(14px,4vw,28px)!important;border:2px solid #ad8334!important;border-radius:28px!important;background:#fff7dc!important;font-family:"Tarot Greeting Serif","Noto Serif KR","본명조",Batang,serif!important;font-size:clamp(17px,4.5vw,22px)!important;font-weight:800!important;line-height:1.7!important;color:#302a24!important;-webkit-text-fill-color:#302a24!important;text-shadow:none!important;text-align:center!important;word-break:keep-all;overflow-wrap:break-word}
 html body .bm-ask.bm-ask .bm-ask-bubble::after{content:""!important;position:absolute;display:block!important;left:50%;top:100%;width:24px;height:18px;margin-left:-12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='18' viewBox='0 0 24 18'%3E%3Cpath d='M1 0L12 16L23 0' fill='%23fff7dc' stroke='%23ad8334' stroke-width='2'/%3E%3C/svg%3E") no-repeat;pointer-events:none}
@@ -192,6 +192,12 @@ html body #toSaju#toSaju{display:none!important}`;
     [['background','linear-gradient(180deg,#fff2a2 0%,#ffe05b 37%,#ffd400 52%,#e6ad00 100%)'], ['color', '#17120b'], ['-webkit-text-fill-color', '#17120b'], ['text-shadow', 'none'], ['font-size', 'clamp(23px,6vw,29px)'], ['font-weight','900'], ['min-height','clamp(78px,12vw,94px)'], ['padding','18px 12px'], ['border-radius','999px'], ['margin','0'], ['filter', 'none'], ['white-space', 'normal']].forEach(p => go.style.setProperty(p[0], p[1], 'important'));
     return { box };
   }
+  /* 2026-12-28 12:13 KST 다트: 모든 본문 이후 맨 마지막 안내. 늦게 만들어지는 결과 영역도 처리. */
+  function keepEndingLast(host, ending) {
+    const place = () => { if (host.lastElementChild !== ending) host.append(ending); };
+    place();
+    new MutationObserver(place).observe(host, {childList:true});
+  }
   /* 8. 결과 다음 단계: 풀이를 본 뒤 어디로 갈지 (경쟁업체는 결과 아래에서 다른 풀이·재방문으로 이어 줌) */
   const resultSec = $('result');
   if (resultSec) {
@@ -203,8 +209,7 @@ html body #toSaju#toSaju{display:none!important}`;
       '<button type="button" class="bm-n3"><b>카드 도감 보기</b><span>78장의 뜻을 하나씩</span></button>';
     const ask = askBox().box;
     resultSec.append(nx);
-    /* 2026-12-26: 사주 안내는 풀이 본문 바로 아래, '다음에는 무엇을 볼까요'보다 위 */
-    reading.insertAdjacentElement('afterend', ask);
+    keepEndingLast(resultSec, ask);
     nx.querySelector('.bm-n3').addEventListener('click', () => { const g = document.querySelector('[data-open-guide]'); if (g) g.click(); });
     const sync = () => { nx.hidden = ask.hidden = !(main.classList.contains('result-view')); };
     new MutationObserver(sync).observe(main, { attributes: true, attributeFilter: ['class'] });
@@ -241,7 +246,8 @@ html body #toSaju#toSaju{display:none!important}`;
         '<a href="index.html" class="bm-n1"><b>다른 타로 풀이 보기</b><span>사랑·직업·금전·사업·건강·인간관계</span></a>' +
         '<button type="button" class="bm-n3"><b>카드 도감 보기</b><span>78장의 뜻을 하나씩</span></button>';
       const ask = askBox();
-      out.append(ask.box, nx);
+      out.append(nx);
+      keepEndingLast(out, ask.box);
       nx.querySelector('.bm-n3').addEventListener('click', () => { const g = document.querySelector('[data-open-guide]'); if (g) g.click(); });
     }
   }
