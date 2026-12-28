@@ -203,7 +203,7 @@
       const part=el('section','lum-deep-part');
       part.append(el('h4',null,title),el('p',null,r.body));
       // A real-life example is guidance in addition to the position's actual reading.
-      if(!personal?.rejection)part.append(el('p',null,scenes[id][slot]));
+      if(!personal?.rejection&&!personal?.safety)part.append(el('p',null,scenes[id][slot]));
       if(personal?.rejection||i===selectedSlots.length-1)part.append(el('p',null,r.action));
       if(i)addCrest(sec1,['205543','205624','205842','205713'][(i-1)%4]);
       sec1.append(part);
@@ -246,9 +246,27 @@
       const label=i===0?'현재의 단서':i===1?'막힘을 이해할 때':i===picked.length-1?'마지막 카드가 건네는 방향':i===2?'놓치고 있던 관점':'다른 선택으로 넓히기';
       const p=el('section','lum-deep-part');
       p.append(el('h4',null,label+' · '+spanNames[i]));
-      p.append(el('p',null,r.body));
-      if(!personal?.safety&&!personal?.rejection) p.append(el('p',null,'이 자리에서 자신에게 묻고 싶은 한 가지: '+question(cards.indexOf(c))));
-      p.append(el('p',null,r.action));
+      // 2026-12-28 다트: 78장 장문 원고를 다장 풀이에도 실제 사용.
+      // 앞 장과 같은 문단을 복사하지 않고, 카드 그림의 의미와 선택한 주제에 맞는 장문을 활용한다.
+      const ix=cards.indexOf(c), long=window.StarlightLongData?.[ix], plus=window.StarlightPlus?.[ix];
+      if(!personal?.safety&&!personal?.rejection && long){
+        const field={love:'love',relationship:'love',work:'work',money:'money',business:'biz',health:'body'}[chosenTopic];
+        const passages=[
+          ...(directions[i]&&long.rev?[long.rev]:[]),
+          ...(long.deep||[]).slice(0,picked.length===5?3:2),
+          ...(long[field]||[]).slice(0,picked.length===5?2:1),
+          ...(picked.length===5?(plus||[]).slice(0,2):[])
+        ];
+        [...new Set(passages)].filter(x=>typeof x==='string'&&x.trim()).forEach(x=>p.append(el('p',null,x.replace(/\*\*/g,''))));
+        p.append(el('p',null,'이 자리에서 자신에게 묻고 싶은 한 가지: '+question(ix)));
+      }else if(personal?.rejection){
+        p.append(el('p',null,'이 카드가 비추는 것은 상대의 마음을 알아내는 방법이 아니라 내 감정과 선택의 자리입니다. '+ (i===0?'마음이 아픈 사실을 인정하고 그 감정을 억지로 끝내려 하지 마세요.':i===picked.length-1?'내 생활의 작은 즐거움과 지지해 주는 사람을 돌아보세요.':'이미 거절한 상대에게 답을 요구하지 않고 마음을 돌볼 시간을 마련해 보세요.')));
+      }else if(personal?.safety){
+        p.append(el('p',null,'위에 안내된 안전한 도움과 현실의 판단을 먼저 챙겨 주세요. 카드가 위험한 결정을 대신할 수는 없어요.'));
+      }else{
+        p.append(el('p',null,readingOf(cards,c).detail));
+        p.append(el('p',null,'이 자리에서 자신에게 묻고 싶은 한 가지: '+question(ix)));
+      }
       detail.append(p);
     });
     if(personal?.rejection){
