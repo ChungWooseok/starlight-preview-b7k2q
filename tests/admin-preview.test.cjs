@@ -3,12 +3,12 @@ const src = fs.readFileSync('assets/admin-preview.js', 'utf8');
 async function run(store, reply, search = '', postReply = {ok:true,data:{reading:{source:'anthropic-report-v1'}}}) {
   const calls = [], apiCalls = [], mk = data => ({ getItem: k => data[k] ?? null, setItem: (k,v) => {data[k]=v;} });
   const window = { SajuApi: {post: async (...args) => {apiCalls.push(args);return postReply;}}, SAJU_CONFIG: { apiBase: 'https://x.test' }, sessionStorage: mk(store.session || {}), localStorage: mk(store.local || {}), dispatchEvent() {} };
-  const ctx = { window, location: { search }, document: { createElement: () => ({ style: {} }), body: { append() {} } }, Event: class {}, AbortController, setTimeout, clearTimeout,
-    fetch: async (url, o) => { calls.push([url, o.headers.Authorization]); return reply; } };
+  const ctx = { window, location: { search }, document: { getElementById: () => null, createElement: () => ({ style: {}, setAttribute() {}, addEventListener() {}, append() {} }), body: { append() {} } }, Event: class {}, URLSearchParams, AbortController, setTimeout, clearTimeout,
+    fetch: async (url, o) => { calls.push([url, o.headers.Authorization]); return {status:reply.ok?200:403,...reply}; } };
   vm.runInNewContext(src, ctx);
   return { on: await window.SajuAdminPreview.ready, calls, apiCalls, preview:window.SajuAdminPreview };
 }
-const session = { sajudosa_admin_session_v1: JSON.stringify({ accessToken: 'T', expiresAt: new Date(Date.now() + 60000).toISOString() }) };
+const session = { sajudosa_admin_session_v1: JSON.stringify({ accessToken: 'T', expiresAt: new Date(Date.now() + 120000).toISOString() }) };
 test('관리자 시험 보기는 서버가 확인해야만 열린다', async () => {
   const ok = await run({ session }, { ok: true, json: async () => ({ ok: true }) });
   assert.equal(ok.on, true);
@@ -38,10 +38,17 @@ test('실제 관리자 Claude 시험은 인증 후 전용 서버를 호출하고
 test('결과지 인쇄 여백, 관리자 실제 AI 생성 실패 안내, 미리보기 메일 안내가 있는지 확인',()=>{
   const result=fs.readFileSync('result.html','utf8');
   assert.match(result,/report-cover-breathing-room-20261226/);
-  assert.match(result,/generateReport\(teacherId,plan,chart,safeQuestion/);
-  assert.match(result,/showGate\('preview_ai_failed'\)/);
+  assert.match(result,/SajuAdminPersonalV7\.minimalInput\(teacherId,plan,chart,safeQuestion/);
+  assert.match(result,/SajuAdminPersonalV7\.mount\(\{container:personalBox,input:input,draft:params\.get\(/);
+  assert.match(result,/call:window\.SajuAdminPreview\.callPersonalV7,countCall:window\.SajuAdminPreview\.countPersonalV7/);
+  const personal=fs.readFileSync("assets/admin-personal-preview-v7.js","utf8");
+  assert.match(personal,/GENERATION_ENABLED/);
+  assert.match(personal,/if\(!consent\.checked/);
+  assert.match(result,/showGate\('preview_ai_failed',\{error:'invalid_result'\}\);return;/);
+  assert.match(result,/showGate\('preview_ai_failed',\{error:'admin_preview_migrating'\}\);return;/);
   assert.match(result,/emailBtn.hidden = true/);
-  assert.match(result,/짧은 기존 문장으로 대신 표시하지 않습니다/);
+  assert.match(result,/testResult\?\.kind!=='personal_admin_preview'\|\|testResult\.reading\?\.source!=='anthropic-report-v1'/);
+  assert.match(result,/이 화면을 반복해서 눌러도 새 AI 풀이가 시작되지는 않습니다/);
   const server=fs.readFileSync('supabase-admin-review/admin-reading-preview/index.ts','utf8');
   assert.match(server,/client.auth.getUser\(token\)/);
   assert.match(server,/allowed.includes/);
