@@ -43,7 +43,7 @@
   #saju-steps label.field>:is(input,select){margin-top:7px}
   #saju-steps .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px}
   #saju-steps .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:16px 0 0}
-  #saju-steps .chips button{min-height:46px;padding:8px 17px;border:1.5px solid #d3d3dc;border-radius:99px;background:#fff;color:#17171c;font:700 17px/1.2 "Pretendard","Malgun Gothic",sans-serif;cursor:pointer}
+  #saju-steps .region-detail{margin:16px 0}#saju-steps .region-detail[hidden]{display:none!important}#saju-steps .chips button[aria-pressed=true]{background:#7952d4;color:#fff;border-color:#6742bc}#saju-steps .chips button{min-height:46px;padding:8px 17px;border:1.5px solid #d3d3dc;border-radius:99px;background:#fff;color:#17171c;font:700 17px/1.2 "Pretendard","Malgun Gothic",sans-serif;cursor:pointer}
   #saju-steps .gem{--c:#ffd633,#f0a400;display:block;width:100%;min-height:62px;padding:12px 14px;border:1.5px solid rgba(255,255,255,.85);border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.1) 46%,transparent 52%),linear-gradient(180deg,var(--c));box-shadow:inset 0 -8px 15px rgba(0,0,0,.16),0 8px 18px rgba(40,20,70,.24);color:#fff;font:900 21px/1.3 "Pretendard","Malgun Gothic",sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.55);cursor:pointer}
   #saju-steps .gem.gold{color:#2a1604;text-shadow:none}
   #saju-steps .gem.blue{--c:#3c8bff,#1444b0}#saju-steps .gem.rose{--c:#ff5c9a,#b0144f}#saju-steps .gem.green{--c:#2fc48d,#0a7450}#saju-steps .gem.violet{--c:#9a66ff,#4c1fb0}
@@ -173,12 +173,33 @@
         const n = input('text', A.place, '예: 제주', 40), note = el('p'); n.setAttribute('aria-label', '태어난 지역'); note.style.margin = '12px 0 0';
         const look = () => { A.place = n.value.trim(); const hit = A.place && window.SajuPlaces?.lookup(A.place); note.textContent = !A.place ? '' : hit ? '확인했어요: ' + hit.name : '어느 곳인지 찾지 못했어요. "전남 고흥"처럼 도와 시·군을 함께 적어 주세요.'; err.textContent = ''; };
         const toggle = koreanInput(n,'region',look);
-        const chips = el('div', 'chips');
-        ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '제주'].forEach(c => { const b = el('button', '', c); b.type = 'button'; b.addEventListener('click', () => { n.value = c; look(); }); chips.append(b); });
+        const chips = el('div', 'chips'), detail = el('label', 'field region-detail', '시·군·구 선택'), sel = el('select');
+        sel.setAttribute('aria-label', '시·군·구 선택');
+        detail.append(sel); detail.hidden = true;
+        const regions = [['서울','서울특별시'],['부산','부산광역시'],['대구','대구광역시'],['인천','인천광역시'],['광주','광주광역시'],['대전','대전광역시'],['울산','울산광역시'],['세종','세종특별자치시'],['경기도','경기도'],['강원도','강원특별자치도'],['충청도','충청북도','충청남도'],['전라도','전북특별자치도','전라남도'],['경상도','경상북도','경상남도'],['제주','제주특별자치도']];
+        const places = window.SajuPlaces?.list || [];
+        // 2026-12-28 다트: 큰 지역을 먼저 고르고 기존 시차 계산용 도시 목록에서 세부 지역을 선택한다.
+        const setRegion = (region, button) => {
+          for (const b of chips.children) b.setAttribute('aria-pressed', String(b === button));
+          sel.replaceChildren(new Option('시·군·구를 선택해 주세요', ''));
+          for (const prov of region.slice(1)) {
+            const rows = places.filter(p => p.prov === prov && p.own);
+            const group = el('optgroup'); group.label = prov;
+            const base = places.find(p => p.prov === prov && !p.own);
+            if (base) group.append(new Option(prov === '제주특별자치도' ? '제주시' : '시·군·구 모름 / '+region[0], base.name));
+            for (const p of rows.slice().sort((x,y)=>x.own.localeCompare(y.own,'ko'))) group.append(new Option(p.own,p.name));
+            if (group.children.length) sel.append(group);
+          }
+          n.value = ''; look();
+          if (sel.options.length <= 2 && sel.options.length > 1) { n.value = sel.options[1].value; look(); detail.hidden = true; }
+          else { detail.hidden = false; }
+        };
+        regions.forEach(region => { const b = el('button', '', region[0]); b.type = 'button'; b.setAttribute('aria-pressed','false'); b.addEventListener('click', () => setRegion(region,b)); chips.append(b); });
+        sel.addEventListener('change', () => { n.value = sel.value; look(); });
         const why = el('p'); why.className = 'why'; why.append(el('b', '', '왜 여쭤보나요?'), '태어난 곳마다 해 뜨는 시간이 조금씩 달라요. 정확한 시를 계산하려고 여쭤봅니다.');
         const abroad = el('label', 'abroad'), ck = el('input'); ck.type = 'checkbox'; ck.checked = A.place === '외국'; abroad.append(ck, el('span', '', '외국인이에요 (외국에서 태어났어요)'));
-        const flip = () => { [n, toggle, note, chips].forEach(x => { x.hidden = ck.checked; }); if (ck.checked) { A.place = '외국'; err.textContent = ''; } else { if (n.value === '외국') n.value = ''; look(); } };
-        ck.addEventListener('change', flip); body.append(why, n, toggle, note, chips, abroad); flip();
+        const flip = () => { [n, toggle, note, chips].forEach(x => { x.hidden = ck.checked; }); detail.hidden = ck.checked || sel.options.length <= 2; if (ck.checked) { A.place = '외국'; err.textContent = ''; } else { if (n.value === '외국') n.value = ''; look(); } };
+        ck.addEventListener('change', flip); body.append(why, chips, detail, n, toggle, note, abroad); flip();
       },
       check: () => A.place ? true : say('태어난 지역을 적어 주세요.') },
     { title: '어떤 풀이로 볼까요?', sub: '', when: () => !money && !$('readingPlanSelect').hidden, pick: true,
