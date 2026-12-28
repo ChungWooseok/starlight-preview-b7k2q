@@ -701,6 +701,15 @@
   .paywall-gate .gate-actions[hidden]{display:none}
   .paywall-gate .gate-sub{font-size:12.5px;color:#7a6c50;margin:0}
   .paywall-gate .gate-sub[hidden]{display:none}
+  /* 2026-12-28 다트: 고객 결과지의 실패·환불 안내, 기존 인쇄 규칙 유지. */
+  #gateRefundPanel{box-sizing:border-box;max-width:420px;margin:20px auto 0;padding:16px;border:1px solid #c8a766;border-radius:16px;background:#fffaf0;color:#493829;text-align:left;line-height:1.65;overflow-wrap:anywhere}
+  #gateRefundPanel[hidden],#gateRefundBtn[hidden],#gateRefundStatus[hidden]{display:none!important}
+  #gateRefundPanel p{margin:0 0 12px;font-size:16px;color:#493829;line-height:1.65}
+  #gateRefundPanel p:last-child{margin-bottom:0}
+  #gateRefundPanel a{font-weight:700;color:#68262d;text-decoration:underline}
+  #gateRefundBtn{box-sizing:border-box;width:100%;min-height:48px;padding:11px 14px;margin:0 0 12px;border:1px solid #813139;border-radius:12px;background:#813139;color:#fff;font:inherit;font-weight:700;font-size:17px;line-height:1.35;cursor:pointer}
+  #gateRefundBtn:disabled{opacity:.65;cursor:wait}
+  #gateRefundStatus{font-weight:700}
   .paywall-gate.siki-recovery-mode{background:#fff;border:1px solid #e5d6b8;border-radius:24px;padding:28px clamp(12px,4vw,24px);margin:22px 0 30px}
   .paywall-gate #gateWaitNotice[hidden]{display:none}
   .siki-recovery{margin:20px auto 26px;max-width:420px;text-align:center}
@@ -825,6 +834,12 @@
             </div>
             <p class="gate-actions" id="gateActions"><a class="go" id="gatePayLink" href="pay.html">결제 화면으로 가기 →</a></p>
             <p class="gate-sub" id="gateSub" hidden></p>
+            <section id="gateRefundPanel" class="no-print" hidden aria-label="환불 및 고객센터 안내">
+              <p id="gateRefundPolicy">결제 승인 후 24시간 이내 결과를 제공하지 못하거나 미발급 상태라면 전액 환불을 요청할 수 있습니다. 접수 후 3영업일 이내 원래 결제수단으로 환불을 처리하며, 카드사 처리에 3~5영업일이 추가될 수 있습니다.</p>
+              <button type="button" id="gateRefundBtn" hidden>전액 환불 요청하기</button>
+              <p id="gateRefundStatus" role="status" aria-live="polite" hidden></p>
+              <p>고객센터 <a href="tel:010-2725-6121">010-2725-6121</a><br><a href="mailto:tonghapbiz@gmail.com">tonghapbiz@gmail.com</a><br><a href="support.html#contact">1:1 문의</a> · <a href="policy.html#refund">환불 규정</a></p>
+            </section>
           </section>
 
           <section class="need-info" id="needInfo" hidden>
@@ -1077,6 +1092,57 @@
       var timer = setInterval(tick, 1000);
       return function stop() { clearInterval(timer); tick(); box.hidden = true; setRecoverySpeech(''); return Math.floor((Date.now() - started) / 1000); };
     }
+    function showReadingFailure(kind, detail, title, text, pay, sub) {
+      var d = detail && typeof detail === 'object' ? detail : {};
+      var known = d.error === 'reading_incomplete' || d.error === 'reading_retry_needed';
+      var terminal = d.terminal === true || d.error === 'reading_terminal_failure' || d.error === 'reading_budget_exhausted';
+      var requested = d.refundRequested === true || d.error === 'reading_refund_requested';
+      var progress = d.inProgress === true || d.error === 'reading_in_progress';
+      var remaining = d.retryRemaining;
+      var retry = known && d.retryable === true && Number.isInteger(remaining) && remaining > 0 && !terminal && !requested && !progress;
+      var panel = $('gateRefundPanel'), button = $('gateRefundBtn'), status = $('gateRefundStatus');
+      panel.hidden = false; sub.hidden = true; text.hidden = false; pay.hidden = false;
+      $('gateRefundPolicy').hidden = !(terminal || requested || retry || progress || d.refundEligible === true);
+      pay.textContent = '고객센터 문의하기'; pay.href = 'support.html#contact';
+      if (requested) {
+        title.textContent = '환불 요청을 접수했습니다';
+        text.textContent = '결제 취소 확인 전까지는 환불 완료가 아닙니다. 고객센터에서 원래 결제수단으로 전액 환불을 처리합니다.';
+        status.hidden = false; status.textContent = '환불 요청 접수 · 결제 취소 확인 대기';
+      } else if (terminal) {
+        title.textContent = '죄송합니다. 결과지를 완성하지 못했습니다';
+        text.textContent = '더 이상 결과지 작성 시도를 할 수 없습니다. 결제가 완료되었지만 결과지는 발급하지 못했습니다. 전액 환불을 요청하실 수 있습니다.';
+      } else if (progress) {
+        title.textContent = '결과지를 작성하고 있습니다';
+        text.textContent = '서버에서 작성하거나 처리 중입니다. 반복해서 다시 시도할 필요는 없습니다. 계속 지연된다면 고객센터에 문의해 주세요.';
+      } else if (retry) {
+        title.textContent = '죄송합니다. 풀이 보완이 필요합니다';
+        text.textContent = '작성한 부분을 보관하고 있습니다. 부족한 부분만 다시 보완할 수 있습니다. 남은 보완 기회: ' + remaining + '회.';
+        pay.textContent = '다시 시도하기 (' + remaining + '회 남음)'; pay.href = location.href;
+      } else {
+        title.textContent = kind === 'network' ? '서버에 연결하지 못했습니다' : '결과지 상태를 확인하지 못했습니다';
+        text.textContent = '결과지 작성 또는 접수 여부를 확인하지 못했습니다. 중복 요청을 피하려고 다시 시도하기 버튼은 표시하지 않습니다. 주문번호와 함께 고객센터에 문의해 주세요.';
+      }
+      button.hidden = !(d.refundEligible === true && !requested);
+      button.disabled = false;
+      if (!button.hidden) {
+        button.onclick = async function () {
+          if (!window.confirm('아직 발급받지 못한 결과지의 전액 환불을 요청하시겠습니까? 결제 취소가 확인되기 전에는 환불 완료가 아닙니다.')) return;
+          button.disabled = true; pay.hidden = true; status.hidden = false; status.textContent = '환불 요청을 접수하는 중입니다…';
+          var res;
+          try { res = await window.SajuApi.post('reading', {orderId:orderId, token:token, action:'request-refund'}, {timeout:60000}); } catch (_) { res = null; }
+          var x = res && res.data;
+          if (res?.ok && x?.ok === true && x.refundRequested === true && x.refundConfirmed === false && x.refundStatus === 'requested') {
+            showGate('reading_refund', {...x, error:'reading_refund_requested'});
+            return;
+          }
+          // Never claim completion or repeat a generation on a partial/unknown response.
+          button.disabled = false;
+          status.textContent = '접수 확인을 하지 못했습니다. 환불 요청만 다시 확인하거나 고객센터에 문의해 주세요. 결과지 재생성은 하지 않았습니다.';
+          pay.hidden = false; pay.href = 'support.html#contact'; pay.textContent = '고객센터 문의하기';
+          button.textContent = '환불 요청 다시 확인';
+        };
+      }
+    }
     function showGate(kind, detail) {
       var gate = $('paywallGate');
       $('resultContent').hidden = true;
@@ -1089,6 +1155,8 @@
       var title = $('gateTitle'), text = $('gateText'), actions = $('gateActions'), sub = $('gateSub');
       var pay = $('gatePayLink');
       setRecoverySpeech(''); text.hidden = false;
+      $('gateRefundPanel').hidden = true; $('gateRefundBtn').hidden = true; $('gateRefundBtn').onclick = null;
+      $('gateRefundBtn').textContent = '전액 환불 요청하기'; $('gateRefundStatus').hidden = true; $('gateRefundStatus').textContent = '';
       if (kind === 'loading' || kind === 'preview_loading') {
         title.textContent = kind === 'preview_loading' ? '사주 결과지를 준비하고 있습니다' : '결제를 확인하고 결과지를 준비하고 있습니다';
         text.textContent = kind === 'preview_loading' ? '선택하신 도사의 자료를 불러오는 중입니다.' : '정확한 명식과 장문 풀이를 준비하고 있습니다. 약 120초가량 걸릴 수 있습니다.';
@@ -1154,22 +1222,8 @@
         setRecoverySpeech('죄송합니다. 계산이 오래 걸려 이번 풀이를 완성하지 못했어요. 다시 한 번 눌러 주세요.');
         pay.textContent = '다시 시도하기'; pay.href = location.href; pay.hidden = false;
         sub.hidden = false; sub.textContent = '다시 시도해도 실제 결제는 발생하지 않습니다.';
-      } else if (kind === 'ai_failed') {
-        title.textContent = '죄송합니다. 풀이 작성이 지연되었습니다.';
-        text.hidden = true;
-        setRecoverySpeech('죄송합니다. 계산이 오래 걸려 이번 풀이를 완성하지 못했어요. 다시 한 번 눌러 주세요.');
-        pay.textContent = '다시 시도하기'; pay.href = location.href; pay.hidden = false;
-        sub.hidden = false; sub.textContent = '계속 열리지 않으면 고객센터에 주문번호를 알려 주세요.';
-      } else if (kind === 'network') {
-        title.textContent = '서버에 연결하지 못했습니다';
-        text.textContent = '인터넷 연결을 확인한 뒤 아래 버튼으로 다시 시도해 주세요.';
-        pay.textContent = '다시 시도하기'; pay.href = location.href; pay.hidden = false;
-        sub.hidden = true;
       } else {
-        title.textContent = '결과지를 열지 못했습니다';
-        text.textContent = '잠시 뒤 다시 시도해 주세요. 계속 열리지 않으면 고객센터로 주문번호를 알려 주세요.';
-        pay.textContent = '다시 시도하기'; pay.href = location.href; pay.hidden = false;
-        sub.hidden = !detail; sub.textContent = detail ? String(detail) : '';
+        showReadingFailure(kind, detail, title, text, pay, sub);
       }
       document.title = title.textContent + ' | 사주도사';
     }
@@ -1339,9 +1393,12 @@
           : (err === 'refunded' || res.status === 410) ? 'refunded'
           : (err === 'invalid_token' || res.status === 403) ? 'forbidden'
           : (res.status === 404) ? 'notfound'
-          : (err === 'ai_failed' || res.status === 502) ? 'ai_failed'
+          : (err === 'reading_terminal_failure' || err === 'reading_budget_exhausted' || res.data?.terminal === true) ? 'reading_terminal'
+          : (err === 'reading_refund_requested' || res.data?.refundRequested === true) ? 'reading_refund'
+          : (err === 'reading_in_progress' || res.data?.inProgress === true) ? 'reading_in_progress'
+          : (err === 'reading_retry_needed' || err === 'reading_incomplete' || res.status === 502) ? 'ai_failed'
           : 'error';
-        showGate(kind, res.data && res.data.message);
+        showGate(kind, res.data);
         return;
       }
       renderVerified(res.data.order, res.data.reading);
