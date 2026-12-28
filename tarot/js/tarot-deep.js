@@ -175,7 +175,6 @@
     const out = document.getElementById('lum-outcome'); if (!out) return;
     let box = document.getElementById('lum-deep');
     if (!box) { box = el('section'); box.id = 'lum-deep'; const pager = document.getElementById('lum-card-pager'); (pager || document.getElementById('lum-spread')).after(box); }
-    const ask = out.querySelector('.bm-ask'); // 다시 그려도 사주 안내 상자를 잃지 않게 먼저 잡아 둔다
     box.replaceChildren();
     const id = topic?.id && TOPIC[topic.id] ? topic.id : 'love';
     const T = TOPIC[id], word = TOPIC_WORD[id];
@@ -204,14 +203,85 @@
       const part=el('section','lum-deep-part');
       part.append(el('h4',null,title),el('p',null,r.body));
       // A real-life example is guidance in addition to the position's actual reading.
-      if(!personal?.rejection)part.append(el('p',null,scenes[id][slot]));
+      if(!personal?.rejection&&!personal?.safety)part.append(el('p',null,scenes[id][slot]));
       if(personal?.rejection||i===selectedSlots.length-1)part.append(el('p',null,r.action));
       if(i)addCrest(sec1,['205543','205624','205842','205713'][(i-1)%4]);
       sec1.append(part);
     });
-    const hook=window.StarlightSpread.sajuHook(personal,picked.at(-1)?.name);
-    if(hook){const h=el('p','lum-saju-link',hook);h.style.cssText='margin-top:18px;font-weight:800;word-break:keep-all';sec1.append(h);}
     box.append(sec1);
+    // 2026-12-28 12:15 KST 다트: 실제 유료 결과의 선택별 심층 풀이. 카드 자리와 질문으로 연결.
+    const detail = el('div','lum-deep-card');
+    detail.append(el('h3','lum-deep-title',picked.length===5?'다섯 장 종합 심층 풀이':'세 장 기본 심층 풀이'));
+    const chosenTopic = personal?.recognized && TOPIC[personal.key] ? personal.key : id;
+    const plans = {
+      love:[
+        ['지금 살필 현실','관심이 있는 사람의 행동을 살피려면 연락을 시작하는 쪽, 약속을 잡는 쪽, 서로의 시간을 배려하는 쪽을 나누어 생각해 보세요. 한 번의 다정한 말보다 반복해서 서로 시간을 내는 행동이 관계를 이해하는 데 더 도움이 됩니다. 이미 분명한 거절이 있었다면 다시 확인하려 하지 않는 것이 중요해요.'],
+        ['다음 일주일','상대가 대화를 원하고 아직 거절하지 않은 경우에만 부담 없는 안부를 한 번 전해 보세요. 기대한 대답이 오지 않더라도 자신의 하루 전체를 그 답에 맡기지 마세요. 상대방의 뜻을 존중하면서 내 생활에 집중하는 시간을 확보해 두면 관계를 바라보는 마음도 차분해집니다.'],
+        ['판단을 바꾸는 신호','서로 자발적으로 대화를 이어 가고 약속을 실제로 지키는가를 기준으로 삼으세요. 반대로 연락을 불편해하거나 거리를 요청한다면 그 뜻에 맞추세요. 상대 마음을 카드로 단정하지 말고 확인된 행동을 바탕으로 판단하세요.']],
+      money:[
+        ['지금 살필 현실','돈에 대한 마음이 조급할수록 예상하는 수입과 이미 확보한 수입을 따로 놓아 보세요. 고정 지출과 예비 자금까지 살피면 눈앞의 기회가 부담인지 여유인지 좀 더 선명하게 보입니다. 카드가 금전적 결과를 보장하지는 않으므로 실제 숫자를 기준으로 삼으세요.'],
+        ['다음 일주일','일주일 동안 지출을 생활에 반드시 필요한 것, 시간을 두고 골라도 되는 것, 지금은 없어도 되는 것으로 구분해 보세요. 그중 한 항목의 조건을 확인하는 것만으로도 마음이 급할 때 내리는 결정을 줄일 수 있습니다. 큰 계약이나 투자 결정은 전문가와 실제 조건을 검토하세요.'],
+        ['판단을 바꾸는 신호','일정 기간 실제 수입과 지출이 계획과 맞는지 확인하고, 예상 밖 지출이 생겨도 감당할 여력이 있는지 보세요. 상황이 달라졌다면 카드의 해석에 맞추려 하지 말고 재정 계획을 현실에 맞게 수정하세요.']],
+      business:[
+        ['지금 살필 현실','사업이 잘된다는 말은 한 가지 모습이 아니에요. 처음 방문한 사람이 상품을 이해하는 것, 신청한 사람이 끝까지 이용하는 것, 결과를 받고 다시 찾거나 소개하는 것은 서로 다른 단계입니다. 지금 어느 단계에 가장 힘이 필요한지 나누어 보면 막연한 번창의 소원이 손에 잡히는 과제가 됩니다.'],
+        ['다음 일주일','첫날에는 처음 방문하는 손님의 입장에서 가격과 상품 안내, 신청 절차를 직접 확인하세요. 다음에는 한 가지 개선만 적용하고 방문·신청·완료 수를 같은 기준으로 기록하세요. 홍보만 늘리거나 가격부터 바꾸기보다 사람들이 망설이는 이유를 찾아보는 작은 시험이 먼저입니다.'],
+        ['판단을 바꾸는 신호','조회수가 올라가도 신청이나 만족도가 그대로라면 성공의 신호라고 단정하기는 어려워요. 반대로 소수라도 만족한 손님이 자발적으로 다시 찾아온다면 그 경험을 어떻게 반복할지 살펴보세요. 비용과 수익을 함께 확인하고 한 단계씩 넓혀 가는 편이 안정적입니다.']],
+      work:[
+        ['지금 살필 현실','일이 잘 풀리지 않는 이유를 내 능력 부족으로만 받아들이지 마세요. 업무의 목표와 평가 기준이 명확한지, 필요한 권한이나 시간이 주어졌는지, 내가 실제로 바꿀 수 있는 부분이 무엇인지 나누어 생각해 보세요. 그래야 내 노력을 어디에 쏟을지 결정할 수 있어요.'],
+        ['다음 일주일','막히는 과제 하나를 골라 필요한 기준과 완료 조건을 한 문장씩 정리하세요. 혼자 해결할 부분과 협의해야 할 부분을 구분해 실제 피드백을 받아 보세요. 직장을 바꾸고 싶다면 현재의 불편과 새 환경에서 확인할 조건을 각각 적어 비교해 보세요.'],
+        ['판단을 바꾸는 신호','작업 기준이 명확해졌을 때 부담이 줄고 결과가 개선되는지 관찰하세요. 환경의 문제가 계속된다면 다른 선택을 알아볼 근거가 되고, 방법을 바꿨을 때 개선된다면 지금 자리에서도 여지가 있다는 뜻입니다.']],
+      health:[
+        ['지금 살필 현실','카드의 상징을 몸의 상태나 병의 징후로 해석하지는 않습니다. 다만 일상 속에서 어떤 일정이나 의무 때문에 쉬지 못하는지, 편안하게 숨 돌리는 시간이 있는지 되짚을 수 있어요. 건강이 걱정되는 증상은 의료진과 직접 상의하는 것이 중요합니다.'],
+        ['다음 일주일','일정에 짧은 휴식 시간을 먼저 놓고 무리한 약속 하나를 줄일 수 있는지 보세요. 불편한 증상이 지속된다면 기록해 진료 때 설명할 수 있도록 준비하세요. 모든 문제를 마음가짐으로 해결하려고 자신을 다그칠 필요는 없어요.'],
+        ['판단을 바꾸는 신호','어떤 일상 조건에서 편안함이 달라지는지 살펴보고, 증상이나 걱정이 지속된다면 전문가에게 도움을 요청하세요. 카드가 아니라 실제 건강 상태와 의료진의 판단을 우선하세요.']],
+      relationship:[
+        ['지금 살필 현실','사람 사이에서 힘든 일은 상대가 한 말과 내가 그 말에 붙인 의미가 서로 다를 때 커지곤 해요. 기억나는 문장, 실제 행동, 나의 감정을 각각 구분해 보세요. 내가 지켜야 할 선과 상대에게 기대하는 바가 명확해지면 어긋난 부분을 찾기가 쉬워집니다.'],
+        ['다음 일주일','오해를 풀고 싶은 사람이 대화할 의사가 있다면 한 가지 사실만 짧게 확인해 보세요. 서로 바라는 것을 하나씩 말하고 바로 답을 요구하지 않는 것도 좋습니다. 대화가 어려운 상대에게는 설득보다 거리를 두고 믿을 만한 사람의 도움을 받는 편이 낫습니다.'],
+        ['판단을 바꾸는 신호','서로의 부탁과 거절을 존중하고 합의한 약속을 지키는지 보세요. 사과나 좋은 말 자체보다 실제 행동이 반복되는지 중요합니다. 관계를 유지하기 위해 나만 계속 힘을 쓰고 있다면 그 방식이 나에게 맞는지 돌아보세요.']]
+    };
+    const spanNames=picked.map((c,i)=>c.name+'('+window.StarlightSpread.directionName(!!directions[i])+')');
+    detail.append(el('p',null,'이번에 고른 카드는 '+spanNames.join(' · ')+'입니다. 각각을 떼어서 좋은 카드와 나쁜 카드로 가르기보다, 처음 상황에서 막힌 부분을 지나 마지막 조언에 닿는 한 편의 이야기로 읽어 보겠습니다.'));
+    picked.forEach((c,i)=>{
+      const r=positions[i]||window.StarlightSpread.practical(cards,c,chosenTopic,i,!!directions[i]);
+      const label=i===0?'현재의 단서':i===1?'막힘을 이해할 때':i===picked.length-1?'마지막 카드가 건네는 방향':i===2?'놓치고 있던 관점':'다른 선택으로 넓히기';
+      const p=el('section','lum-deep-part');
+      p.append(el('h4',null,label+' · '+spanNames[i]));
+      // 2026-12-28 다트: 78장 장문 원고를 다장 풀이에도 실제 사용.
+      // 앞 장과 같은 문단을 복사하지 않고, 카드 그림의 의미와 선택한 주제에 맞는 장문을 활용한다.
+      const ix=cards.indexOf(c), long=window.StarlightLongData?.[ix], plus=window.StarlightPlus?.[ix];
+      if(!personal?.safety&&!personal?.rejection && long){
+        const field={love:'love',relationship:'love',work:'work',money:'money',business:'biz',health:'body'}[chosenTopic];
+        const passages=[
+          ...(directions[i]&&long.rev?[long.rev]:[]),
+          ...(long.deep||[]).slice(0,picked.length===5?3:2),
+          ...(long[field]||[]).slice(0,picked.length===5?2:1),
+          ...(picked.length===5?(plus||[]).slice(0,2):[])
+        ];
+        [...new Set(passages)].filter(x=>typeof x==='string'&&x.trim()).forEach(x=>p.append(el('p',null,x.replace(/\*\*/g,''))));
+        p.append(el('p',null,'이 자리에서 자신에게 묻고 싶은 한 가지: '+question(ix)));
+      }else if(personal?.rejection){
+        p.append(el('p',null,'이 카드가 비추는 것은 상대의 마음을 알아내는 방법이 아니라 내 감정과 선택의 자리입니다. '+ (i===0?'마음이 아픈 사실을 인정하고 그 감정을 억지로 끝내려 하지 마세요.':i===picked.length-1?'내 생활의 작은 즐거움과 지지해 주는 사람을 돌아보세요.':'이미 거절한 상대에게 답을 요구하지 않고 마음을 돌볼 시간을 마련해 보세요.')));
+      }else if(personal?.safety){
+        p.append(el('p',null,'위에 안내된 안전한 도움과 현실의 판단을 먼저 챙겨 주세요. 카드가 위험한 결정을 대신할 수는 없어요.'));
+      }else{
+        p.append(el('p',null,readingOf(cards,c).detail));
+        p.append(el('p',null,'이 자리에서 자신에게 묻고 싶은 한 가지: '+question(ix)));
+      }
+      detail.append(p);
+    });
+    if(personal?.rejection){
+      detail.append(el('h4',null,'이 관계에서 꼭 지킬 것'),el('p',null,'좋아하는 마음은 부끄러운 일이 아니지만 상대의 선택까지 내 책임은 아니에요. 명확히 거절했다면 추가 연락을 멈추고 나 자신이 좋아하는 일과 편안한 사람에게 정성을 돌려 주세요. 아직 확인되지 않은 감정이라면 추측을 사실로 채우지 말고, 상대가 원하지 않는 연락은 하지 마세요.'));
+    }else if(!personal?.safety){
+      plans[chosenTopic].forEach(([heading,copy])=>{const part=el('section','lum-deep-part');part.append(el('h4',null,heading),el('p',null,copy));detail.append(part);});
+      if(picked.length===5){
+        const branch=el('section','lum-deep-part');
+        branch.append(el('h4',null,'두 가지 선택을 비교하는 종합 조언'),
+          el('p',null,'세 번째 '+spanNames[2]+'은 미처 살피지 못한 조건을, 네 번째 '+spanNames[3]+'은 지금과 다른 선택을 비추는 자리에 놓였습니다. 두 카드의 차이를 비교할 때는 내가 직접 바꿀 수 있는 것과 다른 사람의 선택이나 환경에 달린 것을 먼저 구분해 보세요.'),
+          el('p',null,'현재 방식은 유지하되 작은 부분을 고치는 길과, 일부 조건을 바꾸어 새로운 방식을 시험하는 길을 비교하세요. 각각 필요한 시간과 부담, 되돌릴 수 있는 범위를 적고 실제로 확인할 기준 하나를 정하세요. 마지막 '+spanNames[4]+'의 조언에 비추어 무엇을 먼저 살필지 정하면 한꺼번에 모든 것을 결정할 필요가 없습니다.'));
+        detail.append(branch);
+      }
+    }
+    box.append(detail);
     // 2. 내년 달마다
     const Y = new Date().getFullYear() + 1;
     const rest = cards.filter(c => !picked.includes(c));
@@ -266,8 +336,6 @@
     };
     const closing=closingByTopic[id], lastLens=lens(cards.indexOf(picked.at(-1)));
     sec2.append(el('p','lum-deep-note',personal?.rejection?personal.takeaway:closing[0]+' '+closing[1][Number.isInteger(lastLens)&&lastLens>=0&&lastLens<4?lastLens:0]));
-    if (ask) box.append(ask); // 2026-12-26 우석님: 1월~12월 풀이보다 앞
-    if(hook){const h=el('p','lum-saju-link','열두 달의 흐름이 왜 이렇게 오고 언제 크게 바뀌는지는, 타고난 사주 원국과 10년 단위의 대운에서 정확히 볼 수 있어요.');h.style.cssText='margin-top:18px;font-weight:800;word-break:keep-all';sec2.append(h);}
     box.append(sec2);
   }
   window.StarlightDeep = Object.freeze({ render, question, together });

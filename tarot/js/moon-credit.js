@@ -69,12 +69,12 @@
     const spread=$('lum-spread'),cards=Array.from(spread.children);
     if(page<0||page>=cards.length)return;
     resultPage=page;
-    cards.forEach((card,i)=>{card.hidden=i!==page;});
+    cards.forEach(card=>{card.hidden=false;}); // 2026-12-28 다트: 구매한 카드 전체를 한 화면에서 읽는다.
     $('lum-card-page').textContent=(page+1)+' / '+cards.length+'장';
     $('lum-card-prev').disabled=page===0;
     $('lum-card-next').disabled=page===cards.length-1;
     $('lum-card-pager').hidden=cards.length<2;
-    if(focus)cards[page].focus();
+    if(focus){cards[page].scrollIntoView({block:'start',behavior:'smooth'});cards[page].focus({preventScroll:true});}
   }
   $('lum-card-prev').addEventListener('click',()=>showResultPage(resultPage-1,true));
   $('lum-card-next').addEventListener('click',()=>showResultPage(resultPage+1,true));

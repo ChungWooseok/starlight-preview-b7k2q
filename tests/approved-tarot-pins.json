@@ -15,7 +15,7 @@
       "file": "tarot/js/tarot-deep.js",
       "start": "    const closingByTopic={",
       "end": "    box.append(sec2);",
-      "fingerprint": "c1cf7cd6b320c5c8"
+      "fingerprint": "97aed8c9344dcdcb"
     },
     {
       "label": "3장·5장 자동 결과",
