@@ -1139,6 +1139,12 @@
         text.textContent = '주문번호가 정확한지 확인해 주세요. 받으신 결과 링크를 다시 열어 보시고, 계속 열리지 않으면 고객센터로 알려 주세요.';
         pay.textContent = '사주도사 첫 화면으로 →'; pay.href = 'index.html'; pay.hidden = false;
         sub.hidden = false; sub.textContent = '문의: support.html 고객센터';
+      } else if (kind === 'preview_ai_failed' && detail?.error === 'admin_preview_migrating') {
+        title.textContent = '관리자 개인 사주 시험 연결을 수정하고 있습니다';
+        text.hidden = false;
+        text.textContent = '개인 입력 결과지의 생성 방식을 안전한 구간 작성으로 전환 중입니다. 이 화면을 반복해서 눌러도 새 AI 풀이가 시작되지는 않습니다.';
+        pay.textContent = '관리자 화면으로 돌아가기'; pay.href = 'admin/index.html'; pay.hidden = false;
+        sub.hidden = false; sub.textContent = '기존 고객 결제나 발급 기록에는 영향을 주지 않습니다.';
       } else if (kind === 'preview_ai_failed') {
         title.textContent = '죄송합니다. 풀이 작성이 지연되었습니다.';
         text.hidden = true;
