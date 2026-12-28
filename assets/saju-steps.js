@@ -11,7 +11,7 @@
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const p2 = n => String(n).padStart(2, '0');
   const nameBox = $(money ? 'money-name' : 'nameField');
-  const teacher = money ? { name: '태산도사', portrait: 'assets/teachers/t4.webp' } : (window.SAJUBOSAL_TEACHERS || {})[new URLSearchParams(location.search).get('teacher') || 'wolhyang'] || {};
+  const teacher = money ? { name: '태산도사', portrait: '/assets/teacher-04-taesan.webp' } : (window.SAJUBOSAL_TEACHERS || {})[new URLSearchParams(location.search).get('teacher') || 'wolhyang'] || {};
   let called = ''; try { called = localStorage.getItem('sajudosa-call-name') || ''; } catch {}
   /* 첫 화면에서 부를 이름을 정한 손님에게는 이름을 다시 묻지 않는다 (2026-12-24 우석님 지시) */
   let known = !!called && called !== '-';
@@ -28,7 +28,8 @@
   #saju-steps .bar{width:calc(100% - 44px);max-width:476px;height:7px;margin:6px 0 0;border-radius:9px;background:#ececf1;overflow:hidden}
   #saju-steps .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffb52e,#e8407f,#7a4bea);transition:width .25s}
   #saju-steps .body{flex:0 1 auto;width:100%;max-width:520px;overflow-y:auto;padding:clamp(20px,4vh,60px) 22px 4px}
-  #saju-steps .face{display:block;width:92px;height:92px;margin:0 auto 14px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 4px #fff,0 0 0 6px #e6c566,0 8px 18px rgba(0,0,0,.18)}
+  /* 2026-12-28 13:56 KST 다트: 원본 도사 사진 전체를 기존 92px보다 두 배 이상 크게 표시. */
+  #saju-steps .face{display:block;width:clamp(184px,48vw,224px);max-width:100%;height:auto;margin:0 auto 22px;border-radius:12px;object-fit:contain;box-shadow:0 0 0 3px #fff,0 0 0 5px #e6c566,0 8px 18px rgba(0,0,0,.18)}
   #saju-steps h2{margin:0 0 8px;color:#17171c;font-family:inherit;font-size:27px;font-weight:900;line-height:1.35;letter-spacing:-.02em;text-align:center;outline:none}
   #saju-steps p{margin:0 0 16px;color:#5b5b66;font-size:17px;line-height:1.55;text-align:center}
   #saju-steps .err{min-height:26px;margin:12px 0 0;color:#c4212f;font-weight:700}
