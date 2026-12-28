@@ -8,7 +8,7 @@
   const dailyDialog=document.getElementById('daily-join-dialog');
   const credits=window.StarlightDemoCredits;
   if(window.SajuTrial?.active()){
-    const n=document.createElement('p');n.textContent='1월 10일까지 카카오·구글 로그인 계정당 전체 서비스에서 무료 체험 1회';
+    const n=document.createElement('p');n.textContent='1월 10일까지 카카오·구글 로그인 계정당 타로 무료 체험 1회';
     n.style.cssText='text-align:center;font-size:16px;font-weight:800;color:#ffe099;margin:12px auto;word-break:keep-all';menu.prepend(n);
     for(const id of ['open-daily','entry-topics','entry-topics-special']){
       const option=document.getElementById(id);if(!option)continue;
