@@ -106,5 +106,12 @@
     if (!reply.ok || reply.data?.ok!==true) throw Error(reply.status===401||reply.status===403?'admin_required':(reply.data?.error||reply.error||'network'));
     return reply.data;
   }
-  window.SajuAdminPreview = Object.freeze({ ready, generateReport, callV7, get on() { return on && verifiedUntil>Date.now(); }, requested, adminLogin });
+  // Admin-only free token-count diagnostic. Fixed body; never invokes the generation endpoint.
+  async function countV7() {
+    if (!(await ready) || !verifiedToken || verifiedUntil<=Date.now()) throw Error('admin_required');
+    const reply=await window.SajuApi.post('admin-reading-preview-v7-count',{action:'count'},{token:verifiedToken,timeout:90000});
+    if (!reply.ok || reply.data?.ok!==true) throw Error(reply.status===401||reply.status===403?'admin_required':(reply.data?.error||reply.error||'network'));
+    return reply.data;
+  }
+  window.SajuAdminPreview = Object.freeze({ ready, generateReport, callV7, countV7, get on() { return on && verifiedUntil>Date.now(); }, requested, adminLogin });
 })();
