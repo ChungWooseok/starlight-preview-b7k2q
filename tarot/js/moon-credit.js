@@ -13,6 +13,21 @@
   const cards=JSON.parse($('deck').textContent);
   const member=window.SajuMember?.enabled?window.SajuMember:null;
   let state={joined:false,balance:0}, pending=null, origin=null, topic=null;
+  // Account trial uses the server only. Never spend a paid ticket when trial eligibility is unknown.
+  const trial=()=>window.SajuTrial;
+  const trialActive=()=>trial()?.active()===true;
+  let trialState=null;
+  async function checkTrial(){
+    if(!trialActive()){trialState=null;return null;}
+    try {trialState=await trial().status();}
+    catch {trialState={ok:false,error:'trial_unavailable'};}
+    return trialState;
+  }
+  const trialAvailable=()=>trialActive()&&trialState?.ok===true&&trialState.available===true;
+  const trialGuest=()=>trialActive()&&(!trial()?.loggedIn()||['login_required','social_login_required'].includes(trialState?.error));
+  const normalEligible=()=>!trialActive()||(trialState?.ok===true&&trialState.available===false);
+  const trialPending=()=>trialActive()&&!normalEligible();
+  const trialCopy=()=>trialGuest()?'로그인하고 무료 체험':trialAvailable()?'무료 체험 시작':trialState?.ok?'체험 이용 완료':'체험 다시 확인';
   if(!member)try{const s=JSON.parse(sessionStorage.getItem(stateKey));if(s?.joined===true&&Number.isSafeInteger(s.balance)&&s.balance>=0)state=s;}catch{}
   let motorContext, motorBuffer, motorSource, motorPlayer;
   function playCounter(){
@@ -62,6 +77,11 @@
     title.textContent=flow.title+' '+won(flow.price);
     button.disabled=lack>0;
     button.textContent=lack>0?'결제 준비 중':'카드 고르기';
+    if(!admin()&&trialPending()){
+      $('lum-detail').textContent='카드 '+n+'장 · '+won(flow.price)+' 상당. 1월 10일까지 로그인 계정당 체험 1회. 결제하지 않습니다.';
+      button.disabled=false;
+      button.textContent=trialCopy();
+    }
     if(focus)title.focus();
   }
   let resultPage=0;
@@ -120,7 +140,14 @@
     return {picked,directions,personal:interpretation.personal,positions:interpretation.positions};
   }
   $('lum-join').addEventListener('click',()=>{join();if(member)return;if(pending)show(true);else $('lumina').querySelector('[data-tier]').focus();});
-  $('lumina').querySelectorAll('[data-tier]').forEach(b=>b.addEventListener('click',async()=>{await window.SajuAdminPreview?.ready;origin=b;const flow=catalog[b.dataset.tier];if(admin()||(state.joined&&state.balance>=flow.cost)){pending=null;$('lum-order').hidden=true;startPick(flow);return;}const pick=$('lum-pick');if(pick)pick.hidden=true;$('lum-outcome').hidden=true;pending=b.dataset.tier;show(true);}));
+  $('lumina').querySelectorAll('[data-tier]').forEach(b=>b.addEventListener('click',async()=>{
+    await window.SajuAdminPreview?.ready;origin=b;const flow=catalog[b.dataset.tier];
+    if(!admin()&&trialActive())await checkTrial();
+    if(admin()||trialAvailable()||(normalEligible()&&state.joined&&state.balance>=flow.cost)){
+      pending=null;$('lum-order').hidden=true;startAuthorizedPick(flow,!admin()&&trialAvailable());return;
+    }
+    const pick=$('lum-pick');if(pick)pick.hidden=true;$('lum-outcome').hidden=true;pending=b.dataset.tier;show(true);
+  }));
   $('lum-cancel').addEventListener('click',()=>{pending=null;$('lum-order').hidden=true;origin?.focus();});
   const checkout=$('credit-checkout');
   const success=$('credit-success');
@@ -174,15 +201,28 @@
     success.showModal();
     $('credit-success-title').focus();
   });
-  $('lum-primary').addEventListener('click',()=>{
+  $('lum-primary').addEventListener('click',async()=>{
     if(!pending)return;
-    const flow=catalog[pending];
+    const tier=pending,flow=catalog[tier],wasNormal=normalEligible();
+    await window.SajuAdminPreview?.ready;
+    if(!admin()&&trialActive()){
+      if(trialGuest()){trial().login();return;}
+      await checkTrial();
+      if(pending!==tier)return;
+      if(trialAvailable()){pending=null;$('lum-order').hidden=true;$('lum-outcome').hidden=true;startAuthorizedPick(flow,true);return;}
+      if(trialPending()){show();return;}
+      // Do not silently spend a previously owned ticket after the trial status changes.
+      if(!(state.joined&&state.balance>=flow.cost&&wasNormal)) {show();return;}
+    }
     if(!admin()){if(member&&!state.joined){member.choose();return;}join();
       if(state.balance<flow.cost){show();return;}}
     pending=null;
     $('lum-order').hidden=true;$('lum-outcome').hidden=true;
-    startPick(flow);
+    startAuthorizedPick(flow,false);
   });
+  // Store authorization outside the approved card-picker section so its animation and result timing stay byte-identical.
+  const trialFlows=new WeakSet();
+  function startAuthorizedPick(flow,useTrial=false){if(useTrial)trialFlows.add(flow);else trialFlows.delete(flow);startPick(flow);}
   /* 우석님 지시: 결제 후 바로 결과가 아니라, 엎어 둔 카드에서 직접 n장을 고르게 한다. */
   function startPick(flow){
     const need=flow.positions.length;
@@ -289,7 +329,24 @@
     pick.append(h,questionField,count,wrap,where,go);update();grid.scrollLeft=34*stride();showWhere();requestAnimationFrame(showWhere);setTimeout(showWhere,120);h.focus();
   }
   function openResult(flow,chosenCards,question){
+    const useTrial=trialFlows.has(flow);trialFlows.delete(flow);
     if(admin()){showResult(flow,chosenCards,question);return;}
+    if(useTrial){
+      const svc=flow===catalog.special?'tarot-special':'tarot-normal',rid=trial().requestId(),status=$('lum-status');
+      let inFlight=false;
+      const run=async()=>{
+        if(inFlight)return;inFlight=true;
+        status.textContent='무료 체험 확인 중입니다.';
+        let result;try{result=await trial().consume(svc,rid);}catch{result={ok:false,error:'trial_unavailable'};}
+        inFlight=false;
+        if(result?.ok===true){trialState={ok:true,available:false};showResult(flow,chosenCards,question);$('lum-result-ledger').textContent='무료 체험 · 결제 없음';return;}
+        status.textContent=trial().note(result?.error||'trial_unavailable');
+        if(['trial_unavailable','generation_in_progress'].includes(result?.error)){
+          const retry=document.createElement('button');retry.type='button';retry.className='lum-pick-go';retry.textContent='다시 확인';retry.onclick=run;status.append(retry);
+        }
+      };
+      run();return;
+    }
     if(state.balance<flow.cost)return;
     if(member){spendThenShow(flow,chosenCards,question);return;}
     state.balance-=flow.cost;save();paint();
@@ -324,8 +381,8 @@
   function setWallet(balance,gifted){$('lum-balance-value').dataset.gift=gifted?'on':'off';state={joined:true,balance};paint();if(pending)show();}
   /* 2026-12-23 우석님 지시: 오늘의 타로 한 장은 타로 풀이권 1장(10,000원). */
   const DAILY_COST=100;
-  let dailyRequest=null;
-  const canDaily=()=>admin()||(state.joined&&state.balance>=DAILY_COST);
+  let dailyRequest=null,dailyTrialRequest=null;
+  const canDaily=()=>admin()||trialAvailable()||!!dailyTrialRequest||(normalEligible()&&state.joined&&state.balance>=DAILY_COST);
   function askDaily(message){
     const d=$('daily-join-dialog'),lines=d.querySelectorAll('p'),button=$('daily-join-go');
     const lack=state.joined&&state.balance<DAILY_COST;
@@ -335,6 +392,11 @@
     lines[1].textContent=!state.joined&&member?'이미 회원이시면 로그인만 하시면 돼요.':lack?'다시 보려면 10,000원이 필요하고, 지금은 결제 준비 중이에요.':'카드를 고르면 타로 풀이권 1장을 써요.';
     button.disabled=lack;
     button.textContent=lack?'결제 준비 중':state.joined?'카드 고르기':member?'처음이에요 · 가입하고 풀이권 받기':'타로 풀이권 받고 카드 고르기';
+    if(!admin()&&trialPending()){
+      lines[0].textContent=message||'1월 10일까지 로그인 계정당 무료 체험 1회입니다.';
+      lines[1].textContent=trialGuest()?'카카오 또는 구글로 로그인해 주세요.':'다시 확인해 주세요.';
+      button.disabled=false;button.textContent=trialCopy();
+    }
     if(!d.open)d.showModal();
   }
   const DAILY_REQUEST='sajudosa-daily-request';
@@ -342,6 +404,14 @@
   async function spendDaily(){
     await window.SajuAdminPreview?.ready;
     if(admin())return Promise.resolve(true);
+    if(dailyTrialRequest||trialAvailable()){
+      dailyTrialRequest ||= trial().requestId();
+      let r;try{r=await trial().consume('tarot-daily',dailyTrialRequest);}catch{r={ok:false,error:'trial_unavailable'};}
+      if(r?.ok===true){dailyTrialRequest=null;trialState={ok:true,available:false};return true;}
+      if(r?.error!=='trial_unavailable'&&r?.error!=='generation_in_progress')dailyTrialRequest=null;
+      askDaily(trial().note(r?.error||'trial_unavailable'));return false;
+    }
+    if(trialPending()){askDaily();return false;}
     if(!canDaily()){askDaily();return Promise.resolve(false);}
     if(!member){state.balance-=DAILY_COST;save();paint();return Promise.resolve(true);}
     /* 요청 번호를 남겨 두어, 답을 못 받고 다시 눌러도 풀이권은 한 장만 쓰인다. 오류가 나면 고른 카드 그대로 다시 이어 간다. */
@@ -375,10 +445,10 @@
     d.addEventListener('close',()=>{d.remove();next();});
     document.body.append(d);d.showModal();
   }
-  function joinDaily(){if(member){if(!state.joined)member.choose();return;}join();}
+  function joinDaily(){if(trialGuest()){trial().login();return;}if(member){if(!state.joined)member.choose();return;}join();}
   window.addEventListener('admin-preview-on',()=>{if(pending)show();});
   /* 회원 방식에서 isJoined 는 화면을 막지 않고, 타로 풀이권 확인은 canDaily·spendDaily 가 합니다. */
-  window.StarlightDemoCredits=Object.freeze({isJoined:()=>admin()||(member?true:state.joined),join:joinDaily,canDaily,askDaily,spendDaily,setWallet,setReadingTopic:value=>{topic=value;}});
+  window.StarlightDemoCredits=Object.freeze({isJoined:()=>admin()||(member?true:state.joined),join:joinDaily,canDaily,askDaily,spendDaily,checkTrial,setWallet,setReadingTopic:value=>{topic=value;}});
   paint();
 })();
 

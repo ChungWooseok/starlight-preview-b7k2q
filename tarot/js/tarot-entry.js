@@ -7,6 +7,16 @@
   const reading=document.getElementById('reading');
   const dailyDialog=document.getElementById('daily-join-dialog');
   const credits=window.StarlightDemoCredits;
+  if(window.SajuTrial?.active()){
+    const n=document.createElement('p');n.textContent='1월 10일까지 카카오·구글 로그인 계정당 전체 서비스에서 무료 체험 1회';
+    n.style.cssText='text-align:center;font-size:16px;font-weight:800;color:#ffe099;margin:12px auto;word-break:keep-all';menu.prepend(n);
+    for(const id of ['open-daily','entry-topics','entry-topics-special']){
+      const option=document.getElementById(id);if(!option)continue;
+      const notice=document.createElement('span');notice.textContent='미이용 계정 · 무료 체험 대상';
+      notice.style.cssText='display:block!important;position:static!important;font-weight:800!important;font-size:clamp(12px,3.3vw,16px)!important;line-height:1.35!important;color:#fff!important;-webkit-text-fill-color:#fff!important;white-space:normal!important;word-break:keep-all!important;text-align:center!important;text-shadow:0 1px 3px #0009!important';
+      option.append(notice);
+    }
+  }
   function openDaily(){
     if(!credits?.canDaily())return;
     main.classList.remove('entry-view');
@@ -22,13 +32,18 @@
   }
   document.getElementById('open-daily').addEventListener('click',async()=>{
     await window.SajuAdminPreview?.ready;
+    await credits?.checkTrial?.();
     if(credits?.canDaily())openDaily();
     else credits?.askDaily();
   });
-  document.getElementById('daily-join-go').addEventListener('click',()=>{
+  document.getElementById('daily-join-go').addEventListener('click',async()=>{
     if(!credits)return;
-    credits.join();
+    if(window.SajuTrial?.active()&&window.SajuTrial.loggedIn()){
+      const response=await credits.checkTrial?.();
+      if(['login_required','social_login_required'].includes(response?.error)){credits.join();return;}
+    } else {credits.join();if(window.SajuTrial?.active())return;}
     if(credits.canDaily()){dailyDialog.close();openDaily();}
+    else credits.askDaily();
   });
   const byId=id=>document.getElementById(id);
   const topicsView=byId('reading-topics'), grid=byId('topic-grid'), choice=byId('topic-choice');
