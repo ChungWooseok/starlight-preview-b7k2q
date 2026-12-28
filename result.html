@@ -993,7 +993,8 @@
   <script src="assets/saju-personal.js?v=20261225-name1"></script>
   <script src="assets/saju-story.js?v=20261225-name1"></script>
 <script src="assets/voice-player.js"></script>
-<script src="assets/admin-preview.js?v=20261227-admin-recover"></script>
+<script src="assets/admin-preview.js?v=20261228-v7qa-review"></script>
+<script src="assets/admin-preview-v7.js?v=20261228-v7qa-review"></script>
 <script>window.SajuAdminPreview?.ready.then(function(){var badge=document.getElementById("admin-preview-badge"),page=document.querySelector("main.page");if(badge&&page)page.before(badge);});</script>
   <script>  (function () {
     'use strict';
@@ -1258,6 +1259,47 @@
     // unexpired draft. No names or birth information in the address; no paid order,
     // no archive, no server request, no certificate issuance.
     var previewKind = params.get('preview');
+    // Explicit, authenticated synthetic QA route. Never substitute for a customer's report.
+    if (previewKind === 'v7qa' && !orderId && !token && !params.has('draft')) {
+      (async function () {
+        showGate('preview_loading');
+        if (!(await window.SajuAdminPreview?.ready) || !window.SajuAdminPreview?.on) {
+          try { sessionStorage.removeItem('sajudosa-v7-synthetic-admin-session'); } catch {}
+          showGate('preview_admin_required'); return;
+        }
+        teacherId=Object.hasOwn(teachers,params.get('teacher'))?params.get('teacher'):'wolhyang';
+        try { var savedTrial=JSON.parse(sessionStorage.getItem('sajudosa-v7-synthetic-admin-session')||'null'); if(savedTrial?.synthetic===true&&savedTrial.exp>Date.now()&&Object.hasOwn(teachers,savedTrial.teacher)) teacherId=savedTrial.teacher; } catch {}
+        teacher=teachers[teacherId];
+        $('gateTitle').textContent='관리자 가상 종합 풀이 검수';
+        $('gateText').textContent='개인 사주가 아닌 고정된 가상 명식으로 AI 분량·구성을 검수합니다.';
+        var box=h('section','v7-admin-trial'); box.style.cssText='text-align:left;margin:24px auto;max-width:680px;line-height:1.8';
+        var choose=h('label','v7-teacher-choice','검수 도사: '),sel=h('select');sel.setAttribute('aria-label','검수 도사');
+        Object.keys(teachers).filter(function(k){return ['wolha','cheongun','wolhyang','taesan','cheonsu','cheongi'].includes(k);}).forEach(function(k){var o=h('option','',teachers[k].name);o.value=k;sel.append(o);});sel.value=teacherId;sel.onchange=function(){try{var saved=JSON.parse(sessionStorage.getItem('sajudosa-v7-synthetic-admin-session')||'null');if(saved?.synthetic===true&&saved.exp>Date.now()){sel.value=teacherId;return;}}catch{}var u=new URL(location.href);u.searchParams.set('teacher',sel.value);location.assign(u.href);};choose.append(sel);box.append(choose);
+        $('gateActions').before(box);
+        function renderTrial(r) {
+          // Use the existing report frame and chapter styling, but omit computed chart,
+          // certificate/issuance, live customer identity, and actual order controls.
+          $('paywallGate').hidden=true;
+          var out=h('article','v7-synthetic-report');out.style.cssText='text-align:left;line-height:1.8;margin:24px 0';
+          out.append(h('p','sample-notice','가상 명식 검수 · '+teacher.name+' · 공백 제외 '+r.meta.charCount.toLocaleString('ko-KR')+'자 · 발급 없음'));
+          function paras(parent,items){(items||[]).forEach(function(t){if(typeof t==='string')parent.append(h('p','',t.replaceAll('[고객님]','가상 손님')));});}
+          function chapter(title,items){var sec=h('section','chap');sec.append(h('h2','',title));paras(sec,items);out.append(sec);return sec;}
+          var x=r.reading;chapter('1. 총평',x.summary);var p=chapter('2. 타고난 성향',[...x.personality.top,...x.personality.bottom]);p.append(h('h3','','강점'));paras(p,x.personality.strengths);p.append(h('h3','','주의할 점'));paras(p,x.personality.cautions);
+          [['3. 일과 재물',x.work],['4. 관계와 인연',x.relation],['5. 건강과 생활',x.health]].forEach(function(z){var c=chapter(z[0],z[1].paras);c.append(h('h3','','생활 조언'));paras(c,z[1].tips);});
+          var m=chapter('6. 2027년 월별 흐름',x.monthsIntro);x.months.forEach(function(z){m.append(h('h3','',z.m+'월 · '+z.title));paras(m,z.paras);paras(m,[z.advice]);});
+          x.extras.forEach(function(z){chapter(z.title,z.paras);});chapter('가상 고민 답변',[x.question.quote,...x.question.paras]);chapter('7. 도사님 말씀',x.closing);
+          var print=h('button','go no-print','가상 검수 결과 PDF 저장·프린터 출력');print.type='button';print.onclick=function(){window.print();};out.append(print);
+          $('paywallGate').after(out);
+          document.title='가상 종합 AI 검수 결과 | 사주도사';
+        }
+        try{
+          if(!window.SajuAdminV7||!window.SajuAdminPreview.callV7)throw Error('preview_not_configured');
+          window.SajuAdminV7.mount({container:box,teacher:teacherId,call:window.SajuAdminPreview.callV7,storage:sessionStorage,clock:startPreviewClock,speech:setRecoverySpeech,render:renderTrial});
+        }catch(e){box.remove();showGate('preview_ai_failed',{error:'preview_not_configured'});$('gateText').hidden=false;$('gateText').textContent='검수 준비가 완료되지 않았습니다. 기존 결과 및 고객 결제는 변경되지 않았습니다.';}
+      })();
+      return;
+    }
+
     if ((previewKind === 'local' || previewKind === 'sample') && !orderId && !token && window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === false) {
       teacherId = Object.hasOwn(teachers, params.get('teacher')) ? params.get('teacher') : 'wolhyang';
       plan = params.get('plan') === 'premium' ? 'premium' : 'basic';
