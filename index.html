@@ -612,7 +612,7 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
   <!-- 2026-12-30 궁궐 문 인트로: 대문 통과 후 선택, 한 번 방문에 한 번 -->
   <div id="gateIntro" hidden>
     <video muted playsinline preload="auto" poster="assets/gate/gate-poster.jpg" src="assets/gate/gate-intro.mp4" aria-label="궁궐 문이 열리며 사주도사 안으로 들어가는 영상"></video>
-    <button type="button" class="gate-sound" hidden>🔊 소리 켜기</button>
+    <button type="button" class="gate-sound" aria-pressed="false">🔊 소리 켜기</button>
     <button type="button" class="gate-enter" hidden>영상 들어가기</button>
     <button type="button" class="gate-skip" hidden>영상 건너뛰기 ›</button>
   </div>
@@ -624,10 +624,9 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
     @media (min-aspect-ratio:3/4){#gateIntro video{object-fit:contain}}
     #gateIntro button{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));border:0;border-radius:999px;padding:14px 22px;font:700 18px/1.2 sans-serif;cursor:pointer}
     #gateIntro .gate-skip{right:18px;background:#ffd400;color:#221710}
-    #gateIntro .gate-sound{left:18px;background:rgba(0,0,0,.6);color:#fff}
+    #gateIntro .gate-sound{right:18px;top:calc(18px + env(safe-area-inset-top));bottom:auto;left:auto;background:rgba(0,0,0,.78);color:#fff;border:1px solid rgba(255,255,255,.65);font-size:16px;padding:12px 18px;z-index:2}
     #gateIntro button[hidden]{display:none}
     #gateIntro .gate-enter{left:50%;transform:translateX(-50%);width:min(78%,340px);bottom:calc(104px + env(safe-area-inset-bottom));background:#ffd400;color:#221710;font-size:26px;padding:20px 0;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-    #gateIntro.wait .gate-sound{display:none}
     #gateIntro.wait .gate-skip{right:50%;transform:translateX(50%);width:min(78%,340px);background:rgba(0,0,0,.7);color:#fff;padding:18px 0;font-size:20px}
   </style>
   <script>
@@ -643,10 +642,11 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
     var over;window.gateDone=new Promise(function(r){over=r});
     var root=document.documentElement,old=root.style.overflow;root.style.overflow='hidden';
     var enter=box.querySelector('.gate-enter'),skip=box.querySelector('.gate-skip'),sound=box.querySelector('.gate-sound');
-    var held=false,asked=false,entryTime=6.0,lastTime=0,stuckSince=Date.now(),watchdog;
+    var held=false,asked=false,soundChosen=false,entryTime=6.0,lastTime=0,stuckSince=Date.now(),watchdog;
     function close(){if(done)return;done=true;clearInterval(watchdog);box.classList.add('out');root.style.overflow=old;v.pause();setTimeout(function(){box.remove();over()},650)}
     skip.onclick=close;
-    sound.onclick=function(){v.muted=!v.muted;this.textContent=v.muted?'🔊 소리 켜기':'🔇 소리 끄기'};
+    function paintSound(){sound.textContent=v.muted?'🔊 소리 켜기':'🔇 소리 끄기';sound.setAttribute('aria-pressed',String(!v.muted))}
+    sound.onclick=function(){soundChosen=true;v.muted=!v.muted;paintSound();if(!held&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;paintSound();var q=v.play();if(q&&q.catch)q.catch(close)})}};
     // 원본 6.0초의 실내 장면에서만 선택지를 표시한다. 앞부분은 2배속(약 3초).
     v.playbackRate=2;
     v.ontimeupdate=function(){
@@ -656,10 +656,10 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
     };
     enter.onclick=function(){
       if(done||!held)return;
-      held=false;enter.hidden=true;sound.hidden=false;box.classList.remove('wait');v.playbackRate=1;
-      v.muted=false;sound.textContent='🔇 소리 끄기';
+      held=false;enter.hidden=true;box.classList.remove('wait');v.playbackRate=1;
+      if(!soundChosen)v.muted=false;paintSound();
       lastTime=v.currentTime;stuckSince=Date.now();
-      var q=v.play();if(q&&q.catch)q.catch(function(){v.muted=true;sound.textContent='🔊 소리 켜기';var r=v.play();if(r&&r.catch)r.catch(close)});
+      var q=v.play();if(q&&q.catch)q.catch(function(){v.muted=true;paintSound();var r=v.play();if(r&&r.catch)r.catch(close)});
     };
     v.onended=close;v.onerror=close;
     // 로딩/재생이 막혀도 방문자가 대문 앞에 갇히지 않도록 한다(선택 중에는 유지).
