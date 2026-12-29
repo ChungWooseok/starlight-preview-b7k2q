@@ -29,12 +29,17 @@
       if(!score){note.textContent='별을 눌러 주세요.';return;}
       if(body.value.trim().length<5){note.textContent='후기를 5글자 이상 적어 주세요.';return;}
       send.disabled=true;
-      try{await rpc('review_submit',{p_stars:score,p_name:name.value.trim(),p_body:body.value.trim()});send.textContent='고맙습니다. 받았어요';note.textContent='확인 뒤에 사이트에 보여 드려요.';name.disabled=body.disabled=true;}
+      try{await rpc('review_submit',{p_stars:score,p_name:name.value.trim(),p_body:body.value.trim()});send.textContent='고맙습니다. 눌러서 나가기';send.disabled=false;send.onclick=()=>(box.after_send||leave)();note.textContent='확인 뒤에 사이트에 보여 드려요.';name.disabled=body.disabled=true;}
       catch{send.disabled=false;note.textContent='지금은 저장이 안 됐어요. 잠시 뒤에 다시 눌러 주세요.';}
     };
     return box;
   };
   /* 2026-12-30 우석님: 풀이 중간에 두지 않고, 나갈 때 한 번만 보여 준다. 안 남기면 바로 나간다. */
+  /* 2026-12-30 우석님: 나가기를 누르면 정말 나간다. 창 닫기가 막히면 네이버로 보낸다. */
+  const leave=()=>{
+    if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://inappbrowser/close';return;}
+    window.close();setTimeout(()=>location.replace('https://www.naver.com/'),400);
+  };
   const pretty=box=>{
     const css=(n,text)=>{n.style.cssText=text.split(';').filter(Boolean).map(x=>x+' !important').join(';');};
     const q=x=>box.querySelector(x);
@@ -65,6 +70,7 @@
     const plain=(text,run)=>{const b=el(row,'button','',text);b.type='button';b.onclick=run;css(b,'min-height:40px;width:auto;margin:0;padding:6px 4px;border:0;border-radius:0;background:none;box-shadow:none;color:#5d5270;-webkit-text-fill-color:#5d5270;text-shadow:none;font:600 15px/1.3 Pretendard,Malgun Gothic,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer');return b;};
     plain('풀이 더 볼게요',()=>{asked=false;d.close();});
     plain('안 남기고 나가기',()=>{d.close();node.click();});
+    box.after_send=()=>{d.close();node.click();};
     d.addEventListener('close',()=>d.remove());
     d.addEventListener('cancel',()=>{asked=false;});
     document.body.append(d);d.showModal();
