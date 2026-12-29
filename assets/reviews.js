@@ -14,17 +14,17 @@
   style.textContent+='html body .rv-box .rv-stars button{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#6d6480!important;-webkit-text-fill-color:#6d6480!important;font-size:38px!important;text-shadow:none!important}html body .rv-box .rv-stars button.on{color:#FFD400!important;-webkit-text-fill-color:#FFD400!important}html body .rv-box .rv-send{background:#FFD400!important;color:#2a1438!important;-webkit-text-fill-color:#2a1438!important;border:0!important;text-shadow:none!important}';
   let cache;
   const force=(node,list)=>Object.entries(list).forEach(([k,v])=>node.style.setProperty(k,v,'important'));
-  const paintStar=(b,on)=>force(b,{background:'none',border:'0','box-shadow':'none',color:on?'#FFD400':'#6d6480','-webkit-text-fill-color':on?'#FFD400':'#6d6480','text-shadow':'none','font-size':'40px'});
+  const paintStar=(b,on)=>force(b,{background:'none',border:'0','box-shadow':'none',color:on?'#ffb300':'#b9aed0','-webkit-text-fill-color':on?'#ffb300':'#b9aed0','text-shadow':on?'0 2px 8px rgba(255,170,0,.55)':'none','font-size':'48px','min-width':'52px'});
   const published=()=>cache||(cache=rpc('review_public',{}).catch(()=>[]));
   const build=()=>{
     const box=document.createElement('div');box.className='rv-box';box.setAttribute('data-no-chunk','');
-    el(box,'h3','','풀이가 어땠나요? 후기를 남겨 주세요');
+    const head=el(box,'h3','','풀이가 어땠나요? 후기를 남겨 주세요');force(head,{color:'#FFD400','-webkit-text-fill-color':'#FFD400','text-shadow':'none','font-size':'21px'});
     const stars=el(box,'div','rv-stars');let score=0;
     const buttons=[1,2,3,4,5].map(n=>{const b=el(stars,'button','','★');b.type='button';paintStar(b,false);b.setAttribute('aria-label','별 '+n+'개');b.onclick=()=>{score=n;buttons.forEach((x,i)=>{x.classList.toggle('on',i<n);paintStar(x,i<n);x.setAttribute('aria-pressed',String(i<n));});};return b;});
     const name=el(box,'input');name.maxLength=12;name.placeholder='별명 (안 적으면 손님)';name.setAttribute('aria-label','별명');
     const body=el(box,'textarea');body.maxLength=500;body.placeholder='어떤 점이 도움이 됐는지 적어 주세요';body.setAttribute('aria-label','후기 내용');
     const send=el(box,'button','rv-send','후기 남기기');send.type='button';force(send,{background:'#FFD400',color:'#2a1438','-webkit-text-fill-color':'#2a1438',border:'0','text-shadow':'none'});
-    const note=el(box,'p','','확인 뒤에 별명과 후기가 사이트에 보일 수 있어요. 전화번호 같은 개인정보는 적지 마세요.');note.setAttribute('role','status');
+    const note=el(box,'p','','확인 뒤에 별명과 후기가 사이트에 보일 수 있어요. 전화번호 같은 개인정보는 적지 마세요.');note.setAttribute('role','status');force(note,{color:'#fff','-webkit-text-fill-color':'#fff','text-shadow':'none','font-size':'14px','font-weight':'500'});
     send.onclick=async()=>{
       if(!score){note.textContent='별을 눌러 주세요.';return;}
       if(body.value.trim().length<5){note.textContent='후기를 5글자 이상 적어 주세요.';return;}
@@ -32,8 +32,35 @@
       try{await rpc('review_submit',{p_stars:score,p_name:name.value.trim(),p_body:body.value.trim()});send.textContent='고맙습니다. 받았어요';note.textContent='확인 뒤에 사이트에 보여 드려요.';name.disabled=body.disabled=true;}
       catch{send.disabled=false;note.textContent='지금은 저장이 안 됐어요. 잠시 뒤에 다시 눌러 주세요.';}
     };
-    published().then(rows=>{if(!rows?.length)return;el(box,'h3','','손님 후기').style.marginTop='18px';rows.forEach(x=>{const item=el(box,'div','rv-item');el(item,'b','','★'.repeat(x.stars)+' '+x.name);el(item,'p','',x.body);});});
     return box;
   };
-  ['result','lum-summary'].forEach(id=>{const host=document.getElementById(id);if(host)host.append(build());});
+  /* 2026-12-30 우석님: 풀이 중간에 두지 않고, 나갈 때 한 번만 보여 준다. 안 남기면 바로 나간다. */
+  let asked=false;
+  const shown=s=>{const n=document.querySelector(s);return !!n&&n.getClientRects().length>0;};
+  const LEAVE='a[href]:not([href^="#"]):not([target="_blank"]),#site-exit,#site-exit-mid,#again,#topic-change,#lum-cancel';
+  addEventListener('click',event=>{
+    const node=event.target.closest&&event.target.closest(LEAVE);
+    if(asked||!node||node.closest('.rv-exit')||!(shown('#reading')||shown('#lum-summary')))return;
+    event.preventDefault();event.stopImmediatePropagation();asked=true;
+    const d=document.createElement('dialog');d.className='rv-exit';
+    force(d,{border:'0',padding:'0',background:'transparent',width:'min(440px,calc(100% - 24px))','max-height':'calc(100dvh - 24px)'});
+    const box=build();d.append(box);
+    const css=(n,text)=>{n.style.cssText=text.split(';').filter(Boolean).map(x=>x+' !important').join(';');};
+    const q=x=>box.querySelector(x);
+    css(box,'margin:0;box-sizing:border-box;padding:26px 20px 18px;border:3px solid #e9bd4b;border-radius:32px;background:linear-gradient(180deg,#fff6da 0,#ffffff 34%,#f6f1ff 100%);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px rgba(233,189,75,.55),0 24px 60px rgba(0,0,0,.55);text-align:center;font-family:Pretendard,Malgun Gothic,sans-serif;word-break:keep-all');
+    const mark=document.createElement('div');mark.textContent='💌';box.prepend(mark);css(mark,'font-size:46px;line-height:1;margin:0 0 8px');
+    const head=q('h3');head.textContent='오늘 풀이, 어떠셨어요?';css(head,'margin:0;font-size:25px;font-weight:900;line-height:1.35;color:#3a1d6b;-webkit-text-fill-color:#3a1d6b;text-shadow:none;background:none');
+    const sub=document.createElement('p');sub.textContent='별을 누르고 한마디만 남겨 주세요';head.after(sub);css(sub,'margin:6px 0 2px;font-size:16px;font-weight:600;color:#7a6a93;-webkit-text-fill-color:#7a6a93;text-shadow:none');
+    css(q('.rv-stars'),'display:flex;justify-content:center;gap:2px;margin:6px 0 8px');
+    box.querySelectorAll('input,textarea').forEach(n=>css(n,'display:block;width:100%;box-sizing:border-box;margin:10px 0 0;padding:14px 18px;border:2px solid #e3d9f5;border-radius:20px;background:#fff;color:#1b1430;-webkit-text-fill-color:#1b1430;font:600 16px/1.5 Pretendard,Malgun Gothic,sans-serif;box-shadow:inset 0 2px 6px rgba(90,60,160,.08)'+(n.tagName==='TEXTAREA'?';min-height:96px;resize:none':'')));
+    css(q('.rv-send'),'display:block;width:100%;min-height:60px;margin:16px 0 4px;border:2px solid #d8123c;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.62) 0,rgba(255,255,255,.52) 14%,rgba(255,255,255,.2) 50%,rgba(255,255,255,0) 50.5%),linear-gradient(90deg,#ff5b4f,#ec0036);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42),0 10px 14px -4px rgba(120,0,40,.45);color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 1px 3px rgba(60,0,20,.65);font:800 20px/1.3 Pretendard,Malgun Gothic,sans-serif;cursor:pointer');
+    css(q('[role=status]'),'margin:12px 0 4px;font-size:13px;font-weight:500;line-height:1.55;color:#8a7f9c;-webkit-text-fill-color:#8a7f9c;text-shadow:none');
+    const row=el(box,'div','');css(row,'display:flex;justify-content:space-between;gap:10px;margin-top:8px');
+    const plain=(text,run)=>{const b=el(row,'button','',text);b.type='button';b.onclick=run;css(b,'min-height:40px;width:auto;margin:0;padding:6px 4px;border:0;border-radius:0;background:none;box-shadow:none;color:#5d5270;-webkit-text-fill-color:#5d5270;text-shadow:none;font:600 15px/1.3 Pretendard,Malgun Gothic,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer');return b;};
+    plain('풀이 더 볼게요',()=>{asked=false;d.close();});
+    plain('안 남기고 나가기',()=>{d.close();node.click();});
+    d.addEventListener('close',()=>d.remove());
+    d.addEventListener('cancel',()=>{asked=false;});
+    document.body.append(d);d.showModal();
+  },true);
 })();
