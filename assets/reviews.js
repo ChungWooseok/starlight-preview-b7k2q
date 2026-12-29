@@ -35,16 +35,7 @@
     return box;
   };
   /* 2026-12-30 우석님: 풀이 중간에 두지 않고, 나갈 때 한 번만 보여 준다. 안 남기면 바로 나간다. */
-  let asked=false;
-  const shown=s=>{const n=document.querySelector(s);return !!n&&n.getClientRects().length>0;};
-  const LEAVE='a[href]:not([href^="#"]):not([target="_blank"]),#site-exit,#site-exit-mid,#again,#topic-change,#lum-cancel';
-  addEventListener('click',event=>{
-    const node=event.target.closest&&event.target.closest(LEAVE);
-    if(asked||!node||node.closest('.rv-exit')||!(shown('#reading')||shown('#lum-summary')))return;
-    event.preventDefault();event.stopImmediatePropagation();asked=true;
-    const d=document.createElement('dialog');d.className='rv-exit';
-    force(d,{border:'0',padding:'0',background:'transparent',width:'min(440px,calc(100% - 24px))','max-height':'calc(100dvh - 24px)'});
-    const box=build();d.append(box);
+  const pretty=box=>{
     const css=(n,text)=>{n.style.cssText=text.split(';').filter(Boolean).map(x=>x+' !important').join(';');};
     const q=x=>box.querySelector(x);
     css(box,'margin:0;box-sizing:border-box;padding:26px 20px 18px;border:3px solid #e9bd4b;border-radius:32px;background:linear-gradient(180deg,#fff6da 0,#ffffff 34%,#f6f1ff 100%);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px rgba(233,189,75,.55),0 24px 60px rgba(0,0,0,.55);text-align:center;font-family:Pretendard,Malgun Gothic,sans-serif;word-break:keep-all');
@@ -55,6 +46,21 @@
     box.querySelectorAll('input,textarea').forEach(n=>css(n,'display:block;width:100%;box-sizing:border-box;margin:10px 0 0;padding:14px 18px;border:2px solid #e3d9f5;border-radius:20px;background:#fff;color:#1b1430;-webkit-text-fill-color:#1b1430;font:600 16px/1.5 Pretendard,Malgun Gothic,sans-serif;box-shadow:inset 0 2px 6px rgba(90,60,160,.08)'+(n.tagName==='TEXTAREA'?';min-height:96px;resize:none':'')));
     css(q('.rv-send'),'display:block;width:100%;min-height:60px;margin:16px 0 4px;border:2px solid #d8123c;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.62) 0,rgba(255,255,255,.52) 14%,rgba(255,255,255,.2) 50%,rgba(255,255,255,0) 50.5%),linear-gradient(90deg,#ff5b4f,#ec0036);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42),0 10px 14px -4px rgba(120,0,40,.45);color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 1px 3px rgba(60,0,20,.65);font:800 20px/1.3 Pretendard,Malgun Gothic,sans-serif;cursor:pointer');
     css(q('[role=status]'),'margin:12px 0 4px;font-size:13px;font-weight:500;line-height:1.55;color:#8a7f9c;-webkit-text-fill-color:#8a7f9c;text-shadow:none');
+  };
+  /* 2026-12-30 우석님: 나가기를 눌러 온 인사 화면에서도 쓸 수 있게. 이미 창을 봤으면 다시 묻지 않는다. */
+  const bye=document.getElementById('bye-review');
+  if(bye&&!sessionStorage.getItem('sajudosa-review-asked')){const card=build();bye.append(card);pretty(card);}
+  let asked=false;
+  const shown=s=>{const n=document.querySelector(s);return !!n&&n.getClientRects().length>0;};
+  const LEAVE='a[href]:not([href^="#"]):not([target="_blank"]),#site-exit,#site-exit-mid,#again,#topic-change,#lum-cancel';
+  addEventListener('click',event=>{
+    const node=event.target.closest&&event.target.closest(LEAVE);
+    if(asked||!node||node.closest('.rv-exit')||!(shown('#reading')||shown('#lum-summary')))return;
+    event.preventDefault();event.stopImmediatePropagation();asked=true;try{sessionStorage.setItem('sajudosa-review-asked','1')}catch{}
+    const d=document.createElement('dialog');d.className='rv-exit';
+    force(d,{border:'0',padding:'0',background:'transparent',width:'min(440px,calc(100% - 24px))','max-height':'calc(100dvh - 24px)'});
+    const box=build();d.append(box);
+    pretty(box);
     const row=el(box,'div','');css(row,'display:flex;justify-content:space-between;gap:10px;margin-top:8px');
     const plain=(text,run)=>{const b=el(row,'button','',text);b.type='button';b.onclick=run;css(b,'min-height:40px;width:auto;margin:0;padding:6px 4px;border:0;border-radius:0;background:none;box-shadow:none;color:#5d5270;-webkit-text-fill-color:#5d5270;text-shadow:none;font:600 15px/1.3 Pretendard,Malgun Gothic,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer');return b;};
     plain('풀이 더 볼게요',()=>{asked=false;d.close();});
