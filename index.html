@@ -603,10 +603,8 @@ html body .hero .siki-gift .siki-name{margin:-6px 0 14px;text-align:center;color
 </style>
 <script src="assets/siki.js?v=20261227-clean2"></script>
 
-<style>@media(max-width:380px){html body .site-header .header-inner{padding:0 10px;gap:6px}html body #visit-box button{padding:4px 6px;font-size:10px}}</style>
-<style>html body .desktop-nav #visit-box{font-family:inherit}html body .desktop-nav #visit-box button{min-height:0;padding:0;border:0;border-radius:0;color:inherit;-webkit-text-fill-color:currentColor;font:inherit}</style>
-<style>html body #visit-box button:is(:hover,:focus-visible){color:var(--gold-soft);-webkit-text-fill-color:currentColor;background:transparent}</style>
-<style>html body .site-header .desktop-nav,html body .site-header #visit-box button{color:#fff;-webkit-text-fill-color:#fff}html body .site-header .desktop-nav a:hover,html body .site-header #visit-box button:hover{color:var(--gold-soft);-webkit-text-fill-color:currentColor}</style>
+<style>@media(max-width:380px){html body .site-header .header-inner{padding:0 10px;gap:6px}}</style>
+<style>html body .site-header .desktop-nav{color:#fff;-webkit-text-fill-color:#fff}html body .site-header .desktop-nav a:hover{color:var(--gold-soft);-webkit-text-fill-color:currentColor}</style>
 <style>.door-flower{display:none}@media(min-width:761px){html body .hero .doors .door-flower{display:block;justify-self:center;width:130px;height:130px;color:#b89d6c}.door-flower img{display:block;width:100%;height:100%;object-fit:contain}}
 html body img[src*="logo-main-white"]{border-radius:10px}</style>
 </head>
@@ -622,21 +620,8 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
         <a href="support.html">이용 안내</a>
         <a class="nav-saju" href="#teachers">사주도사</a>
       </nav>
-      <div id="visit-box">
-    <style>
-      #visit-box{position:relative;flex:none;text-align:center;font-family:var(--sans)}
-      #visit-box p[hidden],#visit-box span[hidden]{display:none}
-      html body #visit-box button{min-height:32px;padding:4px 0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#efe6d6;-webkit-text-fill-color:#efe6d6;font:600 11px/1.4 var(--sans);white-space:nowrap;cursor:pointer}
-      #visit-box p{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;width:max-content;max-width:86vw;margin:0;padding:10px 14px;border:1px solid #a38c68;border-radius:12px;background:#252126;font-size:15px;line-height:1.6;color:#efe6d6}
-      #visit-box [data-visit="numbers"]{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px}
-      #visit-box [data-visit="numbers"][hidden]{display:none}
-    </style>
-    <button type="button" aria-expanded="false" aria-controls="visit-panel">오늘의 방문자 수</button>
-    <p id="visit-panel" hidden aria-live="polite"><span data-visit="numbers"><span>오늘 <b data-visit="today"></b></span><span>총 <b data-visit="total"></b></span></span><span data-visit="note" hidden></span></p>
-  </div>
     </div>
   </header>
-  <script>/* 방문자 수: PC는 이용 안내와 사주도사 사이, 휴대폰은 머리줄 오른쪽 */(()=>{const box=document.getElementById('visit-box'),nav=document.querySelector('.site-header .desktop-nav'),saju=nav&&nav.querySelector('.nav-saju');if(!box||!saju)return;const place=()=>{if(getComputedStyle(nav).display!=='none'){if(box.parentNode!==nav)saju.before(box);}else if(box.previousElementSibling!==nav)nav.after(box);};place();addEventListener('resize',place);})();</script>
 
   <main id="main">
     <style>
@@ -1056,7 +1041,7 @@ html body .site-footer .legal-links{justify-content:flex-start!important;text-al
 </style>
 <script src="assets/exit.js?v=20261229-round"></script>
 <script src="assets/hello.js?v=20261229-white"></script>
-<script src="assets/saju-config.js?v=20261223-member"></script><script src="assets/member-config.js?v=20261223-member"></script><script src="assets/visit-count.js?v=20261225-visit3"></script>
+<script src="assets/saju-config.js?v=20261223-member"></script><script src="assets/member-config.js?v=20261223-member"></script>
 <script>
 /* 2026-12-27 우석님: 시키가 걷는 그림 (움직임 줄이기 설정이면 서 있는 그림) */
 (function(){const add=()=>{const p=document.querySelector('#sikiGift .siki-portrait');if(!p||p.parentNode.classList.contains('siki-move'))return !!p;const w=document.createElement('span');w.className='siki-move';p.before(w);const e=new Image();e.className='siki-eyes';e.alt='';e.src='assets/siki/siki-eyes-closed.webp?v=20261227';if(!matchMedia('(prefers-reduced-motion:reduce)').matches)p.src='assets/siki/siki-walk.webp?v=20261227-big';w.append(p);const nm=document.createElement('p');nm.className='siki-name';nm.textContent='나는 시크한 시키야';w.after(nm);/* 2026-12-27 우석님: 시키를 누르면 바로 오늘의 타로 */const go=()=>{location.href='tarot/index.html?today=1'};for(const x of [w,nm]){x.style.cursor='pointer';x.addEventListener('click',go)}w.setAttribute('role','link');w.setAttribute('aria-label','시키 · 누르면 오늘의 운세 타로');w.tabIndex=0;w.addEventListener('keydown',ev=>{if(ev.key==='Enter')go()});return true};

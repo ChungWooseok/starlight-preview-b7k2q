@@ -1,14 +1,13 @@
 const test=require('node:test'),assert=require('node:assert'),fs=require('node:fs'),path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
-test('2026-12-25 owner: the visitor button is always there and anyone opens or closes the numbers',()=>{
- const sql=read('supabase-visit/visit_counter_v1.sql'),js=read('assets/visit-count.js'),html=read('index.html');
- assert.match(html,/<div id="visit-box">/);
- assert.match(html,/>오늘의 방문자 수<\/button>/);
- assert.match(html,/<p id="visit-panel" hidden/);
- assert.match(js,/panel\.hidden = !panel\.hidden/);
- assert.match(sql,/from public\.site_visit_days/);
- assert.match(sql,/date '2026-12-25'/);
- assert.doesNotMatch(js,/record_visit/);
+test('2026-12-29 owner: visitor numbers are only on the admin page',()=>{
+ for(const page of ['index.html','saju.html','teacher.html','money/index.html','tarot/index.html']){
+  assert.doesNotMatch(read(page),/visit-box|visit-count|방문자 수/,page);
+  assert.match(read(page),/assets\/site-visit\.js/,page);
+ }
+ const admin=read('admin/index.html');
+ assert.match(admin,/오늘의 방문자 수<\/h3><strong id="visit-day"/);
+ assert.match(admin,/총 방문자 수<\/h3><strong id="visit-lifetime"/);
 });
 test('2026-12-25 owner: the owner\'s own devices are not counted',()=>{
  const vm=require('node:vm'),js=read('assets/site-visit.js');
