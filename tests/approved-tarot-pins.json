@@ -22,7 +22,7 @@
       "file": "tarot/js/moon-credit.js",
       "start": "  function startPick(flow){",
       "end": "  function openResult(flow,chosenCards,question){",
-      "fingerprint": "672e3ea68eb2306a"
+      "fingerprint": "03e63e83124c67b2"
     },
     {
       "label": "인용 디자인·여백",
@@ -82,6 +82,11 @@
     }
   ],
   "revisions": [
+    {
+      "date": "2026-12-29 KST",
+      "author": "우석 님 지시 / 클로드 검사 기준 갱신",
+      "reason": "타로 카드 뒷면을 남청색(back_eu)으로(fcbe7a4). 3장·5장 핀 안의 뒷면 그림 주소 한 줄만 바뀜."
+    },
     {
       "date": "2026-12-22 21:37 KST",
       "author": "우석 님 요청 / 닷 구현",
