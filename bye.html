@@ -25,6 +25,7 @@ a{display:inline-block;margin-top:26px;padding:10px;color:#d9cdf5;font-size:16px
 <h1>로그아웃이 끝났어요</h1>
 <p id="msg">이용해 주셔서 고맙습니다.<br>안녕히 가세요!</p>
 <div id="bye-review" style="margin:0 auto"></div>
+<button type="button" id="bye-leave" style="margin-top:22px">나가기</button>
 <a href="index.html">첫 화면으로</a>
 </main>
 <script>
@@ -33,6 +34,7 @@ if (new URLSearchParams(location.search).get('guest') === '1') {
   document.querySelector('h1').textContent = '안녕히 가세요';
 }
 </script>
-<script src="assets/saju-config.js?v=20261224-google"></script><script src="assets/member-config.js?v=20261224-google"></script><script src="assets/reviews.js?v=20261230-bye"></script>
+<script src="assets/saju-config.js?v=20261224-google"></script><script src="assets/member-config.js?v=20261224-google"></script><script src="assets/reviews.js?v=20261230-leave"></script>
+<script>document.getElementById('bye-leave').onclick=function(){if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://inappbrowser/close';return;}window.close();setTimeout(function(){location.replace('https://www.naver.com/')},400);};</script>
 </body>
 </html>
