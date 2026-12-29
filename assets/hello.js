@@ -16,8 +16,8 @@
   #hello,#hello *{box-sizing:border-box}
   html body #hello{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:#17171c;font-family:"Pretendard","Malgun Gothic",sans-serif;text-align:center;word-break:keep-all}
   html body #hello[open]{display:flex;flex-direction:column;align-items:center}
-  #hello .in{flex:0 1 auto;width:100%;max-width:520px;padding:clamp(40px,11vh,150px) 22px 8px;overflow-y:auto}
-  #hello img{display:block;width:210px;height:auto;margin:0 auto 34px}
+  #hello .in{flex:1 0 auto;width:100%;max-width:520px;padding:clamp(16px,4vh,90px) 22px 8px;overflow-y:auto}
+  #hello img{display:block;width:210px;height:auto;margin:0 auto 18px}
   html body #hello h2{margin:0 0 8px;color:#17171c;font-family:inherit;font-size:28px;font-weight:900;line-height:1.35;letter-spacing:-.02em}
   #hello p{margin:0 0 20px;color:#5b5b66;font-size:17px;line-height:1.55}
   #hello input{display:block;width:100%;min-height:66px;padding:12px;border:2px solid #d3d3dc;border-radius:18px;background:#fff;color:#17171c;font:800 24px/1.3 "Pretendard","Malgun Gothic",sans-serif;text-align:center}
@@ -69,7 +69,7 @@
     }
     if (walk && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
       walk.src = new URL('siki-walk.webp?v=20261227-big', walk.src).href;
-      for (const [k, v] of [['width', 'min(300px,72vw)'], ['height', 'auto'], ['aspect-ratio', 'auto'], ['max-width', '100%']]) walk.style.setProperty(k, v, 'important');
+      for (const [k, v] of [['width', 'auto'], ['height', 'clamp(90px,calc(100dvh - 520px),230px)'], ['aspect-ratio', 'auto'], ['max-width', '100%']]) walk.style.setProperty(k, v, 'important');
     }
     document.body.append(d); document.documentElement.style.overflow = 'hidden'; d.showModal();
   }
