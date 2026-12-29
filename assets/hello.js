@@ -74,5 +74,5 @@
     document.body.append(d); document.documentElement.style.overflow = 'hidden'; d.showModal();
   }
   greet();
-  if (!read() && !location.hash) ask();
+  (window.gateDone || Promise.resolve()).then(() => { if (!read() && !location.hash) ask(); }); // 궁궐 문 인트로 뒤에
 })();
