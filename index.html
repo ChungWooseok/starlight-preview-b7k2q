@@ -609,12 +609,12 @@ html body .hero .siki-gift .siki-name{margin:-6px 0 14px;text-align:center;color
 html body img[src*="logo-main-white"]{border-radius:10px}</style>
 </head>
 <body id="top">
-  <!-- 2026-12-30 궁궐 문 인트로: 한 번 방문에 한 번, 언제든 건너뛰기 -->
+  <!-- 2026-12-30 궁궐 문 인트로: 대문 통과 후 선택, 한 번 방문에 한 번 -->
   <div id="gateIntro" hidden>
     <video muted playsinline preload="auto" poster="assets/gate/gate-poster.jpg" src="assets/gate/gate-intro.mp4" aria-label="궁궐 문이 열리며 사주도사 안으로 들어가는 영상"></video>
-    <button type="button" class="gate-sound">🔊 소리 켜기</button>
+    <button type="button" class="gate-sound" hidden>🔊 소리 켜기</button>
     <button type="button" class="gate-enter" hidden>영상 들어가기</button>
-    <button type="button" class="gate-skip">영상 건너뛰기 ›</button>
+    <button type="button" class="gate-skip" hidden>영상 건너뛰기 ›</button>
   </div>
   <style>
     #gateIntro{position:fixed;inset:0;z-index:2147483000;background:#0b0705;transition:opacity .6s}
@@ -642,17 +642,33 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
     box.hidden=false;
     var over;window.gateDone=new Promise(function(r){over=r});
     var root=document.documentElement,old=root.style.overflow;root.style.overflow='hidden';
-    function close(){if(done)return;done=true;box.classList.add('out');root.style.overflow=old;setTimeout(function(){v.pause();box.remove();over()},650)}
-    box.querySelector('.gate-skip').onclick=close;
-    box.querySelector('.gate-sound').onclick=function(){v.muted=!v.muted;this.textContent=v.muted?'🔊 소리 켜기':'🔇 소리 끄기';v.play()};
-    var enter=box.querySelector('.gate-enter'),sound=box.querySelector('.gate-sound'),held=false,asked=false;
-    // 문이 열리면 멈추고 고르게 한다
-    v.ontimeupdate=function(){if(!asked&&v.currentTime>=4.3){asked=held=true;v.pause();enter.hidden=false;box.classList.add('wait')}};
-    enter.onclick=function(){held=false;enter.hidden=true;box.classList.remove('wait');v.muted=false;sound.textContent='🔇 소리 끄기';
-      var q=v.play();if(q&&q.catch)q.catch(function(){v.muted=true;sound.textContent='🔊 소리 켜기';var r=v.play();if(r&&r.catch)r.catch(close)})};
+    var enter=box.querySelector('.gate-enter'),skip=box.querySelector('.gate-skip'),sound=box.querySelector('.gate-sound');
+    var held=false,asked=false,entryTime=6.0,lastTime=0,stuckSince=Date.now(),watchdog;
+    function close(){if(done)return;done=true;clearInterval(watchdog);box.classList.add('out');root.style.overflow=old;v.pause();setTimeout(function(){box.remove();over()},650)}
+    skip.onclick=close;
+    sound.onclick=function(){v.muted=!v.muted;this.textContent=v.muted?'🔊 소리 켜기':'🔇 소리 끄기'};
+    // 원본 6.0초의 실내 장면에서만 선택지를 표시한다. 앞부분은 2배속(약 3초).
+    v.playbackRate=2;
+    v.ontimeupdate=function(){
+      if(!done&&!asked&&v.currentTime>=entryTime){
+        asked=held=true;v.pause();box.classList.add('wait');enter.hidden=false;skip.hidden=false;
+      }
+    };
+    enter.onclick=function(){
+      if(done||!held)return;
+      held=false;enter.hidden=true;sound.hidden=false;box.classList.remove('wait');v.playbackRate=1;
+      v.muted=false;sound.textContent='🔇 소리 끄기';
+      lastTime=v.currentTime;stuckSince=Date.now();
+      var q=v.play();if(q&&q.catch)q.catch(function(){v.muted=true;sound.textContent='🔊 소리 켜기';var r=v.play();if(r&&r.catch)r.catch(close)});
+    };
     v.onended=close;v.onerror=close;
+    // 로딩/재생이 막혀도 방문자가 대문 앞에 갇히지 않도록 한다(선택 중에는 유지).
+    watchdog=setInterval(function(){
+      if(done||held)return;
+      if(Math.abs(v.currentTime-lastTime)>=0.05){lastTime=v.currentTime;stuckSince=Date.now()}
+      else if(Date.now()-stuckSince>=5000)close();
+    },500);
     var p=v.play();if(p&&p.catch)p.catch(close);
-    setTimeout(function(){if(v.currentTime<0.2)close()},5000); // 영상이 안 뜨면 기다리게 하지 않는다
   })();
   </script>
 
