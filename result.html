@@ -1041,7 +1041,7 @@
     </div>
 
     <p id="sampleNotice" hidden role="status" style="margin:24px auto;text-align:center;color:#69564a;font-weight:600;font-size:14px">시험 결과지 · 실제 결제 및 발행 없음</p>
-    <p class="cross"><a href="tarot/index.html">✦ 타로도 보기</a></p>
+    <p class="cross"><a href="tarot/index.html">✦ 타로 보기</a></p>
     <p class="back" id="archiveBack"><a href="archive.html">▣ 내 보관함에서 다시 보기</a></p>
     <p class="back"><a href="index.html">← 첫 화면 두 문으로 돌아가기</a></p>
   </main>
@@ -1470,7 +1470,8 @@
     }
     function adminLoginLink(link) {
       link.href = 'admin/index.html';
-      link.textContent = '관리자 로그인 후 전체 시험 보기 →';
+      link.textContent = '관리자 로그인 후 전체 테스트 →';
+      link.style.cssText = 'display:flex;align-items:center;justify-content:center;width:100%;max-width:440px;min-height:68px;margin:6px auto 14px;padding:14px 28px;box-sizing:border-box;font-size:19px;line-height:1.35;text-align:center;word-break:keep-all';
       link.addEventListener('click', function () {
         try {
           var next = new URL(location.href); next.searchParams.set('admin','1');
