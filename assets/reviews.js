@@ -40,8 +40,8 @@
     if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://inappbrowser/close';return;}
     window.close();setTimeout(()=>location.replace('https://www.naver.com/'),400);
   };
+  const css=(n,text)=>{n.style.cssText=text.split(';').filter(Boolean).map(x=>x+' !important').join(';');};
   const pretty=box=>{
-    const css=(n,text)=>{n.style.cssText=text.split(';').filter(Boolean).map(x=>x+' !important').join(';');};
     const q=x=>box.querySelector(x);
     css(box,'margin:0;box-sizing:border-box;padding:18px 20px 18px;border:3px solid #e9bd4b;border-radius:32px;background:#fff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px rgba(233,189,75,.55),0 24px 60px rgba(0,0,0,.55);text-align:center;font-family:Pretendard,Malgun Gothic,sans-serif;word-break:keep-all');
     /* 2026-12-30 우석님: 잘라 붙인 하트 대신 시키가 말풍선으로 묻는다. 말풍선은 위, 꼬리는 짧게 입 쪽. 시키는 뿔부터 발끝까지. */
