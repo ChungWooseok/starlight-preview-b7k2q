@@ -611,11 +611,11 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
 <body id="top">
   <!-- 2026-12-30 궁궐 문 인트로: 대문 통과 후 선택, 한 번 방문에 한 번 -->
   <div id="gateIntro" hidden>
-    <video muted playsinline preload="auto" poster="assets/gate/gate-poster.jpg" src="assets/gate/gate-intro.mp4" aria-label="궁궐 문이 열리며 사주도사 안으로 들어가는 영상"></video>
+    <video muted playsinline preload="auto" poster="assets/gate/dragon-poster.jpg" src="assets/gate/dragon-intro.mp4" aria-label="궁궐 문이 열리며 사주도사 안으로 들어가는 영상"></video>
     <button type="button" class="gate-sound" aria-pressed="false">🔊 소리 켜기</button>
     <button type="button" class="gate-start">🔊 문 열고 들어가기</button>
-    <button type="button" class="gate-enter" hidden>영상 들어가기</button>
     <button type="button" class="gate-skip" hidden>영상 건너뛰기 ›</button>
+    <button type="button" class="gate-never" hidden>앞으로 영상 안 보기</button>
   </div>
   <style>
     #gateIntro{position:fixed;inset:0;z-index:2147483000;background:#0b0705;transition:opacity .6s}
@@ -629,6 +629,7 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
     #gateIntro button[hidden]{display:none}
     #gateIntro .gate-start{left:50%;transform:translateX(-50%);width:min(82%,340px);bottom:calc(104px + env(safe-area-inset-bottom));background:#ffd400;color:#221710;font-size:26px;padding:20px 0;box-shadow:0 8px 24px rgba(0,0,0,.5)}
     #gateIntro .gate-enter{left:50%;transform:translateX(-50%);width:min(78%,340px);bottom:calc(104px + env(safe-area-inset-bottom));background:#ffd400;color:#221710;font-size:26px;padding:20px 0;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+    #gateIntro .gate-never{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:calc(196px + env(safe-area-inset-bottom));background:rgba(0,0,0,.6);color:#fff;font-size:16px;padding:11px 18px;text-decoration:underline}
     #gateIntro.wait .gate-skip{right:50%;transform:translateX(50%);width:min(78%,340px);background:rgba(0,0,0,.7);color:#fff;padding:18px 0;font-size:20px}
   </style>
   <script>
@@ -638,35 +639,26 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
     // 로그인에서 돌아온 화면, 특정 위치로 가는 주소에서는 보여 주지 않는다.
     var back=location.hash.length>1||/[?&](code|error|access_token)=/.test(location.search);
     var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(seen||back||calm){box.remove();return}
+    var off=false,again=false;try{off=localStorage.getItem('gateOff')==='1';again=localStorage.getItem('gateVisited')==='1';localStorage.setItem('gateVisited','1')}catch(e){}
+    if(seen||back||calm||off){box.remove();return}
     try{sessionStorage.setItem('gateSeen','1')}catch(e){}
     box.hidden=false;
     var over;window.gateDone=new Promise(function(r){over=r});
     var root=document.documentElement,old=root.style.overflow;root.style.overflow='hidden';
-    var enter=box.querySelector('.gate-enter'),skip=box.querySelector('.gate-skip'),sound=box.querySelector('.gate-sound');
-    var held=false,asked=false,soundChosen=false,entryTime=6.0,lastTime=0,stuckSince=Date.now(),watchdog;
+    var never=box.querySelector('.gate-never'),skip=box.querySelector('.gate-skip'),sound=box.querySelector('.gate-sound');
+    var held=false,lastTime=0,stuckSince=Date.now(),watchdog;
     function close(){if(done)return;done=true;clearInterval(watchdog);box.classList.add('out');root.style.overflow=old;v.pause();setTimeout(function(){box.remove();over()},650)}
     skip.onclick=close;
     function paintSound(){sound.textContent=v.muted?'🔊 소리 켜기':'🔇 소리 끄기';sound.setAttribute('aria-pressed',String(!v.muted))}
-    sound.onclick=function(){soundChosen=true;v.muted=!v.muted;paintSound();if(!held&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;paintSound();var q=v.play();if(q&&q.catch)q.catch(close)})}};
-    // 원본 6.0초의 실내 장면에서만 선택지를 표시한다. 앞부분은 2배속(약 3초).
+    sound.onclick=function(){v.muted=!v.muted;paintSound();if(!held&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;paintSound();var q=v.play();if(q&&q.catch)q.catch(close)})}};
+    // 2026-12-30 우석님: 멈추지 않고 처음부터 끝까지. 보기 싫으면 "영상 그만 보기", 다시 온 손님은 "앞으로 영상 안 보기".
+    if(again)never.hidden=false;
+    never.onclick=function(){try{localStorage.setItem('gateOff','1')}catch(e){}close()};
     var start=box.querySelector('.gate-start'),begun=false;
     held=true;box.classList.add('wait');skip.hidden=false;sound.hidden=true;
     start.onclick=function(){
-      if(done||begun)return;begun=true;held=false;start.hidden=true;sound.hidden=false;box.classList.remove('wait');
+      if(done||begun)return;begun=true;held=false;start.hidden=true;never.hidden=true;skip.textContent='영상 그만 보기 ›';sound.hidden=false;box.classList.remove('wait');
       v.muted=false;paintSound();lastTime=v.currentTime;stuckSince=Date.now();
-      var q=v.play();if(q&&q.catch)q.catch(function(){v.muted=true;paintSound();var r=v.play();if(r&&r.catch)r.catch(close)});
-    };
-    v.ontimeupdate=function(){
-      if(!done&&!asked&&v.currentTime>=entryTime){
-        asked=held=true;v.pause();box.classList.add('wait');enter.hidden=false;skip.hidden=false;
-      }
-    };
-    enter.onclick=function(){
-      if(done||!held)return;
-      held=false;enter.hidden=true;box.classList.remove('wait');v.playbackRate=1;
-      if(!soundChosen)v.muted=false;paintSound();
-      lastTime=v.currentTime;stuckSince=Date.now();
       var q=v.play();if(q&&q.catch)q.catch(function(){v.muted=true;paintSound();var r=v.play();if(r&&r.catch)r.catch(close)});
     };
     v.onended=close;v.onerror=close;
