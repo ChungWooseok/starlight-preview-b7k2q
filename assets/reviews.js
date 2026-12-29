@@ -21,10 +21,10 @@
     const head=el(box,'h3','','풀이가 어땠나요? 후기를 남겨 주세요');force(head,{color:'#FFD400','-webkit-text-fill-color':'#FFD400','text-shadow':'none','font-size':'21px'});
     const stars=el(box,'div','rv-stars');let score=0;
     const buttons=[1,2,3,4,5].map(n=>{const b=el(stars,'button','','★');b.type='button';paintStar(b,false);b.setAttribute('aria-label','별 '+n+'개');b.onclick=()=>{score=n;buttons.forEach((x,i)=>{x.classList.toggle('on',i<n);paintStar(x,i<n);x.setAttribute('aria-pressed',String(i<n));});};return b;});
-    const name=el(box,'input');name.maxLength=12;name.placeholder='별명 (안 적으면 손님)';name.setAttribute('aria-label','별명');
-    const body=el(box,'textarea');body.maxLength=500;body.placeholder='어떤 점이 도움이 됐는지 적어 주세요';body.setAttribute('aria-label','후기 내용');
+    const name=el(box,'input');name.maxLength=12;name.placeholder='닉네임';name.setAttribute('aria-label','닉네임');
+    const body=el(box,'textarea');body.maxLength=500;body.placeholder='어떤 점이 도움이 됐는지 적어 주세요 (500자까지)';body.setAttribute('aria-label','후기 내용');
     const send=el(box,'button','rv-send','후기 남기기');send.type='button';force(send,{background:'#FFD400',color:'#2a1438','-webkit-text-fill-color':'#2a1438',border:'0','text-shadow':'none'});
-    const note=el(box,'p','','확인 뒤에 별명과 후기가 사이트에 보일 수 있어요. 전화번호 같은 개인정보는 적지 마세요.');note.setAttribute('role','status');force(note,{color:'#fff','-webkit-text-fill-color':'#fff','text-shadow':'none','font-size':'14px','font-weight':'500'});
+    const note=el(box,'p','','확인 뒤에 닉네임과 후기가 사이트에 보일 수 있어요. 전화번호 같은 개인정보는 적지 마세요.');note.setAttribute('role','status');force(note,{color:'#fff','-webkit-text-fill-color':'#fff','text-shadow':'none','font-size':'14px','font-weight':'500'});
     send.onclick=async()=>{
       if(!score){note.textContent='별을 눌러 주세요.';return;}
       if(body.value.trim().length<5){note.textContent='후기를 5글자 이상 적어 주세요.';return;}
@@ -43,12 +43,23 @@
   const pretty=box=>{
     const css=(n,text)=>{n.style.cssText=text.split(';').filter(Boolean).map(x=>x+' !important').join(';');};
     const q=x=>box.querySelector(x);
-    css(box,'margin:0;box-sizing:border-box;padding:26px 20px 18px;border:3px solid #e9bd4b;border-radius:32px;background:linear-gradient(180deg,#fff6da 0,#ffffff 34%,#f6f1ff 100%);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px rgba(233,189,75,.55),0 24px 60px rgba(0,0,0,.55);text-align:center;font-family:Pretendard,Malgun Gothic,sans-serif;word-break:keep-all');
-    const mark=document.createElement('div');mark.textContent='💌';box.prepend(mark);css(mark,'font-size:46px;line-height:1;margin:0 0 8px');
-    const head=q('h3');head.textContent='오늘 풀이, 어떠셨어요?';css(head,'margin:0;font-size:25px;font-weight:900;line-height:1.35;color:#3a1d6b;-webkit-text-fill-color:#3a1d6b;text-shadow:none;background:none');
-    const sub=document.createElement('p');sub.textContent='별을 누르고 한마디만 남겨 주세요';head.after(sub);css(sub,'margin:6px 0 2px;font-size:16px;font-weight:600;color:#7a6a93;-webkit-text-fill-color:#7a6a93;text-shadow:none');
+    css(box,'margin:0;box-sizing:border-box;padding:18px 20px 18px;border:3px solid #e9bd4b;border-radius:32px;background:#fff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px rgba(233,189,75,.55),0 24px 60px rgba(0,0,0,.55);text-align:center;font-family:Pretendard,Malgun Gothic,sans-serif;word-break:keep-all');
+    /* 2026-12-30 우석님: 잘라 붙인 하트 대신 시키가 말풍선으로 묻는다. 말풍선은 위, 꼬리는 짧게 입 쪽. 시키는 뿔부터 발끝까지. */
+    const head=q('h3');head.textContent='오늘 풀이 어떠셨어요?';
+    const bubble=document.createElement('div'),tail=document.createElement('span'),siki=document.createElement('img');
+    siki.src='/assets/siki/siki-3d-price-clean.png';siki.alt='시키';
+    bubble.append(head,tail);box.prepend(bubble,siki);
+    css(bubble,'position:relative;width:fit-content;max-width:100%;margin:4px auto 16px;padding:12px 20px;border:2px solid #6b4bc4;border-radius:999px;background:#f4efff');
+    css(tail,'position:absolute;left:50%;bottom:-9px;width:16px;height:16px;margin-left:-8px;border-right:2px solid #6b4bc4;border-bottom:2px solid #6b4bc4;background:#f4efff;transform:rotate(45deg)');
+    css(head,'margin:0;font-size:22px;font-weight:900;line-height:1.3;color:#2f1760;-webkit-text-fill-color:#2f1760;text-shadow:none;background:none');
+    css(siki,'display:block;width:auto;height:min(300px,34vh);max-width:100%;margin:0 auto;border:0;border-radius:0;box-shadow:none;background:#fff;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.05)');
+    const sub=document.createElement('p');sub.textContent='별을 누르고 한마디만 남겨 주세요';siki.after(sub);css(sub,'margin:6px 0 2px;font-size:16px;font-weight:600;color:#7a6a93;-webkit-text-fill-color:#7a6a93;text-shadow:none');
     css(q('.rv-stars'),'display:flex;justify-content:center;gap:2px;margin:6px 0 8px');
     box.querySelectorAll('input,textarea').forEach(n=>css(n,'display:block;width:100%;box-sizing:border-box;margin:10px 0 0;padding:14px 18px;border:2px solid #e3d9f5;border-radius:20px;background:#fff;color:#1b1430;-webkit-text-fill-color:#1b1430;font:600 16px/1.5 Pretendard,Malgun Gothic,sans-serif;box-shadow:inset 0 2px 6px rgba(90,60,160,.08)'+(n.tagName==='TEXTAREA'?';min-height:96px;resize:none':'')));
+    /* 2026-12-30 우석님: 얼마나 길게 쓸 수 있는지 보이게 */
+    const ta=q('textarea'),count=document.createElement('p');ta.after(count);
+    const tally=()=>{count.textContent=ta.value.length+' / 500자';};ta.addEventListener('input',tally);tally();
+    css(count,'margin:4px 8px 0;text-align:right;font-size:14px;font-weight:700;color:#6b4bc4;-webkit-text-fill-color:#6b4bc4;text-shadow:none');
     css(q('.rv-send'),'display:block;width:100%;min-height:60px;margin:16px 0 4px;border:2px solid #d8123c;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.62) 0,rgba(255,255,255,.52) 14%,rgba(255,255,255,.2) 50%,rgba(255,255,255,0) 50.5%),linear-gradient(90deg,#ff5b4f,#ec0036);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42),0 10px 14px -4px rgba(120,0,40,.45);color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 1px 3px rgba(60,0,20,.65);font:800 20px/1.3 Pretendard,Malgun Gothic,sans-serif;cursor:pointer');
     css(q('[role=status]'),'margin:12px 0 4px;font-size:13px;font-weight:500;line-height:1.55;color:#8a7f9c;-webkit-text-fill-color:#8a7f9c;text-shadow:none');
   };
