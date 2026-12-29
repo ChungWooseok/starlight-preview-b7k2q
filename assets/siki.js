@@ -31,7 +31,7 @@
     portrait.alt = '';
     portrait.width = 864;
     portrait.height = 1152;
-    portrait.src = url(variant === 'home' ? 'siki-3d-2d-running.jpg' : variant === 'plan' ? 'siki-3d-price-clean.png' : 'siki-3d-ending-clean.png');
+    portrait.src = url(variant === 'home' ? 'siki-3d-2d-running.jpg' : variant === 'plan' ? 'siki-price.gif' : 'siki-3d-ending-clean.png');
     group.append(bubble, portrait);
     return group;
   }
