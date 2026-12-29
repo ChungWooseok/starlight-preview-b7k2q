@@ -43,7 +43,7 @@
   #saju-steps label.field>:is(input,select){margin-top:7px}
   #saju-steps .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px}
   #saju-steps .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:16px 0 0}
-  #saju-steps .region-detail{margin:16px 0}#saju-steps .region-detail[hidden]{display:none!important}#saju-steps .chips button[aria-pressed=true]{background:#7952d4;color:#fff;border-color:#6742bc}#saju-steps .chips button{min-height:46px;padding:8px 17px;border:1.5px solid #d3d3dc;border-radius:99px;background:#fff;color:#17171c;font:700 17px/1.2 "Pretendard","Malgun Gothic",sans-serif;cursor:pointer}
+  html body #saju-steps .region-detail select{-webkit-appearance:none!important;appearance:none!important;box-sizing:border-box!important;width:100%!important;min-height:66px!important;padding:12px 48px!important;border:2px solid #5560ee!important;border-radius:999px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath d='M2 2l9 9 9-9' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 22px center padding-box,linear-gradient(180deg,rgba(255,255,255,.62) 0,rgba(255,255,255,.52) 14%,rgba(255,255,255,.2) 50%,transparent 50.5%) padding-box,linear-gradient(90deg,#7a4bff,#2492f5) border-box!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42),0 12px 14px -4px rgba(0,0,0,.4),0 20px 22px -8px rgba(0,0,0,.26)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 3px rgba(30,10,70,.65)!important;font-weight:800!important;font-size:21px!important;text-align:center!important;text-align-last:center!important;cursor:pointer!important;margin-bottom:8px!important}html body #saju-steps .region-detail select :is(option,optgroup){background:#fff;color:#17171c;-webkit-text-fill-color:#17171c;text-shadow:none}#saju-steps .region-detail{margin:16px 0}#saju-steps .region-detail[hidden]{display:none!important}#saju-steps .chips button[aria-pressed=true]{background:#7952d4;color:#fff;border-color:#6742bc}#saju-steps .chips button{min-height:46px;padding:8px 17px;border:1.5px solid #d3d3dc;border-radius:99px;background:#fff;color:#17171c;font:700 17px/1.2 "Pretendard","Malgun Gothic",sans-serif;cursor:pointer}
   #saju-steps .gem{--c:#ffd633,#f0a400;display:block;width:100%;min-height:62px;padding:12px 14px;border:1.5px solid rgba(255,255,255,.85);border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.1) 46%,transparent 52%),linear-gradient(180deg,var(--c));box-shadow:inset 0 -8px 15px rgba(0,0,0,.16),0 8px 18px rgba(40,20,70,.24);color:#fff;font:900 21px/1.3 "Pretendard","Malgun Gothic",sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.55);cursor:pointer}
   #saju-steps .gem.gold{color:#2a1604;text-shadow:none}
   #saju-steps .gem.blue{--c:#3c8bff,#1444b0}#saju-steps .gem.rose{--c:#ff5c9a,#b0144f}#saju-steps .gem.green{--c:#2fc48d,#0a7450}#saju-steps .gem.violet{--c:#9a66ff,#4c1fb0}
@@ -261,7 +261,14 @@
     if (!money) { const only = gem('필수만 동의하고 시작하기', 'violet', () => send(false, only)); stack.append(only); }
     const fix = el('button', 'fix', '← 적은 것을 고칠게요'); fix.type = 'button'; fix.addEventListener('click', closeSheet); stack.append(fix);
     s.append(dl, money ? el('p', '', '적으신 정보는 이 기기에서만 계산해요.') : ul, stack, bad); shade.addEventListener('click', closeSheet);
-    box.append(shade, s); go.focus({ preventScroll: true });
+    box.append(shade, s);
+    /* 2026-12-30 우석님: 확인 창은 바닥에 붙이지 않고 "입력 완료" 바로 아래(자리가 없으면 가운데) */
+    const done = foot.querySelector('button');
+    if (done) {
+      const top0 = box.getBoundingClientRect().top, under = done.getBoundingClientRect().bottom - top0 + 16, h = s.offsetHeight, H = box.clientHeight;
+      s.style.top = Math.max(8, under + h <= H - 8 ? under : (H - h) / 2) + 'px'; s.style.bottom = 'auto'; s.style.borderRadius = '30px';
+    }
+    go.focus({ preventScroll: true });
   }
 
   function sendMoney() {
