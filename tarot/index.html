@@ -568,7 +568,7 @@ html body #lumina #lum-pick .lum-pick-grid .lum-pick-card{z-index:0!important}
 html body #lumina #lum-pick .lum-pick-grid .lum-pick-card em{left:5px!important;right:auto!important}
 html body #lumina #lum-pick .lum-pick-grid .lum-pick-card.outside-three{opacity:0!important;pointer-events:none!important}
 #lum-pick-prev{justify-self:end}#lum-pick-next{justify-self:start}
-html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img[src$="card-back.webp"],html body #starlight-main img[src$="card-back.webp"],html body .bm-shuffle .bm-fan i{filter:url(#sapphire-ink)!important}
+html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img[src$="back_eu.webp"],html body #starlight-main img[src$="back_eu.webp"],html body .bm-shuffle .bm-fan i{filter:url(#sapphire-ink)!important}
 </style>
 <style id="tarot-personal-1222">
 .tarot-question{display:block;max-width:560px;width:100%;margin:18px auto 24px;text-align:left;color:#fff2df;position:relative;z-index:2;padding:0 12px;box-sizing:border-box}
@@ -694,7 +694,7 @@ html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img[src$="card-back.we
 <output id="count" class="count" aria-live="polite"></output>
 
 </section>
-<section class="result" id="result" hidden><div id="turn" class="turn"><div class="turn-inner"><img src="img/card-back.webp" alt=""><img class="face" id="face" alt=""></div></div>
+<section class="result" id="result" hidden><div id="turn" class="turn"><div class="turn-inner"><img src="img/back_eu.webp" alt=""><img class="face" id="face" alt=""></div></div>
 <div id="reading" class="reading" hidden>
   <div class="eyebrow"><span>오늘의 풀이</span></div>
   <h2 id="name" tabindex="-1"></h2>
@@ -902,7 +902,7 @@ function tile(n,ix,layer){
  b.style.setProperty('--x',p.left);b.style.setProperty('--y',p.top);b.style.setProperty('--r',(n*7)+'deg');
  b.style.zIndex=layer;b.style.setProperty('--layer',String(layer));
  cueOn(b,()=>!moving&&!locked);
- const im=document.createElement('img');im.alt='';im.draggable=false;im.src='img/card-back.webp';b.append(im);
+ const im=document.createElement('img');im.alt='';im.draggable=false;im.src='img/back_eu.webp';b.append(im);
 
  b.addEventListener('pointerenter',()=>{if(!moving&&!locked)label(ix)});
  b.addEventListener('pointerleave',()=>{if(!moving&&!locked)label()});
@@ -1141,7 +1141,7 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     if(b.id==='again') document.querySelectorAll('#chooser .is-picked').forEach(function(x){x.classList.remove('is-picked')});
      },true);
 })();
-</script><style id="cardBackUser">/* 우석님 지정 카드 뒷면 (2026-12-14): 금색 필터 끄고 원본 보라 나침반 그대로 */ img[src$="card-back.webp"]{filter:none!important}</style>
+</script><style id="cardBackUser">/* 카드 뒷면: 2026-12-29 우석님 지시로 남청색 해와 달(back_eu), 금색 필터 끔 */ img[src$="back_eu.webp"]{filter:none!important}</style>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs>
 <filter id="gold-source-matte" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.99  0 0 0 0 0.80  0 0 0 0 0.46  1.3 3.3 .4 0 -1.58"/></filter>
 <image id="gold-source-original" href="img/user-gold-ornaments-2026-12-18.webp" width="644" height="645"/>
@@ -1265,8 +1265,8 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <button id="topic-change" type="button">주제 다시 고르기</button>
   </section>
 </section>
-<script src="js/spread-reading.js?v=20261226-daewoon1"></script><script src="js/spread-synthesis.js?v=20261229-synth"></script><script src="js/wish-answer.js?v=20261228-open-long"></script><script src="../assets/saju-config.js?v=20261223-member"></script><script src="../assets/member-config.js?v=20261223-member"></script><script src="../assets/member.js?v=20261228-tip"></script><script src="../assets/admin-preview.js?v=20261229-confirm"></script><style id="dart-admin-badge-flow-20261227">html body #admin-preview-badge{position:static!important;transform:none!important;inset:auto!important;z-index:auto!important;box-sizing:border-box!important;margin:12px auto!important;display:block!important;max-width:calc(100% - 24px)!important;flex:none!important}</style><script>window.SajuAdminPreview?.ready.then(()=>{const badge=document.getElementById('admin-preview-badge');if(badge)document.body.prepend(badge);});</script><script src="../assets/free-trial.js?v=20261228-trial2"></script><script src="js/new-year-gift.js?v=20261229-gift"></script><script src="js/moon-credit.js?v=20261229-synth"></script><script src="js/member-ui.js?v=20261227-admin-recover"></script><script src="js/roulette.js?v=20261229-fast"></script><script src="js/card-guide.js?v=1223-launchqa"></script><script src="../assets/reviews.js?v=20261229-review3"></script><script src="../assets/dosa-word.js?v=20261229-name"></script><script src="js/tarot-entry.js?v=20261229-fast"></script><script src="js/benchmark-intro-wallet.js?v=20261229-bubble"></script><script src="js/coin-fx.js?v=20261229-owner-coin-0320"></script>
-<link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=20261224-bill1">
+<script src="js/spread-reading.js?v=20261226-daewoon1"></script><script src="js/spread-synthesis.js?v=20261229-synth"></script><script src="js/wish-answer.js?v=20261228-open-long"></script><script src="../assets/saju-config.js?v=20261223-member"></script><script src="../assets/member-config.js?v=20261223-member"></script><script src="../assets/member.js?v=20261228-tip"></script><script src="../assets/admin-preview.js?v=20261229-confirm"></script><style id="dart-admin-badge-flow-20261227">html body #admin-preview-badge{position:static!important;transform:none!important;inset:auto!important;z-index:auto!important;box-sizing:border-box!important;margin:12px auto!important;display:block!important;max-width:calc(100% - 24px)!important;flex:none!important}</style><script>window.SajuAdminPreview?.ready.then(()=>{const badge=document.getElementById('admin-preview-badge');if(badge)document.body.prepend(badge);});</script><script src="../assets/free-trial.js?v=20261228-trial2"></script><script src="js/new-year-gift.js?v=20261229-gift"></script><script src="js/moon-credit.js?v=20261229-navyback"></script><script src="js/member-ui.js?v=20261227-admin-recover"></script><script src="js/roulette.js?v=20261229-fast"></script><script src="js/card-guide.js?v=1223-launchqa"></script><script src="../assets/reviews.js?v=20261229-review3"></script><script src="../assets/dosa-word.js?v=20261229-name"></script><script src="js/tarot-entry.js?v=20261229-fast"></script><script src="js/benchmark-intro-wallet.js?v=20261229-bubble"></script><script src="js/coin-fx.js?v=20261229-owner-coin-0320"></script>
+<link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=20261229-navyback">
 <script src="js/tarot-deep.js?v=20261228-claude-78"></script><script src="js/chunk-text.js?v=20261228-list-inline"></script>
 
 
@@ -1506,9 +1506,9 @@ html body :is(.bm-shuffle,#lum-pick .pick-intro) .bm-fan i{
 <style id="tarot-approved-blue-back-yellow-one-1222">
 @layer review109{
  /* Combine color treatment with the original drop shadows instead of overwriting it. */
- html body #starlight-main#starlight-main#starlight-main #chooser button.card img[src$="card-back.webp"],
- html body #starlight-main#starlight-main#starlight-main #turn img[src$="card-back.webp"],
- html body #lumina#lumina#lumina #lum-pick .lum-pick-card img[src$="card-back.webp"]{
+ html body #starlight-main#starlight-main#starlight-main #chooser button.card img[src$="back_eu.webp"],
+ html body #starlight-main#starlight-main#starlight-main #turn img[src$="back_eu.webp"],
+ html body #lumina#lumina#lumina #lum-pick .lum-pick-card img[src$="back_eu.webp"]{
   filter:url(#sapphire-ink) drop-shadow(1px 4px 2px #100619cf) drop-shadow(2px 7px 5px #0f0615a3)!important;
  }
  html body #starlight-main#starlight-main#starlight-main #intro strong em{
