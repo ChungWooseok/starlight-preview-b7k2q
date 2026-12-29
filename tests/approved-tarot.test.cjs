@@ -457,7 +457,7 @@ test('Verified administrator test button opens choices and forwards each to the 
  }
  window.SajuAdminPreview.on=false;start.click();options.children[0].click();assert.equal(options.hidden,true);assert.equal(hits.length,3);
  const guest=make('div');vm.runInNewContext('(function(){'+code+'})()',{verified:false,bar:guest,window,document,line});assert.equal(guest.children.length,0);
- assert.match(read('tarot/index.html'),/js\/member-ui\.js\?v=20261227-admin-recover/);
+ assert.match(read('tarot/index.html'),/js\/member-ui\.js\?v=20261229-round/);
  const credit=read('tarot/js/moon-credit.js');
  assert.match(credit,/if\(admin\(\)\)\{showResult\(flow,chosenCards,question\);return;\}/);
  assert.match(credit,/if\(admin\(\)\)return Promise\.resolve\(true\);/);
@@ -508,7 +508,7 @@ test('Step-by-step birth and concern fields use Hangul by default without breaki
 test('Logout actions always precede the company footer on all customer pages',()=>{
  const vm=require('node:vm');
  const script=read('assets/exit.js');
- for(const p of ['index.html','result.html','teacher.html','saju.html','pay.html','archive.html','manse.html','support.html','policy.html','money/index.html','tarot/index.html']) assert.match(read(p),/exit\.js\?v=20261228-textlink/);
+ for(const p of ['index.html','result.html','teacher.html','saju.html','pay.html','archive.html','manse.html','support.html','policy.html','money/index.html','tarot/index.html']) assert.match(read(p),/exit\.js\?v=20261229-round/);
  function mock(home,hasFoot,customer,admin){
    const inserted=[],appended=[];
    const create=()=>({style:{},classList:{add(){}},append(){},addEventListener(){}});

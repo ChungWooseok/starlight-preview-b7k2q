@@ -16,7 +16,7 @@
   html body #member-consent#member-consent .links a{display:inline!important;padding:4px 0!important;margin:0!important;min-height:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:none!important;text-shadow:none!important;color:#7c2b31!important;-webkit-text-fill-color:#7c2b31!important;text-decoration:underline!important}
   html body #member-consent#member-consent button{box-shadow:none!important;filter:none!important}
   :is(#member-consent,#member-notice) button{display:block;width:100%;min-height:54px;border-radius:12px;font:800 19px/1.3 inherit;font-family:inherit;cursor:pointer;box-shadow:none!important;text-shadow:none!important;}
-  html body #member-notice#member-notice#member-notice .notice-brand{display:block!important;box-sizing:border-box!important;width:min(235px,100%)!important;max-width:100%!important;height:auto!important;margin:0 auto 22px!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;object-fit:contain!important}
+  html body #member-notice#member-notice#member-notice .notice-brand{display:block!important;box-sizing:border-box!important;width:min(235px,100%)!important;max-width:100%!important;height:auto!important;margin:0 auto 22px!important;padding:0!important;border:0!important;background:none!important;border-radius:14px!important;box-shadow:none!important;object-fit:contain!important}
   #member-notice button{transform:none!important}
   :is(#member-consent,#member-notice) button.go{border:2px solid #d4a922!important;background:#ffd400!important;color:#17120b!important;-webkit-text-fill-color:#17120b!important}
   #member-consent button.go:disabled{opacity:.45;cursor:default}

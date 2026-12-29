@@ -55,3 +55,5 @@ img[src*="logo-tarot-black.png"]{filter:drop-shadow(0 2px 1px rgba(110,92,75,.45
 img[src*="logo-main-white"],img[src*="logo-main-black"],img[src*="mark-only"]{filter:none!important}
 
 img[src*="logo-main-white"]{border-radius:10px}
+/* 2026-12-29 우석님: 사주도사 로고 모서리는 모두 둥글게 */
+html body img[src*="logo-main-white"],html body img[src*="logo-main-black"]{border-radius:14px!important}
