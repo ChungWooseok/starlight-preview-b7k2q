@@ -14,17 +14,18 @@
   html body .hello-line .state{flex-basis:100%;color:#fff;font-size:16px;font-weight:700}
   html body .hello-line a.state{flex:0 1 auto;margin:6px auto 2px;padding:12px 30px;border:1.5px solid #fff3c0;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.1) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400);box-shadow:inset 0 -6px 12px rgba(0,0,0,.16),0 6px 14px rgba(0,0,0,.35);color:#2a1604;font-size:19px;font-weight:900;text-decoration:none}
   #hello,#hello *{box-sizing:border-box}
+  @media (max-height:700px){html body #hello .in img,html body #hello .in p{display:none}}
   html body #hello{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:#17171c;font-family:"Pretendard","Malgun Gothic",sans-serif;text-align:center;word-break:keep-all}
   html body #hello[open]{display:flex;flex-direction:column;align-items:center}
-  #hello .in{flex:1 0 auto;width:100%;max-width:520px;padding:clamp(16px,4vh,90px) 22px 8px;overflow-y:auto}
-  #hello img{display:block;width:210px;height:auto;margin:0 auto 18px}
+  #hello .in{flex:1 0 auto;width:100%;max-width:520px;padding:clamp(10px,2vh,40px) 22px 4px;overflow-y:auto}
+  #hello img{display:block;width:140px;height:auto;margin:0 auto 10px}
   html body #hello h2{margin:0 0 8px;color:#17171c;font-family:inherit;font-size:28px;font-weight:900;line-height:1.35;letter-spacing:-.02em}
-  #hello p{margin:0 0 20px;color:#5b5b66;font-size:17px;line-height:1.55}
-  #hello input{display:block;width:100%;min-height:66px;padding:12px;border:2px solid #d3d3dc;border-radius:18px;background:#fff;color:#17171c;font:800 24px/1.3 "Pretendard","Malgun Gothic",sans-serif;text-align:center}
+  #hello p{margin:0 0 10px;color:#5b5b66;font-size:17px;line-height:1.55}
+  #hello input{display:block;width:100%;min-height:56px;padding:12px;border:2px solid #d3d3dc;border-radius:18px;background:#fff;color:#17171c;font:800 24px/1.3 "Pretendard","Malgun Gothic",sans-serif;text-align:center}
   #hello input:focus{border-color:#7a4bea;outline:3px solid rgba(122,75,234,.2)}#hello input::placeholder{color:#b5b5c0;font-weight:600}
   #hello .foot{width:100%;max-width:520px;padding:10px 22px calc(12px + env(safe-area-inset-bottom))}
-  #hello .go{display:block;width:100%;min-height:62px;border:1.5px solid #fff;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.1) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400);box-shadow:inset 0 -8px 15px rgba(0,0,0,.16),0 8px 18px rgba(40,20,70,.24);color:#2a1604;font:900 21px/1.3 "Pretendard","Malgun Gothic",sans-serif;cursor:pointer}
-  #hello .skip{display:block;margin:6px auto 0;min-height:46px;padding:8px 20px;border:0;background:none;color:#5b5b66;font:700 17px/1.2 "Pretendard","Malgun Gothic",sans-serif;text-decoration:underline;cursor:pointer}`;
+  #hello .go{display:block;width:100%;min-height:52px;border:1.5px solid #fff;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.1) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400);box-shadow:inset 0 -8px 15px rgba(0,0,0,.16),0 8px 18px rgba(40,20,70,.24);color:#2a1604;font:900 21px/1.3 "Pretendard","Malgun Gothic",sans-serif;cursor:pointer}
+  #hello .skip{display:block;margin:0 auto;min-height:36px;padding:4px 20px;border:0;background:none;color:#5b5b66;font:700 17px/1.2 "Pretendard","Malgun Gothic",sans-serif;text-decoration:underline;cursor:pointer}`;
   document.head.append(css);
 
   function greet() {
@@ -69,7 +70,7 @@
     }
     if (walk && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
       walk.src = new URL('siki-walk.webp?v=20261227-big', walk.src).href;
-      for (const [k, v] of [['width', 'auto'], ['height', 'clamp(90px,calc(100dvh - 520px),230px)'], ['aspect-ratio', 'auto'], ['max-width', '100%']]) walk.style.setProperty(k, v, 'important');
+      for (const [k, v] of [['width', 'auto'], ['height', 'clamp(190px,max(calc(100dvh - 440px),min(270px,calc(100dvh - 370px))),380px)'], ['aspect-ratio', 'auto'], ['max-width', '100%']]) walk.style.setProperty(k, v, 'important');
     }
     document.body.append(d); document.documentElement.style.overflow = 'hidden'; d.showModal();
   }
