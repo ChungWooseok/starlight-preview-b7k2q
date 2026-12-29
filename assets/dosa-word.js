@@ -1,5 +1,8 @@
 // 타로 결과 끝 "내 고민 맞춤 답" (2026-12-29). 고민을 적으면 AI가 카드에 맞춰 짧게 답한다.
 (()=>{
+  // 서버의 AI 답변이 꺼져 있는 동안(12/29 비용 차단)은 칸을 숨긴다. 다시 켤 때 true 로 바꾼다.
+  const DOSA_WORD_ON=false;
+  if(!DOSA_WORD_ON)return;
   const config=window.SAJU_CONFIG,member=window.SAJU_MEMBER;
   if(!config?.apiBase||!member?.anonKey)return;
   const el=(parent,tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;parent.append(node);return node;};
