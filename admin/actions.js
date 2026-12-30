@@ -17,5 +17,7 @@ async function refresh(){
  }catch{status.textContent='불러오지 못했습니다. 다시 로그인하거나 잠시 뒤 눌러 주세요.';}
 }
 document.getElementById('action-refresh').addEventListener('click',refresh);
+/* 로그인해 화면이 열리면 저절로 불러옵니다. */
+const shell=document.getElementById('appShell');if(shell)new MutationObserver(()=>{if(!shell.hidden)refresh();}).observe(shell,{attributes:true,attributeFilter:['hidden']});
 refresh();
 })();
