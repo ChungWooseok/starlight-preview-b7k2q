@@ -611,7 +611,7 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
 <body id="top">
   <!-- 2026-12-30 궁궐 문 인트로: 대문 통과 후 선택, 한 번 방문에 한 번 -->
   <div id="gateIntro" hidden>
-    <video muted playsinline preload="auto" poster="assets/gate/v18-poster.jpg" src="assets/gate/v18b-20261231.mp4" aria-label="궁궐 문이 열리며 사주도사 안으로 들어가는 영상"></video>
+    <video muted playsinline preload="auto" poster="assets/gate/v18-poster.jpg" src="assets/gate/v18-20261230.mp4" aria-label="궁궐 문이 열리며 사주도사 안으로 들어가는 영상"></video>
     <button type="button" class="gate-sound" aria-pressed="false">🔊 소리 켜기</button>
     <button type="button" class="gate-start">🔊 문 열고 들어가기</button>
     <button type="button" class="gate-skip" hidden>영상 건너뛰기 ›</button>
@@ -690,7 +690,7 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
     <style>
       html body main#main{padding-top:32px}
     </style>
-    <a id="gift-banner" href="tarot/index.html?today=1"><strong id="gift-title" hidden>새해 선물 · 타로 열렸어요</strong><b>오늘 내 카드 뽑기 →</b><span id="gift-note" hidden>12월 31일까지 결제 없이</span></a>
+    <a id="gift-banner" href="tarot/index.html?today=1"><strong id="gift-title" hidden>새해 선물 · 타로 열렸어요</strong><b>오늘 내 카드 뽑기 →</b><span id="gift-note" hidden>1월 11일까지 결제 없이</span></a>
     <style>
       html body #gift-banner{display:block;max-width:732px;margin:6px auto 16px;width:calc(100% - 28px);box-sizing:border-box;padding:18px 12px;border-radius:16px;background:#FFD400;box-shadow:0 8px 22px #0007;text-align:center;text-decoration:none;font-family:var(--sans);word-break:keep-all}
       html body #gift-banner [hidden]{display:none}
@@ -701,7 +701,7 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
       html body #gift-banner [hidden]+b{margin-top:0;padding-top:0;border-top:0}
       html body #gift-banner span{margin-top:10px;font-size:clamp(17px,4.6vw,21px);font-weight:700;line-height:1.4}
     </style>
-    <script src="tarot/js/new-year-gift.js?v=20261229-gift"></script>
+    <script src="tarot/js/new-year-gift.js?v=20261231-free0111"></script>
     <script>if(window.SajuNewYearGift&&window.SajuNewYearGift.on())document.getElementById('gift-title').hidden=document.getElementById('gift-note').hidden=false;</script>
     <section id="staged-opening" aria-labelledby="staged-opening-title" style="width:calc(100% - 28px);max-width:732px;margin:16px auto 24px;padding:20px 16px;border:1px solid #d9bc7c;border-radius:16px;background:#fff8e5;color:#382619;box-sizing:border-box;line-height:1.55;word-break:keep-all">
       <h2 id="staged-opening-title" style="font-size:24px;color:#67351c;margin:0 0 12px;text-align:center">사주풀이 안내</h2>
@@ -750,7 +750,7 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
             <p class="star-guide" style="margin:0 0 14px;padding:12px 14px;border:2px solid #ffdb31;border-radius:14px;background:rgba(0,0,0,.35);color:#fff;text-align:center;line-height:1.5;font-size:15px"><b style="display:block;color:#ffdb31;font-size:24px;line-height:1.35;margin-bottom:4px;word-break:keep-all">가입하면 10,000원<br>타로 풀이권을 드려요</b>첫 타로 1장 풀이를 무료로 볼 수 있어요.</p>
             <a class="today-tarot" href="tarot/index.html?today=1"><b>오늘의 운세 타로</b><span>가입 선물로 1회 무료 보기 →</span></a>
           </div>
-          <script>if(window.SajuNewYearGift&&window.SajuNewYearGift.on()){const g=document.getElementById('sikiGift');g.querySelector('.star-guide').innerHTML='<b style="display:block;color:#ffdb31;font-size:24px;line-height:1.35;margin-bottom:4px;word-break:keep-all">새해 선물<br>타로 열렸어요</b>12월 31일까지 가입 없이, 결제 없이 볼 수 있어요.';g.querySelector('.today-tarot span').textContent='결제 없이 보기 →';}</script>
+          <script>if(window.SajuNewYearGift&&window.SajuNewYearGift.on()){const g=document.getElementById('sikiGift');g.querySelector('.star-guide').innerHTML='<b style="display:block;color:#ffdb31;font-size:24px;line-height:1.35;margin-bottom:4px;word-break:keep-all">새해 선물<br>타로 열렸어요</b>1월 11일까지 가입 없이, 결제 없이 볼 수 있어요.';g.querySelector('.today-tarot span').textContent='결제 없이 보기 →';}</script>
           <script>(()=>{const box=document.getElementById('sikiGift'),hero=box.closest('.hero'),lead=hero.querySelector('.hero-lead');if(window.SajuSiki){const scene=window.SajuSiki.scene('home',[]);scene.querySelector('.siki-bubble').remove();box.querySelector('.today-tarot').before(scene);}const content=hero.querySelector('.hero-content'),head=[content.querySelector('.eyebrow'),content.querySelector('#hero-title')].filter(Boolean),top=document.createElement('div'),side=document.createElement('div');top.className='hero-top';side.className='hero-side';const wide=window.matchMedia('(min-width:761px)');const place=()=>{const foot=hero.querySelector('.hero-foot');if(wide.matches){top.append(...head,lead);side.append(box);hero.append(top,side);if(foot)hero.append(foot);}else{content.prepend(...head,lead);lead.after(box);if(foot)content.append(foot);top.remove();side.remove();}};wide.addEventListener('change',place);place();document.addEventListener('DOMContentLoaded',place);})();</script>
           <div class="doors" id="doors">
             <a class="door door-tarot" href="tarot/index.html">
