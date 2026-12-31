@@ -8,7 +8,7 @@
   const dailyDialog=document.getElementById('daily-join-dialog');
   const credits=window.StarlightDemoCredits;
   if(window.SajuNewYearGift?.on()){
-    const g=document.createElement('p');g.textContent='새해 선물 · 12월 31일까지 타로를 결제 없이 볼 수 있어요';
+    const g=document.createElement('p');g.textContent='새해 선물 · 1월 11일까지 타로를 결제 없이 볼 수 있어요';
     g.style.cssText='text-align:center;font-size:20px;font-weight:800;color:#FFD400;margin:12px auto;word-break:keep-all';menu.prepend(g);
     const t=document.querySelector('#open-daily .ticket-ok');if(t)t.textContent='새해 선물 · 결제 없이 보기';
   } else if(window.SajuTrial?.active()){
