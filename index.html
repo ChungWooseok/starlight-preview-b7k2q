@@ -611,7 +611,7 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
 <body id="top">
   <!-- 2026-12-30 궁궐 문 인트로: 대문 통과 후 선택, 한 번 방문에 한 번 -->
   <div id="gateIntro" hidden>
-    <video muted playsinline preload="auto" poster="assets/gate/dragon-poster.jpg" src="assets/gate/dragon-intro.mp4" aria-label="궁궐 문이 열리며 사주도사 안으로 들어가는 영상"></video>
+    <video muted playsinline preload="auto" poster="assets/gate/v18-poster.jpg" src="assets/gate/v18-20261230.mp4" aria-label="궁궐 문이 열리며 사주도사 안으로 들어가는 영상"></video>
     <button type="button" class="gate-sound" aria-pressed="false">🔊 소리 켜기</button>
     <button type="button" class="gate-start">🔊 문 열고 들어가기</button>
     <button type="button" class="gate-skip" hidden>영상 건너뛰기 ›</button>
@@ -621,7 +621,7 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
     #gateIntro{position:fixed;inset:0;z-index:2147483000;background:#0b0705;transition:opacity .6s}
     #gateIntro[hidden]{display:none}
     #gateIntro.out{opacity:0;pointer-events:none}
-    #gateIntro video{width:100%;height:100%;object-fit:cover}
+    #gateIntro video{width:100%;height:100%;object-fit:contain}
     @media (min-aspect-ratio:3/4){#gateIntro video{object-fit:contain}}
     #gateIntro button{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));border:0;border-radius:999px;padding:14px 22px;font:700 18px/1.2 sans-serif;cursor:pointer}
     #gateIntro .gate-skip{right:18px;background:#ffd400;color:#221710}
