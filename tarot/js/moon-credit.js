@@ -62,7 +62,7 @@
   const gift=()=>window.SajuNewYearGift?.on()===true;
   const free=()=>admin()||gift();
   function paint(){
-    if(!admin()&&gift()) { $('lum-balance-label').textContent='새해 선물'; $('lum-balance-value').textContent='12월 31일까지 결제 없이'; $('lum-join').hidden=true; return; }
+    if(!admin()&&gift()) { $('lum-balance-label').textContent='새해 선물'; $('lum-balance-value').textContent='1월 11일까지 결제 없이'; $('lum-join').hidden=true; return; }
     if(admin()) { $('lum-balance-label').textContent='관리자 시험 보기'; $('lum-balance-value').textContent='풀이권 차감 없음'; $('lum-join').hidden=true; return; }
     $('lum-balance-label').textContent=state.joined?'내 타로 풀이권':'가입하면 받는';
     $('lum-balance-value').textContent=state.joined?tickets()+'장':'10,000원 타로 풀이권';
