@@ -106,6 +106,9 @@
       c.kw.forEach(function (k) { if (s.indexOf(k) >= 0) n++; });
       if (n > bestN) { bestN = n; best = c.key; }
     });
+    // When a customer names a family member and describes a conversation or conflict,
+    // keep the answer about that relationship even if a secondary money keyword appears.
+    if (/(어머니|아버지|부모|자녀|아들|딸|형제|자매|남편|아내|시댁|처가)/.test(s) && /(말|대화|다투|갈등|서운|관계|싸우|문제)/.test(s)) best = 'family';
     return best || 'general';
   }
 

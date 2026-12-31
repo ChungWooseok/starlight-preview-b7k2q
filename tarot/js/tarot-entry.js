@@ -7,6 +7,27 @@
   const reading=document.getElementById('reading');
   const dailyDialog=document.getElementById('daily-join-dialog');
   const credits=window.StarlightDemoCredits;
+  let pendingFreeDaily=false;
+  function limitFreeDailyResult(){
+    const reading=document.getElementById('reading');
+    if(!reading||reading.hidden)return;
+    if(!pendingFreeDaily&&!credits?.freeReadingLimited?.()){
+      ['#daily-reading-heading','#words','#daily-detail','#daily-domains','#daily-action-heading','#daily-action','.daily-divider.lower','#daily-guide'].forEach(selector=>{
+        reading.querySelectorAll(selector).forEach(node=>{node.hidden=false;});
+      });
+      const note=document.getElementById('daily-free-result-note');if(note)note.hidden=true;
+      delete reading.dataset.freeLimited;
+      return;
+    }
+    pendingFreeDaily=false;
+    ['#daily-reading-heading','#words','#daily-detail','#daily-domains','#daily-action-heading','#daily-action','.daily-divider.lower','#daily-guide'].forEach(selector=>{
+      reading.querySelectorAll(selector).forEach(node=>{node.hidden=true;});
+    });
+    const note=document.getElementById('daily-free-result-note');if(note)note.hidden=false;
+    reading.dataset.freeLimited='true';
+  }
+  window.addEventListener('tarot-free-daily-reading-shown',()=>{pendingFreeDaily=true;limitFreeDailyResult();});
+  new MutationObserver(limitFreeDailyResult).observe(document.getElementById('reading'),{attributes:true,attributeFilter:['hidden']});
   if(window.SajuNewYearGift?.on()){
     const g=document.createElement('p');g.textContent='새해 선물 · 1월 11일까지 타로를 결제 없이 볼 수 있어요';
     g.style.cssText='text-align:center;font-size:20px;font-weight:800;color:#FFD400;margin:12px auto;word-break:keep-all';menu.prepend(g);

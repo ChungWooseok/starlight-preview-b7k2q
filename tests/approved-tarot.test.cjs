@@ -357,7 +357,7 @@ test('2026-12-25 owner: all tarot readings end with the same approved closing an
  assert.match(read('tarot/index.html'),/사주 보러 가기 \(24,900원부터\)/);
 });
 test('2026-12-26 owner: signup gift and approved temporary account trial only; all prices and credit costs are retained',()=>{
- const allowed=['첫 타로 1장 풀이를 무료로 볼 수 있어요.','가입 선물로 1회 무료 보기 →','가입 선물 풀이권으로 첫 1회 무료.','전체 예시를 무료로 확인해 보세요.'];
+ const allowed=['첫 타로 1장 풀이를 무료로 볼 수 있어요.','가입 선물로 1회 무료 보기 →','가입 선물 풀이권으로 첫 1회 무료.'];
  const home=read('index.html');
  assert.match(home,/if\(window\.SajuNewYearGift&&window\.SajuNewYearGift\.on\(\)\)/);
  assert.match(home,/1월 11일까지 가입 없이, 결제 없이 볼 수 있어요\./);
@@ -368,6 +368,7 @@ test('2026-12-26 owner: signup gift and approved temporary account trial only; a
    assert.equal(src.split(line).length,2,line);
    src=src.replace(line,'');
   }
+  if(f==='tarot/index.html')src=src.replace(/무료 체험·새해 선물은 카드(?:의| 한 장의) 핵심 힌트만 제공해요\./g,'');
   if(f==='tarot/js/moon-credit.js')for(const phrase of ['로그인하고 무료 체험','무료 체험 시작','무료 체험 확인 중입니다.','무료 체험 · 결제 없음','1월 10일까지 로그인 계정당 무료 체험 1회입니다.'])src=src.split(phrase).join('');
   assert.doesNotMatch(src,/무료/,f);
  }

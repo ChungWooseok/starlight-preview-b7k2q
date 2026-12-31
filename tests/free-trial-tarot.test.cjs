@@ -17,7 +17,7 @@ function mockMoon({admin=false,available=true,balance=0,consumeResponses=[{ok:tr
  box.window=box;box.addEventListener=()=>{};box.dispatchEvent=()=>{};box.SajuAdminPreview={on:admin,ready:Promise.resolve(admin)};
  box.SajuMember={enabled:true,loggedIn:()=>true,spend:async(...args)=>{spends.push(args);return {ok:true,balance:0}},choose(){}};
  box.SajuTrial={active:()=>true,loggedIn:()=>true,status:async()=>({ok:true,available}),requestId:()=> 'same-id',note:e=>e,consume:async(...args)=>{calls.push(args);return consumeResponses.shift()||{ok:true}}};
- const instrumented=moon.replace('function showResult(flow,chosenCards,question){','function showResult(flow,chosenCards,question){window.reveals.push(flow);return;').replace(/  paint\(\);\r?\n\}\)\(\);/,'  window.mock={openResult:(f,c,q,useTrial)=>{if(useTrial)trialFlows.add(f);return openResult(f,c,q);},checkTrial,canDaily,spendDaily,setWallet,catalog}; paint();\n})();');
+ const instrumented=moon.replace('function showResult(flow,chosenCards,question,limited=false){','function showResult(flow,chosenCards,question,limited=false){window.reveals.push({flow,limited});return;').replace(/  paint\(\);\r?\n\}\)\(\);/,'  window.mock={openResult:(f,c,q,useTrial)=>{if(useTrial)trialFlows.add(f);return openResult(f,c,q);},checkTrial,canDaily,spendDaily,setWallet,catalog,freeReadingLimited:()=>limitedFreeResult()}; paint();\n})();');
  box.reveals=reveals;vm.runInNewContext(instrumented,box);box.mock.setWallet(balance,true);
  return {mock:box.mock,els,calls,reveals,spends};
 }
@@ -38,4 +38,12 @@ test('eligible social account trial prioritizes trial over existing ticket; serv
 test('retry uses same request ID; no result or charge on connection failure',async()=>{
  const x=mockMoon({balance:300,consumeResponses:[{ok:false,error:'trial_unavailable'},{ok:true}]});await x.mock.checkTrial();x.mock.openResult(x.mock.catalog.special,[],'',true);await new Promise(setImmediate);assert.equal(x.reveals.length,0);await x.els.get('retry').onclick();assert.equal(x.reveals.length,1);assert.deepEqual(x.calls,[['tarot-special','same-id'],['tarot-special','same-id']]);assert.equal(x.spends.length,0);
 });
+test('free result is limited once, paid and admin results remain full',async()=>{
+ const x=mockMoon({balance:300});await x.mock.checkTrial();x.mock.openResult(x.mock.catalog.normal,[],'',true);await new Promise(setImmediate);
+ assert.equal(x.reveals.length,1);assert.equal(x.reveals[0].flow.title,'타로 보기');assert.equal(x.reveals[0].limited,true);
+ assert.equal(x.mock.freeReadingLimited(),false);
+ const admin=mockMoon({admin:true,balance:300});admin.mock.openResult(admin.mock.catalog.special,[],'',false);
+ assert.equal(admin.reveals.length,1);assert.equal(admin.reveals[0].flow.title,'스페셜 타로');assert.equal(admin.reveals[0].limited,false);
+});
+test('free result keeps only one card hint while paid result path remains full',()=>{assert.match(moon,/limitFreeSpreadResult\(\)/);assert.match(moon,/function limitFreeSpreadResult\(\)/);assert.match(moon,/row\.hidden=i>0/);assert.match(moon,/showResult\(flow,chosenCards,question\);/);assert.match(read('tarot/js/tarot-entry.js'),/daily-domains/);assert.match(read('tarot/index.html'),/id=\"daily-free-result-note\"/);});
 test('prices and latest presentation remain',()=>{assert.match(moon,/const DAILY_COST=100;/);assert.match(moon,/normal:\{[^}]*cost:200,price:20000/);assert.match(moon,/special:\{[^}]*cost:300,price:30000/);assert.match(moon,/cards\.forEach\(card=>\{card\.hidden=false;\}\)/);assert.match(read('tarot/js/tarot-entry.js'),/topic-caption/);});
