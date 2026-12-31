@@ -357,7 +357,10 @@ test('2026-12-25 owner: all tarot readings end with the same approved closing an
  assert.match(read('tarot/index.html'),/사주 보러 가기 \(24,900원부터\)/);
 });
 test('2026-12-26 owner: signup gift and approved temporary account trial only; all prices and credit costs are retained',()=>{
- const allowed=['첫 타로 1장 풀이를 무료로 볼 수 있어요.','가입 선물로 1회 무료 보기 →','가입 선물 풀이권으로 첫 1회 무료.','타로 1장·3장·5장 무료 공개','전체 예시를 무료로 확인해 보세요.'];
+ const allowed=['첫 타로 1장 풀이를 무료로 볼 수 있어요.','가입 선물로 1회 무료 보기 →','가입 선물 풀이권으로 첫 1회 무료.','전체 예시를 무료로 확인해 보세요.'];
+ const home=read('index.html');
+ assert.match(home,/if\(window\.SajuNewYearGift&&window\.SajuNewYearGift\.on\(\)\)/);
+ assert.match(home,/1월 11일까지 가입 없이, 결제 없이 볼 수 있어요\./);
  for(const f of ['index.html','teacher.html','saju.html','pay.html','policy.html','support.html','archive.html','money/index.html','tarot/index.html','assets/member-box.js','assets/saju-flow.js','tarot/js/moon-credit.js','tarot/js/member-ui.js','tarot/js/coin-fx.js','tarot/js/benchmark-intro-wallet.js']){
   let src=read(f).replace(/\/\*[\s\S]*?\*\//g,'');
   assert.doesNotMatch(src,/별빛/,f);
@@ -501,7 +504,8 @@ test('Step-by-step birth and concern fields use Hangul by default without breaki
  assert.match(steps,/koreanInput\(n,'name',/);assert.match(steps,/koreanInput\(n,'region',/);assert.match(steps,/koreanInput\(n,'question',/);
  assert.match(steps,/n\.addEventListener\('saju-hangul-input',update\)/);
  assert.doesNotMatch(steps,/koreanInput\((?:m|t),'(?:email|tel)'/);
- for(const f of ['saju.html','money/index.html'])assert.match(read(f),/saju-name-input\.js\?v=20261226-step-hangul1[^>]*><\/script><script src="[^"]*saju-steps\.js\?v=20261228-portrait-region/);
+ assert.match(read('saju.html'),/saju-name-input\.js\?v=20261226-step-hangul1[^>]*><\/script><script src="[^"]*saju-steps\.js\?v=20261230-glass-region/);
+ assert.match(read('money/index.html'),/saju-name-input\.js\?v=20261226-step-hangul1[^>]*><\/script><script src="[^"]*saju-steps\.js\?v=20261228-portrait-region/);
 });
 
 
