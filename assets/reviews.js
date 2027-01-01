@@ -12,6 +12,8 @@
   style.textContent='.rv-box{margin:26px auto 8px;max-width:640px;padding:18px 14px;border:2px solid #FFD400;border-radius:16px;background:#1c1230;color:#fff;text-align:center;font-family:var(--sans,sans-serif);word-break:keep-all}.rv-box h3{margin:0 0 10px;font-size:24px;line-height:1.35;color:#FFD400}.rv-box p{margin:8px 0;font-size:15px;line-height:1.6;color:#fff}.rv-stars{display:flex;justify-content:center;gap:4px}html body .rv-box .rv-stars button{min-width:48px;min-height:48px;padding:0;border:0;background:transparent;box-shadow:none;font-size:34px;line-height:1;color:#6d6480;-webkit-text-fill-color:#6d6480;cursor:pointer}html body .rv-box .rv-stars button.on{color:#FFD400;-webkit-text-fill-color:#FFD400}html body .rv-box input,html body .rv-box textarea{width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border:1px solid #bba;border-radius:10px;background:#fff;color:#1b1430;-webkit-text-fill-color:#1b1430;font:16px/1.5 var(--sans,sans-serif)}html body .rv-box textarea{min-height:96px}html body .rv-box .rv-send{width:100%;min-height:52px;margin-top:10px;border:0;border-radius:12px;background:#FFD400;color:#2a1438;-webkit-text-fill-color:#2a1438;font:800 19px/1.3 var(--sans,sans-serif);cursor:pointer}.rv-item{margin:10px 0 0;padding:12px;border-radius:12px;background:#fff;text-align:left}html body .rv-box .rv-item p{margin:4px 0 0;color:#1b1430;white-space:pre-wrap}.rv-item b{color:#b37700}';
   // 타로 화면의 버튼 꾸밈이 !important 라서 같은 힘으로 덮는다.
   style.textContent+='html body .rv-box .rv-stars button{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#6d6480!important;-webkit-text-fill-color:#6d6480!important;font-size:38px!important;text-shadow:none!important}html body .rv-box .rv-stars button.on{color:#FFD400!important;-webkit-text-fill-color:#FFD400!important}html body .rv-box .rv-send{background:#FFD400!important;color:#2a1438!important;-webkit-text-fill-color:#2a1438!important;border:0!important;text-shadow:none!important}';
+  /* 2027-01-01 우석님: 안내 글이 까매서 이미 쓴 글처럼 보였다 — 흐린 회색으로. 휴대폰에서는 보내기 단추가 늘 보이게 아래에 붙인다. */
+  style.textContent+='html body .rv-box input::placeholder,html body .rv-box textarea::placeholder{color:#a79fb8!important;-webkit-text-fill-color:#a79fb8!important;opacity:1!important;font-weight:500!important}html body dialog.rv-exit{overflow:hidden!important;border-radius:32px!important}html body dialog.rv-exit .rv-box{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important}html body dialog.rv-exit .rv-box .rv-send{position:sticky!important;bottom:0!important;z-index:3!important}';
   let cache;
   const force=(node,list)=>Object.entries(list).forEach(([k,v])=>node.style.setProperty(k,v,'important'));
   const paintStar=(b,on)=>force(b,{background:'none',border:'0','box-shadow':'none',color:on?'#ffb300':'#b9aed0','-webkit-text-fill-color':on?'#ffb300':'#b9aed0','text-shadow':on?'0 2px 8px rgba(255,170,0,.55)':'none','font-size':'48px','min-width':'52px'});
@@ -21,8 +23,8 @@
     const head=el(box,'h3','','풀이가 어땠나요? 후기를 남겨 주세요');force(head,{color:'#FFD400','-webkit-text-fill-color':'#FFD400','text-shadow':'none','font-size':'21px'});
     const stars=el(box,'div','rv-stars');let score=0;
     const buttons=[1,2,3,4,5].map(n=>{const b=el(stars,'button','','★');b.type='button';paintStar(b,false);b.setAttribute('aria-label','별 '+n+'개');b.onclick=()=>{score=n;buttons.forEach((x,i)=>{x.classList.toggle('on',i<n);paintStar(x,i<n);x.setAttribute('aria-pressed',String(i<n));});};return b;});
-    const name=el(box,'input');name.maxLength=12;name.placeholder='닉네임';name.setAttribute('aria-label','닉네임');
-    const body=el(box,'textarea');body.maxLength=500;body.placeholder='어떤 점이 도움이 됐는지 적어 주세요 (500자까지)';body.setAttribute('aria-label','후기 내용');
+    const name=el(box,'input');name.maxLength=12;name.placeholder='닉네임 (안 적어도 돼요)';name.setAttribute('aria-label','닉네임');
+    const body=el(box,'textarea');body.maxLength=500;body.placeholder='한마디 (안 적어도 돼요)';body.setAttribute('aria-label','후기 내용');
     const send=el(box,'button','rv-send','후기 남기기');send.type='button';force(send,{background:'#FFD400',color:'#2a1438','-webkit-text-fill-color':'#2a1438',border:'0','text-shadow':'none'});
     const note=el(box,'p','','확인 뒤에 닉네임과 후기가 사이트에 보일 수 있어요. 전화번호 같은 개인정보는 적지 마세요.');note.setAttribute('role','status');force(note,{color:'#fff','-webkit-text-fill-color':'#fff','text-shadow':'none','font-size':'14px','font-weight':'500'});
     /* 2027-01-01 우석님: 별을 안 누르면 멈춘 것처럼 보였다 — 빠진 칸 바로 위에 빨간 글씨로 크게 알리고 그리로 데려간다. */
@@ -32,7 +34,6 @@
     send.onclick=async()=>{
       warn.remove();
       if(!score){missing(stars,'별을 먼저 눌러 주세요 ★');return;}
-      if(body.value.trim().length<5){missing(body,'다섯 글자부터 남길 수 있어요. 예) 정말 좋아요');return;}
       send.disabled=true;send.textContent='보내는 중…';
       try{await rpc('review_submit',{p_stars:score,p_name:name.value.trim(),p_body:body.value.trim()});send.textContent=box.after_send?'고맙습니다. 잘 받았어요':'고맙습니다. 눌러서 나가기';note.textContent='확인 뒤에 사이트에 보여 드려요.';name.disabled=body.disabled=true;if(box.after_send)setTimeout(box.after_send,1500);else{send.disabled=false;send.onclick=leave;}}
       catch{send.disabled=false;send.textContent='후기 남기기';missing(send,'지금은 저장이 안 됐어요. 잠시 뒤에 다시 눌러 주세요.');}
@@ -57,10 +58,10 @@
     css(bubble,'position:relative;width:fit-content;max-width:100%;margin:4px auto 16px;padding:12px 20px;border:2px solid #6b4bc4;border-radius:999px;background:#f4efff');
     css(tail,'position:absolute;left:50%;bottom:-9px;width:16px;height:16px;margin-left:-8px;border-right:2px solid #6b4bc4;border-bottom:2px solid #6b4bc4;background:#f4efff;transform:rotate(45deg)');
     css(head,'margin:0;font-size:22px;font-weight:900;line-height:1.3;color:#2f1760;-webkit-text-fill-color:#2f1760;text-shadow:none;background:none');
-    css(siki,'display:block;width:auto;height:min(300px,34vh);max-width:100%;margin:0 auto;border:0;border-radius:0;box-shadow:none;background:#fff;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.05)');
-    const sub=document.createElement('p');sub.textContent='별을 누르고 한마디만 남겨 주세요';siki.after(sub);css(sub,'margin:6px 0 2px;font-size:16px;font-weight:600;color:#7a6a93;-webkit-text-fill-color:#7a6a93;text-shadow:none');
+    css(siki,'display:block;width:auto;height:min(240px,22vh);max-width:100%;margin:0 auto;border:0;border-radius:0;box-shadow:none;background:#fff;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.05)');
+    const sub=document.createElement('p');sub.textContent='별만 눌러도 돼요';siki.after(sub);css(sub,'margin:6px 0 2px;font-size:16px;font-weight:600;color:#7a6a93;-webkit-text-fill-color:#7a6a93;text-shadow:none');
     css(q('.rv-stars'),'display:flex;justify-content:center;gap:2px;margin:6px 0 8px');
-    box.querySelectorAll('input,textarea').forEach(n=>css(n,'display:block;width:100%;box-sizing:border-box;margin:10px 0 0;padding:14px 18px;border:2px solid #e3d9f5;border-radius:20px;background:#fff;color:#1b1430;-webkit-text-fill-color:#1b1430;font:600 16px/1.5 Pretendard,Malgun Gothic,sans-serif;box-shadow:inset 0 2px 6px rgba(90,60,160,.08)'+(n.tagName==='TEXTAREA'?';min-height:96px;resize:none':'')));
+    box.querySelectorAll('input,textarea').forEach(n=>css(n,'display:block;width:100%;box-sizing:border-box;margin:10px 0 0;padding:14px 18px;border:2px solid #e3d9f5;border-radius:20px;background:#fff;color:#1b1430;-webkit-text-fill-color:#1b1430;font:600 16px/1.5 Pretendard,Malgun Gothic,sans-serif;box-shadow:inset 0 2px 6px rgba(90,60,160,.08)'+(n.tagName==='TEXTAREA'?';min-height:72px;resize:none':'')));
     /* 2026-12-30 우석님: 얼마나 길게 쓸 수 있는지 보이게 */
     const ta=q('textarea'),count=document.createElement('p');ta.after(count);
     const tally=()=>{count.textContent=ta.value.length+' / 500자';};ta.addEventListener('input',tally);tally();
