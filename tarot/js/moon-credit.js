@@ -289,7 +289,7 @@
     }
     deck.forEach((card,i)=>{
       const b=document.createElement('button');b.type='button';b.className='lum-pick-card';b.setAttribute('aria-label',(i+1)+'번째 엎어 둔 카드');
-      const img=document.createElement('img');img.src='img/back_eu.webp';img.alt='';img.loading='lazy';const em=document.createElement('em');
+      const img=document.createElement('img');img.src='img/back_moon.webp';img.alt='';img.loading='lazy';const em=document.createElement('em');
       b.append(img,em);b._card=card;
       b.addEventListener('click',()=>{if(finished||pick.hidden)return;clearTimeout(autoTimer);const n=chosen.indexOf(b);if(n>=0)chosen.splice(n,1);else if(chosen.length<need)chosen.push(b);try{Chime.play();}catch{}update();if(chosen.length===need)autoTimer=setTimeout(finishPick,180);});
       grid.append(b);

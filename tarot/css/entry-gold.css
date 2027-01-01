@@ -252,7 +252,7 @@ html body :is(#lumina,#starlight-main,#reading-topics,#card-guide,#credit-checko
 
 /* Original gilt card art, recolor only violet pixels, including the fan. */
 html body .bm-fan i{
- background:url("../img/back_eu.webp") center/100% 100% no-repeat!important;
+ background:url("../img/back_moon.webp") center/100% 100% no-repeat!important;
  filter:url("#sapphire-ink")!important;border:none!important
 }
 html body .bm-fan i::after{content:none!important}
