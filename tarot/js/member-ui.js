@@ -61,7 +61,7 @@
   function showGuest() { bar.replaceChildren(line('처음 오셨어요?'), press('가입하고 10,000원 타로 풀이권 받기', 'first'), line('이미 회원이세요?'), press('로그인', 'again')); }
   function showMember(balance, nickname) {
     const n = Math.floor(balance / 100);
-    bar.replaceChildren(line((nickname ? nickname + '님, ' : '') + '로그인되어 있어요', 'hello'), line(n ? '타로 풀이권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 풀이권을 이미 쓰셨어요.'));
+    bar.replaceChildren(line((nickname ? nickname + '님, ' : '') + '로그인되어 있어요', 'hello'), line(n ? '타로 풀이권 ' + n + '장이 있어요. 위의 "오늘의 타로"를 누르세요.' : '타로 풀이권을 이미 쓰셨어요.'));
     window.dispatchEvent(new CustomEvent('saju-member-shown', { detail: balance }));
   }
   if (nav) { nav.prepend(bar); bar.replaceChildren(line('로그인을 확인하고 있어요.')); }

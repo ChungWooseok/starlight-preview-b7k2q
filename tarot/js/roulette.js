@@ -193,7 +193,7 @@
     bar.querySelectorAll('.luck-panel,.ways').forEach(n => n.remove());
     bar.querySelectorAll('.stamps,.my-room,.bye').forEach(n => n.remove());
     const n = Math.floor(balance / 100), info = bar.querySelector('p:not(.hello)');
-    if (info) info.textContent = n ? '타로 풀이권 ' + n + '장이 있어요. 아래 "오늘의 운세 타로"를 누르세요.' : '타로 풀이권을 이미 쓰셨어요.';
+    if (info) info.textContent = n ? '타로 풀이권 ' + n + '장이 있어요. 위의 "오늘의 타로"를 누르세요.' : '타로 풀이권을 이미 쓰셨어요.';
     if (canSpin !== null) bar.append(luckPanel(canSpin ? 'ready' : 'done'));
     if (canSpin !== null) bar.append(stampRow());
     const utilities = document.getElementById('tarot-member-utilities');
