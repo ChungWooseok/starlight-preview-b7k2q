@@ -1,0 +1,19 @@
+/* 2027-01-01 우석님: 사주도사 첫 화면도 회색·크림색 바탕을 없애고 까만 밤하늘에 별빛만 움직이게 */
+html:root:root{background:#04050d!important}
+html:root:root body#top,html body#top main#main,html body#top .hero-wrap.hero-wrap,html body#top .hero.hero.hero,html body#top .hero-media.hero-media,
+html body#top .section.section.section,html body#top .teachers-frame.teachers-frame,html body#top .site-footer.site-footer{background:transparent!important;box-shadow:none!important}
+html body#top #night-sky{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none}
+html body#top .site-header.site-header{background:#04050de0!important}
+html body#top .mobile-nav.mobile-nav{background:#0a0b18f5!important}
+html body#top .teachers-frame.teachers-frame{background:#0b0c1a99!important}
+/* 밝은 바탕에 있던 검은 글씨는 밤하늘에서 보이게 밝은 글씨로 */
+html body#top :is(.guide-section,.faq-section) .section-heading :is(h2,h3,p,span,strong){color:#fff6e6!important;-webkit-text-fill-color:#fff6e6!important}
+html body#top .faq-section .faq-list,html body#top .faq-section .faq-list :is(details,summary,p,span,button,h3,a,div){color:#fff6e6!important;-webkit-text-fill-color:#fff6e6!important;border-color:#ffffff38!important}
+html body#top .faq-section~*>a,html body#top .faq-section a{color:#fff6e6!important;-webkit-text-fill-color:#fff6e6!important}
+html body#top .oct-divider.oct-divider,html body#top #home-footer-divider.oct-divider,html body#top #site-exit-row.home-exit{background:transparent!important;box-shadow:none!important}
+html body#top #site-exit-row #site-exit{color:#fff6e6!important;-webkit-text-fill-color:#fff6e6!important}
+html body#top .preview-note.preview-note{background:#0a0b18!important;color:#fff6e6!important}
+html body#top .preview-note.preview-note *{color:#fff6e6!important}
+html body#top .guide-section .guide-card{background:#fffaf1!important}
+html body#top .oct-divider.oct-divider::before,html body#top .oct-divider.oct-divider::after{background-color:transparent!important;box-shadow:none!important}
+html body#top #site-exit-row #site-exit{opacity:1!important}
