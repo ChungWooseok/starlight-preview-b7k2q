@@ -22,8 +22,7 @@ html body #reading-topics#reading-topics .entry-ornaments,html body #reading-top
 html body #reading-topics#reading-topics #topic-heading{border:0!important;background:none!important;color:#ffe2a0!important;-webkit-text-fill-color:#ffe2a0!important}
 html body #reading-topics#reading-topics #topic-grid button[data-topic]{border:0!important;box-shadow:0 8px 20px #0009!important}
 html body #member-bar#member-bar#member-bar .luck-panel{margin:30px 0 10px!important}
-/* 2027-01-02: 휴대폰에서 화면이 24px 넓어져 오른쪽이 잘리던 것 */
-html body #starlight-main#starlight-main#starlight-main.entry-view>#tr-home{overflow-x:clip}
+/* 2027-01-02: 옆으로 밀리지 않게 */
 html,html body{overflow-x:clip!important}
 /* 3장·5장 고민 고르기: 첫 화면과 같은 큰 포스터 두 줄 */
 html body #reading-topics#reading-topics#reading-topics#reading-topics{max-width:560px!important;margin-inline:auto!important}
@@ -35,4 +34,3 @@ html body #reading-topics#reading-topics#reading-topics#reading-topics #topic-gr
 html body #reading-topics#reading-topics#reading-topics#reading-topics #topic-grid#topic-grid button[data-topic] :is(b,span){position:absolute!important;left:6px!important;right:6px!important;z-index:2!important;margin:0!important;text-align:center!important}
 html body #reading-topics#reading-topics#reading-topics#reading-topics #topic-grid#topic-grid button[data-topic] b{bottom:44px!important;color:#ffd98a!important;-webkit-text-fill-color:#ffd98a!important;font:400 clamp(30px,9vw,44px)/1.05 "Title Brush","Noto Serif KR",serif!important}
 html body #reading-topics#reading-topics#reading-topics#reading-topics #topic-grid#topic-grid button[data-topic] span{bottom:14px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:16px!important;font-weight:600!important;white-space:nowrap!important}
-html body #starlight-main#starlight-main #tr-home,html body #starlight-main#starlight-main #tr-home :not(svg,svg *){box-sizing:border-box!important}

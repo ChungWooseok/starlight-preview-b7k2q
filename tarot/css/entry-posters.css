@@ -1,5 +1,5 @@
 /* 타로 첫 화면 포스터. index.html 의 #tr-home 안(shadow)에서만 쓴다 */
-:host{display:block}#root{width:100%;max-width:540px;margin:0 auto;padding:0 12px 10px;color:#fff;font-family:Pretendard,"Malgun Gothic",sans-serif;text-align:center;word-break:keep-all}a{color:inherit}
+:host{display:block}#root{box-sizing:border-box;width:100%;max-width:540px;margin:0 auto;padding:0 12px 10px;color:#fff;font-family:Pretendard,"Malgun Gothic",sans-serif;text-align:center;word-break:keep-all}a{color:inherit}
 #root *{box-sizing:border-box;text-indent:0}
 #root #home-tabs{display:flex;justify-content:safe center;gap:2px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #ffffff26}
 #root #home-tabs a{flex:none;padding:13px 11px 11px;border-bottom:3px solid transparent;color:#cfcbe0!important;-webkit-text-fill-color:currentColor;font-size:18px;font-weight:700;text-decoration:none}#root #home-tabs a.on{border-color:#ffd98a;color:#fff!important}

@@ -39,7 +39,7 @@
   const my = link('archive.html', '', 'my'); my.append(el('b', '', '내 보관함 · 로그인'), el('span', '', '본 풀이와 타로 풀이권을 한곳에서'));
   box.append(x, my);
   const groups = [
-    ['사주풀이', [['2027/', '2027 신년운세'], ['love/', '연애운'], ['work/', '직업운'], ['family/', '가족운'], ['wealth/', '재물운'], ['life/', '인생운'], ['palja/', '정통사주']]],
+    ['사주풀이', [['2027/', '2027 신년운세'], ['match/', '궁합'], ['love/', '연애운'], ['work/', '직업운'], ['family/', '가족운'], ['wealth/', '재물운'], ['life/', '인생운'], ['palja/', '정통사주']]],
     ['타로', [['tarot/index.html?today=1', '오늘의 운세 타로'], ['tarot/index.html', '고민 타로'], ['tarot/index.html?luck=1', '출석·룰렛']]],
     ['투자 체질 · 만세력', [['money/index.html', '투자 체질'], ['manse.html', '내 만세력']]],
     ['고객센터', [['inquiry.html', '1:1 문의'], ['inquiry.html#check', '내 문의 답변 확인'], ['support.html', 'Q&A · 많이 묻는 것'], ['policy.html#refund', '환불 안내']]]

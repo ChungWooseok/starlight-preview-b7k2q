@@ -63,3 +63,8 @@ textarea{margin:18px 0 0;padding:16px;resize:none}input[type=text],select{min-he
 .card.pic div p+h3{margin-top:22px}
 /* 얼굴이 나오는 이야기 장면에서는 말풍선이 얼굴을 비켜 간다 */
 img.bg+.bubbles span:nth-child(1){top:9%}img.bg+.bubbles span:nth-child(2){top:45%}img.bg+.bubbles span:nth-child(3){top:53%;left:5%}
+/* 궁합 */
+.fit{margin:0 0 16px;padding:26px 16px 22px;border:1.5px solid #ffd98a;border-radius:24px;background:radial-gradient(circle at 50% 0,#5b1f4a,#141a3a 70%);text-align:center}
+.fit .two{display:flex;align-items:center;justify-content:center;gap:12px;font:800 23px/1.35 "Noto Serif KR",serif}.fit .two i{color:#ff8fa3;font-style:normal;font-size:28px}
+.fit strong{display:block;margin:8px 0 0;font:400 50px/1.15 "Title Brush","Noto Serif KR",serif;color:#ffd98a}.fit p{margin:8px 0 0}
+.tie{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:0 0 14px;text-align:center}.tie div{padding:10px 0;border-radius:16px;background:#f1e6cf}.tie b{display:block;font:800 34px/1.25 "Noto Serif KR",serif}.tie span{display:block;color:#6b5138;font-size:16px;font-weight:700}.tie em{color:#a3152f;font-style:normal;font-weight:800}
