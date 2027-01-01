@@ -20,8 +20,11 @@
 
   function guest() {
     const go = () => { try { sessionStorage.setItem('sajudosa-go-manse', '1'); } catch {} member.choose(new URL('tarot/index.html', location.href).href); };
-    show(el('section', 'card mid', el('h1', '', '내 만세력'), el('p', '', '태어난 날과 시간으로 내 사주 네 기둥, 오행, 십 년마다 바뀌는 큰 운을 한눈에 보여 드려요.'), btn('가입하고 내 만세력 보기', 'red', go, '10,000원 타로 풀이권도 드려요'), btn('이미 회원이에요 · 로그인', 'nav', go)),
-      el('section', 'card mid', el('h2', '', '이런 것이 나와요'), el('p', '', '태어난 해·달·날·시의 글자와 뜻, 다섯 기운의 많고 적음, 올해와 이달의 운 글자까지 쉬운 우리말로 풀어 드려요.')));
+    /* 2027-01-02 우석님: 다른 운세와 같은 첫 화면. 큰 얼굴 하나, 단추 하나 */
+    const v = el('video', 'cv-bg'); Object.assign(v, { muted: true, playsInline: true, loop: true, autoplay: true, poster: 'life/dosa-smile.jpg', src: 'life/dosa.mp4' }); v.setAttribute('aria-hidden', 'true');
+    const red = el('button', 'cv-go', '가입하고 내 만세력 보기', el('small', '', '10,000원 타로 풀이권도 드려요')), login = el('button', 'cv-plain', '이미 회원이에요 · 로그인');
+    [red, login].forEach(b => { b.type = 'button'; b.addEventListener('click', go); });
+    show(el('section', 'cv', el('div', 'cv-full', v, el('div', 'cv-low', el('p', 'cv-over', '천수도사가 펼쳐 주는'), el('h1', '', '내 만세력'), el('p', 'cv-say', '“나는 어떤 기운으로 태어났을까?”'), red, login, el('p', 'cv-note', '내 사주 네 기둥, 다섯 기운, 십 년마다 바뀌는 큰 운까지 쉬운 우리말로 보여 드려요.')))));
   }
 
   function ask() {

@@ -69,6 +69,37 @@
   #saju-steps .terms span{flex:1}
   #saju-steps .terms a{flex:none;padding:6px 0;color:#5b5b66;font-size:15px;text-decoration:underline}
 `;
+  /* 2027-01-02 우석님: 잘되는 곳처럼 모든 입력 화면을 같은 모양으로. 도사 얼굴이 화면을 채우고, 아래에서 한 가지씩 묻는다 (2027/ny.css 와 같은 모양). */
+  const SCENE = { wolha: 'love', cheongun: 'work', wolhyang: 'family', taesan: 'wealth', cheonsu: 'life', cheongi: '2027' };
+  const key = money ? 'taesan' : new URLSearchParams(location.search).get('teacher') || 'wolhyang';
+  css.textContent += `
+  html body #saju-steps{background:#0b1026;color:#fff}
+  #saju-steps .scene{position:absolute;top:0;left:50%;width:100%;max-width:520px;height:100%;object-fit:cover;object-position:50% 0;transform:translateX(-50%)}
+  #saju-steps::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b102699,transparent 16%,transparent 24%,#0b1026d9 52%,#0b1026f2 74%);pointer-events:none}
+  #saju-steps.long::after{background:#0b1026d9}
+  #saju-steps :is(.top,.bar,.body,.foot){position:relative;z-index:1}
+  #saju-steps .top button,#saju-steps .top b{color:#fff;text-shadow:0 1px 4px #000}
+  #saju-steps .bar{background:#fff3}#saju-steps .bar i{background:#ffd98a}
+  #saju-steps .body{margin-top:auto;padding:12px 20px 4px}
+  #saju-steps .who{display:table;margin:0 auto 8px;padding:5px 18px;border-radius:99px;background:#ffd98a;color:#3b2208;font-size:16px;font-weight:800}
+  #saju-steps .body h2{color:#fff;font:700 25px/1.45 "Noto Serif KR",serif;text-shadow:0 2px 8px #000}
+  #saju-steps .body p{color:#f3effc;text-shadow:0 1px 5px #000}
+  #saju-steps .body .err{color:#ffd0c8}
+  #saju-steps .body label.field{color:#fff}
+  #saju-steps .body .why{padding:13px 16px;border:1.5px solid #ffd98a99;background:#141a3ae6;color:#fff;font-size:17px;text-shadow:none}#saju-steps .body .why b{color:#ffd98a}
+  #saju-steps .body .abroad{border:0;background:none;color:#fff;min-height:48px;margin-top:10px}#saju-steps .body .abroad:has(:checked){background:#ffffff1f}
+  #saju-steps .body .fix{color:#fff}
+  #saju-steps .chips button{min-height:46px;padding:8px 15px;border:1.5px solid #ffd98a;border-radius:99px;background:#141a3ae6;color:#fff;font:700 17px/1.2 "Pretendard","Malgun Gothic",sans-serif;cursor:pointer}
+  #saju-steps .chips button[aria-pressed=true]{background:#a3152f}
+  #saju-steps .body .gem{border:1.5px solid #ffd98a;border-radius:18px;background:#141a3ae6;box-shadow:none;color:#fff;font-weight:700;text-shadow:none}
+  #saju-steps .body .two .gem{min-height:84px}#saju-steps .body .gem small{color:#ffe2a0;font-weight:600}
+  #saju-steps .body .gem.on,#saju-steps .body .gem:active{background:#a3152f;outline:0}
+  #saju-steps .foot .gem{border:1.5px solid #ffd9a0;background:linear-gradient(180deg,#ffffff85,#ffffff1f 47%,transparent 51%),linear-gradient(90deg,#e8443a,#b80f3a);color:#fff;font-weight:800;text-shadow:0 1px 3px #0008}
+  #saju-steps .foot .gem.violet{min-height:46px;border:0;background:none;box-shadow:none;font-size:18px;font-weight:600;text-decoration:underline}
+  #saju-steps :is(.gem,.chips button):focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+  #saju-steps :is(.shade,.sheet){z-index:5}#saju-steps .sheet{background:#fffaf0;color:#2b2030}
+  @media(max-height:690px){#saju-steps .body h2{font-size:22px}}
+`;
   document.head.append(css);
 
   const box = el('dialog'); box.id = 'saju-steps';
@@ -78,6 +109,7 @@
   top.append(back, who, exit); bar.append(fill);
   const body = el('div', 'body'), foot = el('div', 'foot');
   box.append(top, bar, body, foot);
+  if (SCENE[key]) { const pic = el('img', 'scene'); pic.src = '/' + SCENE[key] + '/dosa.jpg'; pic.alt = ''; box.prepend(pic); }
 
   const err = el('p', 'err'); err.setAttribute('role', 'alert');
   const say = t => { err.textContent = t; return false; };
@@ -168,7 +200,7 @@
       check: () => A.time !== null ? true : say('시간을 고르거나 "시간을 몰라요"를 눌러 주세요.') },
     { title: '성별을 알려 주세요', sub: '운이 흐르는 방향을 계산할 때 써요.', pick: true,
       draw() { body.append(choose('sex', [['male', '남자', 'blue'], ['female', '여자', 'rose']])); }, check: () => A.sex ? true : say('하나를 골라 주세요.') },
-    { title: '어디에서 태어나셨어요?', sub: '', when: () => !money || A.time !== '', /* 2026-12-25 우석님 지시: 왜 묻는지 모르는 손님이 많으니 이유를 크게 알린다 */
+    { title: '어디에서 태어나셨어요?', sub: '', long: true, when: () => !money || A.time !== '', /* 2026-12-25 우석님 지시: 왜 묻는지 모르는 손님이 많으니 이유를 크게 알린다 */
       draw() {
         const n = input('text', A.place, '예: 제주', 40), note = el('p'); n.setAttribute('aria-label', '태어난 지역'); note.style.margin = '12px 0 0';
         const look = () => { A.place = n.value.trim(); const hit = A.place && window.SajuPlaces?.lookup(A.place); note.textContent = !A.place ? '' : hit ? '확인했어요: ' + hit.name : '어느 곳인지 찾지 못했어요. "전남 고흥"처럼 도와 시·군을 함께 적어 주세요.'; err.textContent = ''; };
@@ -222,7 +254,7 @@
     const s = STEPS[at], all = shown();
     body.replaceChildren(); foot.replaceChildren(); err.textContent = '';
     fill.style.width = Math.round((all.indexOf(s) + 1) / all.length * 100) + '%';
-    if ((typeof s.face === 'function' ? s.face() : s.face) && teacher.portrait) { const i = el('img', 'face'); i.src = teacher.portrait; i.alt = ''; body.append(i); }
+    box.classList.toggle('long', !!s.long); body.append(el('span', 'who', teacher.name || '사주도사')); /* 얼굴은 바탕에 크게 나온다 */
     const h = el('h2', '', typeof s.title === 'function' ? s.title() : s.title); h.tabIndex = -1; body.append(h); if (s.sub) body.append(el('p', '', s.sub));
     s.draw(); body.append(err);
     if (!s.pick) foot.append(gem(s.last ? '입력 완료' : '다음', s.last ? 'rose' : 'gold', next));

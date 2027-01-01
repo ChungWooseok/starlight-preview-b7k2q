@@ -1,4 +1,4 @@
-@font-face{font-family:"Title Brush";src:url("../assets/fonts/title-brush-subset.woff2?v=2") format("woff2");font-display:swap}
+@font-face{font-family:"Title Brush";src:url("../assets/fonts/title-brush-subset.woff2?v=4") format("woff2");font-display:swap}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;background:#070a1a}
 body{color:#fff;font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}

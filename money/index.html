@@ -294,21 +294,20 @@ html body #saju-form #submit-btn:active{transform:translateY(2px)}
 <body data-screen="intro"><a class="moneyhome brand-logo-link" href="../index.html" aria-label="사주도사 홈"><img class="brand-logo-new" src="../assets/brand/logo-main-black.png?v=20261229-approved-crystal" alt="사주도사.com"></a>
 
 <!-- ===================== 01 인트로 ===================== -->
-<section id="intro" class="screen intro" aria-label="투자 체질 사주 소개">
-  <div class="frame">
-    <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
-    <header class="brand" style="justify-content:center;text-align:center"><a href="../index.html" aria-label="사주도사 홈" style="display:flex;align-items:center;justify-content:center;gap:10px;color:inherit;text-decoration:none">
-      <img class="brand-mark-new" src="../assets/brand/mark-only.png" alt="사주도사.com" width="40" height="40">
-      <div>
-        
-        <div class="brand-sub">금전운 · 투자 성향 풀이 도사</div>
-      </div>
-    </a></header>
-    <p class="kicker">금전운 · 투자 성향 풀이 도사 — 재물·투자 체질 사주</p>
-    <h1>주식 손실로 마음이 무거운가요?<br><em>나는 어떤 투자 체질일까?</em></h1>
-    <p class="lead"><b>금전운 전문 태산도사</b>와 함께 나의 투자 습관을 돌아보세요. 여섯 가지 성향과 2027년 월별 질문을 담은 금전운 수첩입니다.</p>
-    <p class="lead" id="money-price"><b style="color:#ffdb31;font-size:1.25em">30,000원</b><br><span>결제 연결 준비 중입니다. 현재는 결제 없이 미리보기를 확인하실 수 있습니다.</span></p><button type="button" class="btn-gold big" id="money-payment-pending" disabled aria-disabled="true">결제 준비 중</button>
-    <div id="animals" aria-label="띠별 질문"></div><div id="hook" aria-live="polite">내 띠를 눌러 2027년의 질문을 먼저 만나 보세요.</div><button type="button" class="btn-gold big" id="quick">내 금전운 수첩 미리보기</button><ul class="type-preview" aria-label="6가지 투자 체질">
+<section id="intro" class="screen cv" aria-label="투자 체질 사주 소개">
+  <div class="cv-full" id="cover">
+    <video class="cv-bg" muted playsinline loop autoplay preload="auto" poster="../wealth/dosa-smile.jpg" src="../wealth/dosa.mp4" aria-hidden="true"></video>
+    <div class="cv-low"><p class="cv-over">태산도사가 읽어 주는</p><h1>투자 체질</h1><p class="cv-say">“나는 왜 늘 거꾸로 살까?”</p>
+    <button type="button" class="cv-go" id="to-story">내 투자 체질 보기</button>
+    <p class="cv-note" id="money-price"><b>30,000원</b> · <span>결제 연결 준비 중이라, 지금은 결제 없이 미리보기를 보실 수 있어요.</span></p></div>
+  </div>
+  <div class="cv-full" id="story" hidden>
+    <img class="cv-bg" src="../wealth/dosa.jpg" alt=""><div class="cv-bubbles" aria-hidden="true"><span>내가 사면 떨어지네…</span><span>그때 팔았어야 했는데</span><span>이번엔 다를 줄 알았지</span></div>
+    <div class="cv-low cv-tell"><p>사는 때도, 파는 때도<br>사람마다 버릇이 있습니다.</p><p class="two">그 버릇을 사주에서 찾아 드리겠습니다.</p><button type="button" class="cv-go" id="go-form">이야기하기</button></div>
+  </div>
+  <div class="cv-more" id="more">
+    <h2>여섯 가지 투자 체질,<br>나는 어느 쪽일까?</h2>
+    <ul class="type-preview" aria-label="6가지 투자 체질">
       <li><span class="tp-hanja wood">木</span><span><b>성장 개척형</b><small>새 테마에 먼저 뛰어든다</small></span></li>
       <li><span class="tp-hanja fire">火</span><span><b>불꽃 단타형</b><small>급해서 사고, 겁나서 판다</small></span></li>
       <li><span class="tp-hanja earth">土</span><span><b>거북이 장기형</b><small>버티다 점검할 날을 잊는다</small></span></li>
@@ -316,8 +315,10 @@ html body #saju-form #submit-btn:active{transform:translateY(2px)}
       <li><span class="tp-hanja water">水</span><span><b>흐름 관망형</b><small>남 말·분위기에 휩쓸린다</small></span></li>
       <li><span class="tp-hanja balance">五行</span><span><b>균형 조율형</b><small>분산은 잘하나 결정에 망설인다</small></span></li>
     </ul>
-    <button type="button" class="btn-gold big" id="go-form">내 투자 체질 미리보기 <span aria-hidden="true">→</span></button>
-    <p class="mini-note">태산도사와 함께</p>
+    <h2 style="margin-top:38px">내 띠의 2027년 질문</h2>
+    <div id="animals" aria-label="띠별 질문"></div><div id="hook" aria-live="polite">내 띠를 눌러 2027년의 질문을 먼저 만나 보세요.</div>
+    <button type="button" class="cv-go" id="quick">내 금전운 수첩 미리보기</button>
+    <button type="button" class="cv-plain" id="money-payment-pending" disabled aria-disabled="true">결제 준비 중</button>
     <nav class="money-legal" aria-label="약관과 고객센터"><a href="../support.html">고객센터</a> · <a href="../policy.html#terms">이용약관</a> · <a href="../policy.html#privacy">개인정보처리방침</a> · <a href="../policy.html#refund">환불 및 청약철회</a></nav>
     <p class="disclaimer">재미와 자기 이해를 위한 풀이이며, 투자 권유가 아닙니다.</p>
   </div>
@@ -421,7 +422,7 @@ window.SajuAdminPreview?.ready.then(ok => {
   if (pending) { pending.hidden = true; pending.style.setProperty('display','none','important'); }
   const note = document.querySelector('#money-price span');
   if (note) note.textContent = '관리자 전체 시험 보기 · 실제 결제나 주문 없이 확인합니다.';
-  const labels = {'quick':'금전운 수첩 전체 시험 보기','go-form':'내 투자 체질 전체 시험 보기 →','submit-btn':'내 사주로 투자 체질 전체 시험 보기'};
+  const labels = {'quick':'금전운 수첩 전체 시험 보기','to-story':'내 투자 체질 전체 시험 보기','submit-btn':'내 사주로 투자 체질 전체 시험 보기'};
   for (const [id, label] of Object.entries(labels)) {
     const btn = document.getElementById(id);
     if (btn) btn.textContent = label;
@@ -699,7 +700,12 @@ $('time-unknown').addEventListener('change',function(){
   var off=this.checked;
   hourSel.disabled=off; minuteSel.disabled=off;
 });
-$('quick').onclick=()=>showScreen('form');$('go-form').addEventListener('click',function(){ showScreen('form'); });
+$('quick').onclick=()=>showScreen('form');
+/* 첫 화면 → 이야기 한 장 → 질문. 뒤로 오면 늘 첫 화면부터 */
+function story(on){ $('story').hidden=!on; $('cover').hidden=$('more').hidden=on; if(!on) return; window.scrollTo(0,0); }
+$('to-story').addEventListener('click',function(){ story(true); });
+new MutationObserver(function(){ story(false); }).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
+$('go-form').addEventListener('click',function(){ showScreen('form'); });
 $('go-intro').addEventListener('click',function(){ showScreen('intro'); });
 function clearMoneyWarning(){
   $('form-error').hidden=true;
@@ -935,9 +941,10 @@ document.querySelector('.moneyhome').addEventListener('click',function(e){if(e.c
 
 })();
 </script>
-<script src="../assets/saju-name-input.js?v=20261226-step-hangul1"></script><script src="../assets/saju-steps.js?v=20270102-name"></script>
+<script src="../assets/saju-name-input.js?v=20261226-step-hangul1"></script><script src="../assets/saju-steps.js?v=20270102-night"></script>
 <script src="../assets/exit.js?v=20261229-round"></script>
 <script src="../assets/member-config.js?v=20261223-member"></script>
-<link rel="stylesheet" href="../assets/night-inner.css?v=20270101-1"><script src="../tarot/js/night-sky.js?v=20270102-name" defer></script>
+<link rel="stylesheet" href="../assets/night-inner.css?v=20270101-1"><link rel="stylesheet" href="../assets/cover-2027.css?v=20270102n"><script src="../tarot/js/night-sky.js?v=20270102-name" defer></script>
+<script defer src="../assets/menu-2027.js?v=20270102a"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-@font-face{font-family:"Title Brush";src:url("fonts/title-brush-subset.woff2?v=2") format("woff2");font-display:swap}
+@font-face{font-family:"Title Brush";src:url("fonts/title-brush-subset.woff2?v=4") format("woff2");font-display:swap}
 /* 2027-01-02 우석님: 잘되는 곳(청월당·타이트사주)처럼 첫 화면은 대표 상품 한 장과 단추 하나. 그 아래는 고르기 쉽게 줄인다. */
 html body .preview-note,html body .hero-wrap .hero-stage,html body .hero-wrap .hero-media,html body .hero-wrap .hero h1,html body .hero-wrap .eyebrow,html body .hero-wrap .hero-kicker,html body main .oct-divider,html body .hero-wrap .hero-lead,html body #sikiGift,html body .hero-wrap .hero-foot,html body .hero-wrap .hero-caption,html body #teacherVideo,html body .hero-wrap .video-tool,html body #tarot,html body #guide{display:none!important}
 html body main#main{padding-top:0!important}
@@ -57,3 +57,42 @@ html body #home-prices>summary{min-height:52px;padding:14px;border:1.5px solid #
 html body .hello-line a.state{border:1.5px solid #ffffff99!important;background:none!important;box-shadow:none!important;color:#fff!important;-webkit-text-fill-color:#fff;font-size:17px!important}
 /* 포스터를 누르면 새 운세 화면으로 */
 html body #teachers .poster-go{position:absolute;inset:0;z-index:4}html body #teachers .poster-go:focus-visible{outline:4px solid #ffd98a;outline-offset:-4px;border-radius:20px}html body #teachers .teacher-hit{display:none}
+
+/* 2027-01-02 2차: 경쟁 업체 두 곳(청월당·타이트사주)의 공통 구성 — 포스터 넘기기, 주제별 묶음, 만세력, 후기, 문의 */
+html body #ny-cover{position:relative;max-width:none;margin:0 0 30px;padding:0}
+html body #ny-cover .slides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(16px,calc(50vw - 270px)) 16px}
+html body #ny-cover .slides::-webkit-scrollbar,html body .strip::-webkit-scrollbar{display:none}
+html body #ny-cover a{flex:0 0 min(100%,540px);scroll-snap-align:center}
+html body #ny-cover .count{position:absolute;top:14px;right:max(28px,calc(50vw - 256px));z-index:3;padding:5px 12px;border-radius:99px;background:#0009;color:#fff;font:700 15px/1.3 "Pretendard",sans-serif;pointer-events:none}
+html body #ny-cover .count b{display:inline;padding:0;border:0;background:none;box-shadow:none;font:inherit;text-shadow:none}
+html body #topic-rows,html body #home-reviews,html body #home-help{max-width:1180px;margin:0 auto;word-break:keep-all}
+html body .topic{position:relative;margin:0 0 36px}
+html body :is(.topic>p,#home-reviews>p){margin:0 0 2px;padding:0 16px;color:#ffe2a0;-webkit-text-fill-color:#ffe2a0;font:700 16px/1.4 "Pretendard","Malgun Gothic",sans-serif}
+html body :is(.topic,#home-reviews,#home-help) h2{margin:0 0 14px;padding:0 16px;color:#fff;-webkit-text-fill-color:#fff;font:800 clamp(22px,6.1vw,32px)/1.35 "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.02em;text-align:left}
+html body .topic .all{position:absolute;top:0;right:16px;padding:2px 0 8px;color:#fff;-webkit-text-fill-color:#fff;font:600 16px/1.4 "Pretendard",sans-serif;text-decoration:underline;text-underline-offset:4px}
+html body .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:16px;scrollbar-width:none;padding:0 16px 8px}
+html body .topic .strip a{position:relative;flex:0 0 min(58vw,230px);overflow:hidden;border-radius:20px;background:#0b1026;box-shadow:0 8px 20px #0009;scroll-snap-align:start;text-align:center;text-decoration:none}
+html body .topic .strip img{display:block;width:100%;height:auto;aspect-ratio:3/4.1;object-fit:cover;object-position:50% 0}
+html body .topic .strip a::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0b1026d9 50%,#0b1026 90%)}
+html body .topic .strip :is(b,span){position:absolute;left:6px;right:6px;z-index:2}
+html body .topic .strip b{bottom:42px;font:400 clamp(31px,8.6vw,42px)/1.05 "Title Brush","Noto Serif KR",serif;letter-spacing:-.03em;background:linear-gradient(#fffaf0 20%,#ffd98a 65%,#e5a63f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html body .topic .strip span{bottom:15px;color:#fff;-webkit-text-fill-color:#fff;font:600 16px/1.35 "Pretendard","Malgun Gothic",sans-serif}
+html body :is(.topic .strip a,.manse-band,.help a,.topic .all):focus-visible{outline:4px solid #ffd98a;outline-offset:-4px}
+html body .manse-band{position:relative;display:flex;align-items:center;min-height:150px;margin:0 16px 36px;overflow:hidden;border-radius:20px;background:linear-gradient(100deg,#2a1f4f 40%,#0b1026);box-shadow:0 8px 20px #0009;text-decoration:none}
+html body .manse-band img{position:absolute;right:0;top:0;width:46%;height:100%;object-fit:cover;object-position:50% 14%;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+html body .manse-band span{position:relative;z-index:1;width:66%;padding:18px}
+html body .manse-band :is(small,em){display:block;color:#fff;-webkit-text-fill-color:#fff;font:600 16px/1.4 "Pretendard",sans-serif}
+html body .manse-band strong{display:block;color:#ffd98a;-webkit-text-fill-color:#ffd98a;font:400 clamp(38px,10.500vw,54px)/1.15 "Title Brush","Noto Serif KR",serif}
+html body #home-reviews{margin-bottom:36px}html body #home-reviews>p{margin:-10px 0 14px;color:#fff;-webkit-text-fill-color:#fff;font-weight:500}
+html body #home-reviews article{flex:0 0 min(76vw,320px);padding:18px;border-radius:20px;background:#fffaf0;color:#2b2030;font:500 17px/1.6 "Pretendard","Malgun Gothic",sans-serif;scroll-snap-align:start}
+html body #home-reviews article b{display:block;color:#a3152f;font-size:16px}html body #home-reviews article p{margin:6px 0 0;color:#2b2030;-webkit-text-fill-color:#2b2030}
+html body #home-help{margin-bottom:30px}
+html body .help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 16px}
+html body .help a{display:block;padding:18px 12px;border:1.5px solid #ffd98a99;border-radius:20px;background:#141a3a;text-align:center;text-decoration:none}
+html body .help b{display:block;color:#ffd98a;-webkit-text-fill-color:#ffd98a;font:800 21px/1.3 "Pretendard",sans-serif}
+html body .help span{display:block;margin-top:3px;color:#fff;-webkit-text-fill-color:#fff;font:500 16px/1.4 "Pretendard",sans-serif}
+@media(min-width:760px){html body .help{grid-template-columns:repeat(4,1fr)}}
+/* 같은 내용이 위 묶음에 모두 있어 겹치는 곳은 접는다 */
+html body #heart-ask,html body .pick-menu{display:none!important}
+html body #teachers{margin:0 0 36px!important}
+html body .mobile-nav a>span:last-child{font-size:13px!important;letter-spacing:-.04em!important;white-space:nowrap}

@@ -1,0 +1,34 @@
+/* 2027-01-02 Claude · 투자 체질과 만세력의 첫 화면. 2027/ny.css 와 같은 모양이고, 옛 화면의 꾸밈과 섞이지 않게 .cv 안에만 건다. */
+@font-face{font-family:"Title Brush";src:url("fonts/title-brush-subset.woff2?v=4") format("woff2");font-display:swap}
+html body:not(#_) .cv,html body:not(#_) .cv *{box-sizing:border-box}
+html body:not(#_) .cv{position:relative;width:100%;max-width:480px;margin:0 auto;padding:0;color:#fff;font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;text-align:center}
+html body:not(#_) .cv [hidden]{display:none!important}
+html body:not(#_) .cv-full{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;min-height:100dvh;overflow:hidden;background:#0b1026}
+html body:not(#_) .cv-full::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#0b1026d9 52%,#0b1026 82%);pointer-events:none}
+html body:not(#_) .cv-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0}
+html body:not(#_) .cv-low{position:relative;z-index:2;padding:0 20px calc(22px + env(safe-area-inset-bottom))}
+html body:not(#_) .cv .cv-over{margin:0;color:#ffe2a0!important;font-size:19px;font-weight:700;line-height:1.5}
+html body:not(#_) .cv h1{margin:2px 0 12px;font:400 min(23vw,110px)/1.05 "Title Brush","Noto Serif KR",serif;letter-spacing:-.03em;background:linear-gradient(#fffaf0 20%,#ffd98a 60%,#e5a63f);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 4px 10px #000a);text-align:center}
+html body:not(#_) .cv .cv-say{margin:0 0 22px;color:#fff!important;font-size:20px;font-weight:600;line-height:1.5}
+html body:not(#_) .cv .cv-go{display:block;width:100%;max-width:none;min-height:62px;margin:0;padding:12px;border:1.5px solid #ffd9a0;border-radius:99px;background:linear-gradient(180deg,#ffffff85,#ffffff1f 47%,transparent 51%),linear-gradient(90deg,#e8443a,#b80f3a);box-shadow:inset 0 -6px 14px #0003,0 10px 24px #000a;color:#fff;font:800 22px/1.3 Pretendard,"Malgun Gothic",sans-serif;text-align:center;text-shadow:0 1px 3px #0008;cursor:pointer}
+html body:not(#_) .cv .cv-go:active{filter:brightness(.88)}
+html body:not(#_) .cv .cv-go small{display:block;font-size:16px;font-weight:700}
+html body:not(#_) .cv .cv-plain{display:block;min-height:46px;margin:6px auto 0;padding:8px 20px;border:0;background:none;box-shadow:none;color:#fff;font:600 18px/1.3 Pretendard,sans-serif;text-decoration:underline;cursor:pointer}
+html body:not(#_) .cv .cv-note{margin:12px 0 0;color:#e9e5f5!important;font-size:16px;line-height:1.55}
+html body:not(#_) .cv .cv-note b{color:#ffe2a0!important}
+html body:not(#_) .cv .cv-tell p{margin:0 0 12px;color:#fff!important;font:700 25px/1.5 "Noto Serif KR",serif;text-shadow:0 2px 8px #000}
+html body:not(#_) .cv .cv-tell .two{margin-bottom:24px;color:#ffe2a0!important}
+html body:not(#_) .cv-bubbles span{position:absolute;z-index:2;padding:12px 18px;border-radius:24px;background:#fffdf6;color:#3b2a1a;font-size:17px;font-weight:700;box-shadow:0 6px 18px #0008;animation:cvPop .5s both}
+html body:not(#_) .cv-bubbles span:nth-child(1){left:6%;top:9%;animation-delay:.3s}
+html body:not(#_) .cv-bubbles span:nth-child(2){right:5%;top:45%;animation-delay:.9s}
+html body:not(#_) .cv-bubbles span:nth-child(3){left:5%;top:53%;animation-delay:1.5s}
+@keyframes cvPop{from{opacity:0;transform:translateY(14px)}}
+html body:not(#_) .cv-more{padding:38px 16px calc(40px + env(safe-area-inset-bottom));background:#0b1026}
+html body:not(#_) .cv-more h2{margin:0 0 16px;color:#fff!important;font:800 26px/1.4 "Noto Serif KR",serif;text-align:center}
+@media(prefers-reduced-motion:reduce){html body:not(#_) .cv *{animation:none!important}}
+/* 투자 체질 첫 화면: 로고는 얼굴 위에 얹고, 한 화면에 단추까지 들어오게 */
+html body[data-screen=intro]:not(#_) .moneyhome{position:absolute!important;top:0;left:0;right:0;z-index:5;background:transparent!important;border:0!important;box-shadow:none!important}
+/* 만세력 첫 화면: 윗줄은 얼굴 위에 얹는다 */
+html body:not(#_):has(#manse .cv) .preview-note{display:none!important}
+html body:not(#_):has(#manse .cv) .site-header{position:absolute!important;left:0;right:0;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+html body:not(#_) #manse:has(.cv){width:100%;padding:0}
