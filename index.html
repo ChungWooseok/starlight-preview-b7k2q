@@ -1102,12 +1102,12 @@ html body .site-footer .legal-links{justify-content:flex-start!important;text-al
   html body #site-exit-row.home-exit + .site-footer{border-top:0;padding-top:clamp(32px,5vw,48px)}
 </style>
 <script src="assets/exit.js?v=20261229-round"></script>
-<script src="assets/hello.js?v=20261230-bigsiki"></script>
+<script src="assets/hello.js?v=20270102-name"></script>
 <script src="assets/saju-config.js?v=20261223-member"></script><script src="assets/member-config.js?v=20261223-member"></script>
 <script>
 /* 2026-12-27 우석님: 시키가 걷는 그림 (움직임 줄이기 설정이면 서 있는 그림) */
 (function(){const add=()=>{const p=document.querySelector('#sikiGift .siki-portrait');if(!p||p.parentNode.classList.contains('siki-move'))return !!p;const w=document.createElement('span');w.className='siki-move';p.before(w);const e=new Image();e.className='siki-eyes';e.alt='';e.src='assets/siki/siki-eyes-closed.webp?v=20261227';if(!matchMedia('(prefers-reduced-motion:reduce)').matches)p.src='assets/siki/siki-walk.webp?v=20261227-big';w.append(p);const nm=document.createElement('p');nm.className='siki-name';nm.textContent='나는 시크한 시키야';w.after(nm);/* 2026-12-27 우석님: 시키를 누르면 바로 오늘의 타로 */const go=()=>{location.href='tarot/index.html?today=1'};for(const x of [w,nm]){x.style.cursor='pointer';x.addEventListener('click',go)}w.setAttribute('role','link');w.setAttribute('aria-label','시키 · 누르면 오늘의 운세 타로');w.tabIndex=0;w.addEventListener('keydown',ev=>{if(ev.key==='Enter')go()});return true};
 if(!add()){const box=document.getElementById('sikiGift');if(box){const m=new MutationObserver(()=>{if(add())m.disconnect()});m.observe(box,{childList:true,subtree:true})}}})();
-</script><script defer src="assets/logo-home.js?v=20261230"></script><script defer src="assets/kakao-add.js?v=20270101-glass"></script><link rel="stylesheet" href="assets/night-home.css?v=20270101-1"><link rel="stylesheet" href="assets/heart-ask.css?v=20270101-1"><script src="tarot/js/night-sky.js?v=20270101-1" defer></script>
+</script><script defer src="assets/logo-home.js?v=20261230"></script><script defer src="assets/kakao-add.js?v=20270101-glass"></script><link rel="stylesheet" href="assets/night-home.css?v=20270101-1"><link rel="stylesheet" href="assets/heart-ask.css?v=20270101-1"><script src="tarot/js/night-sky.js?v=20270102-name" defer></script>
 </body>
 </html>

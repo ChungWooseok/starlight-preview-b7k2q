@@ -230,7 +230,7 @@
     back.style.visibility = at > start() ? 'visible' : 'hidden';
     body.scrollTop = 0;
     if (s.pick) (body.querySelector('.gem.on') || pickButtons()[0] || h).focus({ preventScroll: true });
-    else h.focus({ preventScroll: true });
+    else ((!matchMedia('(pointer:coarse)').matches && body.querySelector('input[type=text],textarea')) || h).focus({ preventScroll: true });
   }
   function next() {
     const s = STEPS[at];

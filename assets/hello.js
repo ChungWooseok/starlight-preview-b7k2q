@@ -73,6 +73,14 @@
       for (const [k, v] of [['width', 'auto'], ['height', 'clamp(190px,max(calc(100dvh - 440px),min(270px,calc(100dvh - 370px))),380px)'], ['aspect-ratio', 'auto'], ['max-width', '100%']]) walk.style.setProperty(k, v, 'important');
     }
     document.body.append(d); document.documentElement.style.overflow = 'hidden'; d.showModal();
+    /* 2027-01-02 우석님: 이름 칸을 여러 번 눌러야 커서가 나오던 문제.
+       손가락으로 쓰는 화면은 칸이 미리 선택돼 있으면 눌러도 자판이 안 올라오므로 제목에 두고, 첫 터치에 칸이 선택되게 한다.
+       컴퓨터는 창이 늦게 앞으로 나와도 커서가 바로 보이게 다시 선택한다. 칸 둘레를 눌러도 이름 칸이 선택된다. */
+    const touch = matchMedia('(pointer:coarse)').matches, type = () => { if (d.open) input.focus({ preventScroll: true }); };
+    h.tabIndex = -1; h.style.outline = 'none';
+    if (touch) h.focus({ preventScroll: true });
+    else { type(); addEventListener('focus', type); d.addEventListener('close', () => removeEventListener('focus', type)); }
+    box.addEventListener('click', e => { if (e.target !== input) type(); });
   }
   greet();
   (window.gateDone || Promise.resolve()).then(() => { if (!read() && !location.hash) ask(); }); // 궁궐 문 인트로 뒤에

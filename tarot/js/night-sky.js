@@ -19,7 +19,8 @@
   }
   x.globalAlpha=1;
  }
- const loop=t=>{draw(t);raf=requestAnimationFrame(loop)};
+ /* 이름 묻는 흰 창이 덮고 있을 때는 안 보이니 그리지 않는다 (2027-01-02 입력이 늦던 문제) */
+ const loop=t=>{if(!document.querySelector('dialog#hello[open],dialog#saju-steps[open]'))draw(t);raf=requestAnimationFrame(loop)};
  fit();addEventListener('resize',fit);
  if(!still){raf=requestAnimationFrame(loop);document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden){last=performance.now();raf=requestAnimationFrame(loop);}});}
 })();
