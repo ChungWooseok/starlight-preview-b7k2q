@@ -1,0 +1,20 @@
+/* 2027-01-02 우석님: 잘되는 곳(청월당·타이트사주)처럼 첫 화면은 대표 상품 한 장과 단추 하나. 그 아래는 고르기 쉽게 줄인다. */
+html body .preview-note,html body .hero-wrap .hero-stage,html body .hero-wrap .hero-media,html body .hero-wrap .hero h1,html body .hero-wrap .eyebrow,html body .hero-wrap .hero-kicker,html body main .oct-divider,html body .hero-wrap .hero-lead,html body #sikiGift,html body .hero-wrap .hero-foot,html body .hero-wrap .hero-caption,html body #teacherVideo,html body .hero-wrap .video-tool,html body #tarot,html body #guide{display:none!important}
+html body main#main{padding-top:0!important}
+html body #ny-cover{box-sizing:border-box;max-width:560px;margin:0 auto 34px;padding:0 12px}
+html body #ny-cover a{position:relative;display:block;overflow:hidden;border-radius:28px;background:#0b1026;box-shadow:0 14px 34px #000a;text-decoration:none;text-align:center;word-break:keep-all}
+html body #ny-cover img{display:block;width:100%;height:min(150vw,76vh);min-height:460px;max-height:760px;object-fit:cover;object-position:50% 0}
+html body #ny-cover a::after{content:"";position:absolute;inset:32% 0 0;background:linear-gradient(transparent,#0b1026d9 52%,#0b1026 84%)}
+html body #ny-cover .t{position:absolute;inset:auto 18px 20px;z-index:2;display:block}
+html body #ny-cover small,html body #ny-cover em{display:block;color:#ffe2a0;-webkit-text-fill-color:#ffe2a0;font:700 18px/1.4 "Pretendard","Malgun Gothic",sans-serif}
+html body #ny-cover em{margin:6px 0 16px;color:#fff;-webkit-text-fill-color:#fff}
+html body #ny-cover strong{display:block;font:900 min(18.5vw,92px)/1.05 "Noto Serif KR",serif;letter-spacing:-.05em;background:linear-gradient(#fffaf0 20%,#ffd98a 60%,#e5a63f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html body #ny-cover i{display:block;font-size:.42em;font-style:normal;letter-spacing:.06em}
+html body #ny-cover b{display:block;padding:16px 10px;border:1.5px solid #ffd9a0;border-radius:99px;background:linear-gradient(180deg,#ffffff85,#ffffff1f 47%,transparent 51%),linear-gradient(90deg,#e8443a,#b80f3a);box-shadow:inset 0 -6px 14px #0003,0 10px 24px #000a;color:#fff;-webkit-text-fill-color:#fff;font:800 22px/1.3 "Pretendard","Malgun Gothic",sans-serif;text-shadow:0 1px 3px #0008}
+html body #ny-cover a:focus-visible{outline:4px solid #ffd98a;outline-offset:3px}
+html body #heart-ask .heart-more{margin-top:14px}
+html body #heart-ask summary{width:fit-content;min-height:48px;margin:0 auto;padding:12px 26px;border:1.5px solid #ffffff99;border-radius:99px;color:#fff;font:700 18px/1.3 "Pretendard","Malgun Gothic",sans-serif;list-style:none;cursor:pointer}
+html body #heart-ask summary::-webkit-details-marker{display:none}
+html body #heart-ask details[open] summary{margin-bottom:14px}
+@media(min-width:1000px){html body #heart-ask .heart-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+html body .hero-wrap .hero,html body .hero-wrap .hero-content{min-height:0!important;height:auto!important;padding-top:12px!important;padding-bottom:12px!important}

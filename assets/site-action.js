@@ -20,6 +20,8 @@
  if(/\/tarot\/(index\.html)?$/.test(path))rules.push(['tarot',()=>shown('result')||shown('lum-outcome')]);
  if(/\/saju\.html$/.test(path))rules.push(['saju',()=>shown('nextStep')]);
  if(/\/result\.html$/.test(path))rules.push(['saju',()=>shown('resultContent')]);
+ /* 2027-01-02 신년운세 새 화면의 맛보기 결과도 사주 결과로 셉니다. */
+ if(/\/2027\/(index\.html)?$/.test(path))rules.push(['saju',()=>shown('nyResult')]);
  if(!rules.length)return;
  const sent=new Set();
  function send(action){

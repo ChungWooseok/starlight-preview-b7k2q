@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- 2027-01-02 우석님 지시: 잘되는 곳(청월당·타이트사주)의 화면 순서를 그대로. 그림 한 장·단추 하나 → 이야기 → 소원 → 이름 → 생일 → 맛보기 → 전체 풀이.
+     그림·글·이야기는 모두 사주도사 것. 계산은 assets/saju-*.js 그대로 쓰고, 적은 내용은 서버로 보내지 않는다. -->
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 신년운세 | 사주도사</title>
+<meta name="description" content="2027년, 나의 운은 어디로 흐를까요? 소원과 생일을 적으면 천기도사가 올해의 흐름을 읽어 드립니다.">
+<link rel="canonical" href="https://xn--hq1bt8vba426f.com/2027/">
+<meta property="og:title" content="2027 신년운세 | 사주도사"><meta property="og:description" content="새해 소원을 등불에 적어 보세요. 천기도사가 올해의 흐름을 읽어 드립니다."><meta property="og:image" content="https://xn--hq1bt8vba426f.com/assets/brand/og-image.png"><meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1026">
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../assets/fonts.css?v=20261225b">
+<link rel="preload" as="image" href="dosa-smile.jpg" fetchpriority="high">
+<link rel="stylesheet" href="ny.css?v=20270102a">
+<script src="../assets/site-visit.js?v=20261226-channel8" defer></script><script src="../assets/site-action.js?v=20270102-ny" defer></script>
+</head><body>
+<main id="ny">
+  <header class="top"><button type="button" id="back" aria-label="이전 화면" hidden>‹</button><a href="../index.html" aria-label="사주도사 첫 화면"><img src="../assets/brand/logo-main-white.png?v=20261229-approved-crystal" alt="사주도사.com"></a></header>
+
+  <section class="s full" data-s="cover">
+    <video class="bg" muted playsinline loop autoplay preload="auto" poster="dosa-smile.jpg" src="dosa.mp4" aria-hidden="true"></video>
+    <div class="low"><p class="over">천기도사가 읽어 주는</p><h1><small>2027</small>신년운세</h1><p class="say">“올해, 내 운은 어디로 흐를까?”</p>
+    <button type="button" class="go" data-next>내 운세 바로 보기</button></div>
+  </section>
+
+  <section class="s full" data-s="story1" hidden>
+    <video class="bg" muted playsinline preload="none" poster="gate.jpg" data-src="gate.mp4" aria-hidden="true"></video>
+    <div class="bubbles" aria-hidden="true"><span>장사가 잘됐으면…</span><span>그 사람과 잘되게 해 주세요</span><span>우리 가족 건강하게요</span></div>
+    <div class="low tell"><p>새해 첫 밤,<br>사람들은 소원을 적어 등불을 띄웁니다.</p><p class="two">그리고 오늘, 그 문이 열립니다.</p><button type="button" class="go" data-next>들어가기</button></div>
+  </section>
+
+  <section class="s full night" data-s="wish" hidden>
+    <div class="lantern"><label for="wish">2027년,<br>당신의 소원은 무엇인가요?</label>
+      <textarea id="wish" maxlength="80" rows="3" placeholder="예) 올해는 꼭 이직하고 싶어요"></textarea>
+      <p class="hint">쓰기 어려우면 아래에서 골라도 돼요</p>
+      <div class="chips" id="wishChips"></div></div>
+    <p class="err" role="alert"></p><button type="button" class="go" data-next>소원 다 적었어요</button>
+  </section>
+
+  <section class="s full night" data-s="story2" hidden>
+    <div class="fly" aria-hidden="true"><i></i></div>
+    <div class="low tell"><p>당신의 등불이 밤하늘로 올라갑니다.</p><p class="two">한 사람이 그 불빛을 알아보았습니다.</p><button type="button" class="go" data-next>누구일까요?</button></div>
+  </section>
+
+  <section class="s full ask" data-s="name" hidden>
+    <img class="bg" src="dosa.jpg" alt=""><div class="low box"><p class="who">천기도사</p><p class="line" id="nameLine">이 소원을 적은 분이시지요.<br>무어라 불러 드리면 되겠습니까?</p>
+    <input id="name" type="text" maxlength="20" autocomplete="off" lang="ko" placeholder="이름이나 별명" aria-label="이름"><p class="err" role="alert"></p><button type="button" class="go" data-next>다음</button></div>
+  </section>
+
+  <section class="s full ask" data-s="birth" hidden>
+    <img class="bg" src="dosa.jpg" alt=""><div class="low box"><p class="who">천기도사</p><p class="line"><b class="nm"></b>, 언제 태어나셨습니까?</p>
+    <input id="date" type="text" inputmode="numeric" autocomplete="off" placeholder="예) 19850315" aria-label="생년월일 여덟 자리">
+    <div class="chips pick" data-pick="cal"><button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button><button type="button" data-v="leap">음력 윤달</button></div>
+    <div class="chips pick" data-pick="sex"><button type="button" data-v="female">여자</button><button type="button" data-v="male">남자</button></div>
+    <p class="err" role="alert"></p><button type="button" class="go" data-next>다음</button></div>
+  </section>
+
+  <section class="s full ask" data-s="time" hidden>
+    <img class="bg" src="dosa.jpg" alt=""><div class="low box"><p class="who">천기도사</p><p class="line">태어난 시간과 곳도 아십니까?</p>
+    <div class="row"><select id="hh" aria-label="태어난 시"></select><select id="mi" aria-label="태어난 분"></select></div>
+    <input id="place" type="text" autocomplete="off" placeholder="태어난 곳 예) 서울, 전남 고흥" aria-label="태어난 곳">
+    <p class="why">태어난 곳마다 해 뜨는 시간이 조금씩 달라요. 정확한 태어난 시를 계산하려고 여쭤봅니다.</p>
+    <label class="abroad"><input type="checkbox" id="abroad"> 외국에서 태어났어요</label>
+    <p class="err" role="alert"></p><button type="button" class="go" data-next>운세 보기</button><button type="button" class="plain" id="noTime">시간을 몰라요</button></div>
+  </section>
+
+  <section class="s full" data-s="read" hidden>
+    <video class="bg" muted playsinline preload="none" poster="dragon.jpg" data-src="dragon.mp4" aria-hidden="true"></video>
+    <div class="low tell" role="status"><p id="readLine">사주 여덟 글자를 세우고 있습니다…</p><div class="bar"><i></i></div></div>
+  </section>
+
+  <section class="s result" data-s="result" id="nyResult" hidden></section>
+</main>
+<script src="../assets/saju-config.js?v=20261223-member"></script><script src="../assets/saju-data.js"></script><script src="../assets/saju-engine.js"></script><script src="../assets/saju-places.js?v=20261225-abroad"></script><script src="../assets/saju-reading.js?v=20270101-mirror1"></script><script src="../assets/saju-voice-cheongi.js"></script>
+<script src="ny.js?v=20270102a"></script>
+</body></html>

@@ -83,5 +83,5 @@
     box.addEventListener('click', e => { if (e.target !== input) type(); });
   }
   greet();
-  (window.gateDone || Promise.resolve()).then(() => { if (!read() && !location.hash) ask(); }); // 궁궐 문 인트로 뒤에
+/* 2027-01-02 우석님: 잘되는 곳처럼 첫 화면을 막지 않는다. 이름은 풀이 안에서 묻고, 여기서는 '이름 바꾸기'를 누를 때만 묻는다. */
 })();

@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <script id="kakao-return-1224">/* 카카오에서 돌아오다 첫 화면으로 떨어진 손님을 타로 화면으로 보내 가입을 이어 가게 한다 */
   if(/[#&?](access_token|error_code|error_description)=/.test(location.search+location.hash))location.replace('tarot/index.html'+location.search+location.hash);</script>
+  <script id="dm-2027">/* 2027-01-02 우석님: 인스타 DM으로 온 손님은 첫 화면을 거치지 않고 신년운세로 바로 간다 */if(/[?&]ch=instagram(&|$)/.test(location.search)&&location.hash.length<2)location.replace('2027/'+location.search);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script defer src="assets/phone-notice.js?v=20261229"></script>
   <meta name="theme-color" content="#393239">
   <meta name="description" content="사주도사닷컴(사주도사.com) — 여섯 도사의 2027년 신년운세 사주 풀이와 온라인 타로. 연애·직장·금전 고민을 카드와 사주로 살펴보세요.">
@@ -564,7 +565,7 @@ html body .hero-content .doors .door-tarot:is(:active,[data-touch-pressed],:focu
 html body .hero-content .doors .door-tarot:is(:active,[data-touch-pressed],:focus-visible) .door-line{color:#221710!important;-webkit-text-fill-color:#221710!important}
 @media(hover:hover) and (pointer:fine){html body .hero-content .doors .door-tarot:hover .door-line{color:#221710!important;-webkit-text-fill-color:#221710!important}}
 </style>
-<script src="/assets/site-visit.js?v=20261226-channel8" defer></script><script defer src="/assets/site-action.js?v=20261230"></script>
+<script src="/assets/site-visit.js?v=20261226-channel8" defer></script><script defer src="/assets/site-action.js?v=20270102-ny"></script>
 <link rel="stylesheet" href="assets/siki.css?v=20261227-clean2">
 <style id="siki-gift-box">
 /* 2026-12-27 우석님 지시: 시키·가입 선물·오늘의 타로를 흰 상자 하나로, PC는 오른쪽 빈 자리 */
@@ -607,71 +608,9 @@ html body .hero .siki-gift .siki-name{margin:-6px 0 14px;text-align:center;color
 <style>html body .site-header .desktop-nav{color:#fff;-webkit-text-fill-color:#fff}html body .site-header .desktop-nav a:hover{color:var(--gold-soft);-webkit-text-fill-color:currentColor}</style>
 <style>.door-flower{display:none}@media(min-width:761px){html body .hero .doors .door-flower{display:block;justify-self:center;width:130px;height:130px;color:#b89d6c}.door-flower img{display:block;width:100%;height:100%;object-fit:contain}}
 html body img[src*="logo-main-white"]{border-radius:10px}</style>
+<link rel="stylesheet" href="assets/home-2027.css?v=20270102a">
 </head>
 <body id="top">
-  <!-- 2026-12-30 궁궐 문 인트로: 대문 통과 후 선택, 한 번 방문에 한 번 -->
-  <div id="gateIntro" hidden>
-    <video muted playsinline preload="auto" poster="assets/gate/v18-poster.jpg" src="assets/gate/v18-20261230.mp4" aria-label="궁궐 문이 열리며 사주도사 안으로 들어가는 영상"></video>
-    <button type="button" class="gate-sound" aria-pressed="false">🔇 소리 꺼짐 · 누르면 켜져요</button>
-    <button type="button" class="gate-start">🔊 문 열고 들어가기</button>
-    <button type="button" class="gate-skip" hidden>영상 건너뛰기 ›</button>
-    <button type="button" class="gate-never" hidden>앞으로 영상 안 보기</button>
-  </div>
-  <style>
-    #gateIntro{position:fixed;inset:0;z-index:2147483000;background:#0b0705;transition:opacity .6s}
-    #gateIntro[hidden]{display:none}
-    #gateIntro.out{opacity:0;pointer-events:none}
-    #gateIntro video{width:100%;height:100%;object-fit:contain}
-    @media (min-aspect-ratio:3/4){#gateIntro video{object-fit:contain}}
-    #gateIntro button{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));border:0;border-radius:999px;padding:14px 22px;font:700 18px/1.2 sans-serif;cursor:pointer}
-    #gateIntro .gate-skip{right:18px;background:#ffd400;color:#221710}
-    #gateIntro .gate-sound{right:18px;top:calc(18px + env(safe-area-inset-top));bottom:auto;left:auto;background:rgba(0,0,0,.78);color:#fff;border:1px solid rgba(255,255,255,.65);font-size:16px;padding:12px 18px;z-index:2}
-    #gateIntro button[hidden]{display:none}
-    #gateIntro .gate-start{left:50%;transform:translateX(-50%);width:min(82%,340px);bottom:calc(104px + env(safe-area-inset-bottom));background:#ffd400;color:#221710;font-size:26px;padding:20px 0;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-    #gateIntro .gate-enter{left:50%;transform:translateX(-50%);width:min(78%,340px);bottom:calc(104px + env(safe-area-inset-bottom));background:#ffd400;color:#221710;font-size:26px;padding:20px 0;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-    #gateIntro .gate-never{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:calc(196px + env(safe-area-inset-bottom));background:rgba(0,0,0,.6);color:#fff;font-size:16px;padding:11px 18px;text-decoration:underline}
-    #gateIntro.wait .gate-skip{right:50%;transform:translateX(50%);width:min(78%,340px);background:rgba(0,0,0,.7);color:#fff;padding:18px 0;font-size:20px}
-  </style>
-  <script>
-  (function(){
-    var box=document.getElementById('gateIntro'),v=box.querySelector('video'),done=false,seen=false;
-    try{seen=sessionStorage.getItem('gateSeen')==='1'}catch(e){}
-    // 로그인에서 돌아온 화면, 특정 위치로 가는 주소에서는 보여 주지 않는다.
-    var back=location.hash.length>1||/[?&](code|error|access_token)=/.test(location.search);
-    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var off=false,again=false;try{off=localStorage.getItem('gateOff')==='1';again=localStorage.getItem('gateVisited')==='1';localStorage.setItem('gateVisited','1')}catch(e){}
-    if(seen||back||calm||off){box.remove();return}
-    try{sessionStorage.setItem('gateSeen','1')}catch(e){}
-    box.hidden=false;
-    var over;window.gateDone=new Promise(function(r){over=r});
-    var root=document.documentElement,old=root.style.overflow;root.style.overflow='hidden';
-    var never=box.querySelector('.gate-never'),skip=box.querySelector('.gate-skip'),sound=box.querySelector('.gate-sound');
-    var held=false,lastTime=0,stuckSince=Date.now(),watchdog;
-    function close(){if(done)return;done=true;clearInterval(watchdog);box.classList.add('out');root.style.overflow=old;v.pause();setTimeout(function(){box.remove();over()},650)}
-    skip.onclick=close;
-    function paintSound(){sound.textContent=v.muted?'🔇 소리 꺼짐 · 누르면 켜져요':'🔊 소리 켜짐 · 누르면 꺼져요';sound.setAttribute('aria-pressed',String(!v.muted))}
-    sound.onclick=function(){v.muted=!v.muted;paintSound();if(!held&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;paintSound();var q=v.play();if(q&&q.catch)q.catch(close)})}};
-    // 2026-12-30 우석님: 멈추지 않고 처음부터 끝까지. 보기 싫으면 "영상 그만 보기", 다시 온 손님은 "앞으로 영상 안 보기".
-    if(again)never.hidden=false;
-    never.onclick=function(){try{localStorage.setItem('gateOff','1')}catch(e){}close()};
-    var start=box.querySelector('.gate-start'),begun=false;
-    held=true;box.classList.add('wait');skip.hidden=false;sound.hidden=true;
-    start.onclick=function(){
-      if(done||begun)return;begun=true;held=false;start.hidden=true;never.hidden=true;skip.textContent='영상 그만 보기 ›';sound.hidden=false;box.classList.remove('wait');
-      v.muted=false;paintSound();lastTime=v.currentTime;stuckSince=Date.now();
-      var q=v.play();if(q&&q.catch)q.catch(function(){v.muted=true;paintSound();var r=v.play();if(r&&r.catch)r.catch(close)});
-    };
-    v.onended=close;v.onerror=close;
-    // 로딩/재생이 막혀도 방문자가 대문 앞에 갇히지 않도록 한다(선택 중에는 유지).
-    watchdog=setInterval(function(){
-      if(done||held)return;
-      if(Math.abs(v.currentTime-lastTime)>=0.05){lastTime=v.currentTime;stuckSince=Date.now()}
-      else if(Date.now()-stuckSince>=5000)close();
-    },500);
-    
-  })();
-  </script>
-
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <div class="preview-note"><b class="saju-wordmark">사주도사</b> · 타로</div>
   <header class="site-header">
@@ -690,7 +629,8 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
     <style>
       html body main#main{padding-top:32px}
     </style>
-    <section id="heart-ask" aria-labelledby="heart-ask-title"><h2 id="heart-ask-title">지금, 이 생각 하고 있죠?</h2><p>내 얘기다 싶은 것을 누르세요. 카드가 답해 드려요.</p><div class="heart-grid"><a href="tarot/index.html?ask=like"><img src="assets/heart/like.webp" alt="" width="340" height="433" loading="eager" decoding="async"><b>그 사람,<br>나를 좋아할까?</b></a><a href="tarot/index.html?ask=cold"><img src="assets/heart/cold.webp" alt="" width="340" height="433" loading="eager" decoding="async"><b>왜 갑자기<br>연락이 뜸해졌을까?</b></a><a href="tarot/index.html?ask=ex"><img src="assets/heart/ex.webp" alt="" width="340" height="433" loading="eager" decoding="async"><b>헤어진 그 사람,<br>다시 연락 올까?</b></a><a href="tarot/index.html?ask=first"><img src="assets/heart/first.webp" alt="" width="340" height="433" loading="eager" decoding="async"><b>먼저 연락할까,<br>기다릴까?</b></a><a href="tarot/index.html?ask=marry"><img src="assets/heart/marry.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>이 사람과 결혼하면<br>잘 살까?</b></a><a href="tarot/index.html?ask=mate"><img src="assets/heart/mate.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>내 짝, 올해는<br>나타날까?</b></a><a href="tarot/index.html?ask=couple"><img src="assets/heart/couple.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>우리 부부, 다시<br>다정해질 수 있을까?</b></a><a href="tarot/index.html?ask=child"><img src="assets/heart/child.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>우리 아이,<br>이대로 괜찮을까?</b></a><a href="tarot/index.html?ask=money"><img src="assets/heart/money.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>버는데 왜<br>남는 게 없을까?</b></a><a href="tarot/index.html?ask=job"><img src="assets/heart/job.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>이 회사,<br>계속 다녀야 할까?</b></a><a href="tarot/index.html?ask=shop"><img src="assets/heart/shop.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>내 장사,<br>올해는 풀릴까?</b></a><a href="tarot/index.html?ask=old"><img src="assets/heart/old.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>나이 들어서,<br>나 잘 살 수 있을까?</b></a><a href="tarot/index.html?ask=give"><img src="assets/heart/give.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>나만 퍼주는 이 사이,<br>놓아야 할까?</b></a><a href="tarot/index.html?ask=stuck"><img src="assets/heart/stuck.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>열심히 사는데, 왜<br>나만 제자리일까?</b></a></div></section>
+    <section id="ny-cover" aria-label="2027 신년운세"><a href="2027/"><img src="2027/dosa-smile.jpg" alt="웃고 있는 천기도사" width="720" height="1006" fetchpriority="high"><span class="t"><small>천기도사가 읽어 주는</small><strong><i>2027</i>신년운세</strong><em>“올해, 내 운은 어디로 흐를까?”</em><b>내 운세 바로 보기</b></span></a></section>
+    <section id="heart-ask" aria-labelledby="heart-ask-title"><h2 id="heart-ask-title">지금, 이 생각 하고 있죠?</h2><p>내 얘기다 싶은 것을 누르세요. 카드가 답해 드려요.</p><div class="heart-grid"><a href="tarot/index.html?ask=like"><img src="assets/heart/like.webp" alt="" width="340" height="433" loading="eager" decoding="async"><b>그 사람,<br>나를 좋아할까?</b></a><a href="tarot/index.html?ask=cold"><img src="assets/heart/cold.webp" alt="" width="340" height="433" loading="eager" decoding="async"><b>왜 갑자기<br>연락이 뜸해졌을까?</b></a><a href="tarot/index.html?ask=ex"><img src="assets/heart/ex.webp" alt="" width="340" height="433" loading="eager" decoding="async"><b>헤어진 그 사람,<br>다시 연락 올까?</b></a><a href="tarot/index.html?ask=first"><img src="assets/heart/first.webp" alt="" width="340" height="433" loading="eager" decoding="async"><b>먼저 연락할까,<br>기다릴까?</b></a><a href="tarot/index.html?ask=marry"><img src="assets/heart/marry.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>이 사람과 결혼하면<br>잘 살까?</b></a><a href="tarot/index.html?ask=mate"><img src="assets/heart/mate.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>내 짝, 올해는<br>나타날까?</b></a></div><details class="heart-more"><summary>다른 고민 더 보기</summary><div class="heart-grid"><a href="tarot/index.html?ask=couple"><img src="assets/heart/couple.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>우리 부부, 다시<br>다정해질 수 있을까?</b></a><a href="tarot/index.html?ask=child"><img src="assets/heart/child.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>우리 아이,<br>이대로 괜찮을까?</b></a><a href="tarot/index.html?ask=money"><img src="assets/heart/money.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>버는데 왜<br>남는 게 없을까?</b></a><a href="tarot/index.html?ask=job"><img src="assets/heart/job.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>이 회사,<br>계속 다녀야 할까?</b></a><a href="tarot/index.html?ask=shop"><img src="assets/heart/shop.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>내 장사,<br>올해는 풀릴까?</b></a><a href="tarot/index.html?ask=old"><img src="assets/heart/old.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>나이 들어서,<br>나 잘 살 수 있을까?</b></a><a href="tarot/index.html?ask=give"><img src="assets/heart/give.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>나만 퍼주는 이 사이,<br>놓아야 할까?</b></a><a href="tarot/index.html?ask=stuck"><img src="assets/heart/stuck.webp" alt="" width="340" height="433" loading="lazy" decoding="async"><b>열심히 사는데, 왜<br>나만 제자리일까?</b></a></div></details></section>
     <a id="gift-banner" href="tarot/index.html?today=1"><strong id="gift-title" hidden>새해 선물 · 타로 열렸어요</strong><b>오늘 내 카드 뽑기 →</b><span id="gift-note" hidden>1월 11일까지 결제 없이</span></a>
     <style>
       html body #gift-banner{display:block;max-width:732px;margin:6px auto 16px;width:calc(100% - 28px);box-sizing:border-box;padding:18px 12px;border-radius:16px;background:#FFD400;box-shadow:0 8px 22px #0007;text-align:center;text-decoration:none;font-family:var(--sans);word-break:keep-all}
@@ -704,13 +644,6 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
     </style>
     <script src="tarot/js/new-year-gift.js?v=20261231-free0111"></script>
     <script>if(window.SajuNewYearGift&&window.SajuNewYearGift.on())document.getElementById('gift-title').hidden=document.getElementById('gift-note').hidden=false;</script>
-    <section id="staged-opening" aria-labelledby="staged-opening-title" style="width:calc(100% - 28px);max-width:732px;margin:16px auto 24px;padding:20px 16px;border:1px solid #d9bc7c;border-radius:16px;background:#fff8e5;color:#382619;box-sizing:border-box;line-height:1.55;word-break:keep-all">
-      <h2 id="staged-opening-title" style="font-size:24px;color:#67351c;margin:0 0 12px;text-align:center">사주풀이 안내</h2>
-      <p style="font-size:18px;margin:8px 0;color:#382619"><strong>1월 1일부터</strong> · 사주 서비스 단계별 시험 및 순차 공개. 준비된 서비스부터 열고, 정식 일정은 이곳에 안내합니다.</p>
-      <p style="font-size:17px;margin:8px 0 8px;color:#382619">사주 결과지의 구성과 분위기를 한 조각 티저로 확인해 보세요. 전체 풀이는 결제 서비스 준비가 끝난 뒤 안내합니다.</p>
-      <p style="font-size:14px;margin:0 0 16px;color:#6b5138">사주와 타로는 고객님의 정확한 질문과 지금 상황에 직접 답하며, 나 자신을 거울로 삼아 고객님 안에 있는 마음과 선택의 실마리를 함께 비춰봅니다. 채우기식 문구는 넣지 않습니다.</p>
-      <div style="padding:16px 12px 12px;border:1px solid #d9bc7c;border-radius:12px;background:#fffdf5;color:#67351c;font-size:18px;font-weight:700">예시 힌트 · 띠: 말띠 · 오행: 화(火)</div>
-    </section>
     <nav class="pick-menu" aria-label="무엇을 볼까요">
       <a href="tarot/index.html?today=1"><i style="--c:#ffc928,#d97a00" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 13l5-3 6 12-6 3zM14 8h7v14h-5zM23 9l5 3-6 12-3-2z"/></svg></i><span>오늘의<br>운세 타로</span></a>
       <a href="tarot/index.html"><i style="--c:#b06bff,#5b1fb8" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 7h20v14H15l-6 5v-5H6z"/><path d="M13 12a3 3 0 1 1 3 3.2v.8M16 18.6v.1"/></svg></i><span>고민 타로</span></a>
@@ -721,6 +654,45 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
       <a href="tarot/index.html?luck=1"><i style="--c:#ff9d3c,#b3430a" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 16V5M16 16l10 4M16 16l-6.5 9M16 16L5.5 13"/></svg></i><span>출석·룰렛</span></a>
       <a href="manse.html"><i style="--c:#7a8cff,#2f35b0" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 6h20v20H6zM13 6v20M19 6v20M6 16h20"/></svg></i><span>내 만세력</span></a>
     </nav>
+    <section class="section teachers-section" id="teachers" aria-labelledby="teachers-title">
+      <div class="container">
+<div class="teachers-frame"><div class="hero-knots" aria-hidden="true"><span class="hero-knot tl"></span><span class="hero-knot tr"></span><span class="hero-knot bl"></span><span class="hero-knot br"></span></div>
+        <div class="section-heading">
+          <div><p class="section-kicker">여섯 도사</p><h2 id="teachers-title"><b class="saju-wordmark">사주도사</b>, 여섯 도사&nbsp;중 한&nbsp;분을 고르세요</h2></div>
+          <p>한 분을 고르면 풀이 구성과 티저를 살펴보실 수 있습니다. 결제 서비스는 지금 준비 중입니다.</p>
+        </div>
+        <div class="teacher-grid">
+          <article class="teacher-card" data-teacher-id="wolha">
+            <a class="teacher-hit" href="teacher.html?teacher=wolha&amp;v=teacher-frame-1219-lower-white" aria-label="월하도사(月下道士) 소개 보기"></a>
+            <span class="teacher-index">01 · GUIDE</span><img src="assets/teacher-01-wolha.webp" alt="월하도사 초상" loading="eager" decoding="async" fetchpriority="high"><span class="teacher-info"><span class="teacher-name">월하도사<em>月下道士</em></span><span class="teacher-role">달빛 사주 · 타로 · 궁합</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/wolha-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="월하도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+          </article>
+          <article class="teacher-card" data-teacher-id="cheongun">
+            <a class="teacher-hit" href="teacher.html?teacher=cheongun&amp;v=teacher-frame-1219-lower-white" aria-label="청운도사(靑雲道士) 소개 보기"></a>
+            <span class="teacher-index">02 · GUIDE</span><img src="assets/teacher-02-cheongun.webp" alt="청운도사 초상" loading="eager" decoding="async" fetchpriority="high"><span class="teacher-info"><span class="teacher-name">청운도사<em>靑雲道士</em></span><span class="teacher-role">사주 · 명리 · 진로운</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/cheongun-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="청운도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+          </article>
+          <article class="teacher-card" data-teacher-id="wolhyang">
+            <a class="teacher-hit" href="teacher.html?teacher=wolhyang&amp;v=teacher-frame-1219-lower-white" aria-label="월향도사(月香道士) 소개 보기"></a>
+            <span class="teacher-index">03 · GUIDE</span><img src="assets/teacher-03-wolhyang.webp" alt="월향도사 초상" loading="eager" decoding="async" fetchpriority="high"><span class="teacher-info"><span class="teacher-name">월향도사<em>月香道士</em></span><span class="teacher-role">살림 · 가족 · 돈 흐름</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/wolhyang-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="월향도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+          </article>
+          <article class="teacher-card" data-teacher-id="taesan">
+            <a class="teacher-hit" href="teacher.html?teacher=taesan&amp;v=teacher-frame-1219-lower-white" aria-label="태산도사(泰山道士) 소개 보기"></a>
+            <span class="teacher-index">04 · GUIDE</span><img src="assets/teacher-04-taesan.webp" alt="태산도사 초상" loading="eager" decoding="async" fetchpriority="high"><span class="teacher-info"><span class="teacher-name">태산도사<em>泰山道士</em></span><span class="teacher-role">금전운 · 투자 성향 풀이 도사</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/taesan-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="태산도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+          </article>
+          <article class="teacher-card" data-teacher-id="cheonsu">
+            <a class="teacher-hit" href="teacher.html?teacher=cheonsu&amp;v=teacher-frame-1219-lower-white" aria-label="천수도사(千手道士) 소개 보기"></a>
+            <span class="teacher-index">05 · GUIDE</span><img src="assets/teacher-05-cheonsu.webp" alt="천수도사 초상" loading="eager" decoding="async" fetchpriority="high"><span class="teacher-info"><span class="teacher-name">천수도사<em>千手道士</em></span><span class="teacher-role">인생 큰 흐름 · 신비감</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/cheonsu-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="천수도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+          </article>
+          <article class="teacher-card" data-teacher-id="cheongi">
+            <a class="teacher-hit" href="teacher.html?teacher=cheongi&amp;v=teacher-frame-1219-lower-white" aria-label="천기도사(天機道士) 소개 보기"></a>
+            <span class="teacher-index">06 · GUIDE</span><img src="assets/teacher-06-cheongi.webp" alt="천기도사 초상" loading="eager" decoding="async" fetchpriority="high"><span class="teacher-info"><span class="teacher-name">천기도사<em>天機道士</em></span><span class="teacher-role">하늘 기운 · 지혜</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/cheongi-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="천기도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
+          </article>
+        </div>
+        <p class="teacher-note">카드를 누르면 소개와 풀이 구성을 살펴보실 수 있습니다. 전체 풀이는 결제 서비스 준비 후 안내하며, 고객님의 정확한 질문과 현재 상황에 직접 답하고 채우기식 문구는 넣지 않습니다. <strong>첫인사 듣기</strong>를 누르면 그 자리에서 목소리를 들을 수 있어요.</p>
+      </div></div>
+    </section>
+
+    <div class="oct-divider on-night" aria-hidden="true"><span class="oct-mark"></span></div>
+
     <section class="hero-wrap" aria-labelledby="hero-title">
       <div class="hero">
         <div class="hero-media">
@@ -780,45 +752,6 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
         </div>
         <div class="hero-caption" aria-hidden="true">月光 · 마음 · 이야기</div>
       </div>
-    </section>
-
-    <div class="oct-divider on-night" aria-hidden="true"><span class="oct-mark"></span></div>
-
-    <section class="section teachers-section" id="teachers" aria-labelledby="teachers-title">
-      <div class="container">
-<div class="teachers-frame"><div class="hero-knots" aria-hidden="true"><span class="hero-knot tl"></span><span class="hero-knot tr"></span><span class="hero-knot bl"></span><span class="hero-knot br"></span></div>
-        <div class="section-heading">
-          <div><p class="section-kicker">여섯 도사</p><h2 id="teachers-title"><b class="saju-wordmark">사주도사</b>, 여섯 도사&nbsp;중 한&nbsp;분을 고르세요</h2></div>
-          <p>한 분을 고르면 풀이 구성과 티저를 살펴보실 수 있습니다. 결제 서비스는 지금 준비 중입니다.</p>
-        </div>
-        <div class="teacher-grid">
-          <article class="teacher-card" data-teacher-id="wolha">
-            <a class="teacher-hit" href="teacher.html?teacher=wolha&amp;v=teacher-frame-1219-lower-white" aria-label="월하도사(月下道士) 소개 보기"></a>
-            <span class="teacher-index">01 · GUIDE</span><img src="assets/teacher-01-wolha.webp" alt="월하도사 초상" loading="eager" decoding="async" fetchpriority="high"><span class="teacher-info"><span class="teacher-name">월하도사<em>月下道士</em></span><span class="teacher-role">달빛 사주 · 타로 · 궁합</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/wolha-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="월하도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
-          </article>
-          <article class="teacher-card" data-teacher-id="cheongun">
-            <a class="teacher-hit" href="teacher.html?teacher=cheongun&amp;v=teacher-frame-1219-lower-white" aria-label="청운도사(靑雲道士) 소개 보기"></a>
-            <span class="teacher-index">02 · GUIDE</span><img src="assets/teacher-02-cheongun.webp" alt="청운도사 초상" loading="eager" decoding="async" fetchpriority="high"><span class="teacher-info"><span class="teacher-name">청운도사<em>靑雲道士</em></span><span class="teacher-role">사주 · 명리 · 진로운</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/cheongun-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="청운도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
-          </article>
-          <article class="teacher-card" data-teacher-id="wolhyang">
-            <a class="teacher-hit" href="teacher.html?teacher=wolhyang&amp;v=teacher-frame-1219-lower-white" aria-label="월향도사(月香道士) 소개 보기"></a>
-            <span class="teacher-index">03 · GUIDE</span><img src="assets/teacher-03-wolhyang.webp" alt="월향도사 초상" loading="eager" decoding="async" fetchpriority="high"><span class="teacher-info"><span class="teacher-name">월향도사<em>月香道士</em></span><span class="teacher-role">살림 · 가족 · 돈 흐름</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/wolhyang-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="월향도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
-          </article>
-          <article class="teacher-card" data-teacher-id="taesan">
-            <a class="teacher-hit" href="teacher.html?teacher=taesan&amp;v=teacher-frame-1219-lower-white" aria-label="태산도사(泰山道士) 소개 보기"></a>
-            <span class="teacher-index">04 · GUIDE</span><img src="assets/teacher-04-taesan.webp" alt="태산도사 초상" loading="eager" decoding="async" fetchpriority="high"><span class="teacher-info"><span class="teacher-name">태산도사<em>泰山道士</em></span><span class="teacher-role">금전운 · 투자 성향 풀이 도사</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/taesan-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="태산도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
-          </article>
-          <article class="teacher-card" data-teacher-id="cheonsu">
-            <a class="teacher-hit" href="teacher.html?teacher=cheonsu&amp;v=teacher-frame-1219-lower-white" aria-label="천수도사(千手道士) 소개 보기"></a>
-            <span class="teacher-index">05 · GUIDE</span><img src="assets/teacher-05-cheonsu.webp" alt="천수도사 초상" loading="eager" decoding="async" fetchpriority="high"><span class="teacher-info"><span class="teacher-name">천수도사<em>千手道士</em></span><span class="teacher-role">인생 큰 흐름 · 신비감</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/cheonsu-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="천수도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
-          </article>
-          <article class="teacher-card" data-teacher-id="cheongi">
-            <a class="teacher-hit" href="teacher.html?teacher=cheongi&amp;v=teacher-frame-1219-lower-white" aria-label="천기도사(天機道士) 소개 보기"></a>
-            <span class="teacher-index">06 · GUIDE</span><img src="assets/teacher-06-cheongi.webp" alt="천기도사 초상" loading="eager" decoding="async" fetchpriority="high"><span class="teacher-info"><span class="teacher-name">천기도사<em>天機道士</em></span><span class="teacher-role">하늘 기운 · 지혜</span><span class="teacher-open">도사 소개 보기 <span aria-hidden="true">↗</span></span><button class="teacher-voice" type="button" data-voice-src="assets/voice/cheongi-hello.mp3" data-label-idle="첫인사 듣기" data-label-playing="멈춤" aria-pressed="false" aria-label="천기도사 첫인사 듣기"><span data-voice-text>첫인사 듣기</span></button></span>
-          </article>
-        </div>
-        <p class="teacher-note">카드를 누르면 소개와 풀이 구성을 살펴보실 수 있습니다. 전체 풀이는 결제 서비스 준비 후 안내하며, 고객님의 정확한 질문과 현재 상황에 직접 답하고 채우기식 문구는 넣지 않습니다. <strong>첫인사 듣기</strong>를 누르면 그 자리에서 목소리를 들을 수 있어요.</p>
-      </div></div>
     </section>
 
     <div class="oct-divider on-night" aria-hidden="true"><span class="oct-mark"></span></div>
@@ -1041,7 +974,7 @@ html body img[src*="logo-main-white"]{border-radius:10px}</style>
         video.pause();
       }
     }, {threshold:[0,0.12]});
-    observer.observe(hero);
+    observer.observe(video); /* 2027-01-02 첫 화면에서 소개 영상을 뺐다. 안 보이는 영상은 내려받지 않는다 */
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) video.pause();
       else if (heroInView && !userPausedVideo) startHeroVideo();
@@ -1102,7 +1035,7 @@ html body .site-footer .legal-links{justify-content:flex-start!important;text-al
   html body #site-exit-row.home-exit + .site-footer{border-top:0;padding-top:clamp(32px,5vw,48px)}
 </style>
 <script src="assets/exit.js?v=20261229-round"></script>
-<script src="assets/hello.js?v=20270102-name"></script>
+<script src="assets/hello.js?v=20270102-calm"></script>
 <script src="assets/saju-config.js?v=20261223-member"></script><script src="assets/member-config.js?v=20261223-member"></script>
 <script>
 /* 2026-12-27 우석님: 시키가 걷는 그림 (움직임 줄이기 설정이면 서 있는 그림) */
