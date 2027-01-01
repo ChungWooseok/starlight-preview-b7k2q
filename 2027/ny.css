@@ -1,3 +1,4 @@
+@font-face{font-family:"Title Brush";src:url("../assets/fonts/title-brush-subset.woff2") format("woff2");font-display:swap}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;background:#070a1a}
 body{color:#fff;font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
@@ -11,8 +12,8 @@ body{color:#fff;font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:kee
 .full:not(.night)::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#0b1026d9 52%,#0b1026 82%);pointer-events:none}
 .low{position:relative;z-index:2;padding:0 20px calc(22px + env(safe-area-inset-bottom));text-align:center}
 .over{margin:0;color:#ffe2a0;font-size:19px;font-weight:700}
-h1{margin:2px 0 12px;font:900 min(21.5vw,104px)/1.05 "Noto Serif KR",serif;letter-spacing:-.05em;background:linear-gradient(#fffaf0 20%,#ffd98a 60%,#e5a63f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px #000a)}
-h1 small{display:block;font-size:.42em;letter-spacing:.06em}
+h1{margin:2px 0 12px;font:400 min(28vw,134px)/1 "Title Brush","Noto Serif KR",serif;letter-spacing:-.03em;background:linear-gradient(#fffaf0 20%,#ffd98a 60%,#e5a63f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px #000a)}
+h1 small{display:block;font-family:inherit;font-size:.42em;letter-spacing:.06em}
 .say{margin:0 0 22px;font-size:20px;font-weight:600}
 .go{display:block;width:100%;min-height:62px;margin:0;padding:12px;border:1.5px solid #ffd9a0;border-radius:99px;background:linear-gradient(180deg,#ffffff85,#ffffff1f 47%,transparent 51%),linear-gradient(90deg,#e8443a,#b80f3a);box-shadow:inset 0 -6px 14px #0003,0 10px 24px #000a;color:#fff;font:800 22px/1.3 Pretendard,"Malgun Gothic",sans-serif;text-align:center;text-decoration:none;text-shadow:0 1px 3px #0008;cursor:pointer}
 .go:active{filter:brightness(.88)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
@@ -56,3 +57,5 @@ textarea{margin:18px 0 0;padding:16px;resize:none}input[type=text],select{min-he
 .small{margin:18px 4px 0;color:#c9c6da;font-size:15px;line-height:1.6;text-align:center}
 @media(max-height:690px){.line{font-size:20px}.lantern{padding:22px 16px 16px}.tell p{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}.fly i{transform:translateY(-52vh) scale(.28);animation:none}}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:6px 0 20px}.pillars div{padding:10px 0 12px;border-radius:16px;background:#f1e6cf;text-align:center}.pillars span{display:block;color:#6b5138;font-size:15px;font-weight:700}.pillars b{display:block;font:800 31px/1.35 "Noto Serif KR",serif}.pillars .me{background:#a3152f;color:#fff}.pillars .me span{color:#ffe2a0}
+.els{margin:0 0 14px}.els div{display:grid;grid-template-columns:52px 1fr 46px;align-items:center;gap:8px;margin:7px 0;font-size:17px;font-weight:700}.els i{display:block;height:15px;border-radius:9px;background:linear-gradient(90deg,var(--c) var(--w),#e9e1d2 var(--w))}.els em{font-style:normal;text-align:right}

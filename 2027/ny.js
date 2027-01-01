@@ -86,6 +86,12 @@ function render() {
   const w = el('div', 'card pic'), im = el('img'), wd = el('div'); im.src = 'dosa-smile.jpg'; im.alt = '천기도사';
   wd.append(el('h3', '', '등불에 적으신 소원'), el('p', 'quote', '“' + A.wish + '”'), el('p', '', quiet ? wish.paras[0] : SAY[A.topic][rel])); w.append(im, wd); box.append(w);
   if (quiet) { box.append(el('p', 'small', '이 화면에 적으신 내용은 어디에도 보내거나 저장하지 않았어요.')); return; }
+  /* 진짜로 계산했다는 것이 눈에 보이게: 여덟 글자와 다섯 기운 */
+  const q = el('div', 'card'), pl = el('div', 'pillars'), es = el('div', 'els');
+  for (const r of f.pillarRows) { const c = el('div', r.key === 'day' ? 'me' : ''); c.append(el('span', '', { hour: '태어난 시', day: '태어난 날', month: '태어난 달', year: '태어난 해' }[r.key]), el('b', '', r.empty ? '?' : r.stemHanja), el('b', '', r.empty ? '?' : r.branchHanja)); pl.append(c); }
+  for (const e of R.EL_ORDER) { const d = el('div'), bar = el('i'); bar.style.cssText = '--w:' + f.pct[e] + '%;--c:' + { 목: '#2f9e5b', 화: '#e0402f', 토: '#c8902c', 금: '#8c93a3', 수: '#2b64c9' }[e]; d.append(el('span', '', { 목: '나무', 화: '불', 토: '흙', 금: '쇠', 수: '물' }[e]), bar, el('em', '', f.pct[e] + '%')); es.append(d); }
+  const W = { 목: '나무', 화: '불', 토: '흙', 금: '쇠', 수: '물' };
+  q.append(el('h3', '', nim() + '의 사주'), pl, es, el('p', '', f.most.map(e => W[e]).join('·') + ' 기운이 가장 많고, ' + (f.missing.length ? f.missing.map(e => W[e]).join('·') + ' 기운은 없지요.' : f.few.map(e => W[e]).join('·') + ' 기운이 가장 적지요.'))); box.append(q);
   const s = el('div', 'card'); s.append(el('h3', '', '타고난 모습'), el('p', '', self.top[0])); if (self.strengths[1]) s.append(el('p', '', self.strengths[1])); box.append(s);
   const m = el('div', 'card'), g = el('div', 'months'); m.append(el('h3', '', '먼저 기억할 달은 ' + best + '월')); for (let i = 1; i <= 12; i++) g.append(el('span', i === best ? 'hit' : '', i + '월'));
   m.append(g, el('p', '', '힘을 쓰기 좋은 달이 올해 세 번 있지요. 그 가운데 가장 먼저 오는 달이 ' + best + '월이지요. 미뤄 둔 일이 있다면 이때 꺼내시지요.')); box.append(m);

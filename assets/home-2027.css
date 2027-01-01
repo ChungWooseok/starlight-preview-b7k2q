@@ -1,3 +1,4 @@
+@font-face{font-family:"Title Brush";src:url("fonts/title-brush-subset.woff2") format("woff2");font-display:swap}
 /* 2027-01-02 우석님: 잘되는 곳(청월당·타이트사주)처럼 첫 화면은 대표 상품 한 장과 단추 하나. 그 아래는 고르기 쉽게 줄인다. */
 html body .preview-note,html body .hero-wrap .hero-stage,html body .hero-wrap .hero-media,html body .hero-wrap .hero h1,html body .hero-wrap .eyebrow,html body .hero-wrap .hero-kicker,html body main .oct-divider,html body .hero-wrap .hero-lead,html body #sikiGift,html body .hero-wrap .hero-foot,html body .hero-wrap .hero-caption,html body #teacherVideo,html body .hero-wrap .video-tool,html body #tarot,html body #guide{display:none!important}
 html body main#main{padding-top:0!important}
@@ -8,7 +9,7 @@ html body #ny-cover a::after{content:"";position:absolute;inset:32% 0 0;backgrou
 html body #ny-cover .t{position:absolute;inset:auto 18px 20px;z-index:2;display:block}
 html body #ny-cover small,html body #ny-cover em{display:block;color:#ffe2a0;-webkit-text-fill-color:#ffe2a0;font:700 18px/1.4 "Pretendard","Malgun Gothic",sans-serif}
 html body #ny-cover em{margin:6px 0 16px;color:#fff;-webkit-text-fill-color:#fff}
-html body #ny-cover strong{display:block;font:900 min(18.5vw,92px)/1.05 "Noto Serif KR",serif;letter-spacing:-.05em;background:linear-gradient(#fffaf0 20%,#ffd98a 60%,#e5a63f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html body #ny-cover strong{display:block;font:400 min(24vw,118px)/1 "Title Brush","Noto Serif KR",serif;letter-spacing:-.03em;background:linear-gradient(#fffaf0 20%,#ffd98a 60%,#e5a63f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 html body #ny-cover i{display:block;font-size:.42em;font-style:normal;letter-spacing:.06em}
 html body #ny-cover b{display:block;padding:16px 10px;border:1.5px solid #ffd9a0;border-radius:99px;background:linear-gradient(180deg,#ffffff85,#ffffff1f 47%,transparent 51%),linear-gradient(90deg,#e8443a,#b80f3a);box-shadow:inset 0 -6px 14px #0003,0 10px 24px #000a;color:#fff;-webkit-text-fill-color:#fff;font:800 22px/1.3 "Pretendard","Malgun Gothic",sans-serif;text-shadow:0 1px 3px #0008}
 html body #ny-cover a:focus-visible{outline:4px solid #ffd98a;outline-offset:3px}
@@ -16,5 +17,41 @@ html body #heart-ask .heart-more{margin-top:14px}
 html body #heart-ask summary{width:fit-content;min-height:48px;margin:0 auto;padding:12px 26px;border:1.5px solid #ffffff99;border-radius:99px;color:#fff;font:700 18px/1.3 "Pretendard","Malgun Gothic",sans-serif;list-style:none;cursor:pointer}
 html body #heart-ask summary::-webkit-details-marker{display:none}
 html body #heart-ask details[open] summary{margin-bottom:14px}
-@media(min-width:1000px){html body #heart-ask .heart-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:1000px){html body #heart-ask .heart-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
 html body .hero-wrap .hero,html body .hero-wrap .hero-content{min-height:0!important;height:auto!important;padding-top:12px!important;padding-bottom:12px!important}
+/* 종류 탭 */
+html body #home-tabs{display:flex;justify-content:safe center;gap:4px;margin:0 0 14px;padding:0 8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #ffffff26}
+html body #home-tabs a{flex:none;padding:13px 14px 11px;border-bottom:3px solid transparent;color:#cfcbe0;-webkit-text-fill-color:currentColor;font:700 18px/1.2 "Pretendard","Malgun Gothic",sans-serif;text-decoration:none}
+html body #home-tabs a.on{border-color:#ffd98a;color:#fff}
+/* 여섯 도사 = 같은 모양의 포스터 여섯 장 */
+html body #teachers{padding:0!important;background:none!important}
+html body #teachers .container,html body #teachers .teachers-frame{width:100%!important;max-width:1180px!important;margin:0 auto!important;padding:0 12px!important;border:0!important;background:none!important;box-shadow:none!important}
+html body #teachers .teachers-frame{padding:0!important}html body #teachers .teachers-frame::before,html body #teachers .teachers-frame::after,html body #teachers .hero-knots,html body #teachers .section-kicker,html body #teachers .teacher-note,html body #teachers .teacher-index,html body #teachers .teacher-name em,html body #teachers .teacher-role,html body #teachers .teacher-open{display:none!important}
+html body #teachers .section-heading{display:block;margin:0 0 16px!important;padding:0;text-align:center}
+html body #teachers .section-heading h2{margin:0 0 4px;color:#fff;-webkit-text-fill-color:#fff;font:900 clamp(25px,7vw,38px)/1.3 "Pretendard","Malgun Gothic",sans-serif!important;letter-spacing:-.02em}
+html body #teachers .section-heading p{max-width:none;margin:0;color:#ffe9a8;-webkit-text-fill-color:#ffe9a8;font-size:clamp(16px,4.2vw,19px);font-weight:600;text-align:center}
+html body #teachers .teacher-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+html body #teachers .teacher-card{position:relative;display:block;min-height:0;margin:0;overflow:hidden;border:0!important;border-radius:20px;background:#0b1026;box-shadow:0 8px 20px #0009;transform:none}
+html body #teachers .teacher-card>img{display:block;width:100%;height:auto;aspect-ratio:3/4.1;object-fit:cover;object-position:50% 0!important}
+html body #teachers .teacher-card::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,#0b1026d0 50%,#0b1026 88%);pointer-events:none}
+html body #teachers .teacher-card .teacher-info{position:absolute;inset:auto 6px 12px;z-index:2;display:flex!important;flex-direction:column;align-items:center;gap:2px!important;padding:0!important;background:none!important;pointer-events:none}
+html body #teachers .teacher-card .teacher-name{order:1;color:#ffe2a0!important;-webkit-text-fill-color:#ffe2a0;font:700 16px/1.3 "Pretendard","Malgun Gothic",sans-serif!important}
+html body #teachers .teacher-card .poster-title{order:2;font:400 clamp(44px,13vw,62px)/1 "Title Brush","Noto Serif KR",serif;letter-spacing:-.03em;background:linear-gradient(#fffaf0 20%,#ffd98a 65%,#e5a63f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html body #teachers .teacher-card[data-teacher-id=cheongi] .poster-title{font-size:clamp(38px,11vw,54px)}
+html body #teachers .teacher-card .poster-copy{order:3;color:#fff;-webkit-text-fill-color:#fff;font:600 clamp(14px,3.9vw,17px)/1.35 "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.03em;text-align:center}
+html body #teachers .teacher-card .teacher-voice{display:none!important}
+html body #teachers .teacher-hit{z-index:3}
+@media(min-width:760px){html body #teachers .teacher-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}html body #teachers .teacher-card .poster-title{font-size:60px}}
+@media(min-width:1080px){html body #teachers .teacher-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}html body #teachers .teacher-card .poster-title{font-size:48px}html body #teachers .teacher-card[data-teacher-id=cheongi] .poster-title{font-size:42px}html body #teachers .teacher-card .poster-copy{font-size:14px}}
+/* 속마음 타로도 같은 크기의 포스터 */
+html body #heart-ask{margin:40px auto 30px}
+html body #heart-ask .heart-grid a{aspect-ratio:3/4.1;border:0}
+/* 오늘의 타로: 노란 상자 대신 같은 밤하늘 띠 */
+html body #gift-banner{margin:6px auto 22px!important;padding:20px 14px 18px!important;border:1.5px solid #ffd98a!important;border-radius:20px!important;background:linear-gradient(120deg,#1a1f4a,#3a1c52)!important;box-shadow:0 8px 20px #0009!important}
+html body #gift-banner strong,html body #gift-banner span{padding:0!important;background:none!important;color:#ffe2a0!important;-webkit-text-fill-color:#ffe2a0!important;font-size:19px!important}html body #gift-banner strong::after{display:none!important}
+html body #gift-banner b,html body #gift-banner strong+b{margin:10px auto 0!important;padding:13px 24px!important;border:1.5px solid #ffd9a0!important;background:linear-gradient(180deg,#ffffff85,#ffffff1f 47%,transparent 51%),linear-gradient(90deg,#e8443a,#b80f3a)!important;box-shadow:inset 0 -6px 14px #0003!important;font-size:21px!important}
+/* 겹치는 아이콘은 빼고 네 개만 */
+html body .pick-menu a:nth-child(2),html body .pick-menu a:nth-child(3),html body .pick-menu a:nth-child(4),html body .pick-menu a:nth-child(5){display:none!important}
+html body #home-prices{max-width:732px;margin:22px auto;padding:0 12px}
+html body #home-prices>summary{min-height:52px;padding:14px;border:1.5px solid #ffffff66;border-radius:16px;color:#fff;font:700 19px/1.3 "Pretendard","Malgun Gothic",sans-serif;text-align:center;cursor:pointer}
+html body .hello-line a.state{border:1.5px solid #ffffff99!important;background:none!important;box-shadow:none!important;color:#fff!important;-webkit-text-fill-color:#fff;font-size:17px!important}
