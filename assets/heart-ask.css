@@ -1,0 +1,12 @@
+/* 2027-01-01 우석님: 막연한 메뉴 대신 손님 속마음을 그대로 적은 질문 */
+html body #heart-ask{box-sizing:border-box;max-width:1180px;margin:10px auto 26px;padding:0 12px;text-align:center;font-family:"Pretendard","Malgun Gothic",sans-serif;word-break:keep-all}
+html body #heart-ask h2{margin:0 0 4px;color:#fff;-webkit-text-fill-color:#fff;font:900 clamp(26px,7.6vw,40px)/1.3 "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.02em}
+html body #heart-ask>p{margin:0 0 16px;color:#ffe9a8;font-size:clamp(15px,4.2vw,19px);font-weight:600;line-height:1.5}
+html body #heart-ask .heart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html body #heart-ask a{position:relative;display:block;overflow:hidden;aspect-ratio:1/1.02;border:1.5px solid rgba(255,255,255,.55);border-radius:20px;background:#1a1230;box-shadow:0 8px 18px rgba(0,0,0,.55);text-decoration:none}
+html body #heart-ask img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+html body #heart-ask a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 20%),linear-gradient(180deg,transparent 30%,rgba(8,5,24,.72) 62%,rgba(8,5,24,.96) 100%)}
+html body #heart-ask b{position:absolute;left:8px;right:8px;bottom:11px;z-index:2;color:#fff;-webkit-text-fill-color:#fff;font-size:clamp(16px,4.75vw,21px);font-weight:900;line-height:1.35;letter-spacing:-.02em;text-shadow:0 2px 6px #000,0 0 2px #000}
+html body #heart-ask a:hover{filter:brightness(1.12)}html body #heart-ask a:active{filter:brightness(.9)}html body #heart-ask a:focus-visible{outline:4px solid #ffd400;outline-offset:3px}
+@media(min-width:700px){html body #heart-ask .heart-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+@media(min-width:1000px){html body #heart-ask .heart-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}html body #heart-ask b{font-size:16px}html body #heart-ask a{aspect-ratio:1/1.35}}
