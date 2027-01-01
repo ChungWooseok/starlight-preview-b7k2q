@@ -77,6 +77,8 @@
   const LEAVE='a[href]:not([href^="#"]):not([target="_blank"]),#site-exit,#site-exit-mid,#again,#topic-change,#lum-cancel';
   addEventListener('click',event=>{
     const node=event.target.closest&&event.target.closest(LEAVE);
+    /* 2027-01-02 우석님: 사주로 넘어가는 단추는 한 번에 넘어가야 한다. 후기 창이 첫 누름을 가로채지 않는다. */
+    if(node&&node.matches('a[href*="#teachers"],a[href*="saju.html"],a[href*="money/"]'))return;
     if(asked||!node||node.closest('.rv-exit')||!(shown('#reading')||shown('#lum-summary')))return;
     event.preventDefault();event.stopImmediatePropagation();asked=true;try{sessionStorage.setItem('sajudosa-review-asked','1')}catch{}
     const d=document.createElement('dialog');d.className='rv-exit';
