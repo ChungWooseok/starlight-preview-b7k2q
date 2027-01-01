@@ -22,7 +22,7 @@
       "file": "tarot/js/moon-credit.js",
       "start": "  function startPick(flow){",
       "end": "  function openResult(flow,chosenCards,question){",
-      "fingerprint": "e0a36b1b9204bf67"
+      "fingerprint": "c21e99583b2897bc"
     },
     {
       "label": "인용 디자인·여백",
@@ -85,7 +85,7 @@
     {
       "date": "2027-01-01 20:22:57 KST",
       "author": "우석 님 지시 / 클로드 검사 기준 갱신",
-      "reason": "타로 카드 뒷면을 파란 달·별·꽃(back_moon)으로. 3장·5장 핀 안의 뒷면 그림 주소 한 줄만 바뀜."
+      "reason": "타로 카드 뒷면을 은 나침반·붉은 벨벳(back_ruby)으로. 3장·5장 핀 안의 뒷면 그림 주소 한 줄만 바뀜."
     },
     {
       "date": "2026-12-29 KST",

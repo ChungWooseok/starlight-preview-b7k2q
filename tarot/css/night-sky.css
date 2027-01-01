@@ -1,0 +1,17 @@
+/* 2027-01-01 우석님: 자주색 천 배경과 금색 테두리를 없애고, 까만 밤하늘에 별빛만 움직이게 */
+@layer review109{
+html:root:root,html:root:root body{background:#04050d!important}
+html body :is(.tarot-shell,.tarot-page,#starlight-main#starlight-main#starlight-main#starlight-main#starlight-main,#lumina#lumina#lumina#lumina#lumina,#reading-topics#reading-topics#reading-topics#reading-topics){background:transparent!important;border-color:transparent!important;border-image:none!important;box-shadow:none!important;outline-color:transparent!important}
+html body .bm-shuffle.bm-shuffle{background:radial-gradient(ellipse at 50% 25%,#17133a,#04050d 70%)!important}
+html body .starlight-sky{background:transparent!important}
+html body .starlight-sky>:not(#stars){display:none!important}
+html body :is(.tarot-shell,.tarot-page,#starlight-main#starlight-main#starlight-main,#lumina#lumina#lumina,#reading-topics#reading-topics#reading-topics):is(::before,::after){display:none!important}
+html body .entry-ornaments .vp-entry-vband{display:none!important}
+html body #belt{background:none!important}
+html body #bm-stars,html body #stars i.drift{display:none!important}
+}
+html:root:root,html:root:root body{background:#04050d!important}
+html body .tarot-shell:is(::before,::after),html body .tarot-page:is(::before,::after),html body::before,html body::after{content:none!important}
+html body .tarot-shell{border-color:transparent!important;border-image:none!important;box-shadow:none!important;background:transparent!important}
+#night-sky{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none}
+html body .starlight-sky{background:transparent!important}

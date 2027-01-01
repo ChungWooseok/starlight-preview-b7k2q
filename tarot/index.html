@@ -580,11 +580,12 @@ html body #lumina #lum-pick .lum-pick-grid .lum-pick-card.outside-three{opacity:
 html body #lumina #lum-pick .lum-pick-grid .lum-pick-card img[src$="back_eu.webp"],html body #starlight-main img[src$="back_eu.webp"],html body .bm-shuffle .bm-fan i{filter:url(#sapphire-ink)!important}
 </style>
 <style id="card-back-moon-20270101">
-/* 2027-01-01 우석님: 노란 덩굴무늬 뒷면이 오래되고 지저분해 보인다 → 파란 달·별·꽃 뒷면(back_moon), 카드는 휴대폰·PC 모두 크게 */
+/* 2027-01-01 우석님: 노란 덩굴무늬 뒷면이 오래되고 지저분해 보인다 → 은 나침반·붉은 벨벳 뒷면(back_ruby), 카드는 휴대폰·PC 모두 크게 */
 @layer review109{
- html body :is(#starlight-main#starlight-main#starlight-main,#lumina#lumina#lumina) img[src$="back_moon.webp"]{filter:none!important;border-radius:7px}
+ html body :is(#starlight-main#starlight-main#starlight-main,#lumina#lumina#lumina) img[src$="back_ruby.webp"]{filter:none!important;border-radius:7px}
  html body .bm-shuffle .bm-fan i{filter:none!important}
 }
+html body #lumina #lum-pick .lum-pick-grid .lum-pick-card{background:transparent!important}
 html body #starlight-main #belt.three{--bw:min(calc(100vw - 48px),600px,100vh);width:var(--bw);max-width:none;margin-inline:calc(50% - var(--bw)/2)}
 html body #starlight-main #belt.three .stage{max-width:none;aspect-ratio:100/73}
 html body #starlight-main #belt.three .card{width:43%}
@@ -719,7 +720,7 @@ html body #lumina #lum-pick .lum-pick-wrap{width:min(calc(100vw - 14px),620px)!i
 <output id="count" class="count" aria-live="polite"></output>
 
 </section>
-<section class="result" id="result" hidden><div id="turn" class="turn"><div class="turn-inner"><img src="img/back_moon.webp" alt=""><img class="face" id="face" alt=""></div></div>
+<section class="result" id="result" hidden><div id="turn" class="turn"><div class="turn-inner"><img src="img/back_ruby.webp" alt=""><img class="face" id="face" alt=""></div></div>
 <div id="reading" class="reading" hidden>
   <div class="eyebrow"><span>오늘의 풀이</span></div>
   <h2 id="name" tabindex="-1"></h2>
@@ -931,7 +932,7 @@ function tile(n,ix,layer){
  b.style.setProperty('--x',p.left);b.style.setProperty('--y',p.top);b.style.setProperty('--r',(n*7)+'deg');
  b.style.zIndex=layer;b.style.setProperty('--layer',String(layer));
  cueOn(b,()=>!moving&&!locked);
- const im=document.createElement('img');im.alt='';im.draggable=false;im.src='img/back_moon.webp';b.append(im);
+ const im=document.createElement('img');im.alt='';im.draggable=false;im.src='img/back_ruby.webp';b.append(im);
 
  b.addEventListener('pointerenter',()=>{if(!moving&&!locked)label(ix)});
  b.addEventListener('pointerleave',()=>{if(!moving&&!locked)label()});
@@ -1293,8 +1294,8 @@ function sync(){s.hidden=g.hidden;}new MutationObserver(sync).observe(g,{attribu
     <button id="topic-change" type="button">주제 다시 고르기</button>
   </section>
 </section>
-<script src="js/spread-reading.js?v=20261226-daewoon1"></script><script src="js/spread-synthesis.js?v=20261229-synth"></script><script src="js/wish-answer.js?v=20261228-open-long"></script><script src="../assets/saju-config.js?v=20261223-member"></script><script src="../assets/member-config.js?v=20261223-member"></script><script src="../assets/member.js?v=20261228-tip"></script><script src="../assets/admin-preview.js?v=20261229-confirm"></script><style id="dart-admin-badge-flow-20261227">html body #admin-preview-badge{position:static!important;transform:none!important;inset:auto!important;z-index:auto!important;box-sizing:border-box!important;margin:12px auto!important;display:block!important;max-width:calc(100% - 24px)!important;flex:none!important}</style><script>window.SajuAdminPreview?.ready.then(()=>{const badge=document.getElementById('admin-preview-badge');if(badge)document.body.prepend(badge);});</script><script src="../assets/free-trial.js?v=20261228-trial2"></script><script src="js/new-year-gift.js?v=20261231-free0111"></script><script src="js/moon-credit.js?v=20270101-moonback"></script><script src="js/member-ui.js?v=20261229-round"></script><script src="js/roulette.js?v=20261229-fast"></script><script src="js/card-guide.js?v=1223-launchqa"></script><script src="../assets/reviews.js?v=20270101-star"></script><script src="../assets/dosa-word.js?v=20261229-off"></script><script src="js/tarot-entry.js?v=20270101-mirror1"></script><script src="js/benchmark-intro-wallet.js?v=20261229-bubble"></script><script src="js/coin-fx.js?v=20261229-owner-coin-0320"></script>
-<link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=20270101-moonback">
+<script src="js/spread-reading.js?v=20261226-daewoon1"></script><script src="js/spread-synthesis.js?v=20261229-synth"></script><script src="js/wish-answer.js?v=20261228-open-long"></script><script src="../assets/saju-config.js?v=20261223-member"></script><script src="../assets/member-config.js?v=20261223-member"></script><script src="../assets/member.js?v=20261228-tip"></script><script src="../assets/admin-preview.js?v=20261229-confirm"></script><style id="dart-admin-badge-flow-20261227">html body #admin-preview-badge{position:static!important;transform:none!important;inset:auto!important;z-index:auto!important;box-sizing:border-box!important;margin:12px auto!important;display:block!important;max-width:calc(100% - 24px)!important;flex:none!important}</style><script>window.SajuAdminPreview?.ready.then(()=>{const badge=document.getElementById('admin-preview-badge');if(badge)document.body.prepend(badge);});</script><script src="../assets/free-trial.js?v=20261228-trial2"></script><script src="js/new-year-gift.js?v=20261231-free0111"></script><script src="js/moon-credit.js?v=20270101-ruby"></script><script src="js/member-ui.js?v=20261229-round"></script><script src="js/roulette.js?v=20261229-fast"></script><script src="js/card-guide.js?v=1223-launchqa"></script><script src="../assets/reviews.js?v=20270101-star"></script><script src="../assets/dosa-word.js?v=20261229-off"></script><script src="js/tarot-entry.js?v=20270101-mirror1"></script><script src="js/benchmark-intro-wallet.js?v=20261229-bubble"></script><script src="js/coin-fx.js?v=20261229-owner-coin-0320"></script>
+<link rel="stylesheet" href="css/redteam2.css?v=14-shadow"><link rel="stylesheet" href="css/benchmark-intro.css?v=serif125-4951d86"><link rel="stylesheet" href="css/month-marks.css"><link rel="stylesheet" href="css/entry-gold.css?v=20270101-ruby">
 <script src="js/tarot-deep.js?v=20261228-claude-78"></script><script src="js/chunk-text.js?v=20261228-list-inline"></script>
 
 
@@ -1694,6 +1695,7 @@ html body button#open-daily#open-daily .entry-note:not(.ticket-ok):not(#z#z#z#z#
  html body #starlight-main#starlight-main#starlight-main.daily-design:not(.result-view) #chooser{border:0!important;outline:0!important;box-shadow:none!important}
 }}
 </style>
+<link rel="stylesheet" href="css/night-sky.css?v=20270101-1"><script src="js/night-sky.js?v=20270101-1" defer></script>
 </body></html>
 
 
