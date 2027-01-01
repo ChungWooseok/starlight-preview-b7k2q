@@ -1,0 +1,13 @@
+/* 2027-01-01 우석님: 안쪽 화면(보관함·만세력·고객센터·1:1 문의·투자 체질·로그아웃)도 까만 밤하늘에 별빛만 움직이게 */
+html:root:root{background:#04050d!important}
+html:root:root body:not(#_){background:transparent!important}
+html body #night-sky{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none}
+html body:not(#_) :is(.preview-note,.site-header){background:#0a0b18e6!important;color:#fff6e6!important}
+html body:not(#_) .preview-note *{color:#fff6e6!important}
+html body:not(#_)>header{background:#0a0b18e6!important}
+html body:not(#_) :is(section.hero,.hero-wrap,.oct-divider,.legal-bar,.frame){background:transparent!important;box-shadow:none!important}
+html body:not(#_) :is(.hero-wrap,.legal-bar,.oct-divider,section.hero)::before,html body:not(#_) :is(.hero-wrap,.legal-bar,.oct-divider,section.hero)::after{background-color:transparent!important;box-shadow:none!important}
+html body:not(#_) details{background:#fffaf1!important}
+/* 바탕 위에 바로 놓인 글씨는 밝게 */
+html body:not(#_) :is(.list-head h2,.section-head p,.section-head h2,.section-head .desc,.faq-group>h3,.biz-note,.biz-note a,section:not(.card)>h1,section:not(.card)>p.lead){color:#fff6e6!important;-webkit-text-fill-color:#fff6e6!important}
+html body#top:not(#_) .section>p,html body#top:not(#_) .section>p :is(a,b){color:#fff6e6!important;-webkit-text-fill-color:#fff6e6!important}
