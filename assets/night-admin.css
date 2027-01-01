@@ -1,0 +1,9 @@
+/* 2027-01-01 우석님: 관리자 페이지도 별빛 밤하늘로. 표와 숫자 칸은 읽기 쉽게 어두운 판을 그대로 둠 */
+html:root:root{background:#04050d!important}
+html body:not(#_){background:transparent!important}
+html body #night-sky{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none}
+html body:not(#_) :is(.login-screen,.shell,.shell>main,.report-main){background:transparent!important}
+html body:not(#_) .rail{background:#070a1af2!important}
+html body:not(#_) header.top{background:#070a1a!important}
+html body:not(#_) main:has(>#list)>:is(h1,p),html body:not(#_) main:has(>#list)>p a{color:#fff6e6!important}
+html body:not(#_) main:has(>#list) #list>:not(article){color:#fff6e6}
