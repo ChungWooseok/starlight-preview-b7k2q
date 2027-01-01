@@ -51,14 +51,14 @@
     const audio = make('audio');
     audio.preload = 'none';
     audio.src = url('siki-' + String(index + 1).padStart(2, '0') + '-' + slug + '.mp3');
-    const button = make('button', 'siki-sound', '소리 켜기');
+    const button = make('button', 'siki-sound', '🔇 소리 꺼짐 · 누르면 켜져요');
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
     const status = make('p', 'siki-audio-status');
     status.setAttribute('role', 'status');
     status.hidden = true;
     const update = playing => {
-      button.textContent = playing ? '소리 끄기' : '소리 켜기';
+      button.textContent = playing ? '🔊 소리 켜짐 · 누르면 꺼져요' : '🔇 소리 꺼짐 · 누르면 켜져요';
       button.setAttribute('aria-pressed', String(playing));
     };
     audio.addEventListener('play', () => update(true));

@@ -25,12 +25,17 @@
     const body=el(box,'textarea');body.maxLength=500;body.placeholder='어떤 점이 도움이 됐는지 적어 주세요 (500자까지)';body.setAttribute('aria-label','후기 내용');
     const send=el(box,'button','rv-send','후기 남기기');send.type='button';force(send,{background:'#FFD400',color:'#2a1438','-webkit-text-fill-color':'#2a1438',border:'0','text-shadow':'none'});
     const note=el(box,'p','','확인 뒤에 닉네임과 후기가 사이트에 보일 수 있어요. 전화번호 같은 개인정보는 적지 마세요.');note.setAttribute('role','status');force(note,{color:'#fff','-webkit-text-fill-color':'#fff','text-shadow':'none','font-size':'14px','font-weight':'500'});
+    /* 2027-01-01 우석님: 별을 안 누르면 멈춘 것처럼 보였다 — 빠진 칸 바로 위에 빨간 글씨로 크게 알리고 그리로 데려간다. */
+    const warn=document.createElement('p');warn.setAttribute('role','alert');
+    const missing=(target,text)=>{warn.textContent=text;target.before(warn);force(warn,{display:'block',margin:'10px 0 4px',padding:'10px 12px','border-radius':'12px',background:'#ffe3e3',color:'#b00020','-webkit-text-fill-color':'#b00020','text-shadow':'none','font-size':'18px','font-weight':'800'});warn.scrollIntoView({block:'center'});};
+    stars.addEventListener('click',()=>warn.remove());body.addEventListener('input',()=>warn.remove());
     send.onclick=async()=>{
-      if(!score){note.textContent='별을 눌러 주세요.';return;}
-      if(body.value.trim().length<5){note.textContent='후기를 5글자 이상 적어 주세요.';return;}
-      send.disabled=true;
-      try{await rpc('review_submit',{p_stars:score,p_name:name.value.trim(),p_body:body.value.trim()});send.textContent='고맙습니다. 눌러서 나가기';send.disabled=false;send.onclick=()=>(box.after_send||leave)();note.textContent='확인 뒤에 사이트에 보여 드려요.';name.disabled=body.disabled=true;}
-      catch{send.disabled=false;note.textContent='지금은 저장이 안 됐어요. 잠시 뒤에 다시 눌러 주세요.';}
+      warn.remove();
+      if(!score){missing(stars,'별을 먼저 눌러 주세요 ★');return;}
+      if(body.value.trim().length<5){missing(body,'다섯 글자부터 남길 수 있어요. 예) 정말 좋아요');return;}
+      send.disabled=true;send.textContent='보내는 중…';
+      try{await rpc('review_submit',{p_stars:score,p_name:name.value.trim(),p_body:body.value.trim()});send.textContent=box.after_send?'고맙습니다. 잘 받았어요':'고맙습니다. 눌러서 나가기';note.textContent='확인 뒤에 사이트에 보여 드려요.';name.disabled=body.disabled=true;if(box.after_send)setTimeout(box.after_send,1500);else{send.disabled=false;send.onclick=leave;}}
+      catch{send.disabled=false;send.textContent='후기 남기기';missing(send,'지금은 저장이 안 됐어요. 잠시 뒤에 다시 눌러 주세요.');}
     };
     return box;
   };
