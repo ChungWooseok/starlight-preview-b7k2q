@@ -1,4 +1,4 @@
-@font-face{font-family:"Title Brush";src:url("../assets/fonts/title-brush-subset.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Title Brush";src:url("../assets/fonts/title-brush-subset.woff2?v=2") format("woff2");font-display:swap}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;background:#070a1a}
 body{color:#fff;font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
@@ -59,3 +59,7 @@ textarea{margin:18px 0 0;padding:16px;resize:none}input[type=text],select{min-he
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}.fly i{transform:translateY(-52vh) scale(.28);animation:none}}
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:6px 0 20px}.pillars div{padding:10px 0 12px;border-radius:16px;background:#f1e6cf;text-align:center}.pillars span{display:block;color:#6b5138;font-size:15px;font-weight:700}.pillars b{display:block;font:800 31px/1.35 "Noto Serif KR",serif}.pillars .me{background:#a3152f;color:#fff}.pillars .me span{color:#ffe2a0}
 .els{margin:0 0 14px}.els div{display:grid;grid-template-columns:52px 1fr 46px;align-items:center;gap:8px;margin:7px 0;font-size:17px;font-weight:700}.els i{display:block;height:15px;border-radius:9px;background:linear-gradient(90deg,var(--c) var(--w),#e9e1d2 var(--w))}.els em{font-style:normal;text-align:right}
+.opts{display:grid;gap:10px}.opts button{min-height:60px;padding:12px 16px;border:1.5px solid #ffd98a;border-radius:18px;background:#141a3ae6;color:#fff;font:700 20px/1.35 Pretendard,"Malgun Gothic",sans-serif;cursor:pointer}.opts button:active{background:#a3152f}
+.card.pic div p+h3{margin-top:22px}
+/* 얼굴이 나오는 이야기 장면에서는 말풍선이 얼굴을 비켜 간다 */
+img.bg+.bubbles span:nth-child(1){top:9%}img.bg+.bubbles span:nth-child(2){top:45%}img.bg+.bubbles span:nth-child(3){top:53%;left:5%}

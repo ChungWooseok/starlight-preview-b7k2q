@@ -6,7 +6,8 @@
   if (!member?.enabled || !credits || !bar) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SLOTS = [['타로', '풀이권'], ['다음', '기회에'], ['다음', '기회에'], ['다음', '기회에'], ['다음', '기회에']];
-  const COLORS = ['#ffd400', '#7a3fb0', '#1f56a8', '#a83262', '#2f7d62'];
+  /* 2027-01-02 우석님: 룰렛이 허접하다 → 다섯 가지 원색 대신 금·버건디·남색, 금테와 전구 */
+  const COLORS = ['url(#rlGold)', 'url(#rlWine)', 'url(#rlNavy)', 'url(#rlWine)', 'url(#rlNavy)'];
   const css = document.createElement('style');
   const B = 'html body #member-bar#member-bar#member-bar ', D = 'html body #roulette-dialog#roulette-dialog ';
   css.textContent = B + `button:is(.my-room,.bye){margin:14px 0 0!important}
@@ -28,8 +29,9 @@
   html body #member-bar#member-bar#member-bar .stamps p{font-size:clamp(21px,5.6vw,34px)!important;line-height:1.35!important}
   ${D}.stamps p{margin:0!important}
   ${D}.wheel{position:relative;width:min(290px,76vw);margin:26px auto 18px}
-  ${D}.wheel svg{display:block;width:100%;height:auto;border-radius:50%;box-shadow:0 0 0 7px #d8b66a,0 12px 30px rgba(0,0,0,.55)}
-  ${D}.wheel i{position:absolute;z-index:2;top:-15px;left:50%;width:0;height:0;transform:translateX(-50%);border:15px solid transparent;border-top:28px solid #fff;border-bottom:0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+  ${D}.wheel svg{display:block;width:100%;height:auto;border-radius:50%;filter:drop-shadow(0 14px 26px rgba(0,0,0,.6))}
+  .bulb{fill:#fff3c0;animation:rlBulb 1s steps(1) infinite}.bulb.b{animation-delay:-.5s}@keyframes rlBulb{50%{fill:#8a5a1a}}@media(prefers-reduced-motion:reduce){.bulb{animation:none}}
+  ${D}.wheel i{position:absolute;z-index:2;top:-15px;left:50%;width:0;height:0;transform:translateX(-50%);border:15px solid transparent;border-top:30px solid #ffd76e;border-bottom:0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
   ${D}button{display:block!important;box-sizing:border-box!important;width:100%!important;min-height:56px!important;margin:0 0 10px!important;padding:10px!important;border:1.5px solid rgba(255,255,255,.75)!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 46%,transparent 52%),linear-gradient(180deg,#2f7be6,#123f9c)!important;box-shadow:inset 0 -8px 16px rgba(0,0,0,.2),0 8px 18px rgba(0,0,0,.4)!important;filter:none!important;transform:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:900 20px/1.3 "Pretendard","Malgun Gothic",sans-serif!important;text-shadow:none!important;cursor:pointer}
   ${D}button.main{border-color:#fff3c0!important;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.1) 46%,transparent 52%),linear-gradient(180deg,#ffd633,#f0a400)!important;color:#2a1604!important;-webkit-text-fill-color:#2a1604!important}
   ${D}button:disabled{opacity:.5!important}
@@ -51,11 +53,17 @@
   function wheel() {
     const at = a => [100 + 98 * Math.sin(a), 100 - 98 * Math.cos(a)].map(n => n.toFixed(2)).join(' ');
     const step = Math.PI * 2 / 5;
-    return '<svg viewBox="0 0 200 200" aria-hidden="true"><g>' + SLOTS.map((s, i) => {
-      const dark = i === 0 ? '#17120b' : '#fff';
-      return '<path d="M100 100L' + at((i - .5) * step) + 'A98 98 0 0 1 ' + at((i + .5) * step) + 'z" fill="' + COLORS[i] + '" stroke="#f3dda0" stroke-width="1.5"/>'
-        + '<g transform="rotate(' + i * 72 + ' 100 100)" fill="' + dark + '" text-anchor="middle" font-family="Pretendard,\'Malgun Gothic\',sans-serif" font-weight="800"><text x="100" y="37" font-size="15">' + s[0] + '</text><text x="100" y="54" font-size="' + 15 + '">' + s[1] + '</text></g>';
-    }).join('') + '</g><circle cx="100" cy="100" r="15" fill="#f3dda0" stroke="#8a6414" stroke-width="2"/></svg>';
+    const bulb = Array.from({ length: 20 }, (_, i) => { const t = (i + .5) * Math.PI / 10; return '<circle class="bulb' + (i % 2 ? ' b' : '') + '" cx="' + (100 + 104 * Math.sin(t)).toFixed(1) + '" cy="' + (100 - 104 * Math.cos(t)).toFixed(1) + '" r="2.7"/>'; }).join('');
+    return '<svg viewBox="-12 -12 224 224" aria-hidden="true"><defs>'
+      + '<radialGradient id="rlGold" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="98"><stop offset=".15" stop-color="#b9781d"/><stop offset=".62" stop-color="#ffd76e"/><stop offset="1" stop-color="#fff3c4"/></radialGradient>'
+      + '<radialGradient id="rlWine" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="98"><stop offset=".15" stop-color="#3a0713"/><stop offset="1" stop-color="#a3152f"/></radialGradient>'
+      + '<radialGradient id="rlNavy" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="98"><stop offset=".15" stop-color="#0a1030"/><stop offset="1" stop-color="#2a3a86"/></radialGradient>'
+      + '<linearGradient id="rlRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c0"/><stop offset=".35" stop-color="#b97a22"/><stop offset=".55" stop-color="#ffe59a"/><stop offset="1" stop-color="#7a4a10"/></linearGradient></defs>'
+      + '<circle cx="100" cy="100" r="104" fill="#1a0c14" stroke="url(#rlRim)" stroke-width="15"/>' + bulb + '<g class="spin">' + SLOTS.map((s, i) => {
+      const win = i === 0, ink = win ? '#4a1206' : '#ffe9c0';
+      return '<path d="M100 100L' + at((i - .5) * step) + 'A98 98 0 0 1 ' + at((i + .5) * step) + 'z" fill="' + COLORS[i] + '" stroke="#e8b85a" stroke-width="1.2"/>'
+        + '<g transform="rotate(' + i * 72 + ' 100 100)" fill="' + ink + '" text-anchor="middle" font-family="\'Title Brush\',Pretendard,\'Malgun Gothic\',sans-serif">' + (win ? '<text x="100" y="31" font-size="16">10,000원</text><text x="100" y="51" font-size="19">타로</text>' : '<text x="100" y="36" font-size="17" opacity=".85">' + s[0] + '</text><text x="100" y="55" font-size="17" opacity=".85">' + s[1] + '</text>') + '</g>';
+    }).join('') + '</g><circle cx="100" cy="100" r="19" fill="url(#rlRim)" stroke="#5a3208" stroke-width="1.5"/><path d="M100 87l3.4 9.6 9.6 3.4-9.6 3.4L100 113l-3.4-9.6L87 100l9.6-3.4z" fill="#7a1022"/></svg>';
   }
   /* 첫 화면에 룰렛 판을 늘 보여 준다 (2026-12-24 우석님 지시: "룰렛이 안 보이는데"). 돌릴 수 있음 / 오늘 돌림 / 가입 전 */
   function luckPanel(state) {
@@ -156,7 +164,7 @@
       member.spin().then(r => {
         canSpin = false; balance = r.balance; stamps = r.stamps || stamps;
         const slot = r.won ? 0 : 1 + Math.floor(Math.random() * 4);
-        const g = box.querySelector('svg g'), turn = 360 * 6 - slot * 72 + (Math.random() * 40 - 20), ms = calm ? 300 : 4600;
+        const g = box.querySelector('svg .spin'), turn = 360 * 6 - slot * 72 + (Math.random() * 40 - 20), ms = calm ? 300 : 4600;
         g.style.transformOrigin = '100px 100px'; g.style.transition = 'transform ' + ms + 'ms cubic-bezier(.12,.7,.12,1)';
         g.getBoundingClientRect(); g.style.transform = 'rotate(' + turn + 'deg)'; rattle(turn, ms);
         setTimeout(() => {
@@ -202,7 +210,9 @@
     const daily = document.getElementById('daily-roulette-go');
     if (daily) daily.hidden = !(canSpin && !n);
   }
-  if (!member.loggedIn()) bar.append(luckPanel('guest'));
+  /* 가입 전 손님에게도 룰렛을 늘 보여 준다. 가입 상자가 다시 그려지면 지워지던 것을 되살린다 (2027-01-02) */
+  const guest = () => { if (!member.loggedIn() && !bar.querySelector('.luck-panel')) bar.append(luckPanel('guest')); };
+  guest(); new MutationObserver(guest).observe(bar, { childList: true });
   document.getElementById('daily-roulette-go')?.addEventListener('click', open);
   /* 첫 화면의 '오늘의 운세 타로'를 누르고 온 손님은 바로 그 창을 연다 */
   function today() {

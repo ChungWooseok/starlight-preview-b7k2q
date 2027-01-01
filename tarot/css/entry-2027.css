@@ -1,0 +1,24 @@
+/* 2027-01-02 우석님: 타로 첫 화면도 잘되는 곳처럼 포스터로. 첫 화면(.entry-view)에서만 쓴다. */
+@font-face{font-family:"Title Brush";src:url("../../assets/fonts/title-brush-subset.woff2?v=2") format("woff2");font-display:swap}
+html body #tr-home{display:none}
+html body #starlight-main#starlight-main#starlight-main.entry-view>#tr-home{display:block!important;width:min(100vw,564px)!important;max-width:none!important;margin:0 0 20px calc(50% - min(50vw,282px))!important;padding:0!important}
+/* 옛 첫 화면 장식과 단추는 감춘다. 단추의 일은 위 포스터가 대신 부른다 */
+html body #starlight-main#starlight-main#starlight-main.entry-view>:is(.entry-ornaments,.tarot-frame,#starlight-route),html body #starlight-main#starlight-main#starlight-main.entry-view>header>*{display:none!important}
+html body #starlight-main#starlight-main#starlight-main.entry-view>header{display:block!important;margin:0!important;padding:0!important;min-height:0!important;height:0!important}
+html body #starlight-main#starlight-main#starlight-main.entry-view{padding-top:0!important}
+html body:has(#starlight-main.entry-view) a:is(.saju-home-back,.star-home-back),html body #starlight-main.entry-view #tarot-entry>.one-sent{display:none!important}
+/* 가입 상자와 룰렛: 흰 상자와 원색 대신 밤하늘과 금 */
+html body #member-bar#member-bar#member-bar#member-bar{border:1.5px solid #ffd98a88!important;border-radius:24px!important;background:linear-gradient(160deg,#1a1f4a,#3a1236)!important;box-shadow:0 12px 30px #000a!important;padding:26px 16px 20px!important}
+html body #member-bar#member-bar#member-bar#member-bar p:not(.luck-title,.luck-join){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #member-bar#member-bar#member-bar .luck-panel p.luck-title{margin:0 0 26px!important;color:#ffd98a!important;-webkit-text-fill-color:#ffd98a!important;font-family:"Title Brush","Noto Serif KR",serif!important;font-size:min(13vw,58px)!important;font-weight:400!important;line-height:1.1!important;letter-spacing:-.03em}
+html body #member-bar#member-bar#member-bar .luck-panel p.luck-join{color:#ffe2a0!important;-webkit-text-fill-color:#ffe2a0!important}
+html body #member-bar#member-bar#member-bar .luck-panel .luck-wheel{width:min(330px,96%)!important;box-shadow:none!important;border-radius:0!important}
+html body #member-bar#member-bar#member-bar .luck-panel .luck-wheel::after{display:none!important}
+html body #member-bar#member-bar#member-bar .luck-panel .luck-wheel svg{border-radius:0!important;filter:drop-shadow(0 16px 26px #000b)}
+html body #member-bar#member-bar#member-bar .luck-panel .luck-wheel>i{top:-8px!important;border:17px solid transparent!important;border-top:34px solid #ffe08a!important;border-bottom:0!important}
+html body #member-bar#member-bar#member-bar .luck-panel.ready .luck-wheel svg g.spin{transform-origin:100px 100px;animation:luckIdle 26s linear infinite}
+/* 고민 고르기 화면의 금테 장식은 뺀다 */
+html body #reading-topics#reading-topics .entry-ornaments,html body #reading-topics#reading-topics>.tarot-frame{display:none!important}
+html body #reading-topics#reading-topics #topic-heading{border:0!important;background:none!important;color:#ffe2a0!important;-webkit-text-fill-color:#ffe2a0!important}
+html body #reading-topics#reading-topics #topic-grid button[data-topic]{border:0!important;box-shadow:0 8px 20px #0009!important}
+html body #member-bar#member-bar#member-bar .luck-panel{margin:30px 0 10px!important}

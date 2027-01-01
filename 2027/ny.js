@@ -2,7 +2,9 @@
 (() => {
 'use strict';
 const $ = s => document.querySelector(s), R = window.SajuReading, P = window.SajuPlaces, E = window.SajuEngine;
-const order = ['cover','story1','wish','story2','name','birth','time','read','result'];
+/* NY: 연애운·직업운 같은 다른 운세 화면이 자기 글을 넣어 두는 곳. 없으면 신년운세 */
+const C = window.NY || null, TEACHER = C ? C.t : 'cheongi';
+const order = C ? ['cover','story1','pick','name','birth','time','read','result'] : ['cover','story1','wish','story2','name','birth','time','read','result'];
 const A = { wish:'', topic:'', name:'', cal:'solar', sex:'', y:0, m:0, d:0, time:'', place:'' };
 let at = 'cover', timer = 0;
 const sec = n => $('[data-s="' + n + '"]'), err = t => { const e = sec(at).querySelector('.err'); if (e) e.textContent = t || ''; return false; };
@@ -20,8 +22,9 @@ try { const n = localStorage.getItem(KEY); if (n && n !== '-') $('#name').value 
 
 /* 소원 고르기: 누르면 글이 들어가고, 고쳐 쓸 수 있다 */
 const TOPICS = { money:['돈','올해는 돈 걱정 없이 살고 싶어요'], work:['일·장사','하는 일이 잘됐으면 좋겠어요'], love:['사랑','좋은 인연과 잘되고 싶어요'], family:['가족','우리 가족이 화목했으면 좋겠어요'], health:['건강','올해는 건강하게 지내고 싶어요'] };
-for (const [k, [label, text]] of Object.entries(TOPICS)) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = () => { $('#wish').value = text; $('#wishChips').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); err(''); }; b.dataset.k = k; $('#wishChips').append(b); }
-$('#wish').addEventListener('input', () => $('#wishChips .on')?.classList.remove('on'));
+if (C) C.o.forEach(([label, say, topic]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = () => { A.wish = label; A.say = say; A.topic = topic || C.topic; next(); }; $('#opts').append(b); });
+else for (const [k, [label, text]] of Object.entries(TOPICS)) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = () => { $('#wish').value = text; $('#wishChips').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); err(''); }; b.dataset.k = k; $('#wishChips').append(b); }
+if (!C) $('#wish').addEventListener('input', () => $('#wishChips .on')?.classList.remove('on'));
 const topicOf = w => /건강|아프|아픈|병원|수술|다이어트|살 ?빼/.test(w) ? 'health' : /돈|빚|대출|부자|재물|로또|주식|집 ?사|월급/.test(w) ? 'money' : /사랑|연애|결혼|인연|애인|남친|여친|재회|짝|솔로|그 사람/.test(w) ? 'love' : /일|이직|취업|취직|장사|사업|가게|매출|승진|합격|시험|회사|대박/.test(w.replace(/일년|매일|제일|생일/g, '')) ? 'work' : /가족|아이|아들|딸|부모|엄마|아빠|남편|아내|부부/.test(w) ? 'family' : 'other';
 
 document.querySelectorAll('.pick').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; A[g.dataset.pick] = b.dataset.v; g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); err(''); }));
@@ -78,13 +81,15 @@ const SAY = {
 };
 const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
 function render() {
-  const f = facts, box = $('#nyResult'), rel = f.year2027.stemRel, wish = R.buildWishAnswer(f, 'cheongi', A.wish), quiet = wish && wish.paras.length === 1;
-  const V = R.pickVoice('cheongi'), self = V.personality(f), best = f.goodMs[0];
+  const f = facts, box = $('#nyResult'), rel = f.year2027.stemRel, wish = C ? null : R.buildWishAnswer(f, 'cheongi', A.wish), quiet = wish && wish.paras.length === 1;
+  const V = R.pickVoice(TEACHER), self = V.personality(f), best = f.goodMs[0];
+  /* 다른 운세는 그 주제의 첫 문장이 제목, 나머지가 풀이 */
+  const own = SAY[A.topic][rel], cut = own.indexOf('해지요.') + 4, head = C ? own.slice(0, cut - 3) : YEAR[rel];
   box.replaceChildren();
-  const h = el('h2', '', quiet ? nim() : nim() + '의 2027년은'); if (!quiet) h.append(el('em', '', YEAR[rel])); box.append(h);
+  const h = el('h2', '', quiet ? nim() : nim() + '의 2027년은'); if (!quiet) h.append(el('em', '', head)); box.append(h);
   if (card && !quiet) { const c = el('div'); c.innerHTML = card; box.append(c); }
-  const w = el('div', 'card pic'), im = el('img'), wd = el('div'); im.src = 'dosa-smile.jpg'; im.alt = '천기도사';
-  wd.append(el('h3', '', '등불에 적으신 소원'), el('p', 'quote', '“' + A.wish + '”'), el('p', '', quiet ? wish.paras[0] : SAY[A.topic][rel])); w.append(im, wd); box.append(w);
+  const w = el('div', 'card pic'), im = el('img'), wd = el('div'); im.src = 'dosa-smile.jpg'; im.alt = C ? C.n : '천기도사';
+  wd.append(el('h3', '', C ? '지금 마음에 드리는 말' : '등불에 적으신 소원'), el('p', 'quote', '“' + A.wish + '”'), el('p', '', C ? A.say : quiet ? wish.paras[0] : own)); if (C) wd.append(el('h3', '', '2027년에는'), el('p', '', own)); w.append(im, wd); box.append(w);
   if (quiet) { box.append(el('p', 'small', '이 화면에 적으신 내용은 어디에도 보내거나 저장하지 않았어요.')); return; }
   /* 진짜로 계산했다는 것이 눈에 보이게: 여덟 글자와 다섯 기운 */
   const q = el('div', 'card'), pl = el('div', 'pillars'), es = el('div', 'els');
@@ -92,21 +97,21 @@ function render() {
   for (const e of R.EL_ORDER) { const d = el('div'), bar = el('i'); bar.style.cssText = '--w:' + f.pct[e] + '%;--c:' + { 목: '#2f9e5b', 화: '#e0402f', 토: '#c8902c', 금: '#8c93a3', 수: '#2b64c9' }[e]; d.append(el('span', '', { 목: '나무', 화: '불', 토: '흙', 금: '쇠', 수: '물' }[e]), bar, el('em', '', f.pct[e] + '%')); es.append(d); }
   const W = { 목: '나무', 화: '불', 토: '흙', 금: '쇠', 수: '물' };
   q.append(el('h3', '', nim() + '의 사주'), pl, es, el('p', '', f.most.map(e => W[e]).join('·') + ' 기운이 가장 많고, ' + (f.missing.length ? f.missing.map(e => W[e]).join('·') + ' 기운은 없지요.' : f.few.map(e => W[e]).join('·') + ' 기운이 가장 적지요.'))); box.append(q);
-  const s = el('div', 'card'); s.append(el('h3', '', '타고난 모습'), el('p', '', self.top[0])); if (self.strengths[1]) s.append(el('p', '', self.strengths[1])); box.append(s);
+  const s = el('div', 'card'); s.append(el('h3', '', '타고난 모습'), el('p', '', R.callByName(f, self.top[0]))); if (self.strengths[1]) s.append(el('p', '', R.callByName(f, self.strengths[1]))); box.append(s);
   const m = el('div', 'card'), g = el('div', 'months'); m.append(el('h3', '', '먼저 기억할 달은 ' + best + '월')); for (let i = 1; i <= 12; i++) g.append(el('span', i === best ? 'hit' : '', i + '월'));
-  m.append(g, el('p', '', '힘을 쓰기 좋은 달이 올해 세 번 있지요. 그 가운데 가장 먼저 오는 달이 ' + best + '월이지요. 미뤄 둔 일이 있다면 이때 꺼내시지요.')); box.append(m);
+  m.append(g, el('p', '', '' + (C ? C.month : '힘을 쓰기 좋은 달') + '이 올해 세 번 있지요. 그 가운데 가장 먼저 오는 달이 ' + best + '월이지요. 미뤄 둔 일이 있다면 이때 꺼내시지요.')); box.append(m);
   const k = el('div', 'card lock'), ul = el('ul'); k.append(el('h3', '', '아직 말씀드리지 못한 것'));
   for (const [a, b] of [['힘을 쓰기 좋은 나머지 두 달', '?월 · ?월'], ['한 번 더 살필 달', '?월'], ['1월부터 12월까지 달마다', '열두 달'], ['일과 재물의 흐름', '재물'], ['관계와 인연', '인연'], ['건강과 생활 습관', '건강']]) { const li = el('li', '', a); li.append(el('b', '', b)); ul.append(li); }
   k.append(ul);
   const paid = !!(window.SAJU_CONFIG && window.SAJU_CONFIG.inicis && window.SAJU_CONFIG.inicis.enabled === true);
-  if (paid) { const a = el('a', 'go', '전체 풀이 보기 · 24,900원'); a.href = '../saju.html?teacher=cheongi&plan=basic'; k.append(a); }
+  if (paid) { const a = el('a', 'go', '전체 풀이 보기 · ' + (C ? C.price : '24,900원')); a.href = '../saju.html?teacher=' + TEACHER + '&plan=' + (C ? C.plan : 'basic'); k.append(a); }
   else {
-    k.append(el('p', 'note', '전체 풀이(24,900원)는 결제 준비가 끝나면 열려요. 카카오톡 채널을 추가해 두시면 소식을 받으실 수 있어요.'));
+    k.append(el('p', 'note', '전체 풀이(' + (C ? C.price : '24,900원') + ')는 결제 준비가 끝나면 열려요. 카카오톡 채널을 추가해 두시면 소식을 받으실 수 있어요.'));
     const a = el('a'); a.href = 'https://pf.kakao.com/_xeRbkX'; a.target = '_blank'; a.rel = 'noopener'; a.style.cssText = 'display:block;width:228px;min-height:90px;margin:0 auto;border-radius:12px;overflow:hidden;background:#FEE500;color:#000;font:700 24px/90px Pretendard,sans-serif;text-align:center;text-decoration:none';
     const i = el('img'); i.width = 228; i.height = 90; i.alt = '카카오톡 채널 추가'; i.style.display = 'block'; i.onerror = () => { i.remove(); a.textContent = '카카오톡 채널 추가'; }; i.src = 'https://developers.kakao.com/assets/img/about/logos/channel/friendadd_large_yellow_rect_3X.png'; a.append(i); k.append(a);
   }
   box.append(k);
-  const t = el('a', 'go sub', '지금 마음은 타로로 보기'); t.href = '../tarot/index.html'; box.append(t);
-  box.append(el('p', 'small', '적으신 소원과 생일은 이 기기 안에서만 계산하고 어디에도 보내지 않아요. 운세는 앞날을 약속하지 않으니, 마음을 정리하는 데 쓰세요.'));
+  const t = el('a', 'go sub', '지금 마음은 타로로 보기'); t.href = C ? '../tarot/pick.html?ask=' + C.ask : '../tarot/index.html'; box.append(t);
+  box.append(el('p', 'small', (C ? '고르신 것과 생일은' : '적으신 소원과 생일은') + ' 이 기기 안에서만 계산하고 어디에도 보내지 않아요. 운세는 앞날을 약속하지 않으니, 마음을 정리하는 데 쓰세요.'));
 }
 })();

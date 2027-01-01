@@ -104,6 +104,8 @@
       turn:['한 시절이 끝나 가는 카드예요','답답한 건 지금 자리가 작아졌기 때문인 그림이에요. 껍데기를 벗을 때는 원래 갑갑해요. 오래 해 온 방식 하나만 바꿔도 길이 달라져요.'],
       act:'작년 이맘때 걱정하던 것을 하나 떠올려 보세요. 그 가운데 이미 지나온 일이 있다면, 당신은 제자리가 아니에요.' }
   };
+  /* 새 타로 화면(pick.html)도 같은 글을 쓴다 */
+  window.SajuHeart = { Q, FLOW };
   const byText = {}; for (const id in Q) byText[Q[id].ask] = Q[id];
   const base = window.StarlightSpread, wish = window.StarlightWish, page = document.getElementById('open-daily');
   if (!base || !wish || !page) return;

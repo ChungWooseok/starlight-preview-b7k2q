@@ -111,10 +111,10 @@
     const caption=document.createElement('div');
     caption.className='topic-caption';
     const set=(el,props)=>Object.entries(props).forEach(([key,value])=>el.style.setProperty(key,value,'important'));
-    set(b,{'display':'flex','flex-direction':'column','min-width':'0','width':'100%','background':'#fff','color':'#30183c','overflow':'hidden','padding':'0','border-radius':'12px','text-align':'center','gap':'0'});
-    set(caption,{'display':'flex','flex-direction':'column','justify-content':'center','align-items':'center','min-height':'clamp(74px,15vw,88px)','padding':'8px 3px','background':'#fff','width':'100%','gap':'4px'});
-    set(label,{'display':'block','color':'#331845','-webkit-text-fill-color':'#331845','font-size':'clamp(16px,3.8vw,25px)','font-weight':'800','line-height':'1.25','text-shadow':'none','word-break':'keep-all','margin':'0'});
-    set(desc,{'display':'block','color':'#51465b','-webkit-text-fill-color':'#51465b','font-size':'clamp(13px,3.3vw,17px)','line-height':'1.25','text-shadow':'none','word-break':'keep-all','margin':'0'});
+    set(b,{'display':'flex','flex-direction':'column','min-width':'0','width':'100%','background':'#10163a','color':'#fff','overflow':'hidden','padding':'0','border-radius':'12px','text-align':'center','gap':'0'});
+    set(caption,{'display':'flex','flex-direction':'column','justify-content':'center','align-items':'center','min-height':'clamp(74px,15vw,88px)','padding':'8px 3px','background':'#10163a','width':'100%','gap':'4px'});
+    set(label,{'display':'block','color':'#ffe2a0','-webkit-text-fill-color':'#ffe2a0','font-size':'clamp(16px,3.8vw,25px)','font-weight':'800','line-height':'1.25','text-shadow':'none','word-break':'keep-all','margin':'0'});
+    set(desc,{'display':'block','color':'#fff','-webkit-text-fill-color':'#fff','font-size':'clamp(13px,3.3vw,17px)','line-height':'1.25','text-shadow':'none','word-break':'keep-all','margin':'0'});
     set(img,{'display':'block','width':'100%','height':'auto','max-height':'clamp(120px,38vw,350px)','object-fit':'contain','margin':'0','border-radius':'0','box-shadow':'none'});
     caption.append(label,desc);
     b.append(caption,img);
