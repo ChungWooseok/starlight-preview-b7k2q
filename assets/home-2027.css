@@ -96,3 +96,5 @@ html body .help span{display:block;margin-top:3px;color:#fff;-webkit-text-fill-c
 html body #heart-ask,html body .pick-menu{display:none!important}
 html body #teachers{margin:0 0 36px!important}
 html body .mobile-nav a>span:last-child{font-size:13px!important;letter-spacing:-.04em!important;white-space:nowrap}
+/* 2027-01-02 14시 PC 정상화: 맨 위 포스터 줄이 화면 가운데서 시작해 왼쪽이 비던 것. PC에서만 아래 묶음과 같은 폭(1180px)에 왼쪽부터 놓는다. 휴대폰은 그대로 */
+@media(min-width:900px){html body #ny-cover{max-width:1180px;margin:0 auto 30px}html body #ny-cover .slides{padding:0 16px 16px;scroll-padding-left:16px}html body #ny-cover a{flex-basis:min(calc(50% - 6px),540px);scroll-snap-align:start}html body #ny-cover .count{left:30px;right:auto}}
