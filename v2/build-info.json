@@ -1,7 +1,7 @@
 {
-  "build": "free-v2-20270102-night-first",
-  "contentCommit": "b4d3bb5974bac763e22b1e3b21583824898e3b5b",
-  "generatedAt": "2027-01-02T12:31:04.481Z",
+  "build": "free-v2-20270102-complete-first",
+  "contentCommit": "79bcbb0f26dcd52a24e95495b5a4680be2d6f7bf",
+  "generatedAt": "2027-01-02T12:36:09.759Z",
   "scope": "Anonymous static free preview; no member or payment backend; existing service navigation only",
   "files": [
     {
@@ -209,6 +209,12 @@
       "bytes": 19741
     },
     {
+      "path": "core/first-paint.js",
+      "gitBlob": "f63d36023dd98403d861d3a0c0aab39a00401c46",
+      "sha256": "d4529ab22e3d8db6c6710f84795ccf3f1ea645ed21549b5c6ad0da13c4a5cf40",
+      "bytes": 1233
+    },
+    {
       "path": "core/home-bootstrap-0.js",
       "gitBlob": "80243e1ceebf4eb416f7977e9314554e9432f580",
       "sha256": "a3257abb16744eb23c94ce4c41704ddef2e1acb02a886f4b333dba42537a67a6",
@@ -336,9 +342,9 @@
     },
     {
       "path": "index.html",
-      "gitBlob": "32c44652f785ac32e1b77192b74c4f0d05e54693",
-      "sha256": "a8db5f4de350d38acc4bae7033875d7dfc6b8d6134b2ef8a5b33a0f20a3dd28e",
-      "bytes": 12433
+      "gitBlob": "e00a0aab9e01abec6a04c7b14dc2e0aaf78e0474",
+      "sha256": "a7d29e4db815326b55c3f7eff2497b09ca975aaef47f187d61a042cf82e4c8cf",
+      "bytes": 13378
     },
     {
       "path": "modules/claude-duet/s01-year/index.js",
