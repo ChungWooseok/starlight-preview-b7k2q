@@ -1,0 +1,506 @@
+{
+  "build": "free-v2-20270102-2109",
+  "contentCommit": "3e2d4f26bf42fb3e81b983f0b7a61c9bc886d244",
+  "generatedAt": "2027-01-02T12:09:46.6070925Z",
+  "scope": "Anonymous static free preview; no member or payment backend; existing service navigation only",
+  "files": [
+    {
+      "path": "assets/brand-approved.png",
+      "gitBlob": "60a41e2f9317aa6eeac4125ea65c12e28afdd665",
+      "sha256": "f7349b5473c800311b866ec782c02a54676210eb2a1091071a1ec24c83d6bf3c",
+      "bytes": 223359
+    },
+    {
+      "path": "assets/menu-icons/01_year_fortune.webp",
+      "gitBlob": "bb613c22b6f5d00cda983e0f401657bbc852fbe8",
+      "sha256": "83f1de409b3601d15cef6c3b1f80696d72ae36f87958463ab7cf7afc770589c3",
+      "bytes": 10642
+    },
+    {
+      "path": "assets/menu-icons/02_traditional_saju.webp",
+      "gitBlob": "28955baee6ef826273ad6deaf6236b01aaad696f",
+      "sha256": "e2d8e073e7b40a42dbe28e573f5846598128950b05e66317e35ae79c34db66ab",
+      "bytes": 12434
+    },
+    {
+      "path": "assets/menu-icons/03_tarot.webp",
+      "gitBlob": "b99ef7e8a0c8e4966d40548ba7c1352a32fec776",
+      "sha256": "f80652040f52cbc16bfc8303d843e9e8c0956787303b4863884ee31213bf7f59",
+      "bytes": 14290
+    },
+    {
+      "path": "assets/menu-icons/04_compatibility.webp",
+      "gitBlob": "7110d610e8d64f2d29f1fd1f3431f0993d6757a5",
+      "sha256": "ffd6163cdc7144ffd673366c2e150049f29e1f50f2a81e94482930a6f02489d9",
+      "bytes": 12296
+    },
+    {
+      "path": "assets/menu-icons/05_wealth.webp",
+      "gitBlob": "b5582d21d2ef77c2ce2c238e15fc7a277a99bf24",
+      "sha256": "d21609f9685a2c19e94f9e5f3c7ddb07ebe8b82eb6a4066b721818ef55fc8406",
+      "bytes": 16298
+    },
+    {
+      "path": "assets/menu-icons/06_luck_report.webp",
+      "gitBlob": "2d37ea4fb316b7cdca7702a8d500cb0c6313d1ff",
+      "sha256": "d859a19d7e0a4f2a529c3dd276152b3755a5f2962a84abd14c6fd113c660250b",
+      "bytes": 10822
+    },
+    {
+      "path": "assets/menu-icons/07_daily_fortune.webp",
+      "gitBlob": "cf22cd406522be842baab42f7b19adb870fdfcaa",
+      "sha256": "ee9232779c982400a2e016dec2ad347ba5fd60a9b217f42772e5a9ff70328d80",
+      "bytes": 10036
+    },
+    {
+      "path": "assets/menu-icons/08_tojeong.webp",
+      "gitBlob": "23dfa8c5fd0fb9f2ea091c19bed6fb37739f1b3c",
+      "sha256": "481478a4f406e1992d1c81d9e866cd953a38eca20ecf8fb67f026d23172071b9",
+      "bytes": 11594
+    },
+    {
+      "path": "assets/menu-icons/09_manseryeok.webp",
+      "gitBlob": "55c9e4758281696a2749432194d1129d46f9ce97",
+      "sha256": "cb0bd43146c1ea92e09f9901ce1dc688fce507a83adc1e0f9c239b62a4d483e2",
+      "bytes": 7784
+    },
+    {
+      "path": "assets/menu-icons/10_career.webp",
+      "gitBlob": "d04bf72441492cf327e7253bd2e43a68f9b57d9d",
+      "sha256": "d8eae8a2b140ab786c17a3ac305ff5aa81f5344d788b929283a55bee5ef5ce79",
+      "bytes": 13758
+    },
+    {
+      "path": "assets/menu-icons/11_dream.webp",
+      "gitBlob": "a5a529887fdb9ed50f6b823926e2ce23bdb86466",
+      "sha256": "04308f4c2a525a518ebb100260b2eedd62129ee8136e2f2c2853246b568b1458",
+      "bytes": 9248
+    },
+    {
+      "path": "assets/menu-icons/12_health.webp",
+      "gitBlob": "ad9d3972a90593df1e6ed6eb41634a2a2359489f",
+      "sha256": "822aa1edc45fd5da2ba870a4bb744c51c65c3e84aca3f29cdaf84edccfab16aa",
+      "bytes": 9022
+    },
+    {
+      "path": "assets/menu-icons/13_zodiac.webp",
+      "gitBlob": "0d88a9abe8ba813426c3031028b2e7f57a853707",
+      "sha256": "85985b35e93c62f4f76538849578b0873e4def5a639252d73fdee04417e94c2b",
+      "bytes": 14132
+    },
+    {
+      "path": "assets/menu-icons/14_stars.webp",
+      "gitBlob": "ce6d9ad7518b225d8764b84053ce4ca07e8991ad",
+      "sha256": "efab3cca5f9842f746055d9b21a073e3eff87a9078a3f387b6ff70ce6b2a057d",
+      "bytes": 8900
+    },
+    {
+      "path": "assets/menu-icons/15_move.webp",
+      "gitBlob": "6db1ccab6f8d1ae3f01fbe83595bcb94929fc8ae",
+      "sha256": "508bf5b49e86f9264cae5b00c330d8cf13af04b4e3cb4ecb7a1d0ceee88330a2",
+      "bytes": 11568
+    },
+    {
+      "path": "assets/menu-icons/16_psychology.webp",
+      "gitBlob": "81164bbaa645dcf193b4af6c4711a8e189dcb57a",
+      "sha256": "e1157d67c01bac1ca2fafbc325324e4bba63820ba27ab7a0ce7a6070260dec6f",
+      "bytes": 5996
+    },
+    {
+      "path": "assets/menu-icons/17_fortune_cookie.webp",
+      "gitBlob": "d8db76a0d2448f7920f397ce3df1f992c896923e",
+      "sha256": "a570f3191a3df480ed673e1040572c27963e622e08ac59456b521b02ef8539c1",
+      "bytes": 8026
+    },
+    {
+      "path": "assets/menu-icons/18_archive.webp",
+      "gitBlob": "f898929c1f83636d10aaea0cc06e9644e3361fe3",
+      "sha256": "43b04da510b34e4c05e9d9330c6d92038ef3655d09684e898d1f4048ede68506",
+      "bytes": 11018
+    },
+    {
+      "path": "assets/menu-icons/19_face.webp",
+      "gitBlob": "50d0831d5cbe419ea3a198dcdb91cadeb5aa37f0",
+      "sha256": "6570fd58c289843eec6658e068b4172d982bc0bc221810fb8a44d43c65b19533",
+      "bytes": 7290
+    },
+    {
+      "path": "assets/menu-icons/20_ranking.webp",
+      "gitBlob": "e3176ff8d8a4c147b2adaf443bfd212ea0462ca1",
+      "sha256": "6373b21ae0086cd9967940a21851a952f64579a17ed7579a426ce51600974df2",
+      "bytes": 5988
+    },
+    {
+      "path": "assets/menu-icons/21_birthstone.webp",
+      "gitBlob": "368137e86ff0ecfdc4e2252e05b0a39c022a16c8",
+      "sha256": "9b8ce00b773fdf3563814330d125b3abd8c447b71cab3d64d373acd3a849595f",
+      "bytes": 8210
+    },
+    {
+      "path": "assets/menu-icons/22_charm.webp",
+      "gitBlob": "06aa51c604de62273977311cadfb946b7442ef8a",
+      "sha256": "225010e0cdc03c0d8dcfee749715717ce457f124b432534ce1356c6888b16642",
+      "bytes": 8522
+    },
+    {
+      "path": "assets/siki-apology.gif",
+      "gitBlob": "06fdc6c7b35adaa94c9cdea480b43b839a2eed5b",
+      "sha256": "a5d4bd0a559e19107d111963c0d40a153367561bc7ced92ecf25e7cc2bf2a764",
+      "bytes": 3215414
+    },
+    {
+      "path": "assets/siki-price.gif",
+      "gitBlob": "fbe3689f2085342fd928d16b2dcafd27b24af1b9",
+      "sha256": "1843887ed0bd530f4e5688270e624f3a08a0418f53c6ca5afe21f57890eeb476",
+      "bytes": 1986155
+    },
+    {
+      "path": "assets/siki-tall-move.webp",
+      "gitBlob": "d286a0eeabd7080a923cf3bf5c3a5027aeb0c8a5",
+      "sha256": "27180c1e3b9ce5c0a0b3660d24e0081363b593a239b8d33a1e8b379d171d5434",
+      "bytes": 327814
+    },
+    {
+      "path": "assets/teacher-cheongi-poster-v2.jpg",
+      "gitBlob": "952a1a3e83364870fb3e1153da9a3a4124d4b470",
+      "sha256": "bd5c61f426f595a7220e9585869d7f4534ae341d6fe1eaa0aeb73144a0ce3a16",
+      "bytes": 84880
+    },
+    {
+      "path": "assets/teacher-cheongun-poster-v2.jpg",
+      "gitBlob": "3dfc214d8676c2d6a0d0fbd731ed43ce119e35dd",
+      "sha256": "e59eff880216bfe6d00dae07859dabde58e24375b4cdd1a5b542dabbaee5ab8c",
+      "bytes": 75181
+    },
+    {
+      "path": "assets/teacher-cheonsu-poster-v2.jpg",
+      "gitBlob": "26b3c547649f0167289474a3ec246cd6b1af082f",
+      "sha256": "92575122cbd198b2fc78649687ca3d90fd495bce99f6b26945aa4f15c70ef1b2",
+      "bytes": 90857
+    },
+    {
+      "path": "assets/teacher-taesan-poster-v2.jpg",
+      "gitBlob": "de7a84a9209280c8d87a6b3e2d711d885b79eb70",
+      "sha256": "762557b4d7b8b16b824889c43741e72298e0407c181c713ea9226a871670959a",
+      "bytes": 88370
+    },
+    {
+      "path": "assets/teacher-wolha-poster-v2.jpg",
+      "gitBlob": "4a622f1b8a059fbb1467501578e28a8b3740fabb",
+      "sha256": "eee54e5e724dd7d74bf4698c685103f466b2366568031c99e0fd22f6e0712897",
+      "bytes": 99581
+    },
+    {
+      "path": "assets/teacher-wolhyang-poster-v2.jpg",
+      "gitBlob": "170e8dcbd1451188213d4f45bd84efabb683952c",
+      "sha256": "b8718ca09e838185c8fc0893aa8f6dd04f5c754b25729c474067ac9e495dfe34",
+      "bytes": 90521
+    },
+    {
+      "path": "core/archive-view.js",
+      "gitBlob": "ddea595f34f4e8818455851deaf55134abfffc76",
+      "sha256": "b535e706147cadb6dcaec5fb1eb87a098e5e1ae4b220061c6e89c815690d3174",
+      "bytes": 556
+    },
+    {
+      "path": "core/calendar.js",
+      "gitBlob": "acd927928094b51b31254fce220728b9e2363b50",
+      "sha256": "31b71c6291498746f4627096b1d8ab27809bd097d4f67400b8c73cee8bff1c21",
+      "bytes": 19751
+    },
+    {
+      "path": "core/home-bootstrap-0.js",
+      "gitBlob": "80243e1ceebf4eb416f7977e9314554e9432f580",
+      "sha256": "6736b9f4d9f24f9a6bfabb173d041b30b5fb0f93705821f5c1edf83f1ba7b4b3",
+      "bytes": 4483
+    },
+    {
+      "path": "core/home-bootstrap-1.js",
+      "gitBlob": "06a791ed1ad37b089be72c2e03ef6772d90e3e10",
+      "sha256": "89bff75a970c0a134fcead87eef08b0621f88194e3c0726c764b185f20c62d20",
+      "bytes": 9277
+    },
+    {
+      "path": "core/menu-icons.css",
+      "gitBlob": "4f9ccab3187c6e42b8f8e3e478173454044c00bc",
+      "sha256": "ea029897d922fe2004229c38b3bdef9449d550ae52da2626446e595b278cc684",
+      "bytes": 1004
+    },
+    {
+      "path": "core/menu-icons.js",
+      "gitBlob": "bc00122278996e8e12dd653cf016fb15262939b1",
+      "sha256": "c4a487510175bb917e50318846889cd752d1ce168bddb74ae2e5fa8b87c6e6bf",
+      "bytes": 3474
+    },
+    {
+      "path": "core/new-home.js",
+      "gitBlob": "dd092a699be7389bec46dcb63d47cfd92be2c002",
+      "sha256": "565c9d8985a11157f42eb00a7be48e4c0257c03d8e65767a99be6f8c745955f2",
+      "bytes": 4599
+    },
+    {
+      "path": "core/new-pages.css",
+      "gitBlob": "46c3ef33e8c8ebb57c295a3b5f99ccc48ffd8e06",
+      "sha256": "858a26172757735b85830b3b2f4cf53fd74de4a4714369ef364ced8a252fab1d",
+      "bytes": 3783
+    },
+    {
+      "path": "core/night-module.css",
+      "gitBlob": "19448a6e52541b00e414fc8ce1193601418bc814",
+      "sha256": "fd38931f54b01504371f7fca05ed85b7a5c9467459aa6a1d21653cf16d87301d",
+      "bytes": 12073
+    },
+    {
+      "path": "core/night.css",
+      "gitBlob": "542dd38949d51b2b283935fec669c05e68d8876a",
+      "sha256": "6827d35aeca84ae70e90c79bdf27f056afe0025bf389879e9fc16b21e4a175d2",
+      "bytes": 30013
+    },
+    {
+      "path": "core/router.js",
+      "gitBlob": "81fdaed951b40e16294e3ed8cd5865100314f269",
+      "sha256": "ff8ed0e7d6a8b7844f1fb4f0cb1df11aa39a74fdc34ecb642d347fed54600f53",
+      "bytes": 36717
+    },
+    {
+      "path": "core/routes.js",
+      "gitBlob": "2ad696cf8f3f61a1ef64d3e23766d4e4ed2a6371",
+      "sha256": "3fc322661505489484769d96c3b645de351b0866bf375585a114c19393c4e47f",
+      "bytes": 14160
+    },
+    {
+      "path": "core/saju-engine.js",
+      "gitBlob": "62436203f29853d25acca62437ed6a9be0711b63",
+      "sha256": "f4cd84c93f190a1ed70d6ce6d4f1808474553d88d67e272da94bd7b085f2d469",
+      "bytes": 19310
+    },
+    {
+      "path": "core/saju-places.js",
+      "gitBlob": "bb3b36ba21a9f38d469ac62440fcc725bb2dd5a9",
+      "sha256": "306fbebaf1d6aefe08bc39e1c5604f4f2998cd6c470cfdcbefd7ad0d72d11cd1",
+      "bytes": 18546
+    },
+    {
+      "path": "core/saju-reading.js",
+      "gitBlob": "160df29a3bb5f40fb87c6efbc2ffe652951d9a73",
+      "sha256": "2f0e9b696cc2173c6af83ab7c8f3290b3957552fdc65b45d33213e8f9edcee37",
+      "bytes": 72636
+    },
+    {
+      "path": "core/service-bridge.js",
+      "gitBlob": "6af5c635ca165a39d6f300483d74e81139fc4dff",
+      "sha256": "09c39d6c47c6f78e90828edb658f8b08c85f4a48c2df2baa2dd368f34ad02e3a",
+      "bytes": 773
+    },
+    {
+      "path": "core/star-crisp.js",
+      "gitBlob": "73be5c32128d9d636708cf366813299ef63f0713",
+      "sha256": "a99936b68052769b8361657d839d1a0f932b08a8a942560731ed03cde2bd5535",
+      "bytes": 59443
+    },
+    {
+      "path": "core/voice-cheongi.js",
+      "gitBlob": "41d52fb8d3952a35b6a86edf8c7591d366928a35",
+      "sha256": "e308a3691e9eb510578b0ea9ab89048d28b3218d745f878a10430b0dc60db04b",
+      "bytes": 32318
+    },
+    {
+      "path": "core/voice-cheongun.js",
+      "gitBlob": "c4f15ac21958b1a01cb071b281ce6cbdddb006eb",
+      "sha256": "9e3dd3b941ccccb7f7479b55fbdf05a2e7ab15ee321b6308cc5521011152a20b",
+      "bytes": 34163
+    },
+    {
+      "path": "core/voice-cheonsu.js",
+      "gitBlob": "892ef904e8f400bf3d8a1f2933bd94a5e9e6b61a",
+      "sha256": "21c242d5de1e69753565152705e4520070bae1b7155e5dc5d148df5a2a5db194",
+      "bytes": 32668
+    },
+    {
+      "path": "core/voice-taesan.js",
+      "gitBlob": "eb4b2aa8617c57957a711a98c189d2091e0ff7af",
+      "sha256": "507c7be9db6accb9f54c44fff64775ba092e5391dc03a8eff4f3ee2462217613",
+      "bytes": 30997
+    },
+    {
+      "path": "core/voice-wolha.js",
+      "gitBlob": "85db38a4e905b6e48ad935b1862e9ebdcc63f000",
+      "sha256": "df1562545ae3f785e5999a6de4edef3857d1f6a16e995ea2e3e2f19bf37d04ae",
+      "bytes": 41631
+    },
+    {
+      "path": "core/voice-wolhyang.js",
+      "gitBlob": "5f7b969a0a7c0ee71d831bc2c7e74b62830bfe78",
+      "sha256": "92ae6b5f67c3750ae72541fc7ac49f745a76e62a45ec600f558a11a7d73fea37",
+      "bytes": 37227
+    },
+    {
+      "path": "index.html",
+      "gitBlob": "4604c82b71ac23e0d260b8fcef04b38816465bdb",
+      "sha256": "20b98dad217aef47d19f978c51b47b45459f0123ca053e9e61455c8c5e799070",
+      "bytes": 12345
+    },
+    {
+      "path": "modules/claude-duet/s01-year/index.js",
+      "gitBlob": "9cd4b98aa1f382871f63e0b3c3e6a6b2a5ff1865",
+      "sha256": "b4ed10ff9302dec19415e417ca41087e6a2677bcf9818a364f88d1dc1da8b325",
+      "bytes": 296894
+    },
+    {
+      "path": "modules/claude-duet/s01-year/module.json",
+      "gitBlob": "c1cfe3e77d1a87da8f66e3e5f3cd087f53857643",
+      "sha256": "29f96c38771ca0062ca93261ee75a976edf9f2864c2e7a34b177aecce6bb3ea6",
+      "bytes": 4782
+    },
+    {
+      "path": "modules/claude-duet/s01-year/style.css",
+      "gitBlob": "8527479d6958350d7e4cb1d3b8589007ccddd354",
+      "sha256": "484336831d390d485ed0c25476cece295bb5b6304ae1312747ecacec038352de",
+      "bytes": 9936
+    },
+    {
+      "path": "modules/claude-duet/s02-daily/index.js",
+      "gitBlob": "1059764bab3a0b88fee536883dbe8bd9a1150697",
+      "sha256": "179bb016c57bf8948d85c082de69e29684f4a08297086e3809166047f3387be6",
+      "bytes": 20858
+    },
+    {
+      "path": "modules/claude-duet/s02-daily/module.json",
+      "gitBlob": "6ec0d8010d67d9ea7757ef6cc2ec729eb78a8c16",
+      "sha256": "b782daee323c9b7eaaf94c044b517c501b61ec2f1b2a38cddc5d0f91c4bc2e69",
+      "bytes": 2515
+    },
+    {
+      "path": "modules/claude-duet/s02-daily/style.css",
+      "gitBlob": "98acbb0db49a995279f94f1708934e16f4580beb",
+      "sha256": "e12d79e2eeeabf71783cdd7eac4b532b0b85bb693ee3cbc19ffdba7d70b7058a",
+      "bytes": 5106
+    },
+    {
+      "path": "modules/claude-duet/s03-chart/index.js",
+      "gitBlob": "580b23003460d352a0c89b6e98a8f0cf496d82c6",
+      "sha256": "eeb0965ed69fc192471c13d2c1f32c0b1071cbc2d56f9ffe8a149f63b266e74b",
+      "bytes": 19676
+    },
+    {
+      "path": "modules/claude-duet/s03-chart/module.json",
+      "gitBlob": "d608d9cce134d17693af9ff718724064a81bc408",
+      "sha256": "4ca62d61a65af6d61b8285995b60b4ba05d291c39833a9a6c7f2e7138bdda7b9",
+      "bytes": 2079
+    },
+    {
+      "path": "modules/claude-duet/s03-chart/style.css",
+      "gitBlob": "4eaa974f2185e9967d934789eb070023474c4a62",
+      "sha256": "9c65687b077c7f0061f9611090b7f3a4d99fecc54a3f8899ffef234dbfb8836d",
+      "bytes": 7134
+    },
+    {
+      "path": "modules/claude-duet/s04-compatibility/index.js",
+      "gitBlob": "bd60753ebb989737bf4a3bf402333eab02103ba3",
+      "sha256": "5b65d838d4f8316d9db461e6bc030326233e2341d55b10565811aad29447f42a",
+      "bytes": 33609
+    },
+    {
+      "path": "modules/claude-duet/s04-compatibility/module.json",
+      "gitBlob": "c8e7c3e191c5c6593eb5aa0ca7f28e020ec3319b",
+      "sha256": "ab880a63122c2f4b6a865198ef258efb1dbd929c1a5a5258b3f0ca00c8968616",
+      "bytes": 2938
+    },
+    {
+      "path": "modules/claude-duet/s04-compatibility/style.css",
+      "gitBlob": "c2f75b8ce4658f163dbfc016680350c2658149db",
+      "sha256": "e4b62e114c182b14ff111a3df17d1b7317013c729abbfd55b0c0c267b12a0131",
+      "bytes": 7315
+    },
+    {
+      "path": "modules/pickle/p01-luck/index.js",
+      "gitBlob": "ee0f7d22ac1f234daefbe104f3687e0af850b694",
+      "sha256": "cb0eb2c7544dd9566027b4813c5bb4a4549d876bb18d5f25b5ba34204ecd27a7",
+      "bytes": 172405
+    },
+    {
+      "path": "modules/pickle/p01-luck/module.json",
+      "gitBlob": "cf2a70930ce5c6cc69da6afc87ce745133c3b0ee",
+      "sha256": "8632401992b43c7204a248e3a2a9e0f0fdcf5de5cc938ac19f65cca64087ce73",
+      "bytes": 17811
+    },
+    {
+      "path": "modules/pickle/p01-luck/style.css",
+      "gitBlob": "1133c6ee80bb48464fa22a0a86ee28f1726aa0c8",
+      "sha256": "f7ab5e7b5cb4de46715f864635bdb9a4f1e779187396deb73e29bf729c19e0b8",
+      "bytes": 36081
+    },
+    {
+      "path": "modules/pickle/p03-tarot/index.js",
+      "gitBlob": "3cb722d77f5654fb40ed9ce3d2644a9337307eac",
+      "sha256": "7590bd545f863cecac87e3edbe9c9c19d4d285695cc06695e45314551a99ba9f",
+      "bytes": 316063
+    },
+    {
+      "path": "modules/pickle/p03-tarot/module.json",
+      "gitBlob": "450e1c0ef911b256dcddeb3b0093f9a50959eefe",
+      "sha256": "47ad9ffbdfbb073e55d12d1f986b49fa80a99a224a86f99a5f6f85de332bd8e1",
+      "bytes": 12372
+    },
+    {
+      "path": "modules/pickle/p03-tarot/reference-antique.png",
+      "gitBlob": "8d0f78ccace5291d77523ce0f322d5e6bb890f24",
+      "sha256": "ba887238760ffcdd6739b7e78b6efc65421a359a2e1d19d9a14235de2637d302",
+      "bytes": 188887
+    },
+    {
+      "path": "modules/pickle/p03-tarot/reference-navy.png",
+      "gitBlob": "cd2578c6e290bf21e61e7b0e749a93516b12643e",
+      "sha256": "8f36dfc63815792accdcbec7d3a5ecac0ac1823b34f2ce77c9eeb286db4d9835",
+      "bytes": 175852
+    },
+    {
+      "path": "modules/pickle/p03-tarot/reference-rose.png",
+      "gitBlob": "671e20e4185c1faea008afa14384202ba60c35ed",
+      "sha256": "b98933fce505c4bab7ec3d701226b23b2ed0c9404e6a23e35c899956dd1fd03b",
+      "bytes": 175853
+    },
+    {
+      "path": "modules/pickle/p03-tarot/style.css",
+      "gitBlob": "5ffee7ce40dd7a31b21b8810ede2d1953f1c11cb",
+      "sha256": "aeef95172d08621f8a95e384fde860888afb10905d8e37b5f63b6606c21c9cc9",
+      "bytes": 35867
+    },
+    {
+      "path": "modules/q/c01-career/index.js",
+      "gitBlob": "93a74636dbebd6bb2f3dfd449e1afe009ab2b4ed",
+      "sha256": "dab5d05a000f05b6c5a983bea58a02783f155fd942444413a50130bc32bc8b96",
+      "bytes": 27932
+    },
+    {
+      "path": "modules/q/c01-career/module.json",
+      "gitBlob": "5c40545bef938ab9e7bd46b871a88f5c71027e53",
+      "sha256": "3e32dcde390a511019da990b16d44fcce611f22f208a58bbdfe0eaacd6d86699",
+      "bytes": 769
+    },
+    {
+      "path": "modules/q/c01-career/style.css",
+      "gitBlob": "5271f447413025fb5a341e96627cb61e5796cebb",
+      "sha256": "c85075fcc91fad0a889707af9b0d46975bb04d48c081b9ccbccfc0a7965324f6",
+      "bytes": 16238
+    },
+    {
+      "path": "modules/q/q01-retention/index.js",
+      "gitBlob": "73ac071b2e02ab25cc1e4002d3f0e14d2d254fbe",
+      "sha256": "e6f16259e8b0318021fb57b90c4c133253399e643f7650c97c5b05d85955ec6a",
+      "bytes": 17826
+    },
+    {
+      "path": "modules/q/q01-retention/module.json",
+      "gitBlob": "829c8e5721e19580a12078f853ffa7768070411f",
+      "sha256": "c444e307108d37a07cb6eafff11fd543f55b95a41491b78d3bd85157b4d15cfd",
+      "bytes": 755
+    },
+    {
+      "path": "modules/q/q01-retention/style.css",
+      "gitBlob": "8b5bbbbdf83bda3cddb70df75941acf78d6119e3",
+      "sha256": "e2b1adf7680490cef9f3ea6c02af5ddad880ea2a3e97956cdfa64d1da158d484",
+      "bytes": 15323
+    }
+  ]
+}

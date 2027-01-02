@@ -1,0 +1,127 @@
+/* S01 2027년 운세·토정비결·정통사주 — 모든 규칙은 .cd-s01 안에서만 쓴다. 색은 다트 공통 CSS 변수가 있으면 그것을 따른다. */
+.cd-s01{--c-text:var(--sd-text,#202126);--c-sub:var(--sd-sub,#5d6472);--c-card:var(--sd-card,#fff);--c-line:var(--sd-line,#e6e8ee);--c-accent:var(--sd-accent,#a8792a);--c-good:var(--sd-good,#2f8a5b);--c-care:var(--sd-care,#b5533f);--c-steady:var(--sd-steady,#6b7385);
+  box-sizing:border-box;max-width:720px;margin:0 auto;padding:16px 16px 40px;color:var(--c-text);font-size:16px;line-height:1.65;word-break:keep-all;letter-spacing:-.02em}
+.cd-s01 *,.cd-s01 *::before,.cd-s01 *::after{box-sizing:border-box}
+.cd-s01 button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:1px solid var(--c-line);background:var(--c-card);padding:10px 14px}
+.cd-s01 button:focus-visible,.cd-s01 input:focus-visible{outline:3px solid var(--c-accent);outline-offset:2px}
+.cd-s01 .cd-head{margin:4px 0 14px;display:flex;align-items:center;gap:12px}
+.cd-s01 .cd-avatar{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--c-accent)}
+.cd-s01 .cd-kicker{margin:0;color:var(--c-accent);font-size:16px;font-weight:700}
+.cd-s01 h1{margin:4px 0 0;font-size:24px;line-height:1.35}
+.cd-s01 h2{margin:0 0 8px;font-size:19px;line-height:1.4}
+.cd-s01 p{margin:0}
+.cd-s01 .cd-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.cd-s01 .cd-tab{font-weight:700}
+.cd-s01 .cd-tab[aria-selected="true"]{background:var(--c-text);color:#fff;border-color:var(--c-text)}
+.cd-s01 .cd-date{display:flex;flex-direction:column;gap:6px;margin:0 0 6px;font-weight:700}
+.cd-s01 .cd-date input{font:inherit;min-height:48px;padding:8px 12px;border:1px solid var(--c-line);border-radius:12px;background:var(--c-card);color:var(--c-text);width:100%}
+.cd-s01 .cd-err{color:var(--c-care);min-height:1.2em;margin:0 0 8px;font-size:16px}
+.cd-s01 .cd-card{background:var(--c-card);border:1px solid var(--c-line);border-radius:16px;padding:18px 16px;margin:0 0 12px;box-shadow:0 1px 8px rgba(21,35,67,.06)}
+.cd-s01 .cd-day{border-left:6px solid var(--c-steady)}
+.cd-s01 .cd-day.cd-tone-good{border-left-color:var(--c-good)}
+.cd-s01 .cd-day.cd-tone-care{border-left-color:var(--c-care)}
+.cd-s01 .cd-day-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cd-s01 .cd-date-label{font-weight:700}
+.cd-s01 .cd-badge{font-size:16px;font-weight:700;padding:4px 10px;border-radius:20px;background:#f2f3f6}
+.cd-s01 .cd-tone-good .cd-badge{background:#e6f4ec;color:var(--c-good)}
+.cd-s01 .cd-tone-care .cd-badge{background:#fbebe7;color:var(--c-care)}
+.cd-s01 .cd-gz{font-size:22px;font-weight:800;margin:8px 0 2px}
+.cd-s01 .cd-gods,.cd-s01 .cd-sub{color:var(--c-sub)}
+.cd-s01 .cd-sub{margin:0 0 10px}
+.cd-s01 .cd-hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:8px}
+.cd-s01 .cd-hour{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:0;padding:10px 12px;border-left:5px solid var(--c-steady)}
+.cd-s01 .cd-hour.cd-tone-good{border-left-color:var(--c-good)}
+.cd-s01 .cd-hour.cd-tone-care{border-left-color:var(--c-care)}
+.cd-s01 .cd-hour b{font-size:17px}
+.cd-s01 .cd-hour span{font-size:16px;color:var(--c-sub)}
+.cd-s01 .cd-hour em{font-style:normal;font-size:16px;font-weight:700}
+.cd-s01 .cd-hour[aria-expanded="true"]{background:#f7f3ea;border-color:var(--c-accent)}
+.cd-s01 .cd-hour-detail{margin:12px 0 0;padding:12px;border-radius:12px;background:#f7f3ea}
+.cd-s01 .cd-jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr));gap:8px;padding:2px 0 12px}
+.cd-s01 .cd-jump button{font-weight:700;padding:8px 4px}
+.cd-s01 .cd-main{display:block;width:100%;margin:10px 0 0;font-weight:800;background:var(--c-accent);color:#fff;border-color:var(--c-accent)}
+.cd-s01 .cd-sub-btn{background:var(--c-card);color:var(--c-text);border-color:var(--c-line)}
+.cd-s01 .cd-empty{text-align:center;padding:28px 18px}
+.cd-s01 .cd-foot{color:var(--c-sub);font-size:16px;margin:8px 2px 0}
+@media (min-width:900px){
+  .cd-s01{max-width:1100px;padding:24px}
+
+
+}
+
+.cd-s01 .cd-views{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.cd-s01 .cd-view{font-weight:700;padding:8px 4px}
+.cd-s01 .cd-view[aria-selected="true"]{background:var(--c-text);color:#fff;border-color:var(--c-text)}
+.cd-s01 h3{margin:14px 0 8px;font-size:17px}
+.cd-s01 .cd-sec p+p,.cd-s01 .cd-field-body p+p,.cd-s01 .cd-mtext p+p,.cd-s01 .cd-card>p+p{margin-top:10px}
+.cd-s01 .cd-from{border:2px solid var(--c-accent);background:#fbf6ea}
+.cd-s01 .cd-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.cd-s01 .cd-pillar{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--c-line);border-radius:12px;padding:10px 4px}
+.cd-s01 .cd-pillar .cd-ch{font-size:28px;line-height:1.2}
+.cd-s01 .cd-pl,.cd-s01 .cd-god,.cd-s01 .cd-gz{font-size:16px;color:var(--c-sub)}
+.cd-s01 .cd-empty-p{background:#f4f5f8}
+.cd-s01 .cd-five{display:flex;flex-direction:column;gap:6px}
+.cd-s01 .cd-el{display:grid;grid-template-columns:78px 1fr 44px;align-items:center;gap:8px}
+.cd-s01 .cd-el em{font-style:normal;text-align:right}
+.cd-s01 .cd-track{height:12px;border-radius:6px;background:#eef0f4;overflow:hidden}
+.cd-s01 .cd-track i{display:block;height:100%}
+.cd-s01 .cd-note{margin:0 0 10px;padding:12px;border-radius:12px;background:#f7f3ea}
+.cd-s01 .cd-focus{outline:3px solid var(--c-accent)}
+.cd-s01 .cd-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:8px;margin:0 0 12px}
+.cd-s01 .cd-field{font-weight:700;padding:8px 2px}
+.cd-s01 .cd-field[aria-selected="true"]{background:var(--c-text);color:#fff;border-color:var(--c-text)}
+.cd-s01 .cd-ground{color:var(--c-accent);font-weight:700}
+.cd-s01 .cd-tip{padding:10px 12px;border-radius:12px;background:#f7f3ea}
+.cd-s01 .cd-months{font-weight:700}
+.cd-s01 .cd-monthgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,76px),1fr));gap:8px;margin:0 0 12px}
+.cd-s01 .cd-m{font-weight:700;border-bottom:4px solid var(--c-steady)}
+.cd-s01 .cd-m.cd-tone-good{border-bottom-color:var(--c-good)}
+.cd-s01 .cd-m.cd-tone-care{border-bottom-color:var(--c-care)}
+.cd-s01 .cd-m[aria-pressed="true"]{background:var(--c-text);color:#fff}
+.cd-s01 .cd-mtext h3{margin-top:4px}
+.cd-s01 .cd-badge{display:inline-block;margin:0 0 8px}
+.cd-s01 .cd-mnav{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.cd-s01 .cd-mnav button{flex:1;font-weight:700}
+.cd-s01 .cd-mnav button:disabled{opacity:.45;cursor:default}
+/* Year grids wrap by actual card width, not the desktop viewport. */
+
+/* 토정비결 144괘 해설·열두 달 (1.2.0) */
+.cd-s01 .cd-tj-say{margin:0 0 10px;line-height:1.7}
+.cd-s01 .cd-tj-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.cd-s01 .cd-tj-m{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--sd-line,#e3e0da);border-radius:12px;background:var(--sd-card,#fff)}
+.cd-s01 .cd-tj-mn{font-size:16px;color:var(--sd-accent,#a0522d);white-space:nowrap}
+.cd-s01 .cd-tj-mt{font-size:16px;line-height:1.6}
+@media (min-width:900px){.cd-s01 .cd-tj-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}}
+/* 예시 결과지 4종 (1.3.0) */
+.cd-s01 .cd-sample-note{border:2px solid var(--sd-accent,#a0522d);background:#fff8ec}
+.cd-s01 .cd-sample-badge{display:inline-block;margin:0 0 6px;padding:4px 12px;border-radius:20px;background:var(--sd-accent,#a0522d);color:#fff;font-weight:800;font-size:16px}
+.cd-s01 .cd-chap h3{margin:14px 0 6px;font-size:17px}
+.cd-s01 .cd-tips{margin:6px 0 0;padding-left:20px}
+.cd-s01 .cd-tips li{margin:0 0 6px;line-height:1.6}
+.cd-s01 .cd-sample-months{display:grid;gap:10px;margin-top:10px}
+.cd-s01 .cd-sample-month{padding:12px;border:1px solid var(--sd-line,#e3e0da);border-radius:12px}
+.cd-s01 .cd-sm-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.cd-s01 .cd-sm-head h3{margin:0;font-size:17px}
+.cd-s01 .cd-sm-advice{margin-top:8px;padding:10px;border-radius:10px;background:#f7f3ea;font-weight:600}
+.cd-s01 .cd-dl dt{font-weight:800;margin-top:10px}
+.cd-s01 .cd-dl dd{margin:4px 0 0}
+.cd-s01 .cd-quote{font-size:18px;font-weight:700}
+.cd-s01 .cd-lock{border:1px dashed var(--sd-line,#c9c3b8)}
+.cd-s01 .cd-lock-label{display:block;font-weight:700;margin:6px 0 10px}
+.cd-s01 .cd-lock-input{display:block;width:100%;min-height:88px;margin-top:6px;padding:10px;font-size:16px;border-radius:10px;border:1px solid var(--sd-line,#ddd);background:#f4f4f4;box-sizing:border-box}
+.cd-s01 .cd-locked{opacity:.6;cursor:not-allowed}
+.cd-s01 .cd-types{grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr))}
+.cd-s01 .cd-type-tag{font-size:18px;font-weight:700}
+.cd-s01 .cd-leaf-title{margin:4px 0 8px;font-size:19px}
+.cd-s01 .cd-leaf-open{font-weight:700}
+.cd-s01 .cd-leaf-note{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#f7f3ea}
+.cd-s01 .cd-leaf-note h4{margin:0 0 4px;font-size:16px}
+.cd-s01 .cd-sample-months{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+
+/* Responsive controls must stay inside their own module, never shrink text. */
+.cd-s01 :is(.cd-fields,.cd-monthgrid,.cd-sample-months,.cd-tj-list)>*{min-width:0;overflow-wrap:anywhere}
+.cd-s01 .cd-m{padding-inline:6px}
+
+.cd-s01 :is(.cd-jump,.cd-hours)>*{min-width:0;overflow-wrap:anywhere}
+
+.cd-correction{border-left:4px solid var(--sd-care,#b5533f)!important}.cd-correction h2,.cd-correction-times{color:var(--sd-care,#a64039);font-weight:800}.cd-correction-times{font-size:19px;overflow-wrap:anywhere}.cd-price-note{margin:0 0 12px;font-weight:800;color:var(--c-sub)}.cd-glossary{font-size:16px;line-height:1.7}.cd-glossary p+p{margin-top:8px}

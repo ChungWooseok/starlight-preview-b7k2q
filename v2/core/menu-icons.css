@@ -1,0 +1,13 @@
+/* Shared modular menu icons: Pickle B-1 Pastel 3D */
+.saju-menu-icon{display:block;object-fit:contain;flex:none;width:64px;height:64px;max-width:100%;margin:0;vertical-align:middle}
+#cards .grid button.has-menu-icon{min-height:104px;gap:6px}
+#cards .list i:has(.saju-menu-icon){background:transparent;border-radius:0;width:64px;height:64px}
+#cards .rail i:has(.saju-menu-icon){background:transparent;height:90px}
+#cards .rail .saju-menu-icon{width:82px;height:82px}
+#cards .tiles .saju-menu-icon{width:62px;height:62px;margin:auto 0 0 auto}
+nav button .saju-menu-icon{width:30px;height:30px}
+nav button{gap:2px}
+main.subpage .menu-card .saju-menu-icon{width:48px;height:48px;margin:0 0 7px}
+@media(max-width:360px){#cards .grid .saju-menu-icon{width:56px;height:56px}nav button .saju-menu-icon{width:26px;height:26px}}
+
+#cards .dream button:last-child.has-menu-icon {display:flex;align-items:center;justify-content:center;gap:8px} #cards .dream button:last-child .saju-menu-icon{width:40px;height:40px}

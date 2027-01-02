@@ -1,0 +1,15 @@
+{
+  "id": "c01-career",
+  "version": "1.0.0",
+  "name": "직업·진로",
+  "owner": "q",
+  "routes": [
+    { "path": "/career/job", "title": "나에게 맞는 직업" },
+    { "path": "/career/strengths", "title": "나의 재능과 장점" },
+    { "path": "/career/mind", "title": "직장생활 고민" }
+  ],
+  "inputs": ["context.route", "context.profile (nullable, read-only)", "context.facts (nullable, read-only)"],
+  "outputs": ["화면 표시", "context.emit({ type: 'module-ready'|'result-ready' })"],
+  "dependencies": ["core shell route context", "vanilla DOM"],
+  "dataPolicy": "세 경로 모두 자기 탐색용. 응답은 모듈 메모리에서만 계산하고 저장·전송하지 않음. 외부 API, 결제, 진단, 채용 적합성 판단 없음."
+}

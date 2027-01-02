@@ -1,0 +1,406 @@
+/* SAJUDOSA shared night-sky theme. Module contract: inherit --sd-*; keep own semantic accents. */
+:root {
+  color-scheme: dark;
+  --sd-sky: #020309;
+  --sd-card: #141d35;
+  --sd-panel: #1b2845;
+  --sd-line: #3b496c;
+  --sd-text: #f2f4fc;
+  --sd-sub: #c2cbe0;
+  --sd-accent: #f1d28e;
+  --sd-good: #8de2b3;
+  --sd-care: #ffad9e;
+  --sd-steady: #b2c5e7;
+  --sd-read-size: 16px;
+  --sd-paper:#fff9ed; --sd-paper-soft:#f6eddc; --sd-ink:#242132; --sd-paper-line:#d7c6a2; --sd-paper-sub:#575044;
+  background:radial-gradient(ellipse at 64% 30%,#080c18 0%,#03050d 44%,#010207 84%);
+  min-height:100%;
+}
+body { position:relative; isolation:isolate; margin:0 auto; color:var(--sd-text); background:transparent; min-height:100vh; }
+body::before {
+  content:"";position:fixed;z-index:-1;pointer-events:none;top:0;left:0;
+  width:1.6px;height:1.6px;border-radius:50%;background:transparent;
+  box-shadow:
+    41.949vw 36.435vh 0.35px 0.17px rgba(224,234,255,0.97),
+    41.949vw -63.565vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -58.051vw 36.435vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -58.051vw -63.565vh 0.35px 0.17px rgba(224,234,255,0.97),
+    33.203vw 66.526vh 0.35px 0.17px rgba(224,234,255,0.97),
+    33.203vw -33.474vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -66.797vw 66.526vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -66.797vw -33.474vh 0.35px 0.17px rgba(224,234,255,0.97),
+    59.378vw 53.049vh 0px -0.02px rgba(224,234,255,0.877),
+    59.378vw -46.951vh 0px -0.02px rgba(224,234,255,0.877),
+    -40.622vw 53.049vh 0px -0.02px rgba(224,234,255,0.877),
+    -40.622vw -46.951vh 0px -0.02px rgba(224,234,255,0.877),
+    79.032vw 33.212vh 0px -0.02px rgba(224,234,255,0.96),
+    79.032vw -66.788vh 0px -0.02px rgba(224,234,255,0.96),
+    -20.968vw 33.212vh 0px -0.02px rgba(224,234,255,0.96),
+    -20.968vw -66.788vh 0px -0.02px rgba(224,234,255,0.96),
+    59.418vw 37.885vh 0px -0.02px rgba(224,234,255,0.871),
+    59.418vw -62.115vh 0px -0.02px rgba(224,234,255,0.871),
+    -40.582vw 37.885vh 0px -0.02px rgba(224,234,255,0.871),
+    -40.582vw -62.115vh 0px -0.02px rgba(224,234,255,0.871),
+    84.388vw 18.318vh 0px -0.02px rgba(224,234,255,0.853),
+    84.388vw -81.682vh 0px -0.02px rgba(224,234,255,0.853),
+    -15.612vw 18.318vh 0px -0.02px rgba(224,234,255,0.853),
+    -15.612vw -81.682vh 0px -0.02px rgba(224,234,255,0.853),
+    8.767vw 87.656vh 0px -0.02px rgba(224,234,255,0.818),
+    8.767vw -12.344vh 0px -0.02px rgba(224,234,255,0.818),
+    -91.233vw 87.656vh 0px -0.02px rgba(224,234,255,0.818),
+    -91.233vw -12.344vh 0px -0.02px rgba(224,234,255,0.818),
+    54.853vw 42.781vh 0px 0.05px rgba(224,234,255,0.615),
+    54.853vw -57.219vh 0px 0.05px rgba(224,234,255,0.615),
+    -45.147vw 42.781vh 0px 0.05px rgba(224,234,255,0.615),
+    -45.147vw -57.219vh 0px 0.05px rgba(224,234,255,0.615),
+    32.922vw 40.838vh 0px -0.02px rgba(224,234,255,0.958),
+    32.922vw -59.162vh 0px -0.02px rgba(224,234,255,0.958),
+    -67.078vw 40.838vh 0px -0.02px rgba(224,234,255,0.958),
+    -67.078vw -59.162vh 0px -0.02px rgba(224,234,255,0.958),
+    39.242vw 53.302vh 0px -0.02px rgba(224,234,255,0.82),
+    39.242vw -46.698vh 0px -0.02px rgba(224,234,255,0.82),
+    -60.758vw 53.302vh 0px -0.02px rgba(224,234,255,0.82),
+    -60.758vw -46.698vh 0px -0.02px rgba(224,234,255,0.82),
+    33.578vw 65.09vh 0px 0.05px rgba(248,225,187,0.835),
+    33.578vw -34.91vh 0px 0.05px rgba(248,225,187,0.835),
+    -66.422vw 65.09vh 0px 0.05px rgba(248,225,187,0.835),
+    -66.422vw -34.91vh 0px 0.05px rgba(248,225,187,0.835),
+    39.133vw 62.3vh 0px 0.05px rgba(224,234,255,0.897),
+    39.133vw -37.7vh 0px 0.05px rgba(224,234,255,0.897),
+    -60.867vw 62.3vh 0px 0.05px rgba(224,234,255,0.897),
+    -60.867vw -37.7vh 0px 0.05px rgba(224,234,255,0.897),
+    91.556vw 67.081vh 0px -0.02px rgba(224,234,255,0.583),
+    91.556vw -32.919vh 0px -0.02px rgba(224,234,255,0.583),
+    -8.444vw 67.081vh 0px -0.02px rgba(224,234,255,0.583),
+    -8.444vw -32.919vh 0px -0.02px rgba(224,234,255,0.583),
+    16.158vw 37.703vh 0.35px 0.17px rgba(224,234,255,0.97),
+    16.158vw -62.297vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -83.842vw 37.703vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -83.842vw -62.297vh 0.35px 0.17px rgba(224,234,255,0.97),
+    9.96vw 92.459vh 0px -0.02px rgba(224,234,255,0.968),
+    9.96vw -7.541vh 0px -0.02px rgba(224,234,255,0.968),
+    -90.04vw 92.459vh 0px -0.02px rgba(224,234,255,0.968),
+    -90.04vw -7.541vh 0px -0.02px rgba(224,234,255,0.968),
+    10.335vw 89.16vh 0px -0.02px rgba(248,225,187,0.64),
+    10.335vw -10.84vh 0px -0.02px rgba(248,225,187,0.64),
+    -89.665vw 89.16vh 0px -0.02px rgba(248,225,187,0.64),
+    -89.665vw -10.84vh 0px -0.02px rgba(248,225,187,0.64),
+    36.117vw 54.212vh 0.35px 0.17px rgba(224,234,255,0.97),
+    36.117vw -45.788vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -63.883vw 54.212vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -63.883vw -45.788vh 0.35px 0.17px rgba(224,234,255,0.97),
+    46.452vw 43.881vh 0px -0.02px rgba(224,234,255,0.896),
+    46.452vw -56.119vh 0px -0.02px rgba(224,234,255,0.896),
+    -53.548vw 43.881vh 0px -0.02px rgba(224,234,255,0.896),
+    -53.548vw -56.119vh 0px -0.02px rgba(224,234,255,0.896),
+    52.482vw 45.453vh 0px -0.02px rgba(248,225,187,0.629),
+    52.482vw -54.547vh 0px -0.02px rgba(248,225,187,0.629),
+    -47.518vw 45.453vh 0px -0.02px rgba(248,225,187,0.629),
+    -47.518vw -54.547vh 0px -0.02px rgba(248,225,187,0.629),
+    48.016vw 45.737vh 0px -0.02px rgba(224,234,255,0.563),
+    48.016vw -54.263vh 0px -0.02px rgba(224,234,255,0.563),
+    -51.984vw 45.737vh 0px -0.02px rgba(224,234,255,0.563),
+    -51.984vw -54.263vh 0px -0.02px rgba(224,234,255,0.563),
+    24.295vw 67.052vh 0px 0.05px rgba(224,234,255,0.783),
+    24.295vw -32.948vh 0px 0.05px rgba(224,234,255,0.783),
+    -75.705vw 67.052vh 0px 0.05px rgba(224,234,255,0.783),
+    -75.705vw -32.948vh 0px 0.05px rgba(224,234,255,0.783),
+    57.92vw 43.204vh 0.35px 0.17px rgba(224,234,255,0.97),
+    57.92vw -56.796vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -42.08vw 43.204vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -42.08vw -56.796vh 0.35px 0.17px rgba(224,234,255,0.97),
+    51.887vw 49.77vh 0px -0.02px rgba(224,234,255,0.835),
+    51.887vw -50.23vh 0px -0.02px rgba(224,234,255,0.835),
+    -48.113vw 49.77vh 0px -0.02px rgba(224,234,255,0.835),
+    -48.113vw -50.23vh 0px -0.02px rgba(224,234,255,0.835),
+    69.061vw 21.048vh 0.35px 0.17px rgba(224,234,255,0.97),
+    69.061vw -78.952vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -30.939vw 21.048vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -30.939vw -78.952vh 0.35px 0.17px rgba(224,234,255,0.97);
+  animation:sd-starstream 168s linear infinite;
+  will-change:transform;
+}
+body::after{display:none}
+@keyframes sd-starstream{from{transform:translate3d(0,0,0)}to{transform:translate3d(100vw,100vh,0)}}
+@media(max-width:480px){
+  body::before {
+    box-shadow:
+    41.949vw 36.435vh 0.35px 0.17px rgba(224,234,255,0.97),
+    41.949vw -63.565vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -58.051vw 36.435vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -58.051vw -63.565vh 0.35px 0.17px rgba(224,234,255,0.97),
+    33.203vw 66.526vh 0.35px 0.17px rgba(224,234,255,0.97),
+    33.203vw -33.474vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -66.797vw 66.526vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -66.797vw -33.474vh 0.35px 0.17px rgba(224,234,255,0.97),
+    59.378vw 53.049vh 0px -0.02px rgba(224,234,255,0.877),
+    59.378vw -46.951vh 0px -0.02px rgba(224,234,255,0.877),
+    -40.622vw 53.049vh 0px -0.02px rgba(224,234,255,0.877),
+    -40.622vw -46.951vh 0px -0.02px rgba(224,234,255,0.877),
+    79.032vw 33.212vh 0px -0.02px rgba(224,234,255,0.96),
+    79.032vw -66.788vh 0px -0.02px rgba(224,234,255,0.96),
+    -20.968vw 33.212vh 0px -0.02px rgba(224,234,255,0.96),
+    -20.968vw -66.788vh 0px -0.02px rgba(224,234,255,0.96),
+    59.418vw 37.885vh 0px -0.02px rgba(224,234,255,0.871),
+    59.418vw -62.115vh 0px -0.02px rgba(224,234,255,0.871),
+    -40.582vw 37.885vh 0px -0.02px rgba(224,234,255,0.871),
+    -40.582vw -62.115vh 0px -0.02px rgba(224,234,255,0.871),
+    84.388vw 18.318vh 0px -0.02px rgba(224,234,255,0.853),
+    84.388vw -81.682vh 0px -0.02px rgba(224,234,255,0.853),
+    -15.612vw 18.318vh 0px -0.02px rgba(224,234,255,0.853),
+    -15.612vw -81.682vh 0px -0.02px rgba(224,234,255,0.853),
+    8.767vw 87.656vh 0px -0.02px rgba(224,234,255,0.818),
+    8.767vw -12.344vh 0px -0.02px rgba(224,234,255,0.818),
+    -91.233vw 87.656vh 0px -0.02px rgba(224,234,255,0.818),
+    -91.233vw -12.344vh 0px -0.02px rgba(224,234,255,0.818),
+    54.853vw 42.781vh 0px 0.05px rgba(224,234,255,0.615),
+    54.853vw -57.219vh 0px 0.05px rgba(224,234,255,0.615),
+    -45.147vw 42.781vh 0px 0.05px rgba(224,234,255,0.615),
+    -45.147vw -57.219vh 0px 0.05px rgba(224,234,255,0.615),
+    32.922vw 40.838vh 0px -0.02px rgba(224,234,255,0.958),
+    32.922vw -59.162vh 0px -0.02px rgba(224,234,255,0.958),
+    -67.078vw 40.838vh 0px -0.02px rgba(224,234,255,0.958),
+    -67.078vw -59.162vh 0px -0.02px rgba(224,234,255,0.958),
+    39.242vw 53.302vh 0px -0.02px rgba(224,234,255,0.82),
+    39.242vw -46.698vh 0px -0.02px rgba(224,234,255,0.82),
+    -60.758vw 53.302vh 0px -0.02px rgba(224,234,255,0.82),
+    -60.758vw -46.698vh 0px -0.02px rgba(224,234,255,0.82),
+    33.578vw 65.09vh 0px 0.05px rgba(248,225,187,0.835),
+    33.578vw -34.91vh 0px 0.05px rgba(248,225,187,0.835),
+    -66.422vw 65.09vh 0px 0.05px rgba(248,225,187,0.835),
+    -66.422vw -34.91vh 0px 0.05px rgba(248,225,187,0.835),
+    39.133vw 62.3vh 0px 0.05px rgba(224,234,255,0.897),
+    39.133vw -37.7vh 0px 0.05px rgba(224,234,255,0.897),
+    -60.867vw 62.3vh 0px 0.05px rgba(224,234,255,0.897),
+    -60.867vw -37.7vh 0px 0.05px rgba(224,234,255,0.897),
+    91.556vw 67.081vh 0px -0.02px rgba(224,234,255,0.583),
+    91.556vw -32.919vh 0px -0.02px rgba(224,234,255,0.583),
+    -8.444vw 67.081vh 0px -0.02px rgba(224,234,255,0.583),
+    -8.444vw -32.919vh 0px -0.02px rgba(224,234,255,0.583),
+    16.158vw 37.703vh 0.35px 0.17px rgba(224,234,255,0.97),
+    16.158vw -62.297vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -83.842vw 37.703vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -83.842vw -62.297vh 0.35px 0.17px rgba(224,234,255,0.97),
+    9.96vw 92.459vh 0px -0.02px rgba(224,234,255,0.968),
+    9.96vw -7.541vh 0px -0.02px rgba(224,234,255,0.968),
+    -90.04vw 92.459vh 0px -0.02px rgba(224,234,255,0.968),
+    -90.04vw -7.541vh 0px -0.02px rgba(224,234,255,0.968),
+    10.335vw 89.16vh 0px -0.02px rgba(248,225,187,0.64),
+    10.335vw -10.84vh 0px -0.02px rgba(248,225,187,0.64),
+    -89.665vw 89.16vh 0px -0.02px rgba(248,225,187,0.64),
+    -89.665vw -10.84vh 0px -0.02px rgba(248,225,187,0.64),
+    36.117vw 54.212vh 0.35px 0.17px rgba(224,234,255,0.97),
+    36.117vw -45.788vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -63.883vw 54.212vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -63.883vw -45.788vh 0.35px 0.17px rgba(224,234,255,0.97),
+    46.452vw 43.881vh 0px -0.02px rgba(224,234,255,0.896),
+    46.452vw -56.119vh 0px -0.02px rgba(224,234,255,0.896),
+    -53.548vw 43.881vh 0px -0.02px rgba(224,234,255,0.896),
+    -53.548vw -56.119vh 0px -0.02px rgba(224,234,255,0.896),
+    52.482vw 45.453vh 0px -0.02px rgba(248,225,187,0.629),
+    52.482vw -54.547vh 0px -0.02px rgba(248,225,187,0.629),
+    -47.518vw 45.453vh 0px -0.02px rgba(248,225,187,0.629),
+    -47.518vw -54.547vh 0px -0.02px rgba(248,225,187,0.629),
+    48.016vw 45.737vh 0px -0.02px rgba(224,234,255,0.563),
+    48.016vw -54.263vh 0px -0.02px rgba(224,234,255,0.563),
+    -51.984vw 45.737vh 0px -0.02px rgba(224,234,255,0.563),
+    -51.984vw -54.263vh 0px -0.02px rgba(224,234,255,0.563),
+    24.295vw 67.052vh 0px 0.05px rgba(224,234,255,0.783),
+    24.295vw -32.948vh 0px 0.05px rgba(224,234,255,0.783),
+    -75.705vw 67.052vh 0px 0.05px rgba(224,234,255,0.783),
+    -75.705vw -32.948vh 0px 0.05px rgba(224,234,255,0.783),
+    57.92vw 43.204vh 0.35px 0.17px rgba(224,234,255,0.97),
+    57.92vw -56.796vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -42.08vw 43.204vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -42.08vw -56.796vh 0.35px 0.17px rgba(224,234,255,0.97),
+    51.887vw 49.77vh 0px -0.02px rgba(224,234,255,0.835),
+    51.887vw -50.23vh 0px -0.02px rgba(224,234,255,0.835),
+    -48.113vw 49.77vh 0px -0.02px rgba(224,234,255,0.835),
+    -48.113vw -50.23vh 0px -0.02px rgba(224,234,255,0.835),
+    69.061vw 21.048vh 0.35px 0.17px rgba(224,234,255,0.97),
+    69.061vw -78.952vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -30.939vw 21.048vh 0.35px 0.17px rgba(224,234,255,0.97),
+    -30.939vw -78.952vh 0.35px 0.17px rgba(224,234,255,0.97);
+  }
+}
+@media(prefers-reduced-motion:reduce){body::before{animation:none;transform:none;will-change:auto}}
+header,nav {background:#101729; border-color:var(--sd-line); color:var(--sd-text);}
+header small,.head small,small,p,h2 button {color:var(--sd-sub)}
+#guest {background:#283754;color:var(--sd-text)}
+.head strong,h1,h2 {color:var(--sd-text)}
+section {background:rgba(20,29,53,.94);border:1px solid #394869;box-shadow:0 6px 22px #0005;}
+.grid button,.list button,.dream button {color:var(--sd-text)}
+.add-grid button,.tiles button {background:var(--sd-panel);border:1px solid var(--sd-line);color:var(--sd-text);}
+.list i {background:#263654}
+.dream button {border-color:var(--sd-line)}
+.dream span {color:#91dcd9}
+.small-icon,section>small {color:var(--sd-accent)}
+.nav button[aria-current] {color:var(--sd-accent);background:#25314c}
+nav button {color:var(--sd-sub)}
+footer {color:var(--sd-text)} footer button {color:#cee0ff;border-color:var(--sd-line)}
+/* Keep light original banner art readable; titles over that art retain dark ink. */
+.banner {color:#141b29} .banner em {color:#141b29}
+mark,.cta,.next,.pair .chosen {color:#151a24}
+dialog,article {background:#101729;color:var(--sd-text)}
+.alt,.pair button {background:var(--sd-panel);color:var(--sd-text)}
+.next:disabled {background:#263047;color:#a8b4cb}
+#form strong {color:var(--sd-accent)} label {color:var(--sd-sub)}
+input:not([type=checkbox]) {border-color:var(--sd-line);color:var(--sd-text)}
+.results button {border-color:var(--sd-line)}
+button:focus-visible,input:focus-visible,select:focus-visible {outline:2px solid var(--sd-accent);outline-offset:2px}
+main.subpage .topline button,main.subpage .detail>button,main.subpage .row button,main.subpage .section>button,main.subpage .menu-card,main.subpage .pillars div,main.subpage .empty {background:var(--sd-card);border-color:var(--sd-line);color:var(--sd-text)}
+main.subpage .menu-card small,main.subpage label {color:var(--sd-sub)}
+main.subpage .detail {background:var(--sd-card);border-color:var(--sd-line)}
+main.subpage input,main.subpage select {background:var(--sd-panel);border-color:var(--sd-line);color:var(--sd-text)}
+.route-status{color:var(--sd-accent)}
+#module-host {background:transparent;color:var(--sd-text);color-scheme:dark;padding:0}
+@media print {body::before,body::after {display:none}}
+/* Light reading and input surfaces: night sky is only the surrounding environment. */
+dialog,article{background:var(--sd-paper);color:var(--sd-ink);color-scheme:light}
+dialog h2,article h2,article .title{color:var(--sd-ink)}
+dialog p,article label,article #form strong{color:var(--sd-paper-sub)}
+article input:not([type=checkbox]),main.subpage input,main.subpage select{background:var(--sd-paper);color:var(--sd-ink);border-color:var(--sd-paper-line);color-scheme:light}
+article .pair button,dialog .alt{background:var(--sd-paper-soft);color:var(--sd-ink)}
+article .pair .chosen{background:#ffe377;color:var(--sd-ink)}
+main.subpage .detail{background:var(--sd-paper);color:var(--sd-ink);border-color:var(--sd-paper-line);color-scheme:light}
+main.subpage .detail :is(h1,h2,h3,p,small,label){color:var(--sd-ink)}
+main.subpage .detail :is(.pillars div,.empty,.row button){background:var(--sd-paper-soft);border-color:var(--sd-paper-line);color:var(--sd-ink)}
+/* Review only: first home Saju menu floats on the same continuous animated sky. */
+#cards > section {
+  background:transparent;
+  border:1px solid #52617f;
+  box-shadow:0 0 12px #9ab8ff16, inset 0 0 10px #9ab8ff0a;
+}
+#cards > section .grid button {background:transparent;}
+/* High-DPI point rendering; no blur, no interpolation of the star layer. */
+#sd-crisp-sky{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block}
+html.sd-crisp-sky-active body::before{display:none}
+@media print{#sd-crisp-sky{display:none}}/* Pre-render stars once, then animate a single composited tile layer. */
+#sd-crisp-sky{position:fixed;inset:auto;left:-100vw;top:-100vh;width:200vw;height:200vh;background-repeat:repeat;background-size:50% 50%;animation:sd-starstream 168s linear infinite;will-change:transform;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#sd-crisp-sky{animation:none;will-change:auto}} 
+/* All home menu groups share one open star field; preserve the outline. */
+#cards > section :is(.grid,.rail,.list,.tiles,.dream){background:transparent}
+#cards > section :is(.grid,.rail,.list,.tiles,.dream) button{background:transparent;color:var(--sd-text)}
+#cards > section :is(.rail,.list) i{background:transparent}
+main.subpage .menu-card{background:transparent;border-color:#52617f} 
+/* First carousel panel: Wolha original portrait, open night sky. */
+.slides > .banner:first-child{background:transparent;color:var(--sd-text);border:1px solid #52617f;border-radius:12px;box-shadow:inset 0 0 10px #9ab8ff0a;}
+.slides > .banner:first-child img{width:49%;height:100%;object-fit:cover;object-position:center 42%;border-radius:0 11px 11px 0;}
+.slides > .banner:first-child em{color:var(--sd-sub)}
+.slides > .banner:first-child span{background:#16213a;color:var(--sd-accent);border:1px solid #52617f;}
+.slides > .banner:first-child b,.slides > .banner:first-child em{max-width:55%;position:relative;z-index:1;word-break:keep-all;}
+/* Six original masters. Preserve the night sky and frame, enlarge portrait faces. */
+#cards > .home-guides {padding:18px 9px 19px; }
+.home-guides h2{font-size:20px;line-height:1.35;text-align:center;color:var(--sd-accent);margin:0 0 8px;word-break:keep-all}
+.home-guides .guide-description{font-size:16px;text-align:center;color:var(--sd-sub);margin:0 0 17px;line-height:1.5}
+.home-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}
+.home-guide-grid .home-guide{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:0;width:100%;height:auto;min-height:0;margin:0;padding:0;border:0;background:transparent;color:var(--sd-text);font:inherit;cursor:pointer;text-align:center}
+.home-guide .guide-portrait{display:block;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:12px;border:1px solid #a28759;box-shadow:0 4px 12px #0008;background:#131d2e}
+.home-guide .guide-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform:scale(1.35);transform-origin:50% 28%}
+.home-guide strong{display:block;color:var(--sd-accent);font-size:16px;line-height:1.4;margin-top:3px}
+.home-guide .guide-specialty{display:block;color:var(--sd-sub);font-size:14px;line-height:1.35;word-break:keep-all}
+.home-guide:focus-visible{outline:2px solid var(--sd-accent);outline-offset:4px;border-radius:12px}
+@media(min-width:900px){
+ #cards > .home-guides{position:relative;left:50%;transform:translateX(-50%);width:min(960px,calc(100vw - 48px));margin-inline:0;padding:24px 20px 26px;box-sizing:border-box}
+ .home-guide-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+ .home-guide strong{font-size:18px}
+ .home-guide .guide-specialty{font-size:16px}
+}
+/* Independent saju module shares the single moving star field with home. */
+#module-host[data-module="s01-year"]{background:transparent;color:var(--sd-text);color-scheme:dark;padding:0}
+/* Menu lists and profile form: keep the same flowing stars and original frames. */
+main.subpage > section.section:has(.menu-card),
+main.subpage > .saju-profile-entry{
+ background:transparent;border-color:#52617f;box-shadow:inset 0 0 10px #9ab8ff0a;
+}
+main.subpage > .saju-profile-entry{padding:16px;margin:12px 0 18px;}
+main.subpage>.saju-profile-entry h2{color:var(--sd-accent);margin:0 0 8px;font-size:20px}
+main.subpage>.saju-profile-entry p{margin:0 0 12px;color:var(--sd-sub)}
+.saju-profile-action{display:block;width:100%;padding:12px;border:1px solid var(--sd-accent);border-radius:12px;color:var(--sd-accent);background:#17213955;font-weight:bold;font-size:17px}
+main.subpage .detail.saju-profile-detail{background:transparent;color:var(--sd-text);border-color:#52617f;color-scheme:dark}
+main.subpage .detail.saju-profile-detail :is(h1,h2,h3,p,small,label){color:var(--sd-text)}
+main.subpage .detail.saju-profile-detail input:not([type=checkbox]),main.subpage .detail.saju-profile-detail select{
+ background:#101729b3;color:var(--sd-text);border-color:#657695;color-scheme:dark;font-size:17px;min-height:50px;width:100%;box-sizing:border-box
+}
+main.subpage .detail.saju-profile-detail .form label{font-weight:700;margin-top:16px;gap:8px}
+main.subpage .detail.saju-profile-detail .form .row{gap:12px}
+main.subpage .detail.saju-profile-detail .primary{background:#17213999;color:var(--sd-accent);border:1px solid var(--sd-accent);border-radius:12px;font-weight:700}
+main.subpage .detail.saju-profile-detail .pillars div{background:transparent;color:var(--sd-text);border:1px solid #52617f}
+/* Profile: direct numeric date entry */
+.saju-profile-detail .birth-fields{border:0;padding:0;margin:0;min-width:0}
+.saju-profile-detail .birth-fields legend{font-size:17px;font-weight:700;margin-bottom:8px}
+.saju-profile-detail .birth-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px}
+.saju-profile-detail .birth-grid label{min-width:0;font-size:16px}
+.saju-profile-detail .birth-grid input{width:100%;min-width:0;text-align:center;font-variant-numeric:tabular-nums}
+.saju-profile-detail .birth-fields small{display:block;margin-top:8px}
+.saju-profile-detail .name-language{font-size:16px;align-self:start;margin-top:-4px}
+.saju-profile-detail .birth-time-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px}
+.saju-profile-detail .birth-time-grid label{min-width:0;font-size:16px}
+.saju-profile-detail .birth-time-grid input{width:100%;min-width:0;text-align:center}
+.saju-profile-detail .time-period{height:50px;width:100%;border-radius:12px;border:1px solid #b99c61;background:#101c39;color:#fff;font-size:19px;font-weight:700}
+.saju-profile-detail .time-period[aria-pressed="true"]{background:#51313a;border-color:#e7af73;color:#ffead4}
+.saju-profile-detail .time-period:disabled{opacity:.45}
+.saju-profile-detail .region-fields{border:1px solid #b99c61;padding:16px;border-radius:17px;margin:10px 0;background:rgba(20,26,51,.6)}
+.saju-profile-detail .region-fields legend{font-size:19px;color:#ffe2a2;padding:0 8px}
+.region-intro strong,.region-result strong{color:#ffe2a2;font-size:19px;display:block}
+.region-intro p,.region-result p{font-size:16px;line-height:1.7;margin:8px 0 16px;color:#e8eaf4}
+.region-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.region-grid label{min-width:0}
+.region-fields [hidden]{display:none!important}
+.region-fields .region-status{color:#ffe2a2;min-height:1em;margin:10px 0 0;font-size:16px}
+.region-result{padding:16px;margin:20px 0;border:1px solid #b99c61;border-radius:15px;background:rgba(17,26,51,.92)}
+.region-times{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.region-times span{padding:9px;text-align:center;background:rgba(255,255,255,.09);border-radius:10px;font-size:16px;color:#e8eaf4}
+.region-times b{display:block;font-size:24px;color:#ffe2a2}
+/* Prominent birth-location differentiator; retain the star field. */
+.saju-profile-detail .birth-correction-hero{background:linear-gradient(150deg,#17243e99,#14152666);border:2px solid #d8b779;border-radius:18px;box-shadow:0 5px 24px #d5b27520;padding:20px 16px;margin:16px 0 24px;text-align:center}
+.birth-correction-hero .correction-badge{display:inline-block;color:#1d2130;background:#f1d28e;border-radius:99px;padding:5px 13px;font-weight:800;font-size:15px;letter-spacing:.02em}
+main.subpage .detail.saju-profile-detail .birth-correction-hero h2{font-size:27px;line-height:1.35;color:#ffe2a2;margin:12px 0 8px;word-break:keep-all}
+main.subpage .detail.saju-profile-detail .birth-correction-hero p{font-size:16px;line-height:1.65;margin:0 0 14px;color:#f1f2fa;word-break:keep-all}
+.correction-example{border:1px solid #a99469;border-radius:12px;padding:12px;background:#080f2080;color:#edd9aa;font-size:16px}
+.correction-example div{display:flex;align-items:center;justify-content:center;gap:15px;margin:6px 0;color:#f7d98f}
+.correction-example b{font-size:30px;font-variant-numeric:tabular-nums;line-height:1.2}
+.correction-example small{display:block;font-size:14px;line-height:1.5}
+.correction-jump{display:block;width:100%;min-height:44px;border:1px solid #e6c98b;background:#f1d28e;color:#191b25;font-size:17px;font-weight:800;border-radius:10px;margin:14px 0 0;cursor:pointer}
+.saju-profile-detail .region-fields{border:2px solid #d8b779;padding:18px 14px;margin:18px 0;background:#131e3266}
+.saju-profile-detail .region-fields legend{font-size:22px;line-height:1.4}
+.region-grid:has(#district-label[hidden]){grid-template-columns:1fr}
+.region-fields .region-intro strong{font-size:20px;line-height:1.4;word-break:keep-all}
+
+.home-services,.result-services{display:grid;gap:16px;margin:18px 0}
+.service-choice{border:1px solid #a58d64;border-radius:20px;padding:18px 14px;background:transparent;color:#f4ebdc;margin:0}
+.service-choice h2{color:#ffe2a2;font-size:23px;margin:0 0 8px;line-height:1.4}
+.service-choice p{font-size:16px;line-height:1.6;color:#e4e7f2;margin:0 0 14px}
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.service-choice .service-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:112px;padding:14px 8px;border:1px solid #b7a170;border-radius:16px;background:rgba(12,17,35,.42);color:#f9f1e4;text-align:center;white-space:normal;word-break:keep-all}
+.service-card strong{font-size:18px;line-height:1.4}
+.service-card b{font-size:21px;color:#ffe0a0}
+.service-card span,.service-card small{font-size:16px;line-height:1.5}
+.service-card small{color:#ffe0a0}
+@media(max-width:520px){.service-grid{grid-template-columns:1fr}.service-choice .service-card{min-height:100px}}
+/* Approved original brand in home heading */
+.head .home-brand{display:flex;align-items:center;min-width:0;flex:0 1 242px;margin-right:12px;text-decoration:none}.head .home-brand img{display:block;width:100%;height:auto;max-height:48px;object-fit:contain;object-position:left center;border-radius:8px}.head #profile{flex:none;white-space:nowrap}@media(max-width:390px){.head .home-brand{flex-basis:205px;margin-right:8px}.head .home-brand img{max-height:46px}}
+
+/* Transparent, compact approved brand on the night sky */
+.head .home-brand{flex:0 1 148px;min-width:0;max-width:148px;margin-right:12px;background:none;border:none}.head .home-brand .home-brand-art{display:block;width:100%;height:auto;aspect-ratio:1643/400;overflow:visible;background:none;border:none;filter:none}.head #profile{flex:none;white-space:nowrap}
+
+.head .home-brand,.head .home-brand .home-brand-art{box-shadow:none;text-shadow:none;filter:none;background:transparent}
+
+/* 출생지: 국내 / 해외 분리 */
+.region-scope{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 15px}
+.region-scope label{display:flex!important;align-items:center;justify-content:center;gap:9px;min-height:48px;border:1px solid #7185a7;border-radius:6px;color:#e8edf7;background:#101a30a0;font-size:17px}
+.region-scope label:has(input:checked){border-color:#d9c28c;background:#2b354b;color:#ffe7b8}
+.region-scope input[type=radio]{width:18px!important;height:18px!important;min-height:0!important;flex:none;accent-color:#d9c28c;margin:0}
+.overseas-place{padding-top:6px}
+.overseas-note{font-size:16px;line-height:1.6;color:#e1e4ed;margin:12px 0 0}
+@media(max-width:420px){.overseas-place .region-grid{grid-template-columns:1fr}}
+/* Unify page panels without affecting approved tarot cards or intentional circular icons. */
+main.subpage .detail, dialog, article{background:transparent;color:var(--sd-text);border-color:#657695;color-scheme:dark}
+main.subpage .detail :is(h1,h2,h3,p,small,label), dialog :is(h2,p),article :is(h2,.title,label),article #form strong{color:var(--sd-text)}
+main.subpage :is(input,select),article input:not([type=checkbox]){background:#131c2dcc;color:var(--sd-text);border-color:#657695;color-scheme:dark}
+main.subpage .detail :is(.pillars div,.empty,.row button),article .pair button,dialog .alt{background:transparent;color:var(--sd-text);border-color:#657695}
+article .pair .chosen{background:#dce5f2;color:#222e43}
+#cards>section,main.subpage :is(.detail,.section,.menu-card),.service-choice,.service-choice .service-card,.saju-profile-detail :is(.birth-correction-hero,.region-fields,.region-result,.correction-example,.correction-jump,.time-period,.primary),.saju-profile-action,main.subpage :is(button,input,select),article :is(button,input,select),dialog{border-radius:6px}
+.home-guides .guide-portrait{border-radius:6px}
+
+.legal-footer{margin:0 auto 84px;padding:24px 20px 32px;max-width:100%;width:100%;border-top:1px solid #526482;color:#d8e3f5;font-size:16px;line-height:1.7}.legal-footer p{font-size:16px;color:#d8e3f5;line-height:1.7;overflow-wrap:anywhere}.legal-footer .legal-links{position:static;display:flex;flex-wrap:wrap;gap:6px 16px;background:transparent;border:0;height:auto;width:100%;padding:10px 0;max-width:none}.legal-footer a{display:inline-flex;align-items:center;min-height:44px;color:#dbe8ff;text-decoration:underline;font-size:16px;line-height:1.5}.remember-profile{line-height:1.6;min-height:44px;align-items:center}.region-result{border:1px solid #f4b1bb}.region-result>strong{color:#f4b1bb}.home-guide img[loading="lazy"]{object-fit:contain}

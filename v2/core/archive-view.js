@@ -1,0 +1,3 @@
+(()=>{"use strict";
+async function mount(root){if(!root)return;const p=document.createElement("p");p.textContent="새 무료판은 계정별 결과 저장을 제공하지 않습니다. 기존에 이 기기에 저장한 결과는 기존 사주도사에서 확인할 수 있어요.";const a=document.createElement("a");a.textContent="기존 사주도사에서 기기 결과 보관함 열기";a.className="primary";a.href="https://xn--hq1bt8vba426f.com/archive.html";root.replaceChildren(p,a);return ()=>{}}
+window.SajuArchiveView=Object.freeze({mount});})();

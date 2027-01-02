@@ -1,0 +1,81 @@
+{
+  "id": "claude-duet/s04-compatibility",
+  "name": "S04 궁합 · 인연",
+  "version": "1.0.0",
+  "owner": "Claude Duet",
+  "written": "2027-01-02 KST · Claude Duet",
+  "entry": "index.js",
+  "export": "mount(root, context) → cleanup()",
+  "style": "style.css (모든 규칙 .cd-s04 안)",
+  "contract": "다트 공통 뼈대 v1.3 README · core/routes.js",
+  "menus": [
+    {
+      "title": "짝궁합",
+      "route": "/compatibility",
+      "state": "실제",
+      "note": "나(context.facts) + 상대 입력 → 일간·일지·오행 세 가지로 등급"
+    },
+    {
+      "title": "정통궁합",
+      "route": "/compatibility/traditional",
+      "state": "실제",
+      "note": "짝궁합 세 가지 + 띠(연지)·월지·서로의 십성·2027 흐름"
+    },
+    {
+      "title": "별자리 궁합",
+      "route": "/compatibility/zodiac",
+      "state": "오락형",
+      "note": "양력 생일로 별자리 원소 짝"
+    },
+    {
+      "title": "혈액형 궁합",
+      "route": "/compatibility/blood",
+      "state": "오락형",
+      "note": "근거 없음을 화면에 적음"
+    },
+    {
+      "title": "연예인 궁합",
+      "route": "/compatibility/celebrity",
+      "state": "오락형",
+      "note": "화면 이름 '스타와 나 궁합'. 손님이 직접 넣은 공개 생일로 닮은 기운만 봄"
+    },
+    {
+      "title": "나의 인연 운세",
+      "route": "/compatibility/future",
+      "state": "실제",
+      "note": "한 사람 명식으로 인연 모양·어울리는 기운·2027 인연 달"
+    }
+  ],
+  "input": {
+    "context.facts": "나. 없으면 짝·정통·스타 궁합은 이 화면에서만 나를 잠깐 입력, 인연 운세는 /account/profile 안내",
+    "상대 정보": "이 화면 안에서만 받고 SajuReading.buildFacts 로 명식을 세움. 저장·전송·이벤트 없음, cleanup 때 지움",
+    "context.route": "위 6개 경로",
+    "context.teacherId": "고른 도사, 없으면 wolha(월하도사 · 달빛 사주·궁합)",
+    "context.navigate": "탭·이어 보기",
+    "context.emit": "module-ready · result-ready{kind} · module-error{message} — 사람 정보는 넣지 않음"
+  },
+  "output": {
+    "emit": [
+      "module-ready",
+      "result-ready",
+      "module-error"
+    ],
+    "navigate": [
+      "/compatibility",
+      "/compatibility/traditional",
+      "/compatibility/zodiac",
+      "/compatibility/blood",
+      "/compatibility/celebrity",
+      "/compatibility/future",
+      "/saju/relationships",
+      "/account/profile"
+    ]
+  },
+  "dependencies": {
+    "window.SajuReading": "buildFacts(상대 명식) · buildReading · kstDay · ieyo · hae · EL_ORDER",
+    "window.SajuEngine": "lunarToSolar · tenGod",
+    "공통 facts 확장 요청": "상대 명식을 PM 쪽에서 세워 주는 context.computeFacts(input) 가 생기면 그것으로 바꿀 수 있음"
+  },
+  "network": "없음",
+  "storage": "없음"
+}

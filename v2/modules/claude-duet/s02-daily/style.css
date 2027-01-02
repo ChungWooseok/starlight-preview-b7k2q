@@ -1,0 +1,61 @@
+/* S02 매일의 운세 — 모든 규칙은 .cd-s02 안에서만 쓴다. 색은 다트 공통 CSS 변수가 있으면 그것을 따른다. */
+.cd-s02{--c-text:var(--sd-text,#202126);--c-sub:var(--sd-sub,#5d6472);--c-card:var(--sd-card,#fff);--c-line:var(--sd-line,#e6e8ee);--c-accent:var(--sd-accent,#a8792a);--c-good:var(--sd-good,#2f8a5b);--c-care:var(--sd-care,#b5533f);--c-steady:var(--sd-steady,#6b7385);
+  box-sizing:border-box;max-width:720px;margin:0 auto;padding:16px 16px 40px;color:var(--c-text);font-size:16px;line-height:1.65;word-break:keep-all;letter-spacing:-.02em}
+.cd-s02 *,.cd-s02 *::before,.cd-s02 *::after{box-sizing:border-box}
+.cd-s02 button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:1px solid var(--c-line);background:var(--c-card);padding:10px 14px}
+.cd-s02 button:focus-visible,.cd-s02 input:focus-visible{outline:3px solid var(--c-accent);outline-offset:2px}
+.cd-s02 .cd-head{margin:4px 0 14px;display:flex;align-items:center;gap:12px}
+.cd-s02 .cd-avatar{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--c-accent)}
+.cd-s02 .cd-kicker{margin:0;color:var(--c-accent);font-size:16px;font-weight:700}
+.cd-s02 h1{margin:4px 0 0;font-size:24px;line-height:1.35}
+.cd-s02 h2{margin:0 0 8px;font-size:19px;line-height:1.4}
+.cd-s02 p{margin:0}
+.cd-s02 .cd-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.cd-s02 .cd-tab{font-weight:700}
+.cd-s02 .cd-tab[aria-selected="true"]{background:var(--c-text);color:#fff;border-color:var(--c-text)}
+.cd-s02 .cd-date{display:flex;flex-direction:column;gap:6px;margin:0 0 6px;font-weight:700}
+.cd-s02 .cd-date input{font:inherit;min-height:48px;padding:8px 12px;border:1px solid var(--c-line);border-radius:12px;background:var(--c-card);color:var(--c-text);width:100%}
+.cd-s02 .cd-err{color:var(--c-care);min-height:1.2em;margin:0 0 8px;font-size:16px}
+.cd-s02 .cd-card{background:var(--c-card);border:1px solid var(--c-line);border-radius:16px;padding:18px 16px;margin:0 0 12px;box-shadow:0 1px 8px rgba(21,35,67,.06)}
+.cd-s02 .cd-day{border-left:6px solid var(--c-steady)}
+.cd-s02 .cd-day.cd-tone-good{border-left-color:var(--c-good)}
+.cd-s02 .cd-day.cd-tone-care{border-left-color:var(--c-care)}
+.cd-s02 .cd-day-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cd-s02 .cd-date-label{font-weight:700}
+.cd-s02 .cd-badge{font-size:16px;font-weight:700;padding:4px 10px;border-radius:20px;background:#f2f3f6}
+.cd-s02 .cd-tone-good .cd-badge{background:#e6f4ec;color:var(--c-good)}
+.cd-s02 .cd-tone-care .cd-badge{background:#fbebe7;color:var(--c-care)}
+.cd-s02 .cd-gz{font-size:22px;font-weight:800;margin:8px 0 2px}
+.cd-s02 .cd-gods,.cd-s02 .cd-sub{color:var(--c-sub)}
+.cd-s02 .cd-sub{margin:0 0 10px}
+.cd-s02 .cd-hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:8px;min-width:0}
+.cd-s02 .cd-hour{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:0;padding:10px 12px;border-left:5px solid var(--c-steady);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.cd-s02 .cd-hour.cd-tone-good{border-left-color:var(--c-good)}
+.cd-s02 .cd-hour.cd-tone-care{border-left-color:var(--c-care)}
+.cd-s02 .cd-hour b{font-size:17px}
+.cd-s02 .cd-hour span{font-size:16px;color:var(--c-sub)}
+.cd-s02 .cd-hour em{font-style:normal;font-size:16px;font-weight:700}
+.cd-s02 .cd-hour[aria-expanded="true"]{background:#f7f3ea;border-color:var(--c-accent)}
+.cd-s02 .cd-hour-detail{margin:12px 0 0;padding:12px;border-radius:12px;background:#f7f3ea}
+.cd-s02 .cd-jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,86px),1fr));gap:8px;padding:2px 0 12px}
+.cd-s02 .cd-jump button{font-weight:700;padding:8px 4px;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:keep-all}
+.cd-s02 .cd-main{display:block;width:100%;margin:10px 0 0;font-weight:800;background:var(--c-accent);color:#fff;border-color:var(--c-accent)}
+.cd-s02 .cd-sub-btn{background:var(--c-card);color:var(--c-text);border-color:var(--c-line)}
+.cd-s02 .cd-empty{text-align:center;padding:28px 18px}
+.cd-s02 .cd-foot{color:var(--c-sub);font-size:16px;margin:8px 2px 0}
+@media (min-width:900px){
+  .cd-s02{max-width:1100px;padding:24px}
+  /* Grid tracks depend on the module itself, not the viewport. */
+
+}
+
+/* S02 clear route headings, sample label and optional plain-language glossary. */
+.cd-s02 .cd-head>div{min-width:0;flex:1}
+.cd-s02 .cd-recipient{color:var(--c-sub);overflow-wrap:anywhere}
+.cd-s02 .cd-example{display:inline-block;margin-top:6px;color:var(--c-accent);border:1px solid var(--c-line);border-radius:6px;padding:4px 8px;font-size:16px}
+.cd-s02 .cd-technical{font-size:16px;line-height:1.55;margin-top:10px;color:var(--c-sub)}
+.cd-s02 .cd-technical summary{cursor:pointer;padding:8px 0;color:inherit;overflow-wrap:anywhere}
+.cd-s02 .cd-theme-group{padding:16px 12px}
+.cd-s02 .cd-theme-group .cd-sec:last-child{margin-bottom:0}
+.cd-s02 .cd-hour-detail h2{margin:0 0 6px}
+.cd-s02 .cd-report-overview p+p{margin-top:8px}

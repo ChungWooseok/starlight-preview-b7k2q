@@ -1,0 +1,553 @@
+{
+  "id": "p01-luck",
+  "moduleId": "p01-luck",
+  "version": "1.0.3",
+  "title": "행운 리포트 · 생활 운세",
+  "shortTitle": "행운 리포트",
+  "description": "사주도사 v2 독립 모듈 P01. 22개 공식 /luck/* 경로의 행운 리포트·생활 운세 콘텐츠를 제공한다. 사주 계산은 하지 않고 context.facts(읽기 전용)만 소비한다.",
+  "owner": "pickle",
+  "status": "ready-for-pm-review",
+  "updatedAt": "2027-01-02",
+  "contract": "사주도사 모듈형 통합시안 v1.3 (PM Shell Contract, core/routes.js 기준)",
+  "entry": "index.js",
+  "style": "style.css",
+  "preview": "preview.html",
+  "exports": {
+    "mount": "export function mount(root, context) => cleanup: () => void",
+    "default": "export default { id, version, routes, mount }"
+  },
+  "context": {
+    "profile": "object|null — 읽기 전용. name/birthDate/birthTime(또는 birth) 등 가상 입력 + 달력 유형(calendar: 'solar'|'lunar'|'leap', isLunar, lunar 등).",
+    "facts": "object|null — 읽기 전용. buildFacts 구조(P,r,rows,months 등) + pillars(year/month/day/hour, 출생시간 미상이면 hour:null) + elements + flows(daewoon/seun/months). 모듈은 dayElement(또는 day_element/dayOhaeng)만 읽는다.",
+    "route": "string — 초기 진입 경로. 22개 공식 P01 경로 중 하나로 초기 뷰를 결정한다. (미지정/미일치 시 /luck/report)",
+    "teacherId": "string|null — 선택 도사(읽기 전용, 표시에는 미사용)",
+    "assetBase": "string — 공통 자산 경로(읽기 전용, 본 모듈은 외부 자산을 쓰지 않음)",
+    "navigate": "(route: string) => void — /luck/* 메뉴 이동, /profile, /saju/traditional 이동에 사용",
+    "emit": "(event: {type:'module-ready'|'result-ready'|'module-error', ...}) => void — 개발판에서는 로그만 기록"
+  },
+  "menus": [
+    {
+      "id": "luck-report",
+      "view": "report",
+      "route": "/luck/report",
+      "title": "행운 리포트",
+      "group": "오늘의 행운",
+      "description": "오늘의 행운 리포트(오행 기반 행운색·옷차림·음식·숫자·방향·관계 팁) + 선택형 취미(골프·러닝·등산·낚시) + 21개 메뉴 진입",
+      "dataMode": "mixed",
+      "requiresFacts": true
+    },
+    {
+      "id": "luck-style",
+      "view": "style",
+      "route": "/luck/style",
+      "title": "행운의 색·옷차림",
+      "group": "오늘의 행운",
+      "description": "오늘의 행운색·색상 이유·옷차림 팁 + 외출 스타일 4종 선택",
+      "dataMode": "mixed",
+      "requiresFacts": true
+    },
+    {
+      "id": "luck-food",
+      "view": "food",
+      "route": "/luck/food",
+      "title": "행운의 음식",
+      "group": "오늘의 행운",
+      "description": "오늘의 기운에 맞는 음식·식탁 팁 + 추천 메뉴 3종 순환",
+      "dataMode": "mixed",
+      "requiresFacts": true
+    },
+    {
+      "id": "luck-number",
+      "view": "number",
+      "route": "/luck/number",
+      "title": "행운 번호",
+      "group": "오늘의 행운",
+      "description": "1~45 중 무작위 6개 번호 뽑기 + 다시 뽑기",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-social",
+      "view": "social",
+      "route": "/luck/social",
+      "title": "인간관계 팁",
+      "group": "오늘의 행운",
+      "description": "오늘의 관계 팁 + 가족/친구/동료/이웃별 한마디",
+      "dataMode": "mixed",
+      "requiresFacts": true
+    },
+    {
+      "id": "luck-sports",
+      "view": "sports",
+      "route": "/luck/sports",
+      "title": "야구·골프 운세",
+      "group": "오늘의 행운",
+      "description": "야구·골프·러닝·등산·낚시 선택형 취미 팁",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-fortune",
+      "view": "fortune",
+      "route": "/luck/fortune",
+      "title": "천생복덕운",
+      "group": "오늘의 행운",
+      "description": "복 유형 4종 선택형 안내 시안",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-clearing",
+      "view": "clearing",
+      "route": "/luck/clearing",
+      "title": "살풀이",
+      "group": "오늘의 행운",
+      "description": "마음 정리 문화 안내(5종 선택 + 3단계 체크)",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-move",
+      "view": "move",
+      "route": "/luck/move",
+      "title": "이사·택일",
+      "group": "오늘의 행운",
+      "description": "이사 예정일 선택→D-day + 9항목 준비 체크리스트 (실제 택일 길흉 계산 미연결)",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-charm",
+      "view": "charm",
+      "route": "/luck/charm",
+      "title": "행운 부적",
+      "group": "오늘의 행운",
+      "description": "다짐 부적 5종 중 무작위 뽑기 + 작은 실천",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-dream",
+      "view": "dream",
+      "route": "/luck/dream",
+      "title": "꿈해몽·태몽",
+      "group": "오늘의 행운",
+      "description": "꿈 키워드 검색(26개 사전) + 인기 키워드 15개 + 태몽 키워드",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-psychology",
+      "view": "psychology",
+      "route": "/luck/psychology",
+      "title": "심리풀이·능력 평가",
+      "group": "오늘의 행운",
+      "description": "3문항 4지선다 선택형 마음·능력 테스트 → 즉시 결과 카드",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-face",
+      "view": "face",
+      "route": "/luck/face",
+      "title": "전통 관상",
+      "group": "오늘의 행운",
+      "description": "관상 용어 6부위 문화 안내만. 사진 업로드/분석/진단 기능 없음",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-zodiac",
+      "view": "zodiac",
+      "route": "/luck/zodiac",
+      "title": "띠 운세",
+      "group": "오늘의 행운",
+      "description": "12띠 선택형 한 줄 성향·오늘 팁 (출생연도 기준 초기 선택)",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-stars",
+      "view": "stars",
+      "route": "/luck/stars",
+      "title": "별자리 운세",
+      "group": "오늘의 행운",
+      "description": "12별자리 선택형 오늘의 포인트 (양력 생일 기준 초기 선택)",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-season",
+      "view": "season",
+      "route": "/luck/season",
+      "title": "계절운",
+      "group": "오늘의 행운",
+      "description": "봄·여름·가을·겨울 4계절 선택형 기운·활동·돌봄 안내",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-past-life",
+      "view": "past-life",
+      "route": "/luck/past-life",
+      "title": "전생운",
+      "group": "오늘의 행운",
+      "description": "전생 유형 4종 선택형 이야기 (생일 기준 초기 선택)",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-birthstone",
+      "view": "birthstone",
+      "route": "/luck/birthstone",
+      "title": "탄생석",
+      "group": "오늘의 행운",
+      "description": "1~12월 탄생석 선택형 상징·활용 팁 (출생월 초기 선택)",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-wish",
+      "view": "wish",
+      "route": "/luck/wish",
+      "title": "소원 기록",
+      "group": "오늘의 행운",
+      "description": "소원 한 줄 입력 + 갈래 선택 + 화면 내 목록/삭제 (영구 저장 미구현)",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-decision",
+      "view": "decision",
+      "route": "/luck/decision",
+      "title": "고민 조언",
+      "group": "오늘의 행운",
+      "description": "고민 한 줄 입력 + 갈래별 참고 조언 + 정리 질문 3개",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-cookie",
+      "view": "cookie",
+      "route": "/luck/cookie",
+      "title": "포춘쿠키",
+      "group": "오늘의 행운",
+      "description": "쿠키 클릭해 깨기 + 오늘의 한 마디 12종 + 다른 쿠키 열기",
+      "dataMode": "example",
+      "requiresFacts": false
+    },
+    {
+      "id": "luck-money",
+      "view": "money",
+      "route": "/luck/money",
+      "title": "생활 재테크·부동산 참고",
+      "group": "오늘의 행운",
+      "description": "생활 절약·고정지출·저축/비상금·부동산 계약 참고 체크리스트",
+      "dataMode": "example",
+      "requiresFacts": false
+    }
+  ],
+  "routes": [
+    {
+      "path": "/luck/report",
+      "view": "report",
+      "menuId": "luck-report",
+      "title": "행운 리포트"
+    },
+    {
+      "path": "/luck/style",
+      "view": "style",
+      "menuId": "luck-style",
+      "title": "행운의 색·옷차림"
+    },
+    {
+      "path": "/luck/food",
+      "view": "food",
+      "menuId": "luck-food",
+      "title": "행운의 음식"
+    },
+    {
+      "path": "/luck/number",
+      "view": "number",
+      "menuId": "luck-number",
+      "title": "행운 번호"
+    },
+    {
+      "path": "/luck/social",
+      "view": "social",
+      "menuId": "luck-social",
+      "title": "인간관계 팁"
+    },
+    {
+      "path": "/luck/sports",
+      "view": "sports",
+      "menuId": "luck-sports",
+      "title": "야구·골프 운세"
+    },
+    {
+      "path": "/luck/fortune",
+      "view": "fortune",
+      "menuId": "luck-fortune",
+      "title": "천생복덕운"
+    },
+    {
+      "path": "/luck/clearing",
+      "view": "clearing",
+      "menuId": "luck-clearing",
+      "title": "살풀이"
+    },
+    {
+      "path": "/luck/move",
+      "view": "move",
+      "menuId": "luck-move",
+      "title": "이사·택일"
+    },
+    {
+      "path": "/luck/charm",
+      "view": "charm",
+      "menuId": "luck-charm",
+      "title": "행운 부적"
+    },
+    {
+      "path": "/luck/dream",
+      "view": "dream",
+      "menuId": "luck-dream",
+      "title": "꿈해몽·태몽"
+    },
+    {
+      "path": "/luck/psychology",
+      "view": "psychology",
+      "menuId": "luck-psychology",
+      "title": "심리풀이·능력 평가"
+    },
+    {
+      "path": "/luck/face",
+      "view": "face",
+      "menuId": "luck-face",
+      "title": "전통 관상"
+    },
+    {
+      "path": "/luck/zodiac",
+      "view": "zodiac",
+      "menuId": "luck-zodiac",
+      "title": "띠 운세"
+    },
+    {
+      "path": "/luck/stars",
+      "view": "stars",
+      "menuId": "luck-stars",
+      "title": "별자리 운세"
+    },
+    {
+      "path": "/luck/season",
+      "view": "season",
+      "menuId": "luck-season",
+      "title": "계절운"
+    },
+    {
+      "path": "/luck/past-life",
+      "view": "past-life",
+      "menuId": "luck-past-life",
+      "title": "전생운"
+    },
+    {
+      "path": "/luck/birthstone",
+      "view": "birthstone",
+      "menuId": "luck-birthstone",
+      "title": "탄생석"
+    },
+    {
+      "path": "/luck/wish",
+      "view": "wish",
+      "menuId": "luck-wish",
+      "title": "소원 기록"
+    },
+    {
+      "path": "/luck/decision",
+      "view": "decision",
+      "menuId": "luck-decision",
+      "title": "고민 조언"
+    },
+    {
+      "path": "/luck/cookie",
+      "view": "cookie",
+      "menuId": "luck-cookie",
+      "title": "포춘쿠키"
+    },
+    {
+      "path": "/luck/money",
+      "view": "money",
+      "menuId": "luck-money",
+      "title": "생활 재테크·부동산 참고"
+    }
+  ],
+  "inputs": {
+    "context.profile": {
+      "type": "object|null",
+      "required": false,
+      "readOnly": true,
+      "fields": [
+        "name",
+        "birthDate",
+        "birthTime",
+        "calendar"
+      ],
+      "note": "달력 유형이 lunar/leap/음력 등 음력으로 표시되면 모듈은 프로필의 원시 생일값으로 띠·별자리·탄생석을 자동선택하지 않는다. PM 엔진이 해석한 context.facts.zodiac/pillars.year 또는 양력 날짜(facts.solar/solarDate 등)가 있으면 그것만 사용한다."
+    },
+    "context.facts": {
+      "type": "object|null",
+      "required": false,
+      "readOnly": true,
+      "fields": [
+        "dayElement",
+        "dayMaster",
+        "pillars",
+        "elements",
+        "flows",
+        "zodiac",
+        "solar"
+      ],
+      "note": "사주 계산/만세력/명식 생성은 PM 공통 엔진 담당. 모듈은 dayElement 우선, 없으면 dayMaster/pillars.day 천간만 읽는다. 출생시간 미상이면 pillars.hour=null 유지."
+    },
+    "context.route": {
+      "type": "string",
+      "required": false,
+      "default": "/luck/report"
+    },
+    "context.teacherId": {
+      "type": "string|null",
+      "required": false
+    },
+    "context.assetBase": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "outputs": {
+    "context.navigate": [
+      {
+        "route": "/luck/report",
+        "when": "하위 뷰에서 ‘← 행운 리포트’ 클릭"
+      },
+      {
+        "route": "/luck/<view>",
+        "when": "21개 생활 운세 메뉴 카드 클릭 시 해당 공식 경로로 동기화"
+      },
+      {
+        "route": "/saju/traditional",
+        "when": "푸터 ‘정통사주에서 자세히 보기’ 클릭"
+      },
+      {
+        "route": "/profile",
+        "when": "프로필 정보 버튼 또는 프로필 안내 CTA 클릭"
+      }
+    ],
+    "context.emit": [
+      {
+        "type": "module-ready",
+        "payload": {
+          "type": "module-ready",
+          "moduleId": "p01-luck",
+          "route": "/luck/*",
+          "version": "1.0.3"
+        },
+        "when": "mount 직후 1회"
+      },
+      {
+        "type": "result-ready",
+        "payload": {
+          "type": "result-ready",
+          "moduleId": "p01-luck",
+          "route": "/luck/*",
+          "feature": "view id",
+          "action": "open|draw|select|search|result|checklist|open|complete|add|advice|...",
+          "dataMode": "example"
+        },
+        "when": "하위 뷰 진입 및 각 상호작용 결과 생성 시"
+      },
+      {
+        "type": "module-error",
+        "payload": {
+          "type": "module-error",
+          "moduleId": "p01-luck",
+          "route": "/luck/*",
+          "message": "string"
+        },
+        "when": "렌더/이벤트 처리 중 예외 발생 시 (내부 try/catch)"
+      }
+    ]
+  },
+  "dependencies": {
+    "external": [],
+    "network": [],
+    "peer": [
+      "PM 공통 셸/라우터 (core/routes.js, M0)",
+      "/profile 공통 프로필 경로",
+      "/saju/traditional (S01 정통사주)"
+    ],
+    "sajuEngine": "계산하지 않음 — context.facts 읽기 전용"
+  },
+  "dataModes": {
+    "actual": [
+      "22개 공식 경로 라우팅(context.route 초기 진입 + 메뉴 이동 + navigate 동기화)",
+      "context.facts.dayElement에 따른 오행별 행운색·옷차림·음식·숫자·방향·관계 팁 매핑(매핑 규칙은 실제, 해설 문구는 사전 작성)",
+      "프로필 존재/출생시간 미상/프로필 없음 분기 및 /profile 안내",
+      "번호 뽑기, 심리풀이 퀴즈, 꿈해몽 검색, 포춘쿠키/부적 뽑기, 이사 체크리스트, 소원 목록(화면 내), 고민 조언, 생활 체크리스트 등 모든 클라이언트 상호작용",
+      "정리 함수 cleanup(), AbortController 기반 이벤트 해제, Shadow DOM 안전 스코프 CSS"
+    ],
+    "example": [
+      "오행별 해설 문구(미리 작성된 예시 문구를 dayElement로 선택)",
+      "띠/별자리/탄생석/계절/전생/천생복덕/살풀이/관상 용어/꿈해몽 사전/포춘쿠키 문구/부적 문구/고민 조언/생활 재테크 체크리스트",
+      "출생시간 미상 시 프로필의 출생시간 미상 표시(pillars.hour=null 유지, 시주 값 생성 안 함)"
+    ],
+    "notImplemented": [
+      "실제 택일(황도길일 등) 길흉 계산 — 이사·택일은 준비 체크리스트만 제공",
+      "관상 사진 업로드/분석/진단 — 기능 자체 없음(의도적 미제공)",
+      "소원 기록의 계정별 영구 저장/보관함 연동 — 화면 메모리 상태만 유지",
+      "유료 API 호출, 로그인, 결제, 서버 전송, PDF 저장 — 개발판 범위 밖"
+    ]
+  },
+  "customerUiLabels": {
+    "rule": "경쟁사 명칭·로고·이미지·코드·문구 미사용. 개발 경고 문구(미구현/미연결/context.facts 등)를 고객 화면에 노출하지 않고 자연스러운 표현만 사용.",
+    "examples": [
+      "참고 정보",
+      "오락 정보",
+      "문화 콘텐츠",
+      "재미로 보는 참고",
+      "샘플 리포트",
+      "생활 참고 정보"
+    ]
+  },
+  "a11y": {
+    "minBodyFontSizePx": 16,
+    "minTouchTargetPx": 48,
+    "testedViewports": [
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "notes": "ARIA 역할/라벨, aria-pressed/aria-live, 키보드 포커스 가능 버튼, 스킵 링크, prefers-reduced-motion 대응"
+  },
+  "styleScoping": {
+    "rootSelector": ".p01-luck",
+    "shadowDomSafe": true,
+    "globalSelectors": []
+  },
+  "files": [
+    "module.json",
+    "index.js",
+    "style.css",
+    "preview.html",
+    "tests.md",
+    "README.md"
+  ],
+  "qa": {
+    "screenshotsDir": "deliverables/pickle-modules/p01-luck-screens/",
+    "report": "tests.md"
+  }
+}

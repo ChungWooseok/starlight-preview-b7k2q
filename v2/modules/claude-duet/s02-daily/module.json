@@ -1,0 +1,77 @@
+{
+  "id": "claude-duet/s02-daily",
+  "name": "S02 매일의 운세 리포트",
+  "version": "1.0.1",
+  "owner": "Claude Duet",
+  "written": "2027-01-02 KST · Claude Duet",
+  "entry": "index.js",
+  "export": "mount(root, context) → cleanup()",
+  "style": "style.css (모든 규칙 .cd-s02 안)",
+  "menus": [
+    {
+      "title": "오늘의 운세",
+      "route": "/daily/today",
+      "state": "실제",
+      "note": "오늘 탭으로 열림"
+    },
+    {
+      "title": "내일의 운세",
+      "route": "/daily/tomorrow",
+      "state": "실제"
+    },
+    {
+      "title": "지정일 운세",
+      "route": "/daily/date",
+      "state": "실제",
+      "note": "날짜 선택 탭으로 열림(1900~2050)"
+    },
+    {
+      "title": "하루 운세 리포트",
+      "route": "/daily/report",
+      "state": "실제",
+      "note": "하루 요약 리포트와 분야별 상세 운세"
+    },
+    {
+      "title": "시간대별 운세",
+      "route": "/daily/hourly",
+      "state": "실제",
+      "note": "시간대별 12칸을 맨 위에"
+    },
+    {
+      "title": "애정·금전·건강·관계 운세",
+      "route": "/daily/themes",
+      "state": "실제",
+      "note": "분야 7개를 첫 콘텐츠로 표시"
+    }
+  ],
+  "input": {
+    "context.facts": "필수(읽기 전용, 얼린 객체 그대로 씀). 없으면 /account/profile 로 안내",
+    "context.route": "위 6개 경로",
+    "context.teacherId": "고른 도사. 없으면 cheongi(천기도사)",
+    "context.assetBase": "도사 얼굴 그림 teacher-<id>-poster-v2.jpg 를 찾는 곳",
+    "context.navigate": "'/saju/traditional', '/saju/year', '/account/profile' 만 부름",
+    "context.emit": "module-ready · result-ready{date, day} · module-error{message}",
+    "context.params.now": "미리보기 시험용 기준 시각(공통 뼈대는 넣지 않음)"
+  },
+  "output": {
+    "emit": [
+      "module-ready",
+      "result-ready",
+      "module-error"
+    ],
+    "navigate": [
+      "/saju/traditional",
+      "/saju/year",
+      "/account/profile"
+    ]
+  },
+  "dependencies": {
+    "window.SajuEngine": "core/saju-engine.js — dayGapja·tenGod·compute(그날 시주)",
+    "window.SajuReading": "core/saju-reading.js — buildDaily·kstDay·rel·ELEM·hanjaOf·politeName",
+    "window.SAJU_VOICES": "core/voice-*.js",
+    "assets": "teacher-<id>-poster-v2.jpg"
+  },
+  "network": "없음",
+  "storage": "없음 (고객 정보 저장 안 함)",
+  "contract": "다트 공통 뼈대 v1.3 README · core/routes.js"
+}

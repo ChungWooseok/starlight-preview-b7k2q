@@ -1,0 +1,124 @@
+/* Common shell adapter only. Reading areas retain a light ivory surface; module sources stay intact. */
+:host{color:var(--sd-text);color-scheme:light}
+:host :is(.p01-luck,.p03-tarot){background:transparent}
+:host :is(.cd-s01,.cd-s02,.cd-s03,.cd-s04){
+ --sd-text:var(--sd-ink);--sd-sub:var(--sd-paper-sub);--sd-card:var(--sd-paper);
+ --sd-line:var(--sd-paper-line);--sd-accent:#805a1c;--sd-good:#246d44;--sd-care:#a64134;--sd-steady:#52617d;
+ background:var(--sd-paper);color:var(--sd-ink);border:1px solid var(--sd-paper-line);
+ border-radius:16px;box-shadow:0 5px 20px #0005;
+}
+:host :is(.cd-s01,.cd-s02,.cd-s03,.cd-s04) p{font-size:max(16px,var(--sd-read-size))}
+:host .p01-luck .p01-result{background:var(--sd-paper);color:var(--sd-ink);border-color:var(--sd-paper-line)}
+:host :is(.p01-luck,.p03-tarot) :is(input,textarea,select){color-scheme:light}
+:host :is(.c01,.q01){background:var(--sd-paper);color:var(--sd-ink);border-radius:20px;padding:12px;box-shadow:0 5px 20px #0005}
+/* S01: continuous home night-sky theme, preserving borders and layout. */
+:host .cd-s01{
+ color-scheme:dark;
+ --sd-text:#f2f4fc;--sd-sub:#c2cbe0;--sd-card:transparent;
+ --sd-line:#52617f;--sd-accent:#f1d28e;--sd-good:#8de2b3;--sd-care:#ffad9e;--sd-steady:#b2c5e7;
+ background:transparent;color:var(--sd-text);
+ border:1px solid #52617f;border-radius:16px;box-shadow:inset 0 0 10px #9ab8ff0a;
+}
+:host .cd-s01 :is(.cd-card,.cd-tj-m,.cd-from,.cd-sample-note,.cd-empty-p,.cd-note,.cd-tip,.cd-leaf-note,.cd-sm-advice,.cd-hour-detail){
+ background:transparent;color:var(--sd-text);
+}
+:host .cd-s01 :is(.cd-view,.cd-tab,.cd-field,.cd-m,.cd-hour,.cd-sub-btn,.cd-main){
+ background:transparent;color:var(--sd-text);border-color:#52617f;
+}
+:host .cd-s01 :is(.cd-view,.cd-tab,.cd-field)[aria-selected="true"],
+:host .cd-s01 .cd-m[aria-pressed="true"],
+:host .cd-s01 .cd-hour[aria-expanded="true"]{
+ background:#19243c99;color:var(--sd-accent);border-color:var(--sd-accent);
+}
+:host .cd-s01 .cd-main{border-color:var(--sd-accent);color:var(--sd-accent);background:#17213955}
+:host .cd-s01 .cd-badge{background:#17213999;color:var(--sd-text)}
+:host .cd-s01 .cd-tone-good .cd-badge{color:var(--sd-good)}
+:host .cd-s01 .cd-tone-care .cd-badge{color:var(--sd-care)}
+:host .cd-s01 .cd-sample-badge{background:#19243c;color:var(--sd-accent);border:1px solid var(--sd-accent)}
+:host .cd-s01 .cd-track{background:#19243c}
+:host .cd-s01 :is(.cd-lock-input,.cd-date input){background:#131c2d99;color:var(--sd-text);border-color:#52617f}
+/* S01 guide portrait: rectangular original, fading into the shared star field. */
+:host .cd-s01 .cd-head{gap:12px;align-items:center}
+:host .cd-s01 .cd-head .cd-avatar{
+ width:clamp(112px,34vw,174px);height:clamp(143px,43vw,218px);flex:none;
+ border:0;border-radius:0;object-fit:cover;object-position:50% 18%;
+ mask-image:linear-gradient(to right,transparent 0%,#000 13%,#000 87%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 8%,#000 77%,transparent 100%);
+ mask-composite:intersect;mask-repeat:no-repeat;
+}
+:host .cd-s01 .cd-head>div{min-width:0;flex:1}
+@media(max-width:360px){:host .cd-s01 .cd-head .cd-avatar{width:100px;height:130px}:host .cd-s01 .cd-head{gap:8px}}
+
+/* P03: transparent sky, readable pale text, original card faces and selection cues. */
+:host .p03-tarot{
+ --p03-ink:#f2f4fc;--p03-muted-ink:#c2cbe0;--p03-cream:#f2f4fc;
+ --p03-muted-dark:#c2cbe0;--p03-gold-soft:#f1d28e;
+ background:transparent;color:#f2f4fc;color-scheme:dark;
+}
+:host .p03-tarot :is(.p03-panel,.p03-panel--dark,.p03-result-q,.p03-tip,.p03-synth,.p03-pos-guide,.p03-flow-item,.p03-spread-item,.p03-theme-panel,.p03-deck-detail,.p03-detail-read,.p03-empty,.p03-deep-block,.p03-deep-block--core,.p03-deep-block--nuance,.p03-deep-block--warn,.p03-pair){
+ background:transparent;color:var(--p03-ink);border-color:#827052;
+}
+:host .p03-tarot :is(.p03-kicker,.p03-reading-title,.p03-synth-title,.p03-theme-title,.p03-q-spread,.p03-deck-count,.p03-detail-label,.p03-deep-label,.p03-pair-title,.p03-tip-title,.p03-step-title,.p03-deep-lead){color:var(--p03-gold-soft)}
+:host .p03-tarot :is(.p03-btn:not(.p03-btn--primary),.p03-tab,.p03-q-btn,.p03-chip,.p03-filter,.p03-deck-card,.p03-back-opt,.p03-switch){
+ background:#111b30aa;color:var(--p03-ink);border-color:#827052;
+}
+:host .p03-tarot :is(.p03-question-input,.p03-search){background:#111b30aa;color:var(--p03-ink);border-color:#a58d64;color-scheme:dark}
+:host .p03-tarot :is(.p03-question-input,.p03-search)::placeholder{color:#aeb9d0}
+:host .p03-tarot :is(.p03-chip.is-on,.p03-filter.is-active,.p03-tab.is-active,.p03-deck-card.is-active,.p03-back-opt.is-active,.p03-switch.is-on){background:#f1d28e;color:#201707;border-color:#e9bc65}
+:host .p03-tarot .p03-back-opt-desc{color:inherit}
+:host .p03-tarot .p03-panel :focus-visible{outline-color:#f1d28e}
+/* PM common design: shared unobstructed stars, pastel semantic accents, lightly rounded cards. */
+:host{color-scheme:dark}
+:host :is(.cd-s01,.cd-s02,.cd-s03,.cd-s04){
+ --sd-text:#f2f4fc;--sd-sub:#c2cbe0;--sd-card:transparent;--sd-line:#52617f;
+ --sd-accent:#f1d28e;--sd-good:#a4d8bb;--sd-care:#edb1ab;--sd-steady:#b2c5e7;
+ color:var(--sd-text);background:transparent;border:1px solid #52617f;border-radius:6px;box-shadow:inset 0 0 10px #9ab8ff0a;color-scheme:dark
+}
+:host :is(.cd-s01,.cd-s02,.cd-s03,.cd-s04) :is(button,input,select,.cd-card,.cd-tj-m,.cd-note,.cd-me,.cd-detail,.cd-hour-detail,.cd-fit){border-radius:6px}
+:host :is(.cd-s02,.cd-s03,.cd-s04) :is(.cd-card,.cd-note,.cd-hour-detail,.cd-me,.cd-detail,.cd-fit,.cd-row:first-child,.cd-rn,.cd-off,.cd-now){background:transparent;color:var(--sd-text);box-shadow:none}
+:host :is(.cd-s02,.cd-s03,.cd-s04) :is(.cd-tab[aria-selected="true"],.cd-view[aria-selected="true"],.cd-pick button[aria-checked="true"],.cd-hour[aria-expanded="true"],.cd-cy[aria-expanded="true"]){background:#27334b;color:#f1d28e;border-color:#d9c28c}
+:host :is(.cd-s02,.cd-s03,.cd-s04) :is(.cd-date input,.cd-field input,.cd-field select){background:#131c2dcc;color:#f2f4fc;border-color:#657695;color-scheme:dark}
+:host :is(.cd-s02,.cd-s03,.cd-s04) .cd-main{background:#e0e6f2;color:#222e43;border-color:#a9b9d3}
+:host :is(.cd-s02,.cd-s03,.cd-s04) .cd-badge{background:#27334b;color:#e8eaf4}
+:host :is(.cd-s02,.cd-s03,.cd-s04) .cd-tone-good .cd-badge{background:#203b39;color:#a4d8bb}
+:host :is(.cd-s02,.cd-s03,.cd-s04) .cd-tone-care .cd-badge{background:#422e39;color:#edb1ab}
+:host :is(.cd-s02,.cd-s03,.cd-s04) .cd-track{background:#27334b}
+:host :is(.cd-s01,.cd-s02,.cd-s03,.cd-s04) .cd-e-목{background:#92c5a3}
+:host :is(.cd-s01,.cd-s02,.cd-s03,.cd-s04) .cd-e-화{background:#d9a0a2}
+:host :is(.cd-s01,.cd-s02,.cd-s03,.cd-s04) .cd-e-토{background:#d8b88b}
+:host :is(.cd-s01,.cd-s02,.cd-s03,.cd-s04) .cd-e-금{background:#b6bfce}
+:host :is(.cd-s01,.cd-s02,.cd-s03,.cd-s04) .cd-e-수{background:#96b9dc}
+:host .p01-luck{--p01-ink:#f2f4fc;--p01-muted:#c2cbe0;--p01-cream:#f2f4fc;--p01-paper:#111b30aa;--p01-line:#657695;--p01-gold:#d9c28c;--p01-gold-soft:#f1d28e;--p01-gold-deep:#d9c28c;--p01-amber-bg:#342c25;--p01-amber-ink:#f1d28e;--p01-blue-bg:#23324a;--p01-blue-ink:#c5d7f4;--p01-green-bg:#203b39;--p01-green-ink:#b4dfc5;--p01-red-ink:#edb1ab;background:transparent;color:#f2f4fc;color-scheme:dark}
+:host .p01-luck :is(.p01-card,.p01-result,.p01-result--empty,.p01-menu-card,.p01-guide,.p01-summary,.p01-profilebar,.p01-fact,.p01-tip-panel,.p01-auto-note,.p01-check,.p01-wish-item){background:transparent;color:#f2f4fc;border-color:#657695;box-shadow:none}
+:host .p01-luck :is(.p01-card,.p01-result,.p01-menu-card,.p01-guide,.p01-profilebar,.p01-fact,.p01-tip-panel,.p01-check,.p01-wish-item,.p01-input,.p01-opt,.p01-quiz-opt,.p01-tab,.p01-cta,.p01-btn--outline,.p01-btn--ghost,.p01-mini-btn,.p01-back,.p01-icon-btn){border-radius:6px}
+:host .p01-luck :is(.p01-section-title,.p01-card-title,.p01-subtitle,.p01-report-title,.p01-report-sub,.p01-report-sub strong,.p01-color-name,.p01-color-reason,.p01-fact-strong,.p01-tip-title,.p01-tip-text,.p01-quote-line,.p01-menu-title,.p01-result-title,.p01-result-lead,.p01-result-text,.p01-result-tip,.p01-opt-hanja,.p01-opt-label,.p01-progress-label,.p01-label,.p01-chips-label,.p01-feature-text,.p01-quiz-q,.p01-cookie-msg,.p01-question-list li){color:#f2f4fc}
+:host .p01-luck :is(.p01-fineprint,.p01-placeholder,.p01-result-meta,.p01-wish-time,.p01-auto-note){color:#c2cbe0}
+:host .p01-luck :is(.p01-fact dt,.p01-color-kicker,.p01-tip-tag,.p01-textbtn,.p01-quiz-meta,.p01-count,.p01-result-text strong,.p01-result-tip strong,.p01-caution-title){color:#f1d28e}
+:host .p01-luck :is(.p01-input,.p01-opt,.p01-quiz-opt,.p01-tab,.p01-btn--outline,.p01-icon-btn){background:#131c2dcc;color:#f2f4fc;border-color:#657695;color-scheme:dark}
+:host .p01-luck :is(.p01-opt.is-active,.p01-tab.is-active,.p01-check.is-done){background:#27334b;color:#f1d28e;border-color:#d9c28c}
+:host .p01-luck .p01-cta{background:#dce5f2;color:#222e43;border-color:#b3c3dd}
+:host .p01-luck .p01-cta--traditional{background:#fff;color:#222e43}
+:host .p01-luck .p01-cta-kicker{color:#46566e}
+:host .p01-luck :is(.p01-badge--warn,.p01-error,.p01-caution--strong){background:#422e39;color:#f4c3bc;border-color:#b5878c}
+:host .p01-luck :is(.p01-badge--neutral,.p01-chip--light){background:#27334b;color:#f2f4fc;border-color:#657695}
+:host .p01-luck :is(.p01-caution--soft,.p01-sample-note){background:#342c25;color:#f1d28e}
+:host .p01-luck .p01-progress{background:#27334b}
+:host .p01-luck .p01-charm-card{background:#231e26;color:#f1d28e}
+:host .p01-luck .p01-charm-name{color:#f1d28e}
+:host .c01{--c01-ink:#f2f4fc;--c01-muted:#c2cbe0;--c01-line:#657695;--c01-paper:#131c2dcc;--c01-white:transparent;--c01-jade:#b4dfc5;--c01-jade-soft:#203b39;--c01-gold:#f1d28e;--c01-gold-soft:#342c25;--c01-red:#edb1ab}
+:host .q01{--q01-ink:#f2f4fc;--q01-muted:#c2cbe0;--q01-line:#657695;--q01-paper:#131c2dcc;--q01-white:transparent;--q01-green:#b4dfc5;--q01-green-soft:#203b39;--q01-gold:#f1d28e;--q01-gold-soft:#342c25;--q01-red:#edb1ab}
+:host :is(.c01,.q01){background:transparent;color:#f2f4fc;border-radius:6px;box-shadow:none;color-scheme:dark}
+:host .c01 :is(.c01-hero,.c01-card,.c01-result,.c01-disclaimer,.c01-intro-note,.c01-result-grid>div,.c01-next-action,.c01-soft-note,.c01-question,.c01-strength-list li,.c01-score-panel,.c01-growth),
+:host .q01 :is(.q01-header,.q01-card,.q01-wallet-card,.q01-soft-note,.q01-demo-banner,.q01-detail-preview){background:transparent;color:#f2f4fc;border-color:#657695;border-radius:6px;box-shadow:none}
+:host .c01 :is(.c01-disclaimer p,.c01-intro-note p,.c01-result-intro,.c01-growth span),:host .q01 .q01-demo-banner p{color:#c2cbe0}
+:host .c01 :is(.c01-stamp,.c01-note-mark,.c01-hero-seal),:host .q01 :is(.q01-wallet-seal,.q01-card-ornament,.q01-wallet-line,.q01-calendar-cell.is-sample-mark){background:#26344a;color:#f1d28e;border-color:#657695}
+:host :is(.c01,.q01) :is(button,input,select){border-radius:6px}
+:host .c01 :is(.c01-field select,.c01-scale-option),:host .q01 :is(.q01-code-row input,.q01-home-link,.q01-secondary-button,.q01-example-actions button){background:#131c2dcc;color:#f2f4fc;border-color:#657695;color-scheme:dark}
+:host .c01 :is(.c01-nav-item[aria-current="page"],.c01-scale-option[aria-pressed="true"]),:host .q01 :is(.q01-nav-item[aria-current="page"],.q01-pill-switch button[aria-pressed="true"]){background:#27334b;color:#f1d28e;border-color:#d9c28c}
+:host .c01 .c01-primary-button,:host .q01 :is(.q01-primary-button,.q01-code-row button){background:#dce5f2;color:#222e43;border-color:#b3c3dd}
+:host .c01 .c01-primary-button span{color:#46566e}
+:host .c01 .c01-primary-button:hover:not(:disabled){background:#e7edf7}
+:host .c01 .c01-status,:host .q01 .q01-status-demo{background:#203b39;color:#b4dfc5}
+:host .q01 .q01-status-pending{background:#342c25;color:#f1d28e}
+:host .q01 .q01-brand-mark{background:#26344a;color:#f1d28e}
+:host .c01 .c01-score-track{background:#27334b}
+:host .p03-tarot :is(.p03-panel,.p03-panel--dark,.p03-tip,.p03-synth,.p03-theme-panel,.p03-detail-read,.p03-deep-block,.p03-question-input,.p03-search){border-radius:6px}

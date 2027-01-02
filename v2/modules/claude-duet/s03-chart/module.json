@@ -1,0 +1,61 @@
+{
+  "id": "claude-duet/s03-chart",
+  "name": "S03 만세력 · 오행과 십신 · 대운·세운",
+  "version": "1.0.0",
+  "owner": "Claude Duet",
+  "written": "2027-01-02 KST · Claude Duet",
+  "entry": "index.js",
+  "export": "mount(root, context) → cleanup()",
+  "style": "style.css (모든 규칙 .cd-s03 안)",
+  "contract": "다트 공통 뼈대 v1.3 README · core/routes.js",
+  "menus": [
+    {
+      "title": "만세력",
+      "route": "/chart",
+      "state": "실제",
+      "note": "네 기둥 표(천간·지지·십성·지장간), 양력·음력·절기·보정 시각"
+    },
+    {
+      "title": "오행과 십신",
+      "route": "/chart/elements",
+      "state": "실제",
+      "note": "오행 개수·비율, 일간의 힘, 십신 분포"
+    },
+    {
+      "title": "대운·세운",
+      "route": "/chart/cycles",
+      "state": "실제",
+      "note": "대운 8개·세운 10해, 누르면 십성 설명"
+    }
+  ],
+  "input": {
+    "context.facts": "필수(읽기 전용). pillars·tenGods·counts·pct·support·drain·strength·flows.daewoon·r.lunar·termLabel 등을 읽음",
+    "context.route": "위 3개 경로",
+    "context.navigate": "탭·이어 보기 단추",
+    "context.emit": "module-ready · result-ready{confirmed} · module-error{message}",
+    "context.params.now": "미리보기 시험용(세운의 '올해' 기준)"
+  },
+  "output": {
+    "emit": [
+      "module-ready",
+      "result-ready",
+      "module-error"
+    ],
+    "navigate": [
+      "/chart",
+      "/chart/elements",
+      "/chart/cycles",
+      "/saju/traditional",
+      "/saju/months",
+      "/saju/year",
+      "/account/profile"
+    ]
+  },
+  "dependencies": {
+    "window.SajuEngine": "core/saju-engine.js — tenGod",
+    "window.SajuReading": "core/saju-reading.js — yearGz·kstDay·politeName·EL_ORDER",
+    "모듈 안 표": "JI_MAIN(엔진과 같은 정기 표), HIDDEN(지장간 — 보편 인원용사 3단, 운영 만세력 manse-core.js와 같음. 출처 JIJANGGAN_기준.md, PM 확정 요청)"
+  },
+  "network": "없음",
+  "storage": "없음"
+}

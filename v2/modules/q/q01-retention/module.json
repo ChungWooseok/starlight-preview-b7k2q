@@ -1,0 +1,16 @@
+{
+  "id": "q01-retention",
+  "version": "1.0.1",
+  "name": "혜택·재방문",
+  "owner": "q",
+  "routes": [
+    { "path": "/benefits/ranking", "title": "운세 랭킹" },
+    { "path": "/benefits/attendance", "title": "출석·나의 기록" },
+    { "path": "/benefits/coupons", "title": "이용권·쿠폰" },
+    { "path": "/benefits/events", "title": "이벤트·혜택 안내" }
+  ],
+  "inputs": ["context.route", "context.profile (nullable, read-only)", "context.facts (nullable, read-only)"],
+  "outputs": ["화면 표시", "context.emit({ type: 'module-ready' })"],
+  "dependencies": ["core shell route context", "vanilla DOM"],
+  "dataPolicy": "샘플 UI만 표시. 로그인, API, DB, 저장소, 결제, 실쿠폰·실출석 처리 없음."
+}

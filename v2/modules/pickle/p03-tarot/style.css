@@ -1,0 +1,1525 @@
+/* =====================================================================
+   사주도사 v2 · 독립 모듈 P03 — 타로 9개 경로 (pickle)
+   버전 1.0.0
+   - 모든 규칙은 .p03-tarot 루트 안으로만 범위를 제한합니다.
+   - Shadow DOM 안에서도 안전하게 동작하도록 html/body/:root 규칙이 없습니다.
+   - 본문 최소 글자 크기 16px, 터치 영역 최소 48px.
+   - 서양 빈티지 문양: 짙은 벨벳 남색·자주 + 양피지 크림 + 앤틱 골드 + 크림슨.
+   ===================================================================== */
+
+.p03-tarot {
+  --p03-navy: #13162b;
+  --p03-navy-2: #1b1f3a;
+  --p03-plum: #241a33;
+  --p03-cream: #f8f3e6;
+  --p03-paper: #fffaf0;
+  --p03-gold: #c89a3b;
+  --p03-gold-deep: #8a6417;
+  --p03-gold-soft: #ecd08e;
+  --p03-crimson: #8f2538;
+  --p03-ink: #241f2e;
+  --p03-muted-ink: #5b5142;
+  --p03-muted-dark: #cfc6b0;
+  --p03-yellow: #ffe08a;
+  --p03-yellow-soft: #ffe9a3;
+  --p03-red-check: #c0392b;
+  --p03-font-serif: 'Noto Serif KR', 'Noto Serif CJK KR', 'Nanum Myeongjo', Batang, Georgia, serif;
+  --p03-font-sans: 'Pretendard', 'Pretendard Variable', 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  font-family: var(--p03-font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--p03-cream);
+  background-color: var(--p03-navy);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(200, 154, 59, 0.16), transparent 42%),
+    radial-gradient(circle at 100% 24%, rgba(143, 37, 56, 0.22), transparent 38%),
+    repeating-linear-gradient(45deg, rgba(248, 243, 230, 0.025) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, rgba(248, 243, 230, 0.025) 0 1px, transparent 1px 22px);
+  -webkit-text-size-adjust: 100%;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.p03-tarot *,
+.p03-tarot *::before,
+.p03-tarot *::after {
+  box-sizing: border-box;
+}
+
+.p03-tarot [hidden] {
+  display: none !important;
+}
+
+.p03-tarot h1,
+.p03-tarot h2,
+.p03-tarot h3,
+.p03-tarot h4,
+.p03-tarot p,
+.p03-tarot ul,
+.p03-tarot ol,
+.p03-tarot li,
+.p03-tarot figure {
+  margin: 0;
+  padding: 0;
+}
+
+.p03-tarot ul {
+  list-style: none;
+}
+
+.p03-tarot button {
+  font-family: inherit;
+  font-size: 16px;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.p03-tarot input {
+  font-family: inherit;
+}
+
+.p03-tarot :focus-visible {
+  outline: 3px solid var(--p03-gold-soft);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(240, 207, 122, 0.35);
+  border-radius: 10px;
+}
+
+.p03-tarot .p03-panel :focus-visible {
+  outline-color: var(--p03-gold-deep);
+}
+
+/* ---------- 레이아웃 ---------- */
+
+.p03-tarot .p03-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 14px 48px;
+}
+
+.p03-tarot .p03-skip {
+  position: absolute;
+  left: 12px;
+  top: -110px;
+  z-index: 30;
+  padding: 12px 18px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--p03-gold-soft);
+  color: var(--p03-navy);
+  font-size: 17px;
+  font-weight: 800;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.p03-tarot .p03-skip:focus {
+  top: 12px;
+}
+
+/* ---------- 헤더 ---------- */
+
+.p03-tarot .p03-header {
+  padding: 14px 2px 12px;
+}
+
+.p03-tarot .p03-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--p03-gold-soft);
+}
+
+.p03-tarot .p03-brand-seal {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--p03-gold);
+  border-radius: 10px;
+  background: rgba(200, 154, 59, 0.16);
+  color: var(--p03-gold-soft);
+  font-family: var(--p03-font-serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.p03-tarot .p03-title {
+  margin: 12px 0 6px;
+  font-family: var(--p03-font-serif);
+  font-size: clamp(28px, 6vw, 42px);
+  line-height: 1.22;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--p03-cream);
+}
+
+.p03-tarot .p03-sub {
+  font-size: 16px;
+  color: var(--p03-muted-dark);
+}
+
+/* ---------- 상단 타로 메뉴 ---------- */
+
+.p03-tarot .p03-quicknav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.p03-tarot .p03-navbtn {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(200, 154, 59, 0.65);
+  background: rgba(248, 243, 230, 0.06);
+  color: #f3e9d2;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.p03-tarot .p03-navbtn.is-active {
+  background: var(--p03-gold-soft);
+  color: var(--p03-navy);
+  border-color: #f1d58f;
+}
+
+/* ---------- 패널 공통 ---------- */
+
+.p03-tarot .p03-main {
+  display: block;
+}
+
+.p03-tarot .p03-panel {
+  position: relative;
+  margin: 0 0 16px;
+  padding: 18px 16px;
+  border: 1.5px solid var(--p03-gold);
+  border-radius: 18px;
+  background: var(--p03-cream);
+  color: var(--p03-ink);
+  box-shadow: 0 10px 26px rgba(4, 6, 18, 0.35);
+}
+
+.p03-tarot .p03-panel--dark {
+  background: #0e1127;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(200, 154, 59, 0.16), transparent 55%),
+    radial-gradient(circle at 12% 100%, rgba(143, 37, 56, 0.25), transparent 45%);
+  color: var(--p03-cream);
+  border-color: rgba(200, 154, 59, 0.6);
+}
+
+.p03-tarot .p03-kicker {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--p03-crimson);
+  margin: 0 0 4px;
+}
+
+.p03-tarot .p03-panel--dark .p03-kicker {
+  color: var(--p03-gold-soft);
+}
+
+.p03-tarot .p03-panel-title {
+  font-family: var(--p03-font-serif);
+  font-size: clamp(22px, 4.4vw, 30px);
+  line-height: 1.3;
+  font-weight: 800;
+  color: var(--p03-ink);
+  margin: 0 0 8px;
+}
+
+.p03-tarot .p03-lead {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--p03-ink);
+  margin: 0 0 14px;
+}
+
+.p03-tarot .p03-hint {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--p03-muted-ink);
+  margin: 8px 0 0;
+}
+
+.p03-tarot .p03-draw-box {
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* ---------- 버튼 ---------- */
+
+.p03-tarot .p03-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--p03-gold);
+  background: #fffdf6;
+  color: var(--p03-ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.p03-tarot .p03-btn--primary {
+  display: flex;
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 20px;
+  font-size: 19px;
+  font-weight: 800;
+  background: var(--p03-crimson);
+  color: #fff7ea;
+  border-color: var(--p03-gold);
+  box-shadow: 0 6px 16px rgba(143, 37, 56, 0.28);
+}
+
+.p03-tarot .p03-btn--ghost {
+  background: #fffdf6;
+  color: var(--p03-ink);
+  border-color: var(--p03-gold);
+}
+
+.p03-tarot .p03-btn--dark {
+  background: rgba(248, 243, 230, 0.08);
+  color: var(--p03-cream);
+  border-color: rgba(200, 154, 59, 0.65);
+}
+
+.p03-tarot .p03-icon-btn {
+  min-width: 48px;
+  padding: 8px 12px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ---------- 결과 공통 ---------- */
+
+.p03-tarot .p03-result {
+  scroll-margin-top: 150px;
+  animation: p03-rise 0.22s ease-out;
+}
+
+@keyframes p03-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.p03-tarot .p03-result-q {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f3ead4;
+  border: 1px solid #dcc48c;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.p03-tarot .p03-result-q-label {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--p03-crimson);
+  color: #fff7ea;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.p03-tarot .p03-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.p03-tarot .p03-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(36, 31, 46, 0.28);
+}
+
+.p03-tarot .p03-art.is-rev svg {
+  transform: rotate(180deg);
+}
+
+.p03-tarot .p03-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 6px 0 14px;
+}
+
+.p03-tarot .p03-hero-art {
+  flex: 0 0 118px;
+  width: 118px;
+}
+
+.p03-tarot .p03-hero-info {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+.p03-tarot .p03-card-name {
+  font-family: var(--p03-font-serif);
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--p03-ink);
+}
+
+.p03-tarot .p03-card-en {
+  font-size: 16px;
+  color: var(--p03-muted-ink);
+  margin: 2px 0 8px;
+}
+
+.p03-tarot .p03-dir-line {
+  margin: 0 0 8px;
+}
+
+.p03-tarot .p03-dir {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.p03-tarot .p03-dir--up {
+  background: #fbe9b8;
+  color: #6a4c0a;
+  border: 1.5px solid var(--p03-gold);
+}
+
+.p03-tarot .p03-dir--rev {
+  background: var(--p03-crimson);
+  color: #fff7ea;
+  border: 1.5px solid #d98a9a;
+}
+
+.p03-tarot .p03-kws {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.p03-tarot .p03-kw {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f1e6c8;
+  border: 1px solid var(--p03-gold);
+  color: #5c4310;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.p03-tarot .p03-kw--rev {
+  background: #f6e3e6;
+  border-color: #c98a97;
+  color: #7a1f30;
+}
+
+.p03-tarot .p03-tip {
+  margin: 14px 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: #fff3cf;
+  border: 1.5px solid var(--p03-gold);
+}
+
+.p03-tarot .p03-tip-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #7a5510;
+  margin: 0 0 4px;
+}
+
+.p03-tarot .p03-tip-text {
+  font-family: var(--p03-font-serif);
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--p03-ink);
+  margin: 0;
+}
+
+.p03-tarot .p03-reading {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--p03-ink);
+}
+
+.p03-tarot .p03-reading-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--p03-crimson);
+  margin: 0 0 4px;
+}
+
+.p03-tarot .p03-synth {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f3ead4;
+  border-left: 6px solid var(--p03-crimson);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--p03-ink);
+}
+
+.p03-tarot .p03-synth-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--p03-crimson);
+  margin: 0 0 4px;
+}
+
+/* ---------- 흐름 목록 (이달·2027) ---------- */
+
+.p03-tarot .p03-pos-preview,
+.p03-tarot .p03-positions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.p03-tarot .p03-pos-guide b {
+  margin-right: 4px;
+}
+
+.p03-tarot .p03-pos-guide {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f3ead4;
+  border: 1px solid #d7bf87;
+  color: #4a3a1c;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.p03-tarot .p03-panel--dark .p03-pos-guide {
+  background: rgba(248, 243, 230, 0.09);
+  border-color: rgba(200, 154, 59, 0.55);
+  color: #f3e9d2;
+}
+
+.p03-tarot .p03-flow-list,
+.p03-tarot .p03-spread-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.p03-tarot .p03-flow-item,
+.p03-tarot .p03-spread-item {
+  padding: 12px;
+  border-radius: 14px;
+  background: #fffdf6;
+  border: 1.5px solid #d7bf87;
+}
+
+.p03-tarot .p03-flow-head,
+.p03-tarot .p03-spread-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.p03-tarot .p03-pos-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--p03-crimson);
+  color: #fff7ea;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.p03-tarot .p03-flow-body,
+.p03-tarot .p03-spread-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.p03-tarot .p03-flow-art,
+.p03-tarot .p03-spread-art {
+  flex: 0 0 84px;
+  width: 84px;
+}
+
+.p03-tarot .p03-flow-text,
+.p03-tarot .p03-spread-text {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.p03-tarot .p03-item-name {
+  font-family: var(--p03-font-serif);
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: var(--p03-ink);
+  margin: 0 0 4px;
+}
+
+.p03-tarot .p03-pos-hint {
+  font-size: 16px;
+  color: var(--p03-muted-ink);
+  margin: 0 0 6px;
+}
+
+.p03-tarot .p03-flow-text .p03-reading,
+.p03-tarot .p03-spread-text .p03-reading {
+  margin-top: 8px;
+}
+
+/* ---------- 질문 · 부채꼴 ---------- */
+
+.p03-tarot .p03-theme-chip {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fbe9b8;
+  border: 1.5px solid var(--p03-gold);
+  color: #6a4c0a;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.p03-tarot .p03-field-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--p03-ink);
+  margin: 0 0 6px;
+}
+
+.p03-tarot .p03-question-input,
+.p03-tarot .p03-search {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #b79a5a;
+  background: #fffdf6;
+  color: var(--p03-ink);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.p03-tarot .p03-question-input::placeholder,
+.p03-tarot .p03-search::placeholder {
+  color: #8a7d62;
+  opacity: 1;
+}
+
+.p03-tarot .p03-chiprow,
+.p03-tarot .p03-filterrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+.p03-tarot .p03-chip,
+.p03-tarot .p03-filter {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--p03-gold);
+  background: #fffdf6;
+  color: #4a3a1c;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.p03-tarot .p03-chip.is-on,
+.p03-tarot .p03-filter.is-active {
+  background: var(--p03-yellow);
+  border-color: var(--p03-red-check);
+  color: #3b2100;
+  box-shadow: inset 0 0 0 1px var(--p03-red-check);
+}
+
+.p03-tarot .p03-fan-panel {
+  overflow: hidden;
+}
+
+.p03-tarot .p03-fan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.p03-tarot .p03-fan-title {
+  font-family: var(--p03-font-serif);
+  font-size: clamp(20px, 4.2vw, 26px);
+  line-height: 1.3;
+  font-weight: 800;
+  color: var(--p03-cream);
+  margin: 0;
+}
+
+.p03-tarot .p03-fan-count {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(200, 154, 59, 0.65);
+  background: rgba(248, 243, 230, 0.08);
+  color: var(--p03-gold-soft);
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.p03-tarot .p03-fan-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+
+.p03-tarot .p03-fan-rail {
+  --mid: 38.5;
+  --curl: 0.008;
+  --rot: 0.06;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 22px 12px 20px;
+  margin: 0 -4px;
+  background: rgba(255, 250, 240, 0.03);
+  border: 1px solid rgba(200, 154, 59, 0.32);
+  border-radius: 14px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: #c89a3b rgba(248, 243, 230, 0.08);
+}
+
+.p03-tarot .p03-fan-rail::-webkit-scrollbar {
+  height: 10px;
+}
+
+.p03-tarot .p03-fan-rail::-webkit-scrollbar-thumb {
+  background: #c89a3b;
+  border-radius: 999px;
+}
+
+.p03-tarot .p03-fan-card {
+  --d: calc(var(--i) - var(--mid));
+  position: relative;
+  flex: 0 0 auto;
+  width: 62px;
+  height: 93px;
+  min-height: 93px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  transform-origin: 50% 100%;
+  transform: rotate(calc(var(--rot) * var(--d) * 1deg)) translateY(calc(var(--curl) * var(--d) * var(--d) * 1px));
+  transition: transform 0.2s ease;
+}
+
+.p03-tarot .p03-fan-card .p03-cardback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1b1f3a;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.p03-tarot .p03-fan-card .p03-cardback svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.p03-tarot .p03-fan-card.is-selected {
+  z-index: 5;
+  transform: rotate(calc(var(--rot) * var(--d) * 1deg)) translateY(calc(var(--curl) * var(--d) * var(--d) * 1px - 10px)) scale(1.05);
+}
+
+.p03-tarot .p03-fan-card.is-selected .p03-cardback {
+  background: var(--p03-yellow);
+  box-shadow: 0 0 0 5px var(--p03-yellow), 0 0 0 8px var(--p03-red-check), 0 0 22px rgba(255, 210, 77, 0.9);
+}
+
+.p03-tarot .p03-fan-check {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  z-index: 6;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff8e1;
+  border: 2px solid var(--p03-red-check);
+  color: var(--p03-red-check);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.p03-tarot .p03-fan-order {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  z-index: 6;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--p03-navy);
+  border: 2px solid var(--p03-gold-soft);
+  color: var(--p03-cream);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.p03-tarot .p03-fan-hint {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--p03-muted-dark);
+  margin: 10px 0 0;
+}
+
+.p03-tarot .p03-panel--dark .p03-panel-title {
+  color: var(--p03-cream);
+}
+
+/* ---------- 주제별 타로 ---------- */
+
+.p03-tarot .p03-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.p03-tarot .p03-tab {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--p03-gold);
+  background: #fffdf6;
+  color: var(--p03-ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.p03-tarot .p03-tab.is-active {
+  background: var(--p03-navy);
+  color: var(--p03-cream);
+  border-color: var(--p03-gold-soft);
+  box-shadow: inset 0 0 0 1.5px var(--p03-gold);
+}
+
+.p03-tarot .p03-theme-panel {
+  padding: 14px;
+  border-radius: 16px;
+  background: #fffdf6;
+  border: 1.5px solid #d7bf87;
+}
+
+.p03-tarot .p03-theme-title {
+  font-family: var(--p03-font-serif);
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: var(--p03-crimson);
+  margin: 0 0 6px;
+}
+
+.p03-tarot .p03-theme-intro {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--p03-ink);
+  margin: 0 0 12px;
+}
+
+.p03-tarot .p03-q-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.p03-tarot .p03-q-btn {
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--p03-gold);
+  background: #fffdf6;
+  color: var(--p03-ink);
+  text-align: left;
+}
+
+.p03-tarot .p03-q-text {
+  flex: 1 1 180px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.p03-tarot .p03-q-spread {
+  flex: 0 0 auto;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--p03-crimson);
+  white-space: nowrap;
+}
+
+/* ---------- 78장 카드 도감 ---------- */
+
+.p03-tarot .p03-search-row {
+  margin: 0 0 4px;
+}
+
+.p03-tarot .p03-deck-count {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--p03-crimson);
+  margin: 14px 0 10px;
+}
+
+.p03-tarot .p03-deck-detail {
+  position: relative;
+  margin: 0 0 14px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 2px solid var(--p03-crimson);
+  background: #fffdf6;
+  scroll-margin-top: 150px;
+}
+
+.p03-tarot .p03-deck-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.p03-tarot .p03-deck-detail-art {
+  flex: 0 0 96px;
+  width: 96px;
+}
+
+.p03-tarot .p03-deck-detail-info {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+.p03-tarot .p03-detail-name {
+  font-family: var(--p03-font-serif);
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--p03-ink);
+  margin: 0;
+}
+
+.p03-tarot .p03-detail-close {
+  flex: 0 0 auto;
+}
+
+.p03-tarot .p03-deck-detail-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.p03-tarot .p03-detail-read {
+  padding: 12px;
+  border-radius: 12px;
+  background: #f3ead4;
+  border-left: 5px solid var(--p03-gold);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.p03-tarot .p03-detail-read--rev {
+  border-left-color: var(--p03-crimson);
+}
+
+.p03-tarot .p03-detail-label {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--p03-crimson);
+  margin: 0 0 4px;
+}
+
+.p03-tarot .p03-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  gap: 10px;
+}
+
+.p03-tarot .p03-deck-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--p03-gold);
+  background: #fffdf6;
+  color: var(--p03-ink);
+}
+
+.p03-tarot .p03-deck-card.is-active {
+  background: var(--p03-yellow-soft);
+  border-color: var(--p03-crimson);
+  box-shadow: inset 0 0 0 1px var(--p03-red-check);
+}
+
+.p03-tarot .p03-deck-art {
+  display: block;
+  width: 100%;
+  max-width: 92px;
+}
+
+.p03-tarot .p03-deck-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgba(36, 31, 46, 0.22);
+}
+
+.p03-tarot .p03-deck-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.p03-tarot .p03-empty {
+  padding: 22px 14px;
+  border-radius: 14px;
+  border: 1.5px dashed #c9b37e;
+  background: #fffdf6;
+  text-align: center;
+}
+
+.p03-tarot .p03-empty-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--p03-ink);
+  margin: 0 0 4px;
+}
+
+/* ---------- 카드 설정 ---------- */
+
+.p03-tarot .p03-set-list {
+  margin: 4px 0 6px;
+}
+
+.p03-tarot .p03-set-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid #e0d2ae;
+}
+
+.p03-tarot .p03-set-row:first-child {
+  border-top: 0;
+}
+
+.p03-tarot .p03-set-row--col {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.p03-tarot .p03-set-text {
+  flex: 1 1 190px;
+  min-width: 0;
+}
+
+.p03-tarot .p03-set-title {
+  font-family: var(--p03-font-serif);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: var(--p03-ink);
+  margin: 0 0 4px;
+}
+
+.p03-tarot .p03-set-desc {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--p03-muted-ink);
+  margin: 0;
+}
+
+.p03-tarot .p03-switch {
+  min-width: 88px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--p03-gold-deep);
+  background: #e3d8bd;
+  color: #4a3a1c;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.p03-tarot .p03-switch.is-on {
+  background: var(--p03-yellow);
+  border-color: var(--p03-red-check);
+  color: #3b2100;
+  box-shadow: inset 0 0 0 1px var(--p03-red-check);
+}
+
+.p03-tarot .p03-back-opts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.p03-tarot .p03-back-opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 2px solid #c9b37e;
+  background: #fffdf6;
+  color: var(--p03-ink);
+}
+
+.p03-tarot .p03-back-opt.is-active {
+  background: var(--p03-yellow);
+  border-color: var(--p03-red-check);
+  box-shadow: 0 0 0 3px rgba(255, 224, 138, 0.65);
+}
+
+.p03-tarot .p03-back-opt-art {
+  display: block;
+  width: 100%;
+  max-width: 72px;
+}
+
+.p03-tarot .p03-back-opt-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.p03-tarot .p03-back-opt-label {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.p03-tarot .p03-back-opt-desc {
+  font-size: 16px;
+  line-height: 1.35;
+  color: #5b5142;
+  text-align: center;
+}
+
+.p03-tarot .p03-back-check {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff8e1;
+  border: 2px solid var(--p03-red-check);
+  color: var(--p03-red-check);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* ---------- 푸터 CTA ---------- */
+
+.p03-tarot .p03-footer {
+  margin-top: 22px;
+  padding: 4px 0 0;
+  text-align: center;
+}
+
+.p03-tarot .p03-cta-guide {
+  margin: 0 0 10px;
+  font-family: var(--p03-font-serif);
+  font-size: 21px;
+  line-height: 1.45;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #f3d98f;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.p03-tarot .p03-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 68px;
+  padding: 14px 20px;
+  border-radius: 18px;
+  border: 2px solid #f1d58f;
+  background: linear-gradient(180deg, #d9ab4a, #c89a3b);
+  color: #1a1508;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.p03-tarot .p03-foot-note {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #9aa1bd;
+}
+
+/* ---------- 데스크톱 (넓은 화면) ---------- */
+
+@media (min-width: 760px) {
+  .p03-tarot .p03-shell {
+    padding: 22px 24px 60px;
+  }
+
+  .p03-tarot .p03-panel {
+    padding: 24px 22px;
+  }
+
+  .p03-tarot .p03-hero-art {
+    flex-basis: 156px;
+    width: 156px;
+  }
+
+  .p03-tarot .p03-card-name {
+    font-size: 30px;
+  }
+
+  .p03-tarot .p03-flow-art,
+  .p03-tarot .p03-spread-art {
+    flex-basis: 110px;
+    width: 110px;
+  }
+
+  .p03-tarot .p03-deck-detail-body {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .p03-tarot .p03-deck-grid {
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (min-width: 900px) {
+  .p03-tarot .p03-fan-rail {
+    --curl: 0.013;
+    --rot: 0.12;
+    gap: 12px;
+    padding: 26px 16px 24px;
+  }
+
+  .p03-tarot .p03-fan-card {
+    width: 80px;
+    height: 120px;
+    min-height: 120px;
+  }
+
+  .p03-tarot .p03-cta-btn {
+    min-height: 72px;
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 980px) {
+  .p03-tarot .p03-flow-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .p03-tarot .p03-spread-list--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .p03-tarot .p03-spread-list--5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .p03-tarot .p03-spread-list--5 .p03-spread-item:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .p03-tarot .p03-spread-list--3 .p03-flow-body,
+  .p03-tarot .p03-spread-list--3 .p03-spread-body {
+    flex-direction: column;
+  }
+
+  .p03-tarot .p03-spread-list--3 .p03-flow-art,
+  .p03-tarot .p03-spread-list--3 .p03-spread-art {
+    flex: 0 0 auto;
+    width: 110px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p03-tarot *,
+  .p03-tarot *::before,
+  .p03-tarot *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* ---------- 심층 원고 블록 (v1.1.0) ---------- */
+
+.p03-tarot .p03-deep {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 12px 0 4px;
+}
+
+.p03-tarot .p03-deep-block {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fffdf6;
+  border: 1px solid #e0cda0;
+}
+
+.p03-tarot .p03-deep-block--core {
+  background: #fbf4e2;
+  border-color: #d7bf87;
+}
+
+.p03-tarot .p03-deep-block--nuance {
+  background: #f7f0e2;
+}
+
+.p03-tarot .p03-deep-block--warn {
+  background: #fbeee9;
+  border-color: #e0b8a8;
+}
+
+.p03-tarot .p03-deep-label {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--p03-crimson);
+  letter-spacing: 0.01em;
+}
+
+.p03-tarot .p03-deep-text {
+  margin: 0;
+}
+
+.p03-tarot .p03-deep-lead {
+  margin: 8px 0 6px;
+  font-weight: 700;
+  color: #4a3a1c;
+}
+
+.p03-tarot .p03-flow-connect,
+.p03-tarot .p03-advice,
+.p03-tarot .p03-conflict,
+.p03-tarot .p03-steps,
+.p03-tarot .p03-summary {
+  margin-top: 14px;
+}
+
+.p03-tarot .p03-advice-list,
+.p03-tarot .p03-step-list {
+  margin: 6px 0 0;
+  padding-left: 22px;
+}
+
+.p03-tarot .p03-advice-list li + li,
+.p03-tarot .p03-step-list li + li {
+  margin-top: 8px;
+}
+
+.p03-tarot .p03-step-title {
+  margin: 0 0 2px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #5c4310;
+}
+
+.p03-tarot .p03-step-text {
+  margin: 0;
+}
+
+.p03-tarot .p03-pair {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff9ea;
+  border: 1px solid #d7bf87;
+}
+
+.p03-tarot .p03-pair-title {
+  margin: 0 0 3px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--p03-crimson);
+}
+
+.p03-tarot .p03-pair-text {
+  margin: 0;
+}
+
+/* Large, visible central card-position slider; touch and keyboard accessible. */
+.p03-tarot .p03-fan-rail{scrollbar-width:none}
+.p03-tarot .p03-fan-rail::-webkit-scrollbar{display:none}
+.p03-tarot .p03-slide-control{display:flex;flex-direction:column;align-items:center;gap:4px;margin:12px 0 4px;color:#f3f6fc;font-size:17px;font-weight:800}
+.p03-tarot .p03-card-slider{appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;background:transparent;cursor:ew-resize;margin:0;touch-action:pan-y}
+.p03-tarot .p03-card-slider::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:#f8f9fc;border:1px solid #fff}
+.p03-tarot .p03-card-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:54px;height:29px;margin-top:-12px;border:1px solid #a7977e;border-radius:7px;background:repeating-linear-gradient(90deg,#fff8 0 1px,#9b8d7833 1px 2px,#71644b80 2px 3px,transparent 3px 4px) center/40px 18px no-repeat,linear-gradient(180deg,#fff9ec 0%,#e5d9c5 21%,#c8b89e 48%,#e3d6bf 72%,#a7957b 100%);box-shadow:inset 0 1px 1px #fff,inset 0 -2px 2px #6d5d4766,0 3px 5px #0009}
+.p03-tarot .p03-card-slider::-moz-range-track{height:6px;border-radius:999px;background:#f8f9fc;border:1px solid #fff}
+.p03-tarot .p03-card-slider::-moz-range-thumb{box-sizing:border-box;width:54px;height:29px;border:1px solid #a7977e;border-radius:7px;background:repeating-linear-gradient(90deg,#fff8 0 1px,#9b8d7833 1px 2px,#71644b80 2px 3px,transparent 3px 4px) center/40px 18px no-repeat,linear-gradient(180deg,#fff9ec 0%,#e5d9c5 21%,#c8b89e 48%,#e3d6bf 72%,#a7957b 100%);box-shadow:inset 0 1px 1px #fff,inset 0 -2px 2px #6d5d4766,0 3px 5px #0009}
+.p03-tarot .p03-slide-help{font-size:16px;font-weight:500;color:#c2cbe0;text-align:center}
+.p03-tarot .p03-fan-card .p03-cardback{background:#eed3d4}
+.p03-tarot .p03-fan-card .p03-cardback{background:transparent}
+.p03-tarot .p03-back-preview{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.p03-tarot .p03-back-preview button{font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;border:1px solid #a9a7b5;background:#242a3c;color:#f2eee7;cursor:pointer}
+.p03-tarot .p03-back-preview button[aria-pressed="true"]{border-color:#e5d0a2;background:#e5d0a2;color:#24202a;font-weight:700}
+/* Selected rose back: a smooth rounded card silhouette, with the artwork filling the card. */
+.p03-tarot .p03-fan-card,.p03-tarot .p03-fan-card .p03-cardback{border-radius:4px}
+.p03-tarot .p03-fan-card .p03-cardback svg{border-radius:4px;clip-path:inset(0 round 4px);overflow:hidden}
+.p03-tarot .p03-back-opt-art svg{border-radius:4px;clip-path:inset(0 round 4px);overflow:hidden}
+/* Fresh white card stock around the original rose artwork. */
+.p03-tarot svg.p03-back-rose{box-sizing:border-box;border:4px solid #fff;background:#fff;border-radius:4px;clip-path:inset(0 round 4px)}
+/* All 78 cards stand upright from end to end. */
+.p03-tarot .p03-fan-rail{--curl:0;--rot:0;scroll-behavior:auto;justify-content:flex-start;min-width:0;max-width:100%}
+.p03-tarot .p03-fan-card{transform:none;flex-shrink:0}
+.p03-tarot .p03-fan-card.is-selected{transform:translateY(-10px) scale(1.05)}
+.p03-tarot .p03-card-position{font-size:16px;font-weight:800;color:#f4d78f;font-variant-numeric:tabular-nums}
+
+.p03-tarot .p03-fine-move{display:flex;align-items:center;justify-content:center;gap:12px;color:#f4f6fc}
+.p03-tarot .p03-fine-move button{min-width:52px;min-height:44px;padding:4px 12px;border:1px solid #d6c9b2;border-radius:8px;background:linear-gradient(#fffaf0,#d7c9ae);color:#39332b;font-size:26px;font-weight:900;line-height:1;cursor:pointer;box-shadow:inset 0 1px 1px #fff,inset 0 -2px 2px #81765c66,0 3px 5px #0008}
+
+/* Slim, crisp navigation controls; retain a large invisible touch target. */
+.p03-tarot .p03-fine-move{gap:10px}
+.p03-tarot .p03-fine-move button{position:relative;isolation:isolate;width:46px;min-width:46px;height:44px;min-height:44px;padding:0;border:0;background:transparent;color:#30363f;font-size:22px;font-weight:700;box-shadow:none}
+.p03-tarot .p03-fine-move button::before{content:'';position:absolute;inset:8px 0;z-index:-1;border:1px solid #d2d6df;border-radius:5px;background:linear-gradient(180deg,#fdfdfd,#dce1e7);box-shadow:0 1px 2px #0004,inset 0 1px 0 #fff}
+.p03-tarot .p03-fine-move button:active::before{background:#cbd2dc;box-shadow:inset 0 1px 2px #0003}
+
+.p03-tarot .p03-cta-btn{border:1px solid #ffffff;border-radius:5px;background:#ffffff;color:#222e43;}
+.p03-tarot .p03-cta-btn{box-shadow:0 3px 9px #0004,inset 0 1px 0 #fff9;text-shadow:none}.p03-tarot .p03-cta-btn:active{background:#dce6f4}.p03-tarot .p03-cta-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* Uniform, centered tarot navigation and question options. */
+.p03-tarot .p03-header{text-align:center}
+.p03-tarot .p03-brand{justify-content:center}
+.p03-tarot .p03-quicknav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:100%;margin:0 auto 16px}
+.p03-tarot .p03-navbtn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-width:0;height:48px;padding:4px 8px;border-radius:5px;text-align:center}
+.p03-tarot .p03-chiprow{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:440px;margin:10px auto 0;gap:8px}
+.p03-tarot .p03-chip{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-width:0;min-height:62px;height:62px;padding:5px 10px;line-height:1.35;border-radius:5px;text-align:center;white-space:normal}
+/* Keep three legible columns within the PM shell, even on desktop. */
+/* Card-setting selection badge remains within its button; labels wrap, not shrink. */
+.p03-tarot .p03-back-check{top:4px;right:4px}
+.p03-tarot :is(.p03-back-opt-label,.p03-back-opt-desc){min-width:0;max-width:100%;overflow-wrap:anywhere}
+
+/* v1.1.2: keyboard-only skip link; wrap narrow controls without shrinking type. */
+.p03-tarot .p03-shell{position:relative}
+.p03-tarot .p03-skip:not(:focus){position:absolute;top:0;left:0;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.p03-tarot .p03-skip:focus{top:12px;left:12px;clip-path:none}
+.p03-tarot .p03-quicknav{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+.p03-tarot .p03-navbtn{padding:4px 3px;min-height:48px;height:auto;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.p03-tarot .p03-back-opt{min-width:0;max-width:100%;padding-inline:4px;white-space:normal}
+.p03-tarot :is(.p03-back-opt-label,.p03-back-opt-desc){display:block;width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+/* Price information only: preview is free; no payment interaction. */
+.p03-tarot .p03-price-preview{margin:12px 0 16px;padding:12px;border:1px solid #8798b0;border-radius:5px;background:#111e35;color:#f0f3f9}
+.p03-tarot .p03-price-preview>p:first-child{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 12px;line-height:1.4;font-size:16px}
+.p03-tarot .p03-price-normal{color:#d8e0ed;font-weight:600}
+.p03-tarot .p03-price-free{color:#e2d8ff;font-size:17px;font-weight:800}
+.p03-tarot .p03-price-note{margin-top:6px;font-size:16px;line-height:1.5;color:#d8e0ed;overflow-wrap:anywhere}
