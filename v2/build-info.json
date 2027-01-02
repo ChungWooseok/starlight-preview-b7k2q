@@ -1,7 +1,7 @@
 {
-  "build": "free-v2-20270102-2109",
-  "contentCommit": "3e2d4f26bf42fb3e81b983f0b7a61c9bc886d244",
-  "generatedAt": "2027-01-02T12:09:46.6070925Z",
+  "build": "free-v2-20270102-night-first",
+  "contentCommit": "b4d3bb5974bac763e22b1e3b21583824898e3b5b",
+  "generatedAt": "2027-01-02T12:31:04.481Z",
   "scope": "Anonymous static free preview; no member or payment backend; existing service navigation only",
   "files": [
     {
@@ -205,20 +205,20 @@
     {
       "path": "core/calendar.js",
       "gitBlob": "acd927928094b51b31254fce220728b9e2363b50",
-      "sha256": "31b71c6291498746f4627096b1d8ab27809bd097d4f67400b8c73cee8bff1c21",
-      "bytes": 19751
+      "sha256": "026ddbe965b54ecfdee97ca5e15f9eace843baed50f268876ae8d55b458775b2",
+      "bytes": 19741
     },
     {
       "path": "core/home-bootstrap-0.js",
       "gitBlob": "80243e1ceebf4eb416f7977e9314554e9432f580",
-      "sha256": "6736b9f4d9f24f9a6bfabb173d041b30b5fb0f93705821f5c1edf83f1ba7b4b3",
-      "bytes": 4483
+      "sha256": "a3257abb16744eb23c94ce4c41704ddef2e1acb02a886f4b333dba42537a67a6",
+      "bytes": 4482
     },
     {
       "path": "core/home-bootstrap-1.js",
       "gitBlob": "06a791ed1ad37b089be72c2e03ef6772d90e3e10",
-      "sha256": "89bff75a970c0a134fcead87eef08b0621f88194e3c0726c764b185f20c62d20",
-      "bytes": 9277
+      "sha256": "05747476db89a9364bb5403cbe5efb416a31cb93aa72c5ddaa39dcf9a3b6cebe",
+      "bytes": 9276
     },
     {
       "path": "core/menu-icons.css",
@@ -235,8 +235,8 @@
     {
       "path": "core/new-home.js",
       "gitBlob": "dd092a699be7389bec46dcb63d47cfd92be2c002",
-      "sha256": "565c9d8985a11157f42eb00a7be48e4c0257c03d8e65767a99be6f8c745955f2",
-      "bytes": 4599
+      "sha256": "714658a0e17bb4862327a34cf18de9badbd20fd867b90e768c97d88e15578285",
+      "bytes": 4595
     },
     {
       "path": "core/new-pages.css",
@@ -247,14 +247,14 @@
     {
       "path": "core/night-module.css",
       "gitBlob": "19448a6e52541b00e414fc8ce1193601418bc814",
-      "sha256": "fd38931f54b01504371f7fca05ed85b7a5c9467459aa6a1d21653cf16d87301d",
-      "bytes": 12073
+      "sha256": "063911f136852bfbb7dcc6b1a2db6fb7c38fffcc7aae68df51a5e2b9143b46f1",
+      "bytes": 12070
     },
     {
       "path": "core/night.css",
       "gitBlob": "542dd38949d51b2b283935fec669c05e68d8876a",
-      "sha256": "6827d35aeca84ae70e90c79bdf27f056afe0025bf389879e9fc16b21e4a175d2",
-      "bytes": 30013
+      "sha256": "482e6705e0b5c20a50f0c723cd99e5b8a4528c73cd41207c5d41d9156cd0cbf1",
+      "bytes": 30000
     },
     {
       "path": "core/router.js",
@@ -265,26 +265,26 @@
     {
       "path": "core/routes.js",
       "gitBlob": "2ad696cf8f3f61a1ef64d3e23766d4e4ed2a6371",
-      "sha256": "3fc322661505489484769d96c3b645de351b0866bf375585a114c19393c4e47f",
-      "bytes": 14160
+      "sha256": "c10aa8011d956bf78dc26fa4a7ec6fb32ca4925786dfab90fa2d8b17f01e998f",
+      "bytes": 14156
     },
     {
       "path": "core/saju-engine.js",
       "gitBlob": "62436203f29853d25acca62437ed6a9be0711b63",
-      "sha256": "f4cd84c93f190a1ed70d6ce6d4f1808474553d88d67e272da94bd7b085f2d469",
-      "bytes": 19310
+      "sha256": "63e849a2c9dd82f840ea4a0b3efe8a1ba1e9e399b47ffd081b04625fc20cb6c5",
+      "bytes": 18937
     },
     {
       "path": "core/saju-places.js",
       "gitBlob": "bb3b36ba21a9f38d469ac62440fcc725bb2dd5a9",
-      "sha256": "306fbebaf1d6aefe08bc39e1c5604f4f2998cd6c470cfdcbefd7ad0d72d11cd1",
-      "bytes": 18546
+      "sha256": "05f24806c5e02fbab03e0d8235332c86eb1b14119ea6f3fc112a18bd6a869213",
+      "bytes": 18427
     },
     {
       "path": "core/saju-reading.js",
       "gitBlob": "160df29a3bb5f40fb87c6efbc2ffe652951d9a73",
-      "sha256": "2f0e9b696cc2173c6af83ab7c8f3290b3957552fdc65b45d33213e8f9edcee37",
-      "bytes": 72636
+      "sha256": "364b7f38b612d8616b501610fdb69daa37a73a4128ffaae4b7b2f474df582483",
+      "bytes": 71997
     },
     {
       "path": "core/service-bridge.js",
@@ -301,44 +301,44 @@
     {
       "path": "core/voice-cheongi.js",
       "gitBlob": "41d52fb8d3952a35b6a86edf8c7591d366928a35",
-      "sha256": "e308a3691e9eb510578b0ea9ab89048d28b3218d745f878a10430b0dc60db04b",
-      "bytes": 32318
+      "sha256": "c9d4368366c659c9616e2acac59626d1ebb7493812f4ad8341fe27471e39e8f8",
+      "bytes": 31999
     },
     {
       "path": "core/voice-cheongun.js",
       "gitBlob": "c4f15ac21958b1a01cb071b281ce6cbdddb006eb",
-      "sha256": "9e3dd3b941ccccb7f7479b55fbdf05a2e7ab15ee321b6308cc5521011152a20b",
-      "bytes": 34163
+      "sha256": "484b4232043efda62db18297cf3ff7b06995dcbc045c28033ddcc9c700d8dd3b",
+      "bytes": 33834
     },
     {
       "path": "core/voice-cheonsu.js",
       "gitBlob": "892ef904e8f400bf3d8a1f2933bd94a5e9e6b61a",
-      "sha256": "21c242d5de1e69753565152705e4520070bae1b7155e5dc5d148df5a2a5db194",
-      "bytes": 32668
+      "sha256": "c180d14f6a57af0569792374db1ce0a01131713757289e55dd9366b0d106e74f",
+      "bytes": 32349
     },
     {
       "path": "core/voice-taesan.js",
       "gitBlob": "eb4b2aa8617c57957a711a98c189d2091e0ff7af",
-      "sha256": "507c7be9db6accb9f54c44fff64775ba092e5391dc03a8eff4f3ee2462217613",
-      "bytes": 30997
+      "sha256": "95fa4a6ab346a4ffc110f2bdf25bd42dcca8a63437ab067ea9740da1a83ca96e",
+      "bytes": 30670
     },
     {
       "path": "core/voice-wolha.js",
       "gitBlob": "85db38a4e905b6e48ad935b1862e9ebdcc63f000",
-      "sha256": "df1562545ae3f785e5999a6de4edef3857d1f6a16e995ea2e3e2f19bf37d04ae",
-      "bytes": 41631
+      "sha256": "eee354a08cc128a7af669a5d12c684990620a29ae7e149496e9b9aee0a70f39e",
+      "bytes": 41286
     },
     {
       "path": "core/voice-wolhyang.js",
       "gitBlob": "5f7b969a0a7c0ee71d831bc2c7e74b62830bfe78",
-      "sha256": "92ae6b5f67c3750ae72541fc7ac49f745a76e62a45ec600f558a11a7d73fea37",
-      "bytes": 37227
+      "sha256": "d729fcf712db1afcc5f3df8e2279767fc5b50811e735b215ccf375edf652092f",
+      "bytes": 36907
     },
     {
       "path": "index.html",
-      "gitBlob": "4604c82b71ac23e0d260b8fcef04b38816465bdb",
-      "sha256": "20b98dad217aef47d19f978c51b47b45459f0123ca053e9e61455c8c5e799070",
-      "bytes": 12345
+      "gitBlob": "32c44652f785ac32e1b77192b74c4f0d05e54693",
+      "sha256": "a8db5f4de350d38acc4bae7033875d7dfc6b8d6134b2ef8a5b33a0f20a3dd28e",
+      "bytes": 12433
     },
     {
       "path": "modules/claude-duet/s01-year/index.js",
@@ -355,8 +355,8 @@
     {
       "path": "modules/claude-duet/s01-year/style.css",
       "gitBlob": "8527479d6958350d7e4cb1d3b8589007ccddd354",
-      "sha256": "484336831d390d485ed0c25476cece295bb5b6304ae1312747ecacec038352de",
-      "bytes": 9936
+      "sha256": "4cf4681ae682b33d14cdd607e2dcc920c0b6ee4041d8cba65c9e2ea5b6edb7eb",
+      "bytes": 9928
     },
     {
       "path": "modules/claude-duet/s02-daily/index.js",
@@ -391,8 +391,8 @@
     {
       "path": "modules/claude-duet/s03-chart/style.css",
       "gitBlob": "4eaa974f2185e9967d934789eb070023474c4a62",
-      "sha256": "9c65687b077c7f0061f9611090b7f3a4d99fecc54a3f8899ffef234dbfb8836d",
-      "bytes": 7134
+      "sha256": "1685f5e81022d1891774373899c41b37b786bb6e676003c344f3b2b60a1f7848",
+      "bytes": 7128
     },
     {
       "path": "modules/claude-duet/s04-compatibility/index.js",
@@ -409,8 +409,8 @@
     {
       "path": "modules/claude-duet/s04-compatibility/style.css",
       "gitBlob": "c2f75b8ce4658f163dbfc016680350c2658149db",
-      "sha256": "e4b62e114c182b14ff111a3df17d1b7317013c729abbfd55b0c0c267b12a0131",
-      "bytes": 7315
+      "sha256": "6a4a913f33ada5484f501118093d82a56689ee788c3c7d7f2feb82db8b290150",
+      "bytes": 7313
     },
     {
       "path": "modules/pickle/p01-luck/index.js",
@@ -463,8 +463,8 @@
     {
       "path": "modules/pickle/p03-tarot/style.css",
       "gitBlob": "5ffee7ce40dd7a31b21b8810ede2d1953f1c11cb",
-      "sha256": "aeef95172d08621f8a95e384fde860888afb10905d8e37b5f63b6606c21c9cc9",
-      "bytes": 35867
+      "sha256": "58886ce7d79a70e6068b25acfc676bd74037c47f35fa011befa36c143e39a6e3",
+      "bytes": 35836
     },
     {
       "path": "modules/q/c01-career/index.js",
