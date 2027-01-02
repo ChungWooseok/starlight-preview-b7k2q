@@ -238,6 +238,23 @@ const EL_COLOR = { 목: '#2f9e5b', 화: '#d8462f', 토: '#b8862b', 금: '#808898
 const EL_WORD = { 목: '나무', 화: '불', 토: '흙', 금: '쇠', 수: '물' };
 
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+// 2027-01-02 Claude(PM): '대운과 올해'의 십성 이름을 쉬운 말로 풀고(괄호에 원래 이름), 천기도사 말투를 ~지요로 맞춘다.
+const EASY_GOD = { 비견: '나와 어깨를 나란히 하는 기운(비견)', 겁재: '함께 나누고 겨루는 기운(겁재)', 식신: '꾸준히 만들고 베푸는 기운(식신)', 상관: '재주를 밖으로 드러내는 기운(상관)', 편재: '크게 벌고 넓게 쓰는 기운(편재)', 정재: '꾸준히 벌고 모으는 기운(정재)', 편관: '큰 책임을 견디며 버티는 기운(편관)', 정관: '질서와 책임을 지키는 기운(정관)', 편인: '남다른 생각과 직감의 기운(편인)', 정인: '배우고 도움받는 기운(정인)' };
+const easyGod = g => EASY_GOD[g] || ('‘' + g + '’ 기운');
+const JIYO_SPECIAL = [['말씀드리겠습니다.', '말씀드리지요.'], ['살펴보겠습니다.', '살펴보지요.'], ['전하겠습니다.', '전해 드리지요.'], ['만듭니다.', '만들지요.']];
+function jiyo(text) {
+  if (typeof text !== 'string') return text;
+  let t = text;
+  for (const [a, b] of JIYO_SPECIAL) t = t.split(a).join(b);
+  t = t.replace(/십시오\./g, '시지요.').replace(/습니다\./g, '지요.').replace(/입니다\./g, '이지요.');
+  // ~ㅂ니다. (합니다·됩니다·읽힙니다…) → 받침 ㅂ을 떼고 ~지요. (~답니다·~랍니다는 그대로)
+  t = t.replace(/([가-힣])니다\./g, (m, ch) => {
+    const c = ch.charCodeAt(0) - 0xAC00;
+    if (c % 28 !== 17 || ch === '답' || ch === '랍') return m;
+    return String.fromCharCode(ch.charCodeAt(0) - 17) + '지요.';
+  });
+  return t;
+}
 const paras = list => [list].flat(3).filter(s => typeof s === 'string' && s.trim());
 
 function loveFav(f) { return f.sex === '여성' ? ['press'] : f.sex === '남성' ? ['win'] : ['win', 'press']; }
@@ -291,6 +308,7 @@ export function buildTraditional(facts, teacherId, libs) {
   const teacher = TEACHERS[teacherId] ? teacherId : 'cheongi';
   const r = R.buildReading(f, teacher);
   const polite = FORMAL[teacher] ? s => s.replace(/이에요\./g, '입니다.').replace(/예요\./g, '입니다.').replace(/세요\./g, '십시오.') : s => s;
+  const tone = teacher === 'cheongi' ? jiyo : s => s; // 2027-01-02 Claude(PM): 천기도사는 끝까지 ~지요 말투 한 가지로
   const pillars = f.pillarRows.map(p => ({ key: p.key, label: p.label, empty: !!p.empty, gz: p.gz, stemHanja: p.stemHanja, branchHanja: p.branchHanja, stemGod: p.stemGod, branchGod: p.branchGod, stemEl: p.stemEl, branchEl: p.branchEl }));
   return {
     version: VERSION, teacher, teacherName: TEACHERS[teacher], pillars,
@@ -303,12 +321,12 @@ export function buildTraditional(facts, teacherId, libs) {
       { key: 'love', title: '인연과 사람', paras: paras([r.relation.paras, r.relation.tips]) },
       { key: 'health', title: '건강과 생활', paras: paras([r.health.paras, r.health.tips]) },
       { key: 'luck', title: '대운과 올해', paras: [
-        f.dwCur ? '지금은 ' + f.dwCur.from + '~' + f.dwCur.to + ' ' + f.dwCur.gapja + '(' + f.dwCur.hanja + ') 대운이에요. 대운의 하늘 글자는 일간에게 ' + f.dwCur.stemGod + R.ieyo(f.dwCur.stemGod) + '.' : '대운 정보를 확인하지 못했어요.',
-        f.dwNext ? '다음 대운은 ' + f.dwNext.from + '부터 ' + f.dwNext.gapja + '(' + f.dwNext.hanja + ') 대운이에요.' : '',
-        '2027년 세운은 ' + f.year2027.gz + '(' + f.year2027.hanja + ')로, 일간에게 ' + f.year2027.stemGod + '·' + f.year2027.branchGod + R.ieyo(f.year2027.branchGod) + '.'
+        f.dwCur ? '지금은 ' + f.dwCur.from + '~' + f.dwCur.to + ' ' + f.dwCur.gapja + '(' + f.dwCur.hanja + ') 대운이에요. 대운은 10년마다 바뀌는 큰 흐름인데, 이 10년은 ' + easyGod(f.dwCur.stemGod) + '이 힘을 쓰는 때예요.' : '10년 단위의 큰 흐름(대운)은 이번에 확인하지 못했어요.',
+        f.dwNext ? '다음 큰 흐름은 ' + f.dwNext.from + '부터 시작되는 ' + f.dwNext.gapja + '(' + f.dwNext.hanja + ') 대운이에요.' : '',
+        '2027년 ' + f.year2027.gz + '(' + f.year2027.hanja + ')년 한 해는 ' + (f.year2027.stemGod === f.year2027.branchGod ? easyGod(f.year2027.stemGod) + '이 두 겹으로' : easyGod(f.year2027.stemGod) + '과 ' + easyGod(f.year2027.branchGod) + '이 함께') + ' 들어오는 해예요.'
       ].filter(Boolean).map(polite) },
       { key: 'closing', title: '마무리', paras: paras(r.closing) }
-    ],
+    ].map(sec => Object.assign(sec, { paras: sec.paras.map(tone) })),
     notes: paras([f.unknownNote, f.corrNote, f.boundaryNote])
   };
 }

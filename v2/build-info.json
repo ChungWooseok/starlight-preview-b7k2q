@@ -1,7 +1,7 @@
 {
-  "build": "free-v2-20270102-complete-first",
+  "build": "free-v2-20270102-pm1",
   "contentCommit": "79bcbb0f26dcd52a24e95495b5a4680be2d6f7bf",
-  "generatedAt": "2027-01-02T12:36:09.759Z",
+  "generatedAt": "2027-01-02T12:50:57.000Z",
   "scope": "Anonymous static free preview; no member or payment backend; existing service navigation only",
   "files": [
     {
@@ -264,9 +264,9 @@
     },
     {
       "path": "core/router.js",
-      "gitBlob": "81fdaed951b40e16294e3ed8cd5865100314f269",
-      "sha256": "ff8ed0e7d6a8b7844f1fb4f0cb1df11aa39a74fdc34ecb642d347fed54600f53",
-      "bytes": 36717
+      "gitBlob": "98f539fb37d3595bde998e5417b61a9021a6027c",
+      "sha256": "398c7478d4bcc0a4ae3f8f1a6585286f85da845a226f0369a02ec97464c75227",
+      "bytes": 36934
     },
     {
       "path": "core/routes.js",
@@ -342,15 +342,15 @@
     },
     {
       "path": "index.html",
-      "gitBlob": "e00a0aab9e01abec6a04c7b14dc2e0aaf78e0474",
-      "sha256": "a7d29e4db815326b55c3f7eff2497b09ca975aaef47f187d61a042cf82e4c8cf",
-      "bytes": 13378
+      "gitBlob": "29c18fb49f77e3269f76399bdf0b9378733c198c",
+      "sha256": "7bed20fe86088ed1ecf9aab49e3ceb21271fe782aa0e60054295fa1a194b148d",
+      "bytes": 13382
     },
     {
       "path": "modules/claude-duet/s01-year/index.js",
-      "gitBlob": "9cd4b98aa1f382871f63e0b3c3e6a6b2a5ff1865",
-      "sha256": "b4ed10ff9302dec19415e417ca41087e6a2677bcf9818a364f88d1dc1da8b325",
-      "bytes": 296894
+      "gitBlob": "dea2accd36f52739b0d4a84a21384b98a6acd5d0",
+      "sha256": "9efc54eb866db7a6c9af7f1f7460cdbbd3aecfb8b6bf8d2a3ee385e8d038d63d",
+      "bytes": 298934
     },
     {
       "path": "modules/claude-duet/s01-year/module.json",
@@ -438,8 +438,8 @@
     },
     {
       "path": "modules/pickle/p03-tarot/index.js",
-      "gitBlob": "3cb722d77f5654fb40ed9ce3d2644a9337307eac",
-      "sha256": "7590bd545f863cecac87e3edbe9c9c19d4d285695cc06695e45314551a99ba9f",
+      "gitBlob": "7e7a5bc293646aa51102cbf40ca3f0058aed8805",
+      "sha256": "f30070cf5947783f6b20998e4f265de0299d7c0458f445275ab76f26e84fc351",
       "bytes": 316063
     },
     {
